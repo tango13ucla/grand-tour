@@ -1,0 +1,1926 @@
+{
+  "schema": "grand-tour/1.0",
+  "title": "行途",
+  "subtitle": "法意六城声画行记",
+  "cities": [
+    {
+      "id": "strasbourg",
+      "num": "01",
+      "name": "斯特拉斯堡",
+      "sub_name": "Strasbourg · 阿尔萨斯",
+      "country": "法国",
+      "tagline": "边境老城与《最后一课》",
+      "cover": "./img/c01_01.jpg",
+      "accent": "ochre",
+      "episode": {
+        "title": "四次易帜的冬夜边境",
+        "sub": "从《最后一课》的德法拉锯，聊到酸菜猪肘与古堡家宴",
+        "audio": "./audio/ep_01_strasbourg.mp3",
+        "duration_sec": 425.9,
+        "acts": [
+          {
+            "id": "act1",
+            "short": "一 · 魂与史",
+            "title": "四回换国旗，《最后一课》背后没人讲的另一面",
+            "start": 0.0,
+            "end": 154.7
+          },
+          {
+            "id": "act2",
+            "short": "二 · 眼与艺",
+            "title": "红砂岩单塔尖，与为什么不该只住连锁酒店",
+            "start": 154.7,
+            "end": 274.9
+          },
+          {
+            "id": "act3",
+            "short": "三 · 味与巷",
+            "title": "欧洲版酸菜白肉，冬天别喝错热红酒",
+            "start": 274.9,
+            "end": 425.9
+          }
+        ],
+        "timeline": [
+          {
+            "s": 13.46,
+            "e": 24.98,
+            "spk": "W"
+          },
+          {
+            "s": 25.22,
+            "e": 38.07,
+            "spk": "D"
+          },
+          {
+            "s": 38.31,
+            "e": 50.95,
+            "spk": "X"
+          },
+          {
+            "s": 51.19,
+            "e": 61.25,
+            "spk": "W"
+          },
+          {
+            "s": 61.49,
+            "e": 78.96,
+            "spk": "X"
+          },
+          {
+            "s": 79.2,
+            "e": 99.84,
+            "spk": "D"
+          },
+          {
+            "s": 100.08,
+            "e": 109.75,
+            "spk": "W"
+          },
+          {
+            "s": 109.99,
+            "e": 124.19,
+            "spk": "D"
+          },
+          {
+            "s": 124.43,
+            "e": 139.79,
+            "spk": "X"
+          },
+          {
+            "s": 154.7,
+            "e": 169.41,
+            "spk": "W"
+          },
+          {
+            "s": 169.65,
+            "e": 186.24,
+            "spk": "D"
+          },
+          {
+            "s": 186.48,
+            "e": 201.05,
+            "spk": "X"
+          },
+          {
+            "s": 201.29,
+            "e": 214.94,
+            "spk": "D"
+          },
+          {
+            "s": 215.18,
+            "e": 230.11,
+            "spk": "W"
+          },
+          {
+            "s": 230.35,
+            "e": 246.98,
+            "spk": "D"
+          },
+          {
+            "s": 247.22,
+            "e": 263.14,
+            "spk": "X"
+          },
+          {
+            "s": 263.38,
+            "e": 274.37,
+            "spk": "W"
+          },
+          {
+            "s": 274.93,
+            "e": 288.05,
+            "spk": "W"
+          },
+          {
+            "s": 288.29,
+            "e": 305.02,
+            "spk": "X"
+          },
+          {
+            "s": 305.26,
+            "e": 323.79,
+            "spk": "D"
+          },
+          {
+            "s": 324.03,
+            "e": 336.33,
+            "spk": "W"
+          },
+          {
+            "s": 336.57,
+            "e": 352.77,
+            "spk": "D"
+          },
+          {
+            "s": 353.01,
+            "e": 365.64,
+            "spk": "X"
+          },
+          {
+            "s": 365.88,
+            "e": 373.05,
+            "spk": "W"
+          },
+          {
+            "s": 373.19,
+            "e": 384.52,
+            "spk": "D"
+          },
+          {
+            "s": 384.66,
+            "e": 396.12,
+            "spk": "X"
+          },
+          {
+            "s": 396.26,
+            "e": 402.79,
+            "spk": "W"
+          },
+          {
+            "s": 402.93,
+            "e": 410.73,
+            "spk": "D"
+          },
+          {
+            "s": 410.87,
+            "e": 417.23,
+            "spk": "X"
+          },
+          {
+            "s": 417.37,
+            "e": 423.28,
+            "spk": "W"
+          }
+        ]
+      },
+      "film": {
+        "video": "./video/film_01_strasbourg.mp4",
+        "vtt": "./video/film_01_strasbourg.vtt",
+        "poster": "./img/c01_01.jpg",
+        "duration_sec": 57.5,
+        "title": "莱茵河畔的红砂岩与时间",
+        "sub": "一分钟看懂斯特拉斯堡的建筑与边境魂",
+        "cues": [
+          {
+            "label": "单塔留白",
+            "sec": 10.3
+          },
+          {
+            "label": "机械天文钟",
+            "sec": 30.0
+          },
+          {
+            "label": "欧洲和解厅",
+            "sec": 39.5
+          }
+        ],
+        "subtitles": [
+          {
+            "idx": 0,
+            "stamp": "小法兰西 · 半木屋",
+            "s": 1.6,
+            "e": 9.6,
+            "text": "站在伊尔河的冬日薄雾里，这些斜撑木梁的老房子，曾是制革匠与磨坊主生活了五百年的水岸工坊。"
+          },
+          {
+            "idx": 1,
+            "stamp": "大教堂 · 红砂岩",
+            "s": 10.3,
+            "e": 20.3,
+            "text": "抬头望向粉红砂岩砌成的单座尖塔，一百四十二米的高度在两百年间冠绝世界，未建成的右塔反而留下了难得的留白。"
+          },
+          {
+            "idx": 2,
+            "stamp": "天文钟 · 机械宇宙",
+            "s": 21.1,
+            "e": 29.3,
+            "text": "走进幽暗中殿，十六世纪的机械天文钟仍在安静运转，用精密齿轮记录着月亮盈亏与人世流转。"
+          },
+          {
+            "idx": 3,
+            "stamp": "科尔马 · 冬水倒影",
+            "s": 30.0,
+            "e": 38.8,
+            "text": "向南半小时便是科尔马小威尼斯，清早的河面没有游人喧嚣，只有彩色木窗安静倒映在冷冽水波中。"
+          },
+          {
+            "idx": 4,
+            "stamp": "边境之城 · 和解客厅",
+            "s": 39.5,
+            "e": 47.9,
+            "text": "曾四次易帜的德法前线，如今化作欧洲议会的玻璃圆厅，提醒旅人制度与理性如何抚平百年创伤。"
+          },
+          {
+            "idx": 5,
+            "stamp": "阿尔萨斯 · 烟火餐桌",
+            "s": 48.6,
+            "e": 56.2,
+            "text": "暮色降临，推开暖黄灯光的老木门，一锅干白慢炖的酸菜熏猪肘，便是冬天最诚实的慰藉。"
+          }
+        ]
+      },
+      "spots": [
+        {
+          "id": "s01_cathedral",
+          "cat": "culture",
+          "name": "斯特拉斯堡大教堂",
+          "local": "Cathédrale Notre-Dame",
+          "hook": "粉红砂岩单尖塔，中午十二点半看天文钟",
+          "img": "./img/c01_02.jpg",
+          "maps_q": "Cathédrale Notre-Dame de Strasbourg",
+          "audio": "./audio/spot_s01_cathedral.mp3",
+          "audio_dur": 22.7,
+          "phrase": {
+            "native": "Bonjour, à quelle heure commence le spectacle de l'horloge astronomique ?",
+            "zh": "请问天文钟整点运转几点开始？",
+            "lang": "fr-FR",
+            "audio": "./audio/phrase_s01_cathedral.mp3"
+          }
+        },
+        {
+          "id": "s01_petite_france",
+          "cat": "culture",
+          "name": "小法兰西与廊桥清晨",
+          "local": "La Petite France & Ponts Couverts",
+          "hook": "早九点前漫步运河，看老木梁晨间倒影",
+          "img": "./img/c01_01.jpg",
+          "maps_q": "La Petite France Strasbourg",
+          "audio": "./audio/spot_s01_petite_france.mp3",
+          "audio_dur": 23.8,
+          "phrase": {
+            "native": "Bonjour, un café décaféiné et un vin chaud blanc, s'il vous plaît.",
+            "zh": "您好，麻烦来一杯低因咖啡和一杯阿尔萨斯白热酒。",
+            "lang": "fr-FR",
+            "audio": "./audio/phrase_s01_petite_france.mp3"
+          }
+        },
+        {
+          "id": "s01_choucroute",
+          "cat": "food",
+          "name": "老酒馆酸菜熏肉拼盘",
+          "local": "Maison Kammerzell / Winstub",
+          "hook": "百年木筋老酒馆，酸菜猪肘配干白雷司令",
+          "img": "./img/c01_06.jpg",
+          "maps_q": "Maison Kammerzell Strasbourg",
+          "audio": "./audio/spot_s01_choucroute.mp3",
+          "audio_dur": 22.6,
+          "phrase": {
+            "native": "Nous aimerions partager une choucroute garnie et un baeckeoffe pour quatre.",
+            "zh": "我们四位想分享一份阿尔萨斯酸菜拼盘和一份三肉陶锅。",
+            "lang": "fr-FR",
+            "audio": "./audio/phrase_s01_choucroute.mp3"
+          }
+        },
+        {
+          "id": "s01_colmar",
+          "cat": "craft",
+          "name": "科尔马与酒乡古宅夜宿",
+          "local": "Colmar & Route des Vins",
+          "hook": "半小时火车南下，住百年酒农庄园吃家宴",
+          "img": "./img/c01_04.jpg",
+          "maps_q": "La Petite Venise Colmar",
+          "audio": "./audio/spot_s01_colmar.mp3",
+          "audio_dur": 26.0,
+          "phrase": {
+            "native": "Proposez-vous une table d'hôtes ce soir pour quatre personnes ?",
+            "zh": "请问今晚有可以供四位享用的房东家宴吗？",
+            "lang": "fr-FR",
+            "audio": "./audio/phrase_s01_colmar.mp3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "paris",
+      "num": "02",
+      "name": "巴黎",
+      "sub_name": "Paris · 塞纳河两岸",
+      "country": "法国",
+      "tagline": "五月风暴、橘园与老酒馆",
+      "cover": "./img/c02_01.jpg",
+      "accent": "sumi",
+      "episode": {
+        "title": "巴黎初遇：五月风暴与睡莲",
+        "sub": "奥斯曼防街垒大道、索邦学运现场与橘园留白",
+        "audio": "./audio/ep_02_paris.mp3",
+        "duration_sec": 489.3,
+        "acts": [
+          {
+            "id": "act1",
+            "short": "一 · 魂与史",
+            "title": "宽马路防街垒，索邦广场六八学运，与巴黎街头活民主",
+            "start": 0.0,
+            "end": 198.7
+          },
+          {
+            "id": "act2",
+            "short": "二 · 眼与艺",
+            "title": "橘园里的京都留白，卢浮宫只看三件真魂魄，冬夜彩窗音乐会",
+            "start": 198.7,
+            "end": 312.2
+          },
+          {
+            "id": "act3",
+            "short": "三 · 味与巷",
+            "title": "别吃网红马卡龙，去百年老馆啃猪蹄、烤骨髓、试手工皮鞋",
+            "start": 312.2,
+            "end": 489.3
+          }
+        ],
+        "timeline": [
+          {
+            "s": 13.46,
+            "e": 30.08,
+            "spk": "W"
+          },
+          {
+            "s": 30.32,
+            "e": 42.41,
+            "spk": "D"
+          },
+          {
+            "s": 42.65,
+            "e": 68.58,
+            "spk": "X"
+          },
+          {
+            "s": 68.82,
+            "e": 81.25,
+            "spk": "W"
+          },
+          {
+            "s": 81.49,
+            "e": 106.61,
+            "spk": "X"
+          },
+          {
+            "s": 106.85,
+            "e": 131.39,
+            "spk": "D"
+          },
+          {
+            "s": 131.63,
+            "e": 144.76,
+            "spk": "W"
+          },
+          {
+            "s": 145.0,
+            "e": 167.48,
+            "spk": "D"
+          },
+          {
+            "s": 167.72,
+            "e": 183.74,
+            "spk": "X"
+          },
+          {
+            "s": 198.66,
+            "e": 204.33,
+            "spk": "W"
+          },
+          {
+            "s": 204.57,
+            "e": 215.28,
+            "spk": "D"
+          },
+          {
+            "s": 215.52,
+            "e": 230.67,
+            "spk": "X"
+          },
+          {
+            "s": 230.91,
+            "e": 252.1,
+            "spk": "D"
+          },
+          {
+            "s": 252.34,
+            "e": 259.94,
+            "spk": "W"
+          },
+          {
+            "s": 260.18,
+            "e": 281.81,
+            "spk": "X"
+          },
+          {
+            "s": 282.05,
+            "e": 301.09,
+            "spk": "D"
+          },
+          {
+            "s": 301.33,
+            "e": 311.67,
+            "spk": "W"
+          },
+          {
+            "s": 312.23,
+            "e": 323.21,
+            "spk": "W"
+          },
+          {
+            "s": 323.45,
+            "e": 349.58,
+            "spk": "X"
+          },
+          {
+            "s": 349.82,
+            "e": 366.39,
+            "spk": "D"
+          },
+          {
+            "s": 366.63,
+            "e": 377.28,
+            "spk": "W"
+          },
+          {
+            "s": 377.52,
+            "e": 406.06,
+            "spk": "D"
+          },
+          {
+            "s": 406.3,
+            "e": 420.03,
+            "spk": "X"
+          },
+          {
+            "s": 420.27,
+            "e": 429.68,
+            "spk": "W"
+          },
+          {
+            "s": 429.82,
+            "e": 442.42,
+            "spk": "D"
+          },
+          {
+            "s": 442.56,
+            "e": 455.85,
+            "spk": "X"
+          },
+          {
+            "s": 455.99,
+            "e": 462.46,
+            "spk": "W"
+          },
+          {
+            "s": 462.6,
+            "e": 472.49,
+            "spk": "D"
+          },
+          {
+            "s": 472.63,
+            "e": 483.03,
+            "spk": "X"
+          },
+          {
+            "s": 483.17,
+            "e": 486.65,
+            "spk": "W"
+          }
+        ]
+      },
+      "film": {
+        "video": "./video/film_02_paris.mp4",
+        "vtt": "./video/film_02_paris.vtt",
+        "poster": "./img/c02_01.jpg",
+        "duration_sec": 54.9,
+        "title": "光影、轴线与静默的睡莲",
+        "sub": "一分钟看懂巴黎的城市骨架与东西方画眼",
+        "cues": [
+          {
+            "label": "奥斯曼大道",
+            "sec": 9.7
+          },
+          {
+            "label": "橘园禅意",
+            "sec": 28.5
+          },
+          {
+            "label": "彩窗夜乐",
+            "sec": 37.9
+          }
+        ],
+        "subtitles": [
+          {
+            "idx": 0,
+            "stamp": "塞纳河 · 蓝调时刻",
+            "s": 1.6,
+            "e": 8.9,
+            "text": "冬日下午四点半的塞纳河，是一天中最动人的二十分钟，石桥与路灯在水波间缓缓亮起。"
+          },
+          {
+            "idx": 1,
+            "stamp": "奥斯曼 · 帝国轴线",
+            "s": 9.7,
+            "e": 18.7,
+            "text": "十九世纪奥斯曼男爵劈开中世纪暗巷，以宽直大道与统一米黄石立面，重塑了现代巴黎的秩序与视线。"
+          },
+          {
+            "idx": 2,
+            "stamp": "卢浮宫 · 迎风之翼",
+            "s": 19.4,
+            "e": 27.7,
+            "text": "不必在卢浮宫里疲于奔命，只需在达鲁阶梯前驻足片刻，看两千年前的石衣如何在海风里猎猎作响。"
+          },
+          {
+            "idx": 3,
+            "stamp": "橘园 · 无墙静室",
+            "s": 28.5,
+            "e": 37.1,
+            "text": "步入橘园的纯白椭圆厅，莫奈用晚年的微弱视力与自然天光，织出了一座堪比京都禅院的静默水面。"
+          },
+          {
+            "idx": 4,
+            "stamp": "浮世绘 · 东西回响",
+            "s": 37.9,
+            "e": 45.9,
+            "text": "从江户木版画飘洋过海来到巴黎世博会，扁平色块与留白彻底解放了印象派看世界的眼睛。"
+          },
+          {
+            "idx": 5,
+            "stamp": "圣礼拜堂 · 玻璃乐厅",
+            "s": 46.6,
+            "e": 53.5,
+            "text": "当夜幕垂落，十三世纪的宝石蓝彩窗化作天然共鸣箱，让冬夜里的弦乐直抵心底。"
+          }
+        ]
+      },
+      "spots": [
+        {
+          "id": "s02_orangerie",
+          "cat": "culture",
+          "name": "橘园美术馆 · 莫奈睡莲厅",
+          "local": "Musée de l'Orangerie",
+          "hook": "纯白椭圆自然天光室，全巴黎最静谧的禅意",
+          "img": "./img/c02_03.jpg",
+          "maps_q": "Musée de l'Orangerie Paris",
+          "audio": "./audio/spot_s02_orangerie.mp3",
+          "audio_dur": 22.4,
+          "phrase": {
+            "native": "Bonjour, nous avons quatre billets réservés pour les Nymphéas.",
+            "zh": "您好，我们预约了四张《睡莲》展厅的门票。",
+            "lang": "fr-FR",
+            "audio": "./audio/phrase_s02_orangerie.mp3"
+          }
+        },
+        {
+          "id": "s02_saintechapelle",
+          "cat": "culture",
+          "name": "圣礼拜堂 · 冬夜室内乐",
+          "local": "Sainte-Chapelle Concert",
+          "hook": "避开白天长队，在宝石蓝彩窗下听冬夜弦乐",
+          "img": "./img/c02_02.jpg",
+          "maps_q": "Sainte-Chapelle Paris",
+          "audio": "./audio/spot_s02_saintechapelle.mp3",
+          "audio_dur": 22.8,
+          "phrase": {
+            "native": "Bonsoir, où est l'entrée pour le concert de ce soir à la Sainte-Chapelle ?",
+            "zh": "晚上好，请问今晚圣礼拜堂音乐会的入口在哪里？",
+            "lang": "fr-FR",
+            "audio": "./audio/phrase_s02_saintechapelle.mp3"
+          }
+        },
+        {
+          "id": "s02_sorbonne",
+          "cat": "culture",
+          "name": "索邦广场 · 六八学运与法兰西公学院",
+          "local": "Place de la Sorbonne & Collège de France",
+          "hook": "六八学运铺路石、免费公开课与周末公民广场",
+          "img": "./img/c02_08.jpg",
+          "maps_q": "Place de la Sorbonne Paris",
+          "audio": "./audio/spot_s02_sorbonne.mp3",
+          "audio_dur": 35.4,
+          "phrase": {
+            "native": "Bonjour, y a-t-il une conférence publique ouverte à tous aujourd'hui au Collège de France ?",
+            "zh": "您好，请问法兰西公学院今天有向公众免费开放的讲座吗？",
+            "lang": "fr-FR",
+            "audio": "./audio/phrase_s02_sorbonne.mp3"
+          }
+        },
+        {
+          "id": "s02_bistro",
+          "cat": "food",
+          "name": "老市场猪蹄与牛骨髓酒馆",
+          "local": "Au Pied de Cochon / Bistrot",
+          "hook": "烤牛骨髓、焗蜗牛与小牛胸腺，冬季内脏硬菜",
+          "img": "./img/c02_06.jpg",
+          "maps_q": "Au Pied de Cochon Paris",
+          "audio": "./audio/spot_s02_bistro.mp3",
+          "audio_dur": 20.6,
+          "phrase": {
+            "native": "Pour commencer, des escargots et de l'os à moelle, puis un ris de veau, s'il vous plaît.",
+            "zh": "前菜要焗蜗牛和烤牛骨髓，主菜请来一份小牛胸腺。",
+            "lang": "fr-FR",
+            "audio": "./audio/phrase_s02_bistro.mp3"
+          }
+        },
+        {
+          "id": "s02_craft",
+          "cat": "craft",
+          "name": "玛黑手工皮鞋与左岸药妆",
+          "local": "Paraboot Marais & Citypharma",
+          "hook": "试穿全真皮法产皮鞋退税，顺路买欧版防晒",
+          "img": "./img/c02_05.jpg",
+          "maps_q": "Paraboot Rue Vieille du Temple Paris",
+          "audio": "./audio/spot_s02_craft.mp3",
+          "audio_dur": 24.7,
+          "phrase": {
+            "native": "Bonjour, est-ce que la doublure est en cuir naturel ? Faites-vous la détaxe ?",
+            "zh": "您好，这双鞋的内里是全真皮的吗？请问可以办理退税吗？",
+            "lang": "fr-FR",
+            "audio": "./audio/phrase_s02_craft.mp3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nice",
+      "num": "03",
+      "name": "尼斯",
+      "sub_name": "Nice · 蔚蓝海岸",
+      "country": "法国",
+      "tagline": "冬日暖阳、马蒂斯与埃兹",
+      "cover": "./img/c03_01.jpg",
+      "accent": "moss",
+      "episode": {
+        "title": "蔚蓝海岸的冬阳与白墙",
+        "sub": "老画家与尼采的冬日避寒地，柴火索卡与炖牛颊",
+        "audio": "./audio/ep_03_nice.mp3",
+        "duration_sec": 367.8,
+        "acts": [
+          {
+            "id": "act1",
+            "short": "一 · 魂与史",
+            "title": "这片海曾属意大利，冬天反而是它最地道的高光季",
+            "start": 0.0,
+            "end": 125.1
+          },
+          {
+            "id": "act2",
+            "short": "二 · 眼与艺",
+            "title": "旺斯白墙禅意礼拜堂，与尼采走出《查拉图斯特拉》的悬崖小径",
+            "start": 125.1,
+            "end": 230.3
+          },
+          {
+            "id": "act3",
+            "short": "三 · 味与巷",
+            "title": "别信土豆沙拉，吃柴火鹰嘴豆薄饼、红酒炖牛颊与老港鱼汤",
+            "start": 230.3,
+            "end": 367.8
+          }
+        ],
+        "timeline": [
+          {
+            "s": 13.46,
+            "e": 27.85,
+            "spk": "W"
+          },
+          {
+            "s": 28.09,
+            "e": 44.82,
+            "spk": "D"
+          },
+          {
+            "s": 45.06,
+            "e": 62.82,
+            "spk": "X"
+          },
+          {
+            "s": 63.06,
+            "e": 70.9,
+            "spk": "W"
+          },
+          {
+            "s": 71.14,
+            "e": 85.74,
+            "spk": "X"
+          },
+          {
+            "s": 85.98,
+            "e": 100.79,
+            "spk": "D"
+          },
+          {
+            "s": 101.03,
+            "e": 110.2,
+            "spk": "W"
+          },
+          {
+            "s": 125.11,
+            "e": 131.05,
+            "spk": "W"
+          },
+          {
+            "s": 131.29,
+            "e": 145.74,
+            "spk": "D"
+          },
+          {
+            "s": 145.98,
+            "e": 163.16,
+            "spk": "X"
+          },
+          {
+            "s": 163.4,
+            "e": 175.61,
+            "spk": "D"
+          },
+          {
+            "s": 175.85,
+            "e": 183.6,
+            "spk": "W"
+          },
+          {
+            "s": 183.84,
+            "e": 205.21,
+            "spk": "X"
+          },
+          {
+            "s": 205.45,
+            "e": 221.95,
+            "spk": "D"
+          },
+          {
+            "s": 222.19,
+            "e": 229.7,
+            "spk": "W"
+          },
+          {
+            "s": 230.26,
+            "e": 239.09,
+            "spk": "W"
+          },
+          {
+            "s": 239.33,
+            "e": 258.45,
+            "spk": "X"
+          },
+          {
+            "s": 258.69,
+            "e": 275.73,
+            "spk": "D"
+          },
+          {
+            "s": 275.97,
+            "e": 283.21,
+            "spk": "W"
+          },
+          {
+            "s": 283.45,
+            "e": 297.16,
+            "spk": "D"
+          },
+          {
+            "s": 297.4,
+            "e": 311.59,
+            "spk": "X"
+          },
+          {
+            "s": 311.73,
+            "e": 321.15,
+            "spk": "W"
+          },
+          {
+            "s": 321.29,
+            "e": 332.1,
+            "spk": "D"
+          },
+          {
+            "s": 332.24,
+            "e": 342.02,
+            "spk": "X"
+          },
+          {
+            "s": 342.16,
+            "e": 352.61,
+            "spk": "W"
+          },
+          {
+            "s": 352.75,
+            "e": 359.17,
+            "spk": "D"
+          },
+          {
+            "s": 359.31,
+            "e": 365.13,
+            "spk": "X"
+          }
+        ]
+      },
+      "film": {
+        "video": "./video/film_03_nice.mp4",
+        "vtt": "./video/film_03_nice.vtt",
+        "poster": "./img/c03_01.jpg",
+        "duration_sec": 51.3,
+        "title": "冬日暖蓝与白墙上的三色光",
+        "sub": "一分钟看懂蔚蓝海岸的光线、悬崖与极简美学",
+        "cues": [
+          {
+            "label": "意式身世",
+            "sec": 9.5
+          },
+          {
+            "label": "马蒂斯白墙",
+            "sec": 26.6
+          },
+          {
+            "label": "尼采山道",
+            "sec": 34.4
+          }
+        ],
+        "subtitles": [
+          {
+            "idx": 0,
+            "stamp": "天使湾 · 冬日暖蓝",
+            "s": 1.6,
+            "e": 8.8,
+            "text": "十九世纪北方文人与贵族南下避寒，发现了这片在严冬依然清澈湛蓝的地中海弧线。"
+          },
+          {
+            "idx": 1,
+            "stamp": "尼斯老城 · 意式赭黄",
+            "s": 9.5,
+            "e": 17.2,
+            "text": "百叶窗与赭黄粉墙泄露出它的身世，一八六零年以前，这座海城曾是意大利萨伏依王室的故土。"
+          },
+          {
+            "idx": 2,
+            "stamp": "旺斯礼拜堂 · 光之禅室",
+            "s": 17.9,
+            "e": 25.8,
+            "text": "八十岁的马蒂斯卸下所有繁复色彩，只留素白瓷墙与蓝黄绿三色玻璃，任冬阳在室内作画。"
+          },
+          {
+            "idx": 3,
+            "stamp": "埃兹鹰巢 · 尼采山道",
+            "s": 26.6,
+            "e": 33.7,
+            "text": "悬崖四百米高处，尼采曾顶着冬日海风独自攀行，在绝壁松影间写下思想的雷鸣。"
+          },
+          {
+            "idx": 4,
+            "stamp": "费拉角 · 海岸松影",
+            "s": 34.4,
+            "e": 41.9,
+            "text": "沿着费拉角半岛慢走，一面是悬崖海松，一面是冬日温柔拍岸的碎浪，步履自然缓了下来。"
+          },
+          {
+            "idx": 5,
+            "stamp": "柴火索卡 · 街巷烟火",
+            "s": 42.6,
+            "e": 49.9,
+            "text": "回到老城街角，一块刚离铜盘的柴火鹰嘴豆薄饼，把最朴素的地中海冬味留在唇齿间。"
+          }
+        ]
+      },
+      "spots": [
+        {
+          "id": "s03_vence",
+          "cat": "culture",
+          "name": "旺斯 · 马蒂斯玫瑰经礼拜堂",
+          "local": "Chapelle du Rosaire de Vence",
+          "hook": "马蒂斯的素白光影禅室，挑上午十点半看光斑",
+          "img": "./img/c03_03.jpg",
+          "maps_q": "Chapelle du Rosaire de Vence",
+          "audio": "./audio/spot_s03_vence.mp3",
+          "audio_dur": 23.6,
+          "phrase": {
+            "native": "Bonjour, est-ce que la chapelle Matisse est ouverte cet après-midi ?",
+            "zh": "您好，请问马蒂斯礼拜堂今天下午开放吗？",
+            "lang": "fr-FR",
+            "audio": "./audio/phrase_s03_vence.mp3"
+          }
+        },
+        {
+          "id": "s03_eze",
+          "cat": "culture",
+          "name": "埃兹悬崖村与尼采小径",
+          "local": "Èze Village & Chemin de Nietzsche",
+          "hook": "俯瞰地中海的悬崖石村，轻走一段尼采山道",
+          "img": "./img/c03_02.jpg",
+          "maps_q": "Jardin Exotique d'Èze",
+          "audio": "./audio/spot_s03_eze.mp3",
+          "audio_dur": 22.3,
+          "phrase": {
+            "native": "Bonjour, pourriez-vous nous indiquer le départ du chemin de Nietzsche ?",
+            "zh": "您好，请问尼采小径的入口往哪边走？",
+            "lang": "fr-FR",
+            "audio": "./audio/phrase_s03_eze.mp3"
+          }
+        },
+        {
+          "id": "s03_socca",
+          "cat": "food",
+          "name": "老城柴火索卡与炖牛颊",
+          "local": "Chez Pipo / Chez Acchiardo",
+          "hook": "刚离铜盘的脆边索卡，配红酒慢炖牛颊肉",
+          "img": "./img/c03_06.jpg",
+          "maps_q": "Chez Acchiardo Nice",
+          "audio": "./audio/spot_s03_socca.mp3",
+          "audio_dur": 19.9,
+          "phrase": {
+            "native": "Une portion de socca bien chaude et une daube niçoise, s'il vous plaît.",
+            "zh": "麻烦来一份热腾腾的索卡薄饼，再要一道尼斯红酒炖牛肉。",
+            "lang": "fr-FR",
+            "audio": "./audio/phrase_s03_socca.mp3"
+          }
+        },
+        {
+          "id": "s03_ferrat",
+          "cat": "craft",
+          "name": "费拉角半岛与罗斯柴尔德庄园",
+          "local": "Villa Ephrussi de Rothschild",
+          "hook": "冬日海松步道与环海花园，幽静舒展不费腿",
+          "img": "./img/c03_05.jpg",
+          "maps_q": "Villa Ephrussi de Rothschild Saint-Jean-Cap-Ferrat",
+          "audio": "./audio/spot_s03_ferrat.mp3",
+          "audio_dur": 21.1,
+          "phrase": {
+            "native": "Bonjour, un café décaféiné en terrasse au soleil, s'il vous plaît.",
+            "zh": "您好，麻烦在晒得到太阳的露台来一杯低因咖啡。",
+            "lang": "fr-FR",
+            "audio": "./audio/phrase_s03_ferrat.mp3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "venice",
+      "num": "04",
+      "name": "威尼斯",
+      "sub_name": "Venezia · 泻湖共和国",
+      "country": "意大利",
+      "tagline": "水下石林、总督与斯卡帕",
+      "cover": "./img/c04_01.jpg",
+      "accent": "bengara",
+      "episode": {
+        "title": "插在泥潭里的千年帝国",
+        "sub": "九轮抽签防独裁的总督制，与圣马可旁的禅意石阶",
+        "audio": "./audio/ep_04_venice.mp3",
+        "duration_sec": 450.0,
+        "acts": [
+          {
+            "id": "act1",
+            "short": "一 · 魂与史",
+            "title": "水下倒置森林、九轮抽签防独裁，与没人相信的马可波罗",
+            "start": 0.0,
+            "end": 181.6
+          },
+          {
+            "id": "act2",
+            "short": "二 · 眼与艺",
+            "title": "圣马可广场旁的日本禅意秘境，与铁栅栏后的维瓦尔第",
+            "start": 181.6,
+            "end": 302.3
+          },
+          {
+            "id": "act3",
+            "short": "三 · 味与巷",
+            "title": "别在广场吃天价面，钻进五百年小酒馆站着吃墨鱼和威尼斯炒猪肝",
+            "start": 302.3,
+            "end": 450.0
+          }
+        ],
+        "timeline": [
+          {
+            "s": 13.46,
+            "e": 28.54,
+            "spk": "W"
+          },
+          {
+            "s": 28.78,
+            "e": 47.28,
+            "spk": "D"
+          },
+          {
+            "s": 47.52,
+            "e": 67.18,
+            "spk": "X"
+          },
+          {
+            "s": 67.42,
+            "e": 69.95,
+            "spk": "W"
+          },
+          {
+            "s": 70.19,
+            "e": 85.96,
+            "spk": "X"
+          },
+          {
+            "s": 86.2,
+            "e": 106.45,
+            "spk": "D"
+          },
+          {
+            "s": 106.69,
+            "e": 128.85,
+            "spk": "X"
+          },
+          {
+            "s": 129.09,
+            "e": 142.38,
+            "spk": "W"
+          },
+          {
+            "s": 142.62,
+            "e": 166.67,
+            "spk": "D"
+          },
+          {
+            "s": 181.58,
+            "e": 189.97,
+            "spk": "W"
+          },
+          {
+            "s": 190.21,
+            "e": 209.89,
+            "spk": "D"
+          },
+          {
+            "s": 210.13,
+            "e": 226.49,
+            "spk": "X"
+          },
+          {
+            "s": 226.73,
+            "e": 249.93,
+            "spk": "D"
+          },
+          {
+            "s": 250.17,
+            "e": 261.69,
+            "spk": "W"
+          },
+          {
+            "s": 261.93,
+            "e": 282.37,
+            "spk": "D"
+          },
+          {
+            "s": 282.61,
+            "e": 301.7,
+            "spk": "X"
+          },
+          {
+            "s": 302.26,
+            "e": 312.26,
+            "spk": "W"
+          },
+          {
+            "s": 312.5,
+            "e": 329.33,
+            "spk": "X"
+          },
+          {
+            "s": 329.57,
+            "e": 350.42,
+            "spk": "D"
+          },
+          {
+            "s": 350.66,
+            "e": 356.38,
+            "spk": "W"
+          },
+          {
+            "s": 356.62,
+            "e": 375.5,
+            "spk": "X"
+          },
+          {
+            "s": 375.74,
+            "e": 384.86,
+            "spk": "D"
+          },
+          {
+            "s": 385.0,
+            "e": 394.67,
+            "spk": "W"
+          },
+          {
+            "s": 394.81,
+            "e": 411.2,
+            "spk": "D"
+          },
+          {
+            "s": 411.34,
+            "e": 418.37,
+            "spk": "X"
+          },
+          {
+            "s": 418.51,
+            "e": 429.81,
+            "spk": "W"
+          },
+          {
+            "s": 429.95,
+            "e": 439.74,
+            "spk": "D"
+          },
+          {
+            "s": 439.88,
+            "e": 447.31,
+            "spk": "X"
+          }
+        ]
+      },
+      "film": {
+        "video": "./video/film_04_venice.mp4",
+        "vtt": "./video/film_04_venice.vtt",
+        "poster": "./img/c04_01.jpg",
+        "duration_sec": 55.4,
+        "title": "水下石林、九轮抽签与禅意石阶",
+        "sub": "一分钟看懂威尼斯的工程奇迹与隐秘极简空间",
+        "cues": [
+          {
+            "label": "总督九轮抽签",
+            "sec": 11.3
+          },
+          {
+            "label": "斯卡帕禅境",
+            "sec": 27.6
+          },
+          {
+            "label": "凤凰剧院",
+            "sec": 37.6
+          }
+        ],
+        "subtitles": [
+          {
+            "idx": 0,
+            "stamp": "大运河 · 冬暮镜面",
+            "s": 1.6,
+            "e": 10.6,
+            "text": "冬日薄暮的威尼斯褪去游人喧哗，水面之下，数百万根隔绝氧气的古木桩早已石化为托起全城的倒置石林。"
+          },
+          {
+            "idx": 1,
+            "stamp": "总督宫 · 制度奇迹",
+            "s": 11.3,
+            "e": 19.8,
+            "text": "这座轻盈的粉色大理石宫殿，以繁复的九轮抽签与狮子口密报箱，守住了海上共和国一千一百年的平衡。"
+          },
+          {
+            "idx": 2,
+            "stamp": "晨雾巷道 · 无车之城",
+            "s": 20.6,
+            "e": 26.9,
+            "text": "清晨八点以前，运河边没有引擎轰鸣，只有脚步回声与咸水轻拍石阶的低语。"
+          },
+          {
+            "idx": 3,
+            "stamp": "斯卡帕 · 意式禅意",
+            "s": 27.6,
+            "e": 36.8,
+            "text": "藏在繁华角落里的卡洛·斯卡帕空间，顺应潮汐切出克制石阶，将涨潮咸水化作一面京都般的静谧水镜。"
+          },
+          {
+            "idx": 4,
+            "stamp": "凤凰剧院 · 弦上余音",
+            "s": 37.6,
+            "e": 44.9,
+            "text": "浴火重生的凤凰剧院与维瓦尔第曾执教的教堂，至今仍把冬夜的巴洛克弦乐送进回廊。"
+          },
+          {
+            "idx": 5,
+            "stamp": "百年巴卡罗 · 泻湖鲜味",
+            "s": 45.7,
+            "e": 54.0,
+            "text": "避开广场高价菜单，钻进五百年历史的木吧台小酒馆，一口奶油鳕鱼与热炒牛肝才是真正的威尼斯。"
+          }
+        ]
+      },
+      "spots": [
+        {
+          "id": "s04_scarpa",
+          "cat": "culture",
+          "name": "奎里尼基金会与奥利维蒂展厅",
+          "local": "Fondazione Querini Stampalia (Carlo Scarpa)",
+          "hook": "大师把涨潮河水变成水镜，京都般的静谧空间",
+          "img": "./img/c04_04.jpg",
+          "maps_q": "Fondazione Querini Stampalia Venice",
+          "audio": "./audio/spot_s04_scarpa.mp3",
+          "audio_dur": 25.5,
+          "phrase": {
+            "native": "Buongiorno, quattro biglietti per la Fondazione Querini Stampalia, per favore.",
+            "zh": "您好，请来四张奎里尼斯坦帕利亚基金会的门票。",
+            "lang": "it-IT",
+            "audio": "./audio/phrase_s04_scarpa.mp3"
+          }
+        },
+        {
+          "id": "s04_ducale",
+          "cat": "culture",
+          "name": "总督宫与狮子口密报箱",
+          "local": "Palazzo Ducale Venezia",
+          "hook": "探访狮子口密报箱，看千年共和国防贪制度",
+          "img": "./img/c04_02.jpg",
+          "maps_q": "Palazzo Ducale Venice",
+          "audio": "./audio/spot_s04_ducale.mp3",
+          "audio_dur": 26.0,
+          "phrase": {
+            "native": "Buongiorno, dove si trova la Bocca di Leone nel Palazzo Ducale ?",
+            "zh": "您好，请问总督宫里的狮子口举报箱在哪个位置？",
+            "lang": "it-IT",
+            "audio": "./audio/phrase_s04_ducale.mp3"
+          }
+        },
+        {
+          "id": "s04_bacaro",
+          "cat": "food",
+          "name": "五百年立饮酒馆与威尼斯炒牛肝",
+          "local": "Cantina Do Mori & Trattoria",
+          "hook": "五百年立饮吧台尝鳕鱼泥，正餐必点洋葱牛肝",
+          "img": "./img/c04_06.jpg",
+          "maps_q": "Cantina Do Mori Venice",
+          "audio": "./audio/spot_s04_bacaro.mp3",
+          "audio_dur": 21.1,
+          "phrase": {
+            "native": "Vorremmo provare il fegato alla veneziana e le seppie al nero, per favore.",
+            "zh": "我们想点一份威尼斯洋葱炒牛肝和一份墨鱼汁烩墨鱼。",
+            "lang": "it-IT",
+            "audio": "./audio/phrase_s04_bacaro.mp3"
+          }
+        },
+        {
+          "id": "s04_fenice",
+          "cat": "craft",
+          "name": "凤凰剧院与维瓦尔第教堂夜色",
+          "local": "Teatro La Fenice & Chiesa della Pietà",
+          "hook": "在浴火重生的歌剧院与教堂听冬夜巴洛克弦乐",
+          "img": "./img/c04_05.jpg",
+          "maps_q": "Teatro La Fenice Venice",
+          "audio": "./audio/spot_s04_fenice.mp3",
+          "audio_dur": 20.9,
+          "phrase": {
+            "native": "Buonasera, un caffè decaffeinato, per favore.",
+            "zh": "晚上好，麻烦来一杯低因咖啡。",
+            "lang": "it-IT",
+            "audio": "./audio/phrase_s04_fenice.mp3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "florence",
+      "num": "05",
+      "name": "佛罗伦萨",
+      "sub_name": "Firenze · 托斯卡纳",
+      "country": "意大利",
+      "tagline": "双层穹顶、美第奇与牛肚包",
+      "cover": "./img/c05_01.jpg",
+      "accent": "ochre",
+      "episode": {
+        "title": "算盘、穹顶与一碗牛肚包",
+        "sub": "金匠无脚手架封顶神迹、银行风投与托斯卡纳农庄",
+        "audio": "./audio/ep_05_florence.mp3",
+        "duration_sec": 404.7,
+        "acts": [
+          {
+            "id": "act1",
+            "short": "一 · 魂与史",
+            "title": "银行风投捧出文艺复兴，金匠布鲁内莱斯基的物理硬仗",
+            "start": 0.0,
+            "end": 147.8
+          },
+          {
+            "id": "act2",
+            "short": "二 · 眼与艺",
+            "title": "看懂焦点透视怎么改变世界，一月初撞上打折季与托斯卡纳庄园",
+            "start": 147.8,
+            "end": 258.8
+          },
+          {
+            "id": "act3",
+            "short": "三 · 味与巷",
+            "title": "佛罗伦萨百叶包就是意版成都毛肚，一公斤炭烤丁骨牛排别要全熟",
+            "start": 258.8,
+            "end": 404.7
+          }
+        ],
+        "timeline": [
+          {
+            "s": 13.46,
+            "e": 31.79,
+            "spk": "W"
+          },
+          {
+            "s": 32.03,
+            "e": 50.25,
+            "spk": "X"
+          },
+          {
+            "s": 50.49,
+            "e": 69.92,
+            "spk": "D"
+          },
+          {
+            "s": 70.16,
+            "e": 82.23,
+            "spk": "W"
+          },
+          {
+            "s": 82.47,
+            "e": 102.59,
+            "spk": "X"
+          },
+          {
+            "s": 102.83,
+            "e": 124.35,
+            "spk": "D"
+          },
+          {
+            "s": 124.59,
+            "e": 132.88,
+            "spk": "W"
+          },
+          {
+            "s": 147.79,
+            "e": 155.2,
+            "spk": "W"
+          },
+          {
+            "s": 155.44,
+            "e": 174.83,
+            "spk": "D"
+          },
+          {
+            "s": 175.07,
+            "e": 194.62,
+            "spk": "X"
+          },
+          {
+            "s": 194.86,
+            "e": 207.9,
+            "spk": "W"
+          },
+          {
+            "s": 208.14,
+            "e": 225.34,
+            "spk": "D"
+          },
+          {
+            "s": 225.58,
+            "e": 250.87,
+            "spk": "X"
+          },
+          {
+            "s": 251.11,
+            "e": 258.24,
+            "spk": "W"
+          },
+          {
+            "s": 258.8,
+            "e": 270.34,
+            "spk": "W"
+          },
+          {
+            "s": 270.58,
+            "e": 292.21,
+            "spk": "X"
+          },
+          {
+            "s": 292.45,
+            "e": 310.98,
+            "spk": "D"
+          },
+          {
+            "s": 311.22,
+            "e": 316.69,
+            "spk": "W"
+          },
+          {
+            "s": 316.93,
+            "e": 338.19,
+            "spk": "X"
+          },
+          {
+            "s": 338.43,
+            "e": 351.04,
+            "spk": "D"
+          },
+          {
+            "s": 351.18,
+            "e": 361.97,
+            "spk": "W"
+          },
+          {
+            "s": 362.11,
+            "e": 372.19,
+            "spk": "D"
+          },
+          {
+            "s": 372.33,
+            "e": 381.67,
+            "spk": "X"
+          },
+          {
+            "s": 381.81,
+            "e": 387.52,
+            "spk": "W"
+          },
+          {
+            "s": 387.66,
+            "e": 395.15,
+            "spk": "D"
+          },
+          {
+            "s": 395.29,
+            "e": 402.06,
+            "spk": "X"
+          }
+        ]
+      },
+      "film": {
+        "video": "./video/film_05_florence.mp4",
+        "vtt": "./video/film_05_florence.vtt",
+        "poster": "./img/c05_01.jpg",
+        "duration_sec": 54.5,
+        "title": "鱼骨穹顶、透视线与百叶热汤",
+        "sub": "一分钟看懂佛罗伦萨的几何革命与烟火气",
+        "cues": [
+          {
+            "label": "双层鱼骨穹顶",
+            "sec": 11.0
+          },
+          {
+            "label": "焦点透视",
+            "sec": 29.4
+          },
+          {
+            "label": "南岸手作区",
+            "sec": 37.6
+          }
+        ],
+        "subtitles": [
+          {
+            "idx": 0,
+            "stamp": "百花穹顶 · 工程神迹",
+            "s": 1.6,
+            "e": 10.3,
+            "text": "四十五米跨度的八角红砖穹顶，由一位金匠以双层蛋壳与鱼骨砌砖法，在无脚手架的奇迹中封顶。"
+          },
+          {
+            "idx": 1,
+            "stamp": "焦点透视 · 凿穿平面",
+            "s": 11.0,
+            "e": 19.6,
+            "text": "从圣母新教堂的壁画开始，数学透视线凿穿了中世纪的平面金墙，重新教会世界如何凝视空间。"
+          },
+          {
+            "idx": 2,
+            "stamp": "乌菲兹 · 资本与美",
+            "s": 20.4,
+            "e": 28.7,
+            "text": "美第奇家族原用于办公的长廊化作美术馆，银行账本的算盘声，竟在无意间托起了整座文艺复兴。"
+          },
+          {
+            "idx": 3,
+            "stamp": "大卫雕像 · 凝神一瞬",
+            "s": 29.4,
+            "e": 36.9,
+            "text": "米开朗基罗没有雕刻胜利后的欢呼，只定格了少年投石前紧绷眉宇与微鼓青筋的一瞬。"
+          },
+          {
+            "idx": 4,
+            "stamp": "阿诺河畔 · 手工南岸",
+            "s": 37.6,
+            "e": 45.3,
+            "text": "跨过老桥走进南岸奥尔特拉诺，敲打皮具与修补古画的工坊至今仍在一月冬阳里叮当作响。"
+          },
+          {
+            "idx": 5,
+            "stamp": "兰普雷多托 · 市民热肠",
+            "s": 46.0,
+            "e": 53.1,
+            "text": "在百年市场的蒸汽里接过一份淋满辣油与青酱的卤牛肚包，雅与俗在此刻毫无隔阂。"
+          }
+        ]
+      },
+      "spots": [
+        {
+          "id": "s05_duomo",
+          "cat": "culture",
+          "name": "圣母百花大教堂穹顶",
+          "local": "Cupola del Brunelleschi",
+          "hook": "走入双层砖壳夹层，亲手触摸人字鱼骨砖纹",
+          "img": "./img/c05_01.jpg",
+          "maps_q": "Cattedrale di Santa Maria del Fiore Florence",
+          "audio": "./audio/spot_s05_duomo.mp3",
+          "audio_dur": 22.2,
+          "phrase": {
+            "native": "Buongiorno, dove si entra per la visita della Cupola del Brunelleschi ?",
+            "zh": "您好，请问登布鲁内莱斯基穹顶的入口在哪里？",
+            "lang": "it-IT",
+            "audio": "./audio/phrase_s05_duomo.mp3"
+          }
+        },
+        {
+          "id": "s05_uffizi",
+          "cat": "culture",
+          "name": "乌菲兹美术馆与圣母新教堂",
+          "local": "Galleria degli Uffizi & Santa Maria Novella",
+          "hook": "顺着五间展厅，看焦点透视如何凿穿二维平面",
+          "img": "./img/c05_02.jpg",
+          "maps_q": "Galleria degli Uffizi Florence",
+          "audio": "./audio/spot_s05_uffizi.mp3",
+          "audio_dur": 26.4,
+          "phrase": {
+            "native": "Buongiorno, abbiamo quattro biglietti prenotati per gli Uffizi.",
+            "zh": "您好，我们预约了四张乌菲兹美术馆的门票。",
+            "lang": "it-IT",
+            "audio": "./audio/phrase_s05_uffizi.mp3"
+          }
+        },
+        {
+          "id": "s05_lampredotto",
+          "cat": "food",
+          "name": "百年牛肚包与炭烤丁骨牛排",
+          "local": "Da Nerbone & Trattoria Sostanza",
+          "hook": "百年市场吃辣油卤牛肚包，晚分炭烤白牛丁骨",
+          "img": "./img/c05_06.jpg",
+          "maps_q": "Da Nerbone Mercato Centrale Florence",
+          "audio": "./audio/spot_s05_lampredotto.mp3",
+          "audio_dur": 24.3,
+          "phrase": {
+            "native": "Due panini al lampredotto con salsa verde e un po' di piccante, con il pane bagnato!",
+            "zh": "请来两份牛肚包，加青酱和一点点辣，面包蘸一下原汤！",
+            "lang": "it-IT",
+            "audio": "./audio/phrase_s05_lampredotto.mp3"
+          }
+        },
+        {
+          "id": "s05_oltrarno",
+          "cat": "craft",
+          "name": "奥尔特拉诺手作与托斯卡纳庄园",
+          "local": "Oltrarno Workshops & Chianti Agriturismo",
+          "hook": "一月打折季逛南岸手作鞋坊，城外住家族酒庄",
+          "img": "./img/c05_04.jpg",
+          "maps_q": "Santo Spirito Oltrarno Florence",
+          "audio": "./audio/spot_s05_oltrarno.mp3",
+          "audio_dur": 25.9,
+          "phrase": {
+            "native": "Buongiorno, queste scarpe sono fatte a mano qui a Firenze ? Fate il Tax Free ?",
+            "zh": "您好，这双皮鞋是在佛罗伦萨本地手工做的吗？请问支持退税吗？",
+            "lang": "it-IT",
+            "audio": "./audio/phrase_s05_oltrarno.mp3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rome",
+      "num": "06",
+      "name": "罗马",
+      "sub_name": "Roma · 永恒之城",
+      "country": "意大利",
+      "tagline": "自愈万神殿、暗光与炖牛尾",
+      "cover": "./img/c06_01.jpg",
+      "accent": "bengara",
+      "episode": {
+        "title": "秦汉对望与罗马第五份菜",
+        "sub": "万神殿自愈混凝土、地下三层古迹与泰斯塔乔牛尾",
+        "audio": "./audio/ep_06_rome.mp3",
+        "duration_sec": 427.1,
+        "acts": [
+          {
+            "id": "act1",
+            "short": "一 · 魂与史",
+            "title": "千层饼城市，万神殿自愈混凝土，与秦汉的遥远对望",
+            "start": 0.0,
+            "end": 153.7
+          },
+          {
+            "id": "act2",
+            "short": "二 · 眼与艺",
+            "title": "别只在梵蒂冈挤破头，去免费小教堂看卡拉瓦乔如何发明电影打光",
+            "start": 153.7,
+            "end": 265.1
+          },
+          {
+            "id": "act3",
+            "short": "三 · 味与巷",
+            "title": "泰斯塔乔「第五个四分之一」：红酒炖牛尾、薄荷牛肚与炸朝鲜蓟",
+            "start": 265.1,
+            "end": 427.1
+          }
+        ],
+        "timeline": [
+          {
+            "s": 13.46,
+            "e": 31.32,
+            "spk": "W"
+          },
+          {
+            "s": 31.56,
+            "e": 50.53,
+            "spk": "D"
+          },
+          {
+            "s": 50.77,
+            "e": 69.55,
+            "spk": "X"
+          },
+          {
+            "s": 69.79,
+            "e": 88.47,
+            "spk": "W"
+          },
+          {
+            "s": 88.71,
+            "e": 110.61,
+            "spk": "X"
+          },
+          {
+            "s": 110.85,
+            "e": 129.83,
+            "spk": "D"
+          },
+          {
+            "s": 130.07,
+            "e": 138.75,
+            "spk": "W"
+          },
+          {
+            "s": 153.66,
+            "e": 159.89,
+            "spk": "W"
+          },
+          {
+            "s": 160.13,
+            "e": 177.81,
+            "spk": "D"
+          },
+          {
+            "s": 178.05,
+            "e": 199.68,
+            "spk": "X"
+          },
+          {
+            "s": 199.92,
+            "e": 219.39,
+            "spk": "D"
+          },
+          {
+            "s": 219.63,
+            "e": 229.77,
+            "spk": "W"
+          },
+          {
+            "s": 230.01,
+            "e": 251.72,
+            "spk": "D"
+          },
+          {
+            "s": 251.96,
+            "e": 264.59,
+            "spk": "X"
+          },
+          {
+            "s": 265.15,
+            "e": 271.94,
+            "spk": "W"
+          },
+          {
+            "s": 272.18,
+            "e": 293.19,
+            "spk": "X"
+          },
+          {
+            "s": 293.43,
+            "e": 312.02,
+            "spk": "D"
+          },
+          {
+            "s": 312.26,
+            "e": 321.82,
+            "spk": "W"
+          },
+          {
+            "s": 322.06,
+            "e": 339.15,
+            "spk": "X"
+          },
+          {
+            "s": 339.39,
+            "e": 360.94,
+            "spk": "D"
+          },
+          {
+            "s": 361.18,
+            "e": 373.88,
+            "spk": "W"
+          },
+          {
+            "s": 374.02,
+            "e": 384.46,
+            "spk": "X"
+          },
+          {
+            "s": 384.6,
+            "e": 396.47,
+            "spk": "D"
+          },
+          {
+            "s": 396.61,
+            "e": 404.53,
+            "spk": "W"
+          },
+          {
+            "s": 404.67,
+            "e": 410.72,
+            "spk": "X"
+          },
+          {
+            "s": 410.86,
+            "e": 419.23,
+            "spk": "D"
+          },
+          {
+            "s": 419.37,
+            "e": 424.45,
+            "spk": "W"
+          }
+        ]
+      },
+      "film": {
+        "video": "./video/film_06_rome.mp4",
+        "vtt": "./video/film_06_rome.vtt",
+        "poster": "./img/c06_01.jpg",
+        "duration_sec": 54.7,
+        "title": "千层时间、自愈穹顶与暗中圣光",
+        "sub": "一分钟看懂罗马的两千年工程、布光与永恒回响",
+        "cues": [
+          {
+            "label": "自愈混凝土",
+            "sec": 11.2
+          },
+          {
+            "label": "卡拉瓦乔打光",
+            "sec": 28.4
+          },
+          {
+            "label": "贝尼尼石雕",
+            "sec": 36.8
+          }
+        ],
+        "subtitles": [
+          {
+            "idx": 0,
+            "stamp": "万神殿 · 自愈穹顶",
+            "s": 1.6,
+            "e": 10.4,
+            "text": "一千九百年前浇筑的无筋火山灰穹顶，凭借自愈石灰结晶屹立至今，只留九米圆洞让冬阳直落石地。"
+          },
+          {
+            "idx": 1,
+            "stamp": "古罗马广场 · 帝国余温",
+            "s": 11.2,
+            "e": 18.8,
+            "text": "在东汉盛世的遥远西端，元老院的辩论与凯旋门石刻曾在此写下共和与帝国的兴衰法则。"
+          },
+          {
+            "idx": 2,
+            "stamp": "卡拉瓦乔 · 电影之光",
+            "s": 19.5,
+            "e": 27.6,
+            "text": "推开街角免费小教堂的木门，卡拉瓦乔用一束斜劈暗室的冷光，提前三百年发明了现代电影美学。"
+          },
+          {
+            "idx": 3,
+            "stamp": "博尔盖塞 · 凝石成风",
+            "s": 28.4,
+            "e": 36.0,
+            "text": "在静谧限流的博尔盖塞展厅里，贝尼尼让冰冷大理石在指尖绽开树叶，定格神话转瞬的呼吸。"
+          },
+          {
+            "idx": 4,
+            "stamp": "特拉斯提弗列 · 黄昏石巷",
+            "s": 36.8,
+            "e": 44.7,
+            "text": "穿过河西的石板老巷，伞松在晚霞里拉出长影，历史从未被封存，它仍在罗马人的晚餐里活着。"
+          },
+          {
+            "idx": 5,
+            "stamp": "第五份菜 · 慢炖牛尾",
+            "s": 45.5,
+            "e": 53.3,
+            "text": "一锅红酒慢煨五小时的泰斯塔乔炖牛尾与酥脆朝鲜蓟，为二十多天的法意冬行画下温热句点。"
+          }
+        ]
+      },
+      "spots": [
+        {
+          "id": "s06_pantheon",
+          "cat": "culture",
+          "name": "万神殿与圣克莱门特地下三层",
+          "local": "Pantheon & Basilica di San Clemente",
+          "hook": "仰望九米天光圆洞，下探圣克莱门特地下三层",
+          "img": "./img/c06_01.jpg",
+          "maps_q": "Pantheon Rome",
+          "audio": "./audio/spot_s06_pantheon.mp3",
+          "audio_dur": 27.4,
+          "phrase": {
+            "native": "Buongiorno, vorremmo visitare gli scavi sotterranei di San Clemente.",
+            "zh": "您好，我们想参观圣克莱门特教堂的地下三层遗址。",
+            "lang": "it-IT",
+            "audio": "./audio/phrase_s06_pantheon.mp3"
+          }
+        },
+        {
+          "id": "s06_caravaggio",
+          "cat": "culture",
+          "name": "圣王路易堂 · 卡拉瓦乔三联画",
+          "local": "San Luigi dei Francesi (Caravaggio)",
+          "hook": "免票推门投一欧亮灯，看卡拉瓦乔的电影级暗光",
+          "img": "./img/c06_03.jpg",
+          "maps_q": "San Luigi dei Francesi Rome",
+          "audio": "./audio/spot_s06_caravaggio.mp3",
+          "audio_dur": 21.4,
+          "phrase": {
+            "native": "Scusi, la cappella Contarelli con i dipinti di Caravaggio è aperta ?",
+            "zh": "请问收藏卡拉瓦乔画作的礼拜堂现在开放吗？",
+            "lang": "it-IT",
+            "audio": "./audio/phrase_s06_caravaggio.mp3"
+          }
+        },
+        {
+          "id": "s06_quinto",
+          "cat": "food",
+          "name": "泰斯塔乔老馆 · 第五份内脏料理",
+          "local": "Checchino dal 1887 / Da Bucatino",
+          "hook": "五小时红酒可可炖牛尾、薄荷牛肚与炸朝鲜蓟",
+          "img": "./img/c06_06.jpg",
+          "maps_q": "Checchino dal 1887 Testaccio Rome",
+          "audio": "./audio/spot_s06_quinto.mp3",
+          "audio_dur": 22.5,
+          "phrase": {
+            "native": "Vorremmo la coda alla vaccinara, la trippa alla romana e i carciofi alla giudia.",
+            "zh": "我们想点红酒炖牛尾、罗马风味牛肚，还有犹太风炸朝鲜蓟。",
+            "lang": "it-IT",
+            "audio": "./audio/phrase_s06_quinto.mp3"
+          }
+        },
+        {
+          "id": "s06_borghese",
+          "cat": "craft",
+          "name": "博尔盖塞美术馆与山顶松林落日",
+          "local": "Galleria Borghese & Pincio Terrace",
+          "hook": "严控限流的贝尼尼雕塑圣殿，出门看松林落日",
+          "img": "./img/c06_04.jpg",
+          "maps_q": "Galleria Borghese Rome",
+          "audio": "./audio/spot_s06_borghese.mp3",
+          "audio_dur": 22.7,
+          "phrase": {
+            "native": "Buongiorno, un caffè decaffeinato e un bicchiere d'acqua naturale, per favore.",
+            "zh": "您好，麻烦来一杯低因咖啡和一杯常温矿泉水。",
+            "lang": "it-IT",
+            "audio": "./audio/phrase_s06_borghese.mp3"
+          }
+        }
+      ]
+    }
+  ]
+}
