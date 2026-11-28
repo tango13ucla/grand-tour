@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" /></noscript>
-<title>行途 · 法意声画</title>
+<title>行途 · 欧洲冬行声画旅伴</title>
 <style>
   :root {
     --washi: #F5F2EB;
@@ -31,7 +31,6 @@
     --moss-soft: rgba(43, 95, 73, 0.09);
     --moss-border: rgba(43, 95, 73, 0.28);
     --ochre: #A87633;
-    --ochre-soft: rgba(168, 118, 51, 0.11);
     --bengara: #9E3E36;
     --bengara-soft: rgba(158, 62, 54, 0.10);
     --cta-bg: #252420;
@@ -55,7 +54,6 @@
       --moss-soft: rgba(98, 173, 137, 0.14);
       --moss-border: rgba(98, 173, 137, 0.34);
       --ochre: #D2A35C;
-      --ochre-soft: rgba(210, 163, 92, 0.14);
       --bengara: #D46F66;
       --bengara-soft: rgba(212, 111, 102, 0.14);
       --cta-bg: #2A2824;
@@ -90,7 +88,7 @@
   button.is-pressed { transform: scale(0.975); opacity: 0.84; transition: transform 0.06s ease-out, opacity 0.06s ease-out !important; }
   input, textarea { font-family: inherit; -webkit-user-select: text; user-select: text; }
 
-  /* Top Horizon: One quiet city trigger on left + read-only metric on right */
+  /* Top Horizon */
   .zen-horizon {
     flex-shrink: 0; display: flex; align-items: center; justify-content: space-between;
     padding: 2px 0 11px; border-bottom: 1px solid var(--hairline); gap: 12px;
@@ -113,10 +111,10 @@
     font-size: 12.5px; color: var(--ink-3); font-variant-numeric: tabular-nums;
     letter-spacing: 0.03em; display: inline-flex; align-items: center; gap: 10px;
   }
-  .desktop-nav { display: none; align-items: center; gap: 22px; }
+  .desktop-nav { display: none; align-items: center; gap: 24px; }
   .desktop-tab {
     font-size: 14px; font-weight: 400; color: var(--ink-3); padding: 4px 2px;
-    letter-spacing: 0.05em; position: relative; transition: color 0.18s ease;
+    letter-spacing: 0.06em; position: relative; transition: color 0.18s ease;
   }
   .desktop-tab.active { color: var(--sumi); font-weight: 500; }
   .desktop-tab.active::after {
@@ -124,7 +122,7 @@
     height: 1.5px; background: var(--sumi); border-radius: 2px;
   }
 
-  /* Main View Stage */
+  /* Main Stage */
   .stage {
     flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column;
   }
@@ -133,12 +131,29 @@
   }
   .view-pane.active { display: flex; }
 
-  /* ================= VIEW 1: 电台 (Qiangqiang Stereo Salon) ================= */
-  .radio-pane {
+  /* Shared Audio-Editorial Canvas (used by 选路 and 行前) */
+  .editorial-pane {
     justify-content: space-between;
-    padding: 16px 0 8px;
+    padding: 14px 0 8px;
     overflow: hidden;
   }
+  .sub-pair-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 0 11px; flex-shrink: 0;
+  }
+  .sub-pair-group { display: flex; align-items: center; gap: 20px; }
+  .sub-pair-btn {
+    font-size: 13px; color: var(--ink-3); letter-spacing: 0.05em; padding: 2px 0;
+    position: relative;
+  }
+  .sub-pair-btn.active { color: var(--sumi); font-weight: 500; }
+  .sub-pair-btn.active::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -4px;
+    height: 1.5px; background: var(--sumi); border-radius: 2px;
+  }
+  .sub-pane { display: none; flex: 1; min-height: 0; flex-direction: column; justify-content: space-between; }
+  .sub-pane.active { display: flex; }
+
   .plate-wrap {
     width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden;
     background: var(--track); position: relative; flex-shrink: 0;
@@ -150,16 +165,15 @@
     will-change: transform;
   }
   .plate-wrap.playing .plate-img { transform: scale(1.06); }
+
   .radio-editorial {
-    margin-top: 16px; display: flex; flex-direction: column; gap: 6px;
+    margin-top: 14px; display: flex; flex-direction: column; gap: 6px;
   }
   .radio-kicker {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    font-size: 12px; color: var(--ink-3); letter-spacing: 0.06em;
+    font-size: 12px; color: var(--ink-3); letter-spacing: 0.05em;
   }
-  .host-trio {
-    display: inline-flex; align-items: center; gap: 8px;
-  }
+  .host-trio { display: inline-flex; align-items: center; gap: 7px; }
   .host-name {
     color: var(--ink-3); transition: color 0.25s ease, opacity 0.25s ease;
     opacity: 0.62; font-weight: 400;
@@ -167,40 +181,46 @@
   .host-name.speaking { color: var(--sumi); opacity: 1; font-weight: 500; }
   .host-dot { color: var(--ink-3); opacity: 0.35; }
   .focal-title {
-    margin: 0; font-size: clamp(20px, 5.2vw, 24px); font-weight: 400;
-    line-height: 1.36; letter-spacing: 0.03em; color: var(--sumi);
+    margin: 0; font-size: clamp(19px, 5.0vw, 23px); font-weight: 400;
+    line-height: 1.36; letter-spacing: 0.02em; color: var(--sumi);
     text-wrap: balance;
   }
   .focal-sub {
-    margin: 0; font-size: 13.5px; font-weight: 400; line-height: 1.55;
+    margin: 0; font-size: 13px; font-weight: 400; line-height: 1.55;
     color: var(--ink-2); text-wrap: pretty;
+  }
+  .tradeoff-note {
+    margin: 2px 0 0; font-size: 12px; color: var(--ink-3); line-height: 1.5;
+    text-wrap: pretty;
   }
 
   .act-strip {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
     padding: 10px 0 6px; border-bottom: 1px solid var(--hairline);
   }
   .act-btn {
-    font-size: 12.5px; color: var(--ink-3); letter-spacing: 0.03em;
+    font-size: 12.5px; color: var(--ink-3); letter-spacing: 0.02em;
     padding: 5px 0; position: relative; transition: color 0.18s ease;
+    display: inline-flex; align-items: center; gap: 5px;
   }
   .act-btn.active { color: var(--sumi); font-weight: 500; }
   .act-btn.active::after {
     content: ""; position: absolute; left: 0; right: 0; bottom: -7px;
     height: 1.5px; background: var(--sumi); border-radius: 2px;
   }
+  .mini-moss-dot {
+    width: 5px; height: 5px; border-radius: 50%; background: var(--moss); display: inline-block;
+  }
 
   .radio-bottom {
-    display: flex; flex-direction: column; gap: 10px; margin-top: auto; padding-top: 8px;
+    display: flex; flex-direction: column; gap: 10px; margin-top: auto; padding-top: 6px;
   }
-  .scrub-wrap { display: flex; flex-direction: column; gap: 5px; }
+  .scrub-wrap { display: flex; flex-direction: column; gap: 4px; }
   .scrub-range {
     -webkit-appearance: none; appearance: none; width: 100%; height: 22px;
     background: transparent; margin: 0; cursor: pointer;
   }
-  .scrub-range::-webkit-slider-runnable-track {
-    height: 2px; border-radius: 2px; background: var(--track);
-  }
+  .scrub-range::-webkit-slider-runnable-track { height: 2px; border-radius: 2px; background: var(--track); }
   .scrub-range::-webkit-slider-thumb {
     -webkit-appearance: none; appearance: none; width: 11px; height: 11px;
     border-radius: 50%; background: var(--sumi); margin-top: -4.5px;
@@ -210,10 +230,7 @@
     display: flex; justify-content: space-between; font-size: 11.5px;
     color: var(--ink-3); font-variant-numeric: tabular-nums; letter-spacing: 0.04em;
   }
-
-  .primary-dock {
-    display: flex; align-items: center; gap: 10px;
-  }
+  .primary-dock { display: flex; align-items: center; gap: 10px; }
   .sumi-btn {
     flex: 1; height: 48px; border-radius: 12px;
     background: var(--cta-bg); color: var(--cta-fg); border: 1px solid var(--cta-border);
@@ -224,14 +241,15 @@
   .sumi-btn.exhaled {
     background: var(--moss-soft); color: var(--moss); border-color: var(--moss-border);
   }
+  .sumi-btn.recording {
+    background: var(--bengara-soft); color: var(--bengara); border-color: var(--bengara);
+  }
   .round-ctl {
     width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
     border: 1px solid var(--hairline-strong); color: var(--ink-2);
     display: inline-flex; align-items: center; justify-content: center;
     font-size: 11.5px; font-variant-numeric: tabular-nums;
-    transition: background 0.15s ease, color 0.15s ease;
   }
-  .round-ctl:active { background: var(--tap-bg); }
   .helper-strip {
     display: flex; align-items: center; justify-content: space-between;
     padding: 2px 2px 0;
@@ -243,10 +261,7 @@
   }
   .ghost-btn.on { color: var(--moss); font-weight: 500; }
 
-  /* ================= VIEW 2: 映象 (720p HD Cinema) ================= */
-  .film-pane {
-    justify-content: space-between; padding: 16px 0 8px; overflow: hidden;
-  }
+  /* Cinema inside 行前 -> 映象 */
   .cinema-box {
     width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden;
     background: #121110; position: relative; border: 1px solid var(--hairline); flex-shrink: 0;
@@ -255,35 +270,27 @@
     position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px;
     background: rgba(245, 242, 235, 0.18); pointer-events: none;
   }
-  .cinema-prog-fill {
-    height: 100%; width: 0%; background: var(--moss); transition: width 0.18s linear;
-  }
-  .cinema-video {
-    width: 100%; height: 100%; object-fit: cover; display: block; background: #121110;
-  }
+  .cinema-prog-fill { height: 100%; width: 0%; background: var(--moss); transition: width 0.18s linear; }
+  .cinema-video { width: 100%; height: 100%; object-fit: cover; display: block; background: #121110; }
   .cinema-veil {
     position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
     background: rgba(16, 15, 13, 0.24); transition: opacity 0.22s ease; cursor: pointer;
   }
   .cinema-veil.hidden { opacity: 0; pointer-events: none; }
   .cinema-play-orb {
-    width: 54px; height: 54px; border-radius: 50%;
+    width: 52px; height: 52px; border-radius: 50%;
     background: rgba(245, 242, 235, 0.90); color: #1C1B18;
     display: inline-flex; align-items: center; justify-content: center;
     box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
   }
-  .film-meta {
-    margin-top: 14px; display: flex; flex-direction: column; gap: 6px;
-  }
   .film-caption {
-    min-height: 46px; padding: 10px 0 2px;
-    font-size: 14px; line-height: 1.62; color: var(--sumi); font-weight: 400;
-    text-wrap: pretty; transition: opacity 0.25s ease;
+    min-height: 44px; padding: 8px 0 2px;
+    font-size: 13.5px; line-height: 1.58; color: var(--sumi); text-wrap: pretty;
   }
-  .film-caption.muted { color: var(--ink-3); font-size: 13px; }
+  .film-caption.muted { color: var(--ink-3); font-size: 12.5px; }
   .cue-strip {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 8px 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline);
+    padding: 7px 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline);
   }
   .cue-link {
     font-size: 12.5px; color: var(--ink-2); padding: 4px 0; letter-spacing: 0.03em;
@@ -291,78 +298,52 @@
   }
   .cue-link span { font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 
-  /* ================= VIEW 3: 行囊 (Eyes-Up Street Companion) ================= */
-  .pocket-pane {
-    padding: 12px 0 4px; overflow: hidden;
-  }
+  /* 行中 (Pocket) & 行后 (Journal) */
+  .list-pane { padding: 12px 0 4px; overflow: hidden; }
   .filter-bar {
     display: flex; align-items: center; justify-content: space-between;
     padding: 2px 0 10px; border-bottom: 1px solid var(--hairline); flex-shrink: 0;
   }
   .filter-group { display: flex; align-items: center; gap: 18px; }
   .filter-tab {
-    font-size: 13px; color: var(--ink-3); padding: 4px 0; letter-spacing: 0.04em;
-    position: relative;
+    font-size: 13px; color: var(--ink-3); padding: 4px 0; letter-spacing: 0.04em; position: relative;
   }
   .filter-tab.active { color: var(--sumi); font-weight: 500; }
   .filter-tab.active::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: -11px;
-    height: 1.5px; background: var(--sumi);
+    content: ""; position: absolute; left: 0; right: 0; bottom: -11px; height: 1.5px; background: var(--sumi);
   }
   .scroll-list {
     flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch; scrollbar-width: none;
-    padding-bottom: 14px;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 14px;
   }
   .scroll-list::-webkit-scrollbar { display: none; }
   .zen-row {
     display: flex; align-items: center; justify-content: space-between; gap: 14px;
-    padding: 16px 0; border-bottom: 1px solid var(--hairline);
+    padding: 15px 0; border-bottom: 1px solid var(--hairline);
   }
-  .zen-row-left {
-    min-width: 0; flex: 1; cursor: pointer; display: flex; flex-direction: column; gap: 4px;
-  }
+  .zen-row-left { min-width: 0; flex: 1; cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
   .zen-row-title {
     font-size: 15.5px; font-weight: 500; color: var(--sumi); letter-spacing: 0.02em;
     display: flex; align-items: center; gap: 5px; white-space: normal; line-height: 1.35;
   }
   .row-chev { color: var(--ink-3); font-weight: 400; font-size: 16px; flex-shrink: 0; }
-  .zen-row-sub {
-    font-size: 13px; color: var(--ink-2); line-height: 1.48; white-space: normal;
-    text-wrap: pretty;
-  }
-  .zen-row-actions {
-    display: flex; align-items: center; gap: 10px; flex-shrink: 0;
-  }
+  .zen-row-sub { font-size: 13px; color: var(--ink-2); line-height: 1.48; white-space: normal; text-wrap: pretty; }
+  .zen-row-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
   .circle-btn {
     width: 34px; height: 34px; border-radius: 50%;
     border: 1px solid var(--hairline-strong); color: var(--ink-2);
     display: inline-flex; align-items: center; justify-content: center;
     transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
   }
-  .circle-btn.playing {
-    background: var(--cta-bg); color: var(--cta-fg); border-color: var(--cta-border);
-  }
-  .circle-btn.done {
-    background: var(--moss-soft); color: var(--moss); border-color: var(--moss-border);
-  }
+  .circle-btn.playing { background: var(--cta-bg); color: var(--cta-fg); border-color: var(--cta-border); }
+  .circle-btn.done { background: var(--moss-soft); color: var(--moss); border-color: var(--moss-border); }
 
-  /* ================= VIEW 4: 足迹 (During & After Voice Memory) ================= */
-  .journal-pane {
-    padding: 14px 0 4px; overflow: hidden;
-  }
   .journal-summary {
     font-size: 12.5px; color: var(--ink-3); letter-spacing: 0.04em;
     font-variant-numeric: tabular-nums; padding-bottom: 12px;
     border-bottom: 1px solid var(--hairline); flex-shrink: 0;
-    display: flex; justify-content: space-between; align-items: center;
   }
-  .journal-actions {
-    display: flex; gap: 10px; padding: 14px 0 12px; flex-shrink: 0;
-  }
-  .sumi-btn.recording {
-    background: var(--bengara-soft); color: var(--bengara); border-color: var(--bengara);
-  }
+  .journal-actions { display: flex; gap: 10px; padding: 14px 0 12px; flex-shrink: 0; }
   .outline-btn {
     height: 48px; padding: 0 18px; border-radius: 12px;
     border: 1px solid var(--hairline-strong); color: var(--sumi);
@@ -370,8 +351,8 @@
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   }
   .empty-whisper {
-    padding: 44px 12px; text-align: center; color: var(--ink-3);
-    font-size: 14px; line-height: 1.8; text-wrap: balance;
+    padding: 40px 12px; text-align: center; color: var(--ink-3);
+    font-size: 14px; line-height: 1.82; text-wrap: balance;
   }
   .memo-thumb {
     width: 48px; height: 36px; border-radius: 6px; object-fit: cover;
@@ -382,7 +363,7 @@
     border-top: 1px solid var(--hairline); flex-shrink: 0;
   }
 
-  /* Floating Mini Radio Bar (appears only when radio plays on other tabs) */
+  /* Floating Mini Audio Bar */
   .mini-bar {
     flex-shrink: 0; display: none; align-items: center; justify-content: space-between; gap: 12px;
     padding: 8px 12px; margin-bottom: 6px; border-radius: 12px;
@@ -393,7 +374,7 @@
   .mini-title { font-size: 13px; font-weight: 500; color: var(--sumi); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .mini-sub { font-size: 11.5px; color: var(--ink-3); margin-top: 1px; }
 
-  /* Bottom Ergonomic Right-Thumb Nav (上看下点) */
+  /* Bottom Right-Thumb Nav (选路 · 行前 · 行中 · 行后) */
   .thumb-nav {
     flex-shrink: 0; display: flex; align-items: center; justify-content: flex-end;
     padding: 9px 0 2px; border-top: 1px solid var(--hairline); position: relative;
@@ -412,7 +393,6 @@
     transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  /* Toast (sits gracefully above thumb nav, never overlapping tabs) */
   .zen-toast {
     position: fixed; left: 50%; bottom: calc(74px + env(safe-area-inset-bottom));
     transform: translate(-50%, 10px); opacity: 0; pointer-events: none; z-index: 120;
@@ -443,8 +423,7 @@
     overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none;
     background: var(--sheet); border: 1px solid var(--hairline-strong);
     border-radius: 16px; padding: 26px 22px 22px; position: relative;
-    will-change: transform, opacity;
-    transform: translate3d(0, 100%, 0);
+    will-change: transform, opacity; transform: translate3d(0, 100%, 0);
     transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
   }
   .modal-card::before {
@@ -454,9 +433,7 @@
   }
   .modal-mask.open .modal-card { transform: translate3d(0, 0, 0); opacity: 1; }
   .modal-card::-webkit-scrollbar { display: none; }
-  .sheet-head {
-    display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px;
-  }
+  .sheet-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
   .sheet-title { margin: 0; font-size: 18px; font-weight: 500; letter-spacing: 0.04em; }
   .sheet-sub { font-size: 12.5px; color: var(--ink-3); }
 
@@ -473,7 +450,6 @@
     margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--hairline);
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
-
   .spot-photo {
     width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; object-fit: cover;
     border: 1px solid var(--hairline); margin-bottom: 14px; display: block;
@@ -488,7 +464,6 @@
   .phrase-zh { font-size: 12.5px; color: var(--ink-2); margin-top: 4px; line-height: 1.45; }
   .sheet-cta-row { display: flex; gap: 10px; margin-top: 16px; }
 
-  /* Full-Screen Post-Trip Memory Cinema Modal */
   .reel-mask {
     position: fixed; inset: 0; z-index: 140; background: #141311; color: #F2EDE3;
     display: none; flex-direction: column; justify-content: space-between;
@@ -499,33 +474,31 @@
     flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 18px; max-width: 520px; width: 100%; margin: 0 auto; text-align: center;
   }
-  .reel-img {
-    width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; object-fit: cover;
-    opacity: 0.94; transition: opacity 0.6s ease;
-  }
+  .reel-img { width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; object-fit: cover; opacity: 0.94; }
   .reel-city { font-size: 12.5px; letter-spacing: 0.14em; color: #D2A35C; }
   .reel-text { font-size: 18px; font-weight: 300; line-height: 1.7; text-wrap: balance; margin: 0; }
 
-  /* Compact phones (375x667 SE): tighten vertical rhythm so 0px scroll overflow! */
+  /* Compact phones (375x667 SE): 0px vertical overflow */
   @media (max-height: 700px) {
     body { padding: calc(8px + env(safe-area-inset-top)) 18px calc(6px + env(safe-area-inset-bottom)); }
     .zen-horizon { padding: 0 0 8px; }
-    .radio-pane, .film-pane { padding: 10px 0 4px; }
-    .plate-wrap, .cinema-box { aspect-ratio: 16 / 8.5; }
-    .radio-editorial, .film-meta { margin-top: 10px; gap: 4px; }
-    .focal-title { font-size: 19px; line-height: 1.3; }
-    .focal-sub { font-size: 12.5px; line-height: 1.45; }
-    .act-strip { padding: 7px 0 5px; }
-    .film-caption { min-height: 38px; padding: 6px 0 0; font-size: 13px; line-height: 1.5; }
-    .cue-strip { padding: 6px 0; }
-    .radio-bottom { gap: 7px; padding-top: 4px; }
-    .sumi-btn, .outline-btn { height: 44px; }
-    .round-ctl { width: 40px; height: 40px; }
+    .editorial-pane { padding: 8px 0 4px; }
+    .sub-pair-bar { padding: 0 0 8px; }
+    .plate-wrap, .cinema-box { aspect-ratio: 16 / 8.2; }
+    .radio-editorial { margin-top: 9px; gap: 4px; }
+    .focal-title { font-size: 18px; line-height: 1.28; }
+    .focal-sub { font-size: 12px; line-height: 1.42; }
+    .tradeoff-note { font-size: 11.5px; line-height: 1.38; }
+    .act-strip { padding: 6px 0 5px; }
+    .film-caption { min-height: 34px; padding: 4px 0 0; font-size: 12.5px; line-height: 1.45; }
+    .cue-strip { padding: 5px 0; }
+    .radio-bottom { gap: 6px; padding-top: 2px; }
+    .sumi-btn, .outline-btn { height: 42px; }
+    .round-ctl { width: 38px; height: 38px; }
     .thumb-nav { padding: 6px 0 0; }
     .thumb-tab { min-height: 32px; font-size: 14px; }
   }
 
-  /* Desktop layout (>=860px) */
   @media (min-width: 860px) {
     body { padding: 26px 32px 28px; }
     .zen-shell { max-width: 560px; }
@@ -542,102 +515,155 @@
 <div class="zen-shell" id="app">
   <!-- Top Horizon -->
   <header class="zen-horizon">
-    <button class="city-trigger" id="cityTriggerBtn" aria-label="切换城市">
-      <span class="pigment-dot ochre" id="cityDot"></span>
-      <span id="cityLabel">01 斯特拉斯堡</span>
+    <button class="city-trigger" id="horizonTriggerBtn" aria-label="切换路线或城市">
+      <span class="pigment-dot ochre" id="horizonDot"></span>
+      <span id="horizonLabel">路线未定 · 四选一</span>
       <span class="city-caret">▾</span>
     </button>
     <nav class="desktop-nav" aria-label="主导航">
-      <button class="desktop-tab active" data-tab="radio">电台</button>
-      <button class="desktop-tab" data-tab="film">映象</button>
-      <button class="desktop-tab" data-tab="pocket">行囊</button>
-      <button class="desktop-tab" data-tab="journal">足迹</button>
+      <button class="desktop-tab active" data-tab="choose">选路</button>
+      <button class="desktop-tab" data-tab="prep">行前</button>
+      <button class="desktop-tab" data-tab="during">行中</button>
+      <button class="desktop-tab" data-tab="after">行后</button>
     </nav>
-    <div class="horizon-metric" id="horizonMetric">1 / 6 城</div>
+    <div class="horizon-metric" id="horizonMetric">法国锚定</div>
   </header>
 
-  <!-- Main Stage -->
   <main class="stage">
-    <!-- TAB 1: 电台 (Qiangqiang Stereo Salon) -->
-    <section class="view-pane radio-pane active" id="view-radio">
+    <!-- STAGE 0: 选路 (Hear Qiangqiang Debate 4 Candidate Winter Routes Before Deciding!) -->
+    <section class="view-pane editorial-pane active" id="view-choose">
       <div>
-        <div class="plate-wrap" id="radioPlateWrap">
-          <img class="plate-img" id="radioCover" alt="" />
+        <div class="plate-wrap" id="routePlateWrap">
+          <img class="plate-img" id="routeCover" alt="" />
         </div>
         <div class="radio-editorial">
           <div class="radio-kicker">
-            <span id="radioSubCity">锵锵欧洲 · 立体声</span>
+            <span id="routeKicker">方案一 · 锵锵选路局</span>
             <span class="host-trio" aria-label="主持">
-              <span class="host-name" id="spk-W">文涛</span><span class="host-dot">·</span>
-              <span class="host-name" id="spk-D">文道</span><span class="host-dot">·</span>
-              <span class="host-name" id="spk-X">子东</span>
+              <span class="host-name" id="rspk-W">文涛</span><span class="host-dot">·</span>
+              <span class="host-name" id="rspk-D">文道</span><span class="host-dot">·</span>
+              <span class="host-name" id="rspk-X">子东</span>
             </span>
           </div>
-          <h1 class="focal-title" id="radioTitle">四次易帜的冬夜边境</h1>
-          <p class="focal-sub" id="radioSub">从《最后一课》的德法拉锯，聊到阿尔萨斯的白酸菜与古堡家宴</p>
+          <h1 class="focal-title" id="routeTitle">纯法深度：古堡、里昂与南法</h1>
+          <p class="focal-sub" id="routeSub">节奏最松弛 · 审批最省心 · 古堡与硬菜双满格</p>
+          <p class="tradeoff-note" id="routeTradeoff"></p>
         </div>
-        <div class="act-strip" id="actStrip"></div>
+        <div class="act-strip" id="routeStrip"></div>
       </div>
 
       <div class="radio-bottom">
         <div class="scrub-wrap">
-          <input type="range" class="scrub-range" id="radioScrub" min="0" max="100" value="0" step="0.1" aria-label="播放进度" />
+          <input type="range" class="scrub-range" id="routeScrub" min="0" max="100" value="0" step="0.1" aria-label="辩论进度" />
           <div class="scrub-times">
-            <span id="radioCur">00:00</span>
-            <span id="radioDur">00:00</span>
+            <span id="routeCur">00:00</span>
+            <span id="routeDur">00:00</span>
           </div>
         </div>
         <div class="primary-dock">
-          <button class="round-ctl" id="btnBack15" aria-label="后退15秒">-15</button>
-          <button class="sumi-btn" id="btnRadioPlay">播放本期</button>
-          <button class="round-ctl" id="btnFwd30" aria-label="前进30秒">+30</button>
+          <button class="round-ctl" id="btnRouteBack" aria-label="后退15秒">-15</button>
+          <button class="sumi-btn" id="btnRoutePlay">播放辩论</button>
+          <button class="round-ctl" id="btnRouteFwd" aria-label="前进30秒">+30</button>
         </div>
         <div class="helper-strip">
-          <button class="ghost-btn" id="btnRate">1.0x</button>
-          <button class="ghost-btn" id="btnCarMode">车载连播</button>
-          <button class="ghost-btn" id="btnBookmark">记一句</button>
+          <button class="ghost-btn" id="btnRouteLike">标记心动</button>
+          <button class="ghost-btn" id="btnRouteAuto">连听四案</button>
+          <button class="ghost-btn" id="btnRouteVoice">录全家看法</button>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: 映象 (720p HD Art & Architecture Cinema) -->
-    <section class="view-pane film-pane" id="view-film">
-      <div>
-        <div class="cinema-box">
-          <video class="cinema-video" id="filmVideo" playsinline preload="metadata"></video>
-          <div class="cinema-veil" id="filmVeil" aria-label="播放短片">
-            <div class="cinema-play-orb">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+    <!-- STAGE 1: 行前 (Deep Pre-Trip Immersion: 电台 + 映象) -->
+    <section class="view-pane editorial-pane" id="view-prep">
+      <div class="sub-pair-bar">
+        <div class="sub-pair-group">
+          <button class="sub-pair-btn active" data-prep="radio">锵锵电台</button>
+          <button class="sub-pair-btn" data-prep="film">艺术短片</button>
+        </div>
+        <span class="sheet-sub" id="prepRightHint">六城连播 43 分钟</span>
+      </div>
+
+      <!-- Sub A: Radio -->
+      <div class="sub-pane active" id="prep-radio">
+        <div>
+          <div class="plate-wrap" id="radioPlateWrap">
+            <img class="plate-img" id="radioCover" alt="" />
+          </div>
+          <div class="radio-editorial">
+            <div class="radio-kicker">
+              <span id="radioSubCity"></span>
+              <span class="host-trio">
+                <span class="host-name" id="spk-W">文涛</span><span class="host-dot">·</span>
+                <span class="host-name" id="spk-D">文道</span><span class="host-dot">·</span>
+                <span class="host-name" id="spk-X">子东</span>
+              </span>
+            </div>
+            <h2 class="focal-title" id="radioTitle"></h2>
+            <p class="focal-sub" id="radioSub"></p>
+          </div>
+          <div class="act-strip" id="actStrip"></div>
+        </div>
+
+        <div class="radio-bottom">
+          <div class="scrub-wrap">
+            <input type="range" class="scrub-range" id="radioScrub" min="0" max="100" value="0" step="0.1" aria-label="播放进度" />
+            <div class="scrub-times">
+              <span id="radioCur">00:00</span>
+              <span id="radioDur">00:00</span>
             </div>
           </div>
-          <div class="cinema-prog"><div class="cinema-prog-fill" id="filmProgFill"></div></div>
-        </div>
-        <div class="film-meta">
-          <div class="radio-kicker">
-            <span id="filmKicker">看懂这座城 · 高清短片</span>
-            <span id="filmTime">00:00 / 00:00</span>
+          <div class="primary-dock">
+            <button class="round-ctl" id="btnBack15" aria-label="后退15秒">-15</button>
+            <button class="sumi-btn" id="btnRadioPlay">播放本期</button>
+            <button class="round-ctl" id="btnFwd30" aria-label="前进30秒">+30</button>
           </div>
-          <h2 class="focal-title" id="filmTitle"></h2>
-          <p class="focal-sub" id="filmSub"></p>
+          <div class="helper-strip">
+            <button class="ghost-btn" id="btnRate">1.0x</button>
+            <button class="ghost-btn" id="btnCarMode">车载连播</button>
+            <button class="ghost-btn" id="btnBookmark">记一句</button>
+          </div>
         </div>
-        <div class="film-caption muted" id="filmCaption">点按播放，配室内乐一分钟看懂本城眼法</div>
       </div>
 
-      <div class="radio-bottom">
-        <div class="cue-strip" id="filmCueStrip"></div>
-        <div class="primary-dock">
-          <button class="sumi-btn" id="btnFilmPlay">播放短片</button>
+      <!-- Sub B: 720p HD Film -->
+      <div class="sub-pane" id="prep-film">
+        <div>
+          <div class="cinema-box">
+            <video class="cinema-video" id="filmVideo" playsinline preload="metadata"></video>
+            <div class="cinema-veil" id="filmVeil" aria-label="播放短片">
+              <div class="cinema-play-orb">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+            <div class="cinema-prog"><div class="cinema-prog-fill" id="filmProgFill"></div></div>
+          </div>
+          <div class="radio-editorial">
+            <div class="radio-kicker">
+              <span id="filmKicker"></span>
+              <span id="filmTime">00:00 / 00:00</span>
+            </div>
+            <h2 class="focal-title" id="filmTitle"></h2>
+            <p class="focal-sub" id="filmSub"></p>
+          </div>
+          <div class="film-caption muted" id="filmCaption">轻点画面播放，配室内乐一分钟看懂本城眼法</div>
         </div>
-        <div class="helper-strip">
-          <button class="ghost-btn on" id="btnSubToggle">字幕 开</button>
-          <button class="ghost-btn" id="btnFilmNextCity">看下一城</button>
-          <button class="ghost-btn" id="btnFilmFull">全屏</button>
+
+        <div class="radio-bottom">
+          <div class="cue-strip" id="filmCueStrip"></div>
+          <div class="primary-dock">
+            <button class="sumi-btn" id="btnFilmPlay">播放短片</button>
+          </div>
+          <div class="helper-strip">
+            <button class="ghost-btn on" id="btnSubToggle">字幕 开</button>
+            <button class="ghost-btn" id="btnFilmNextCity">看下一城</button>
+            <button class="ghost-btn" id="btnFilmFull">全屏</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: 行囊 (Eyes-Up Street Companion) -->
-    <section class="view-pane pocket-pane" id="view-pocket">
+    <!-- STAGE 2: 行中 (Eyes-Up Street Companion) -->
+    <section class="view-pane list-pane" id="view-during">
       <div class="filter-bar">
         <div class="filter-group" id="pocketFilters">
           <button class="filter-tab active" data-cat="all">全部</button>
@@ -650,10 +676,10 @@
       <div class="scroll-list" id="pocketList"></div>
     </section>
 
-    <!-- TAB 4: 足迹 (Before / During / After Voice Travelogue) -->
-    <section class="view-pane journal-pane" id="view-journal">
+    <!-- STAGE 3: 行后 (Living Voice & Photo Memory + Post-Trip AI Epilogue) -->
+    <section class="view-pane list-pane" id="view-after">
       <div class="journal-summary">
-        <span id="journalStats">已听 0 / 6 城 · 已到 0 处 · 留声 0 段</span>
+        <span id="journalStats">已心动 0 案 · 已听 0 城 · 留声 0 段</span>
       </div>
       <div class="journal-actions">
         <button class="sumi-btn" id="btnRecordMemo">录一段此刻</button>
@@ -662,41 +688,39 @@
       <div class="scroll-list" id="journalList"></div>
       <div class="journal-foot">
         <button class="ghost-btn" id="btnAddPhotoMemo">加照片随记</button>
-        <button class="ghost-btn" id="btnExportPack">整理归来记忆</button>
+        <button class="ghost-btn" id="btnExportPack">发给 AI 定制</button>
       </div>
       <input type="file" id="photoInput" accept="image/*" style="display:none" />
     </section>
   </main>
 
-  <!-- Floating Mini Radio Bar -->
+  <!-- Floating Mini Audio Bar -->
   <div class="mini-bar" id="miniBar">
     <div class="mini-copy" id="miniCopy">
       <div class="mini-title" id="miniTitle"></div>
       <div class="mini-sub" id="miniSub">锵锵三人行正在播放</div>
     </div>
-    <button class="circle-btn playing" id="miniToggle" aria-label="播放或暂停">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
-    </button>
+    <button class="circle-btn playing" id="miniToggle" aria-label="播放或暂停"></button>
   </div>
 
-  <!-- Mobile Bottom Ergonomic Right-Thumb Nav -->
+  <!-- Mobile Bottom Ergonomic Right-Thumb Nav: 选路 · 行前 · 行中 · 行后 -->
   <nav class="thumb-nav" aria-label="主导航">
     <div class="thumb-tabs" id="thumbTabs">
       <div class="thumb-bar" id="thumbBar"></div>
-      <button class="thumb-tab active" data-tab="radio">电台</button>
-      <button class="thumb-tab" data-tab="film">映象</button>
-      <button class="thumb-tab" data-tab="pocket">行囊</button>
-      <button class="thumb-tab" data-tab="journal">足迹</button>
+      <button class="thumb-tab active" data-tab="choose">选路</button>
+      <button class="thumb-tab" data-tab="prep">行前</button>
+      <button class="thumb-tab" data-tab="during">行中</button>
+      <button class="thumb-tab" data-tab="after">行后</button>
     </div>
   </nav>
 </div>
 
-<!-- City Switcher Bottom Sheet -->
+<!-- City / Route Switcher Sheet -->
 <div class="modal-mask" id="citySheetMask" aria-hidden="true">
   <div class="modal-card" id="citySheetCard">
     <div class="sheet-head">
-      <h3 class="sheet-title">法意六城</h3>
-      <span class="sheet-sub" id="sheetTotalMin">全程连播约 42 分钟</span>
+      <h3 class="sheet-title" id="sheetMainTitle">已备好的六城样片</h3>
+      <span class="sheet-sub" id="sheetTotalMin">定好路线即可全量重写</span>
     </div>
     <div id="cityList"></div>
     <div class="sheet-footer">
@@ -706,16 +730,13 @@
   </div>
 </div>
 
-<!-- Spot Detail Bottom Sheet -->
+<!-- Spot Detail Sheet -->
 <div class="modal-mask" id="spotSheetMask" aria-hidden="true">
   <div class="modal-card" id="spotSheetCard">
     <img class="spot-photo" id="spotImg" alt="" />
-    <div class="sheet-head">
-      <h3 class="sheet-title" id="spotTitle"></h3>
-    </div>
+    <div class="sheet-head"><h3 class="sheet-title" id="spotTitle"></h3></div>
     <p class="focal-sub" id="spotLocal" style="font-size:12px;color:var(--ink-3);margin-bottom:6px;"></p>
     <p class="focal-sub" id="spotHook"></p>
-
     <div class="phrase-box">
       <div class="phrase-text">
         <div class="phrase-native" id="spotPhraseNative"></div>
@@ -725,7 +746,6 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
       </button>
     </div>
-
     <div class="sheet-cta-row">
       <button class="outline-btn" id="btnSpotVoice" style="flex:1">听现场讲解</button>
       <a class="sumi-btn" id="btnSpotMap" target="_blank" rel="noopener" style="flex:1">地图导航</a>
@@ -737,7 +757,7 @@
   </div>
 </div>
 
-<!-- Quick Photo / Text Memo Sheet (Fallback / Photo companion) -->
+<!-- Quick Photo / Note Sheet -->
 <div class="modal-mask" id="memoSheetMask" aria-hidden="true">
   <div class="modal-card" id="memoSheetCard">
     <div class="sheet-head">
@@ -745,15 +765,15 @@
       <span class="sheet-sub" id="memoSheetCity"></span>
     </div>
     <img class="spot-photo" id="memoPreviewImg" alt="" style="display:none;" />
-    <textarea id="memoTextInput" rows="3" placeholder="记一句眼前的光影、味道，或爸妈刚才的一句笑谈" style="width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--hairline-strong);background:var(--soft-bg);color:var(--sumi);font-size:14.5px;line-height:1.6;resize:none;"></textarea>
+    <textarea id="memoTextInput" rows="3" placeholder="记一句选路想法、眼前光影，或爸妈刚才的一句笑谈" style="width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--hairline-strong);background:var(--soft-bg);color:var(--sumi);font-size:14.5px;line-height:1.6;resize:none;"></textarea>
     <div class="sheet-cta-row">
       <button class="outline-btn" id="btnPickMemoPhoto" style="flex:1">选张照片</button>
-      <button class="sumi-btn" id="btnSaveTextMemo" style="flex:1">存入足迹</button>
+      <button class="sumi-btn" id="btnSaveTextMemo" style="flex:1">存入行后</button>
     </div>
   </div>
 </div>
 
-<!-- Post-Trip Memory Cinema Modal -->
+<!-- Memory Cinema Modal -->
 <div class="reel-mask" id="reelMask" aria-hidden="true">
   <div style="display:flex;justify-content:space-between;align-items:center;">
     <span style="font-size:12.5px;letter-spacing:0.12em;color:#868074;" id="reelStep">1 / 6</span>
@@ -770,7 +790,8 @@
   </div>
 </div>
 
-<!-- Dedicated Mutual-Exclusion Audio Channels (kept in DOM, never muted on pause!) -->
+<!-- 6 Dedicated Mutual-Exclusion Audio Channels -->
+<audio id="routeAudio" preload="metadata" playsinline></audio>
 <audio id="radioAudio" preload="metadata" playsinline></audio>
 <audio id="spotAudio" preload="none" playsinline></audio>
 <audio id="phraseAudio" preload="none" playsinline></audio>
@@ -782,7 +803,7 @@
 (() => {
   'use strict';
 
-  const STORE_KEY = 'grand_tour_state_v1';
+  const STORE_KEY = 'grand_tour_state_v2';
   const IDB_NAME = 'grand_tour_blobs_v1';
   const RATES = [1.0, 1.15, 1.25, 0.9];
 
@@ -794,7 +815,8 @@
 
   let TOUR = null;
   let state = loadState();
-  let activeTab = 'radio';
+  let activeTab = 'choose';
+  let prepMode = 'radio';
   let pocketFilter = 'all';
   let activeSpotId = null;
   let playingSpotId = null;
@@ -810,6 +832,7 @@
   let reelIdx = 0;
   let reelAutoTimer = null;
 
+  const routeAudio = $('routeAudio');
   const radioAudio = $('radioAudio');
   const spotAudio = $('spotAudio');
   const phraseAudio = $('phraseAudio');
@@ -820,7 +843,11 @@
     try {
       const raw = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
       return {
-        cityIdx: Number.isInteger(raw.cityIdx) ? raw.cityIdx : 0,
+        routeIdx: Number.isInteger(raw.routeIdx) ? raw.routeIdx : 0,
+        routeAuto: !!raw.routeAuto,
+        likedRoutes: raw.likedRoutes || {},
+        heardRoutes: raw.heardRoutes || {},
+        cityIdx: Number.isInteger(raw.cityIdx) ? raw.cityIdx : 1,
         carMode: !!raw.carMode,
         rateIdx: Number.isInteger(raw.rateIdx) ? raw.rateIdx : 0,
         heard: raw.heard || {},
@@ -831,20 +858,15 @@
         offlineCities: raw.offlineCities || {},
       };
     } catch {
-      return { cityIdx: 0, carMode: false, rateIdx: 0, heard: {}, watched: {}, visited: {}, radioPos: {}, memos: [], offlineCities: {} };
+      return { routeIdx: 0, routeAuto: false, likedRoutes: {}, heardRoutes: {}, cityIdx: 1, carMode: false, rateIdx: 0, heard: {}, watched: {}, visited: {}, radioPos: {}, memos: [], offlineCities: {} };
     }
   }
-  function saveState() {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
-  }
+  function saveState() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {} }
 
-  /* IndexedDB for local voice audio blobs (100% private on device) */
   function openIDB() {
     return new Promise((resolve, reject) => {
       const req = indexedDB.open(IDB_NAME, 1);
-      req.onupgradeneeded = () => {
-        if (!req.result.objectStoreNames.contains('blobs')) req.result.createObjectStore('blobs');
-      };
+      req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains('blobs')) req.result.createObjectStore('blobs'); };
       req.onsuccess = () => resolve(req.result);
       req.onerror = () => reject(req.error);
     });
@@ -875,16 +897,13 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
   }
-
   function fmtTime(sec) {
     const s = Math.max(0, Math.floor(sec || 0));
-    const m = Math.floor(s / 60);
-    const r = s % 60;
-    return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
   }
 
-  /* Strict 5-channel audio/video + mic mutual exclusion (ZERO overlap!) */
   function pauseAllExcept(keep) {
+    if (keep !== 'route' && !routeAudio.paused) routeAudio.pause();
     if (keep !== 'radio' && !radioAudio.paused) radioAudio.pause();
     if (keep !== 'film' && !filmVideo.paused) filmVideo.pause();
     if (keep !== 'spot' && !spotAudio.paused) { spotAudio.pause(); playingSpotId = null; renderPocketList(); }
@@ -893,14 +912,35 @@
     if (keep !== 'mic' && recorder && recorder.state === 'recording') stopRecording();
   }
 
+  function currentRoute() {
+    if (!TOUR || !TOUR.routes || !TOUR.routes.length) return null;
+    state.routeIdx = Math.max(0, Math.min(TOUR.routes.length - 1, state.routeIdx));
+    return TOUR.routes[state.routeIdx];
+  }
   function currentCity() {
-    if (!TOUR) return null;
-    const idx = Math.max(0, Math.min(TOUR.cities.length - 1, state.cityIdx));
-    state.cityIdx = idx;
-    return TOUR.cities[idx];
+    if (!TOUR || !TOUR.cities || !TOUR.cities.length) return null;
+    state.cityIdx = Math.max(0, Math.min(TOUR.cities.length - 1, state.cityIdx));
+    return TOUR.cities[state.cityIdx];
   }
 
-  /* ==================== TAB & NAVIGATION ==================== */
+  /* ==================== HORIZON & TABS ==================== */
+  function updateHorizon() {
+    if (!TOUR) return;
+    if (activeTab === 'choose') {
+      const r = currentRoute();
+      const likes = Object.keys(state.likedRoutes).length;
+      $('horizonDot').className = `pigment-dot ${likes > 0 ? 'moss' : (r ? r.accent : 'ochre')}`;
+      $('horizonLabel').textContent = '路线未定 · 四选一';
+      $('horizonMetric').textContent = likes > 0 ? `已心动 ${likes} 案` : '法国锚定';
+    } else {
+      const c = currentCity();
+      const heardN = Object.keys(state.heard).length;
+      $('horizonDot').className = `pigment-dot ${c ? c.accent : 'ochre'}`;
+      $('horizonLabel').textContent = c ? `${c.num} ${c.name}` : '行途';
+      $('horizonMetric').textContent = heardN > 0 ? `已听 ${heardN} / ${TOUR.cities.length} 城` : `${state.cityIdx + 1} / ${TOUR.cities.length} 城`;
+    }
+  }
+
   function updateThumbBar() {
     const bar = $('thumbBar');
     const activeEl = document.querySelector('#thumbTabs .thumb-tab.active');
@@ -913,47 +953,207 @@
     activeTab = tab;
     document.querySelectorAll('.view-pane').forEach((p) => p.classList.toggle('active', p.id === `view-${tab}`));
     document.querySelectorAll('[data-tab]').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+    updateHorizon();
     requestAnimationFrame(updateThumbBar);
     updateMiniBar();
-    if (tab === 'journal') renderJournal();
-    if (tab === 'pocket') renderPocketList();
+    if (tab === 'during') renderPocketList();
+    if (tab === 'after') renderJournal();
+  }
+
+  function switchPrepMode(mode) {
+    prepMode = mode;
+    document.querySelectorAll('[data-prep]').forEach((b) => b.classList.toggle('active', b.dataset.prep === mode));
+    $('prep-radio').classList.toggle('active', mode === 'radio');
+    $('prep-film').classList.toggle('active', mode === 'film');
+    const c = currentCity();
+    $('prepRightHint').textContent = mode === 'radio'
+      ? `本期约 ${Math.round((c ? c.episode.duration_sec : 420) / 60)} 分钟`
+      : `高清短片 ${fmtTime(c ? c.film.duration_sec : 55)}`;
+    updateMiniBar();
   }
 
   function updateMiniBar() {
-    const show = activeTab !== 'radio' && !radioAudio.paused;
+    const routePlaying = !routeAudio.paused && activeTab !== 'choose';
+    const radioPlaying = !radioAudio.paused && !(activeTab === 'prep' && prepMode === 'radio');
+    const show = routePlaying || radioPlaying;
     $('miniBar').classList.toggle('show', show);
-    const c = currentCity();
-    if (show && c) {
-      $('miniTitle').textContent = `${c.name} · ${c.episode.title}`;
-      $('miniToggle').innerHTML = radioAudio.paused ? SVG_PLAY : SVG_PAUSE;
+    if (!show) return;
+    if (routePlaying) {
+      const r = currentRoute();
+      $('miniTitle').textContent = `选路 · ${r ? r.title : ''}`;
+      $('miniSub').textContent = '锵锵选路局正在播放';
+      $('miniToggle').innerHTML = SVG_PAUSE;
+    } else {
+      const c = currentCity();
+      $('miniTitle').textContent = `${c ? c.name : ''} · ${c ? c.episode.title : ''}`;
+      $('miniSub').textContent = '锵锵三人行正在播放';
+      $('miniToggle').innerHTML = SVG_PAUSE;
     }
   }
 
-  /* ==================== RENDER CITY ACROSS ALL 4 TABS ==================== */
+  /* ==================== STAGE 0: 选路 (4-ROUTE AUDITION) ==================== */
+  function loadRoute(idx, autoPlay = false) {
+    if (!TOUR || !TOUR.routes || !TOUR.routes.length) return;
+    state.routeIdx = (idx + TOUR.routes.length) % TOUR.routes.length;
+    saveState();
+    const r = currentRoute();
+
+    $('routeCover').src = r.cover;
+    $('routeCover').alt = r.short;
+    $('routeKicker').textContent = `${r.code} · 锵锵选路局`;
+    $('routeTitle').textContent = r.title;
+    $('routeSub').textContent = r.sub;
+    $('routeTradeoff').textContent = r.tradeoff;
+    $('routeDur').textContent = fmtTime(r.duration_sec);
+
+    const strip = $('routeStrip');
+    strip.innerHTML = TOUR.routes.map((opt, i) => {
+      const liked = !!state.likedRoutes[opt.id];
+      return `<button class="act-btn${i === state.routeIdx ? ' active' : ''}" data-pick-route="${i}">${liked ? '<span class="mini-moss-dot"></span>' : ''}${opt.short}</button>`;
+    }).join('');
+    strip.querySelectorAll('[data-pick-route]').forEach((b) => {
+      b.addEventListener('click', () => loadRoute(parseInt(b.dataset.pickRoute, 10), !routeAudio.paused));
+    });
+
+    if (routeAudio.dataset.rid !== r.id) {
+      routeAudio.pause();
+      routeAudio.dataset.rid = r.id;
+      routeAudio.src = r.audio;
+      routeAudio.playbackRate = RATES[state.rateIdx] || 1.0;
+      $('routeScrub').value = 0;
+      $('routeCur').textContent = '00:00';
+      routeAudio.onloadedmetadata = () => {
+        $('routeScrub').max = routeAudio.duration || r.duration_sec;
+        $('routeDur').textContent = fmtTime(routeAudio.duration || r.duration_sec);
+        if (autoPlay) { pauseAllExcept('route'); routeAudio.play().catch(() => {}); }
+      };
+      if (autoPlay) { pauseAllExcept('route'); routeAudio.play().catch(() => {}); }
+    } else if (autoPlay) {
+      pauseAllExcept('route');
+      routeAudio.play().catch(() => {});
+    }
+
+    syncRouteButtons();
+    updateHorizon();
+    updateRouteMediaSession(r);
+  }
+
+  function syncRouteButtons() {
+    const r = currentRoute();
+    if (!r) return;
+    const playing = !routeAudio.paused;
+    const heard = !!state.heardRoutes[r.id];
+    const liked = !!state.likedRoutes[r.id];
+    $('routePlateWrap').classList.toggle('playing', playing);
+    const btn = $('btnRoutePlay');
+    if (playing) {
+      btn.classList.remove('exhaled');
+      btn.innerHTML = `${SVG_PAUSE} <span>暂停</span>`;
+    } else if (heard) {
+      btn.classList.add('exhaled');
+      btn.innerHTML = `${SVG_CHECK} <span>已听完 · 重听</span>`;
+    } else {
+      btn.classList.remove('exhaled');
+      btn.innerHTML = `${SVG_PLAY} <span>播放辩论</span>`;
+    }
+    $('btnRouteLike').classList.toggle('on', liked);
+    $('btnRouteLike').textContent = liked ? '已心动' : '标记心动';
+    $('btnRouteAuto').classList.toggle('on', state.routeAuto);
+    $('btnRouteAuto').textContent = state.routeAuto ? '连听四案 开' : '连听四案';
+    updateMiniBar();
+  }
+
+  function updateRouteMediaSession(r) {
+    if (!('mediaSession' in navigator) || !r) return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: `${r.code} · ${r.title}`,
+        artist: '锵锵选路局 · 文涛 文道 子东',
+        album: '行途 · 选路',
+        artwork: [{ src: new URL(r.cover, location.href).href, sizes: '960x540', type: 'image/jpeg' }],
+      });
+      navigator.mediaSession.setActionHandler('play', () => { pauseAllExcept('route'); routeAudio.play().catch(() => {}); });
+      navigator.mediaSession.setActionHandler('pause', () => routeAudio.pause());
+      navigator.mediaSession.setActionHandler('previoustrack', () => loadRoute(state.routeIdx - 1, true));
+      navigator.mediaSession.setActionHandler('nexttrack', () => loadRoute(state.routeIdx + 1, true));
+    } catch {}
+  }
+
+  routeAudio.addEventListener('play', () => { syncRouteButtons(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing'; });
+  routeAudio.addEventListener('pause', () => { syncRouteButtons(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused'; });
+  routeAudio.addEventListener('timeupdate', () => {
+    const r = currentRoute();
+    if (!r) return;
+    const t = routeAudio.currentTime || 0;
+    const d = routeAudio.duration || r.duration_sec || 1;
+    $('routeScrub').max = d;
+    $('routeScrub').value = t;
+    $('routeCur').textContent = fmtTime(t);
+    let spk = '';
+    for (const seg of (r.timeline || [])) { if (t >= seg.s && t <= seg.e + 0.15) { spk = seg.spk; break; } }
+    ['W', 'D', 'X'].forEach((k) => { const el = $(`rspk-${k}`); if (el) el.classList.toggle('speaking', spk === k); });
+    if (t / d >= 0.85 && !state.heardRoutes[r.id]) { state.heardRoutes[r.id] = Date.now(); saveState(); syncRouteButtons(); }
+  });
+  routeAudio.addEventListener('ended', () => {
+    const r = currentRoute();
+    if (r) { state.heardRoutes[r.id] = Date.now(); saveState(); }
+    syncRouteButtons();
+    if (state.routeAuto && state.routeIdx < TOUR.routes.length - 1) {
+      toast(`下一案：${TOUR.routes[state.routeIdx + 1].short}`);
+      setTimeout(() => loadRoute(state.routeIdx + 1, true), 900);
+    }
+  });
+  $('btnRoutePlay').addEventListener('click', () => {
+    if (routeAudio.paused) { pauseAllExcept('route'); routeAudio.play().catch(() => toast('轻点重试播放')); }
+    else routeAudio.pause();
+  });
+  $('btnRouteBack').addEventListener('click', () => { routeAudio.currentTime = Math.max(0, (routeAudio.currentTime || 0) - 15); });
+  $('btnRouteFwd').addEventListener('click', () => { routeAudio.currentTime = Math.min(routeAudio.duration || 9999, (routeAudio.currentTime || 0) + 30); });
+  $('routeScrub').addEventListener('input', (e) => {
+    const v = parseFloat(e.target.value || '0');
+    routeAudio.currentTime = v;
+    $('routeCur').textContent = fmtTime(v);
+  });
+  $('btnRouteLike').addEventListener('click', () => {
+    const r = currentRoute();
+    if (!r) return;
+    if (state.likedRoutes[r.id]) { delete state.likedRoutes[r.id]; toast(`已取消心动：${r.short}`); }
+    else { state.likedRoutes[r.id] = { short: r.short, title: r.title, ts: Date.now() }; toast(`已标记心动：${r.short}`); }
+    saveState();
+    loadRoute(state.routeIdx, false);
+  });
+  $('btnRouteAuto').addEventListener('click', () => {
+    state.routeAuto = !state.routeAuto;
+    saveState();
+    syncRouteButtons();
+    toast(state.routeAuto ? '已开连听四案，车上一次听完' : '已切回单案播放');
+  });
+  $('btnRouteVoice').addEventListener('click', () => {
+    switchTab('after');
+    startRecording();
+  });
+
+  /* ==================== STAGE 1/2: CITIES (行前 · 行中) ==================== */
   function loadCity(idx, autoPlayRadio = false) {
     if (!TOUR) return;
-    const wasPlayingRadio = !radioAudio.paused;
     state.cityIdx = (idx + TOUR.cities.length) % TOUR.cities.length;
     saveState();
     const c = currentCity();
 
-    // Top horizon
-    $('cityLabel').textContent = `${c.num} ${c.name}`;
-    $('cityDot').className = `pigment-dot ${c.accent || 'ochre'}`;
-    const heardCount = Object.keys(state.heard).length;
-    $('horizonMetric').textContent = heardCount > 0 ? `已听 ${heardCount} / ${TOUR.cities.length} 城` : `${state.cityIdx + 1} / ${TOUR.cities.length} 城`;
-
-    // TAB 1: Radio
+    updateHorizon();
     $('radioCover').src = c.cover;
     $('radioCover').alt = c.name;
-    $('radioSubCity').textContent = `${c.sub_name}`;
+    $('radioSubCity').textContent = c.sub_name;
     $('radioTitle').textContent = c.episode.title;
     $('radioSub').textContent = c.episode.sub;
     $('radioDur').textContent = fmtTime(c.episode.duration_sec);
+    $('prepRightHint').textContent = prepMode === 'radio'
+      ? `本期约 ${Math.round(c.episode.duration_sec / 60)} 分钟`
+      : `高清短片 ${fmtTime(c.film.duration_sec)}`;
 
     const actStrip = $('actStrip');
     actStrip.innerHTML = c.episode.acts.map((a, i) =>
-      `<button class="act-btn${i === 0 ? ' active' : ''}" data-start="${a.start}" data-act="${i}">${a.short}</button>`
+      `<button class="act-btn${i === 0 ? ' active' : ''}" data-start="${a.start}">${a.short}</button>`
     ).join('');
     actStrip.querySelectorAll('.act-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -982,24 +1182,17 @@
           $('radioScrub').value = 0;
           $('radioCur').textContent = '00:00';
         }
-        if (autoPlayRadio) {
-          pauseAllExcept('radio');
-          radioAudio.play().catch(() => {});
-        }
+        if (autoPlayRadio) { pauseAllExcept('radio'); radioAudio.play().catch(() => {}); }
       };
-      if (autoPlayRadio) {
-        pauseAllExcept('radio');
-        radioAudio.play().catch(() => {});
-      }
-    } else if (autoPlayRadio && !wasPlayingRadio) {
+      if (autoPlayRadio) { pauseAllExcept('radio'); radioAudio.play().catch(() => {}); }
+    } else if (autoPlayRadio) {
       pauseAllExcept('radio');
       radioAudio.play().catch(() => {});
     }
 
     syncRadioButtons();
-    updateMediaSession(c);
+    if (activeTab !== 'choose') updateCityMediaSession(c);
 
-    // TAB 2: 720p HD Film
     if (filmVideo.dataset.cid !== c.id) {
       filmVideo.pause();
       filmVideo.dataset.cid = c.id;
@@ -1027,8 +1220,6 @@
       });
     });
     syncFilmButton();
-
-    // TAB 3: Pocket & TAB 4: Journal
     renderPocketList();
     renderJournal();
     renderCitySheet();
@@ -1041,16 +1232,9 @@
     const isHeard = !!state.heard[c.id];
     const btn = $('btnRadioPlay');
     $('radioPlateWrap').classList.toggle('playing', playing);
-    if (playing) {
-      btn.classList.remove('exhaled');
-      btn.innerHTML = `${SVG_PAUSE} <span>暂停</span>`;
-    } else if (isHeard) {
-      btn.classList.add('exhaled');
-      btn.innerHTML = `${SVG_CHECK} <span>已听完 · 重听</span>`;
-    } else {
-      btn.classList.remove('exhaled');
-      btn.innerHTML = `${SVG_PLAY} <span>播放本期</span>`;
-    }
+    if (playing) { btn.classList.remove('exhaled'); btn.innerHTML = `${SVG_PAUSE} <span>暂停</span>`; }
+    else if (isHeard) { btn.classList.add('exhaled'); btn.innerHTML = `${SVG_CHECK} <span>已听完 · 重听</span>`; }
+    else { btn.classList.remove('exhaled'); btn.innerHTML = `${SVG_PLAY} <span>播放本期</span>`; }
     $('btnRate').textContent = `${(RATES[state.rateIdx] || 1.0).toFixed(2).replace(/\.00$/, '.0')}x`;
     $('btnCarMode').classList.toggle('on', state.carMode);
     $('btnCarMode').textContent = state.carMode ? '车载连播 开' : '车载连播';
@@ -1067,31 +1251,17 @@
     document.querySelectorAll('#actStrip .act-btn').forEach((b, i) => b.classList.toggle('active', i === activeIdx));
   }
 
-  function highlightSpeaker(sec) {
-    const c = currentCity();
-    if (!c) return;
-    let spk = '';
-    const tl = c.episode.timeline || [];
-    for (let i = 0; i < tl.length; i++) {
-      if (sec >= tl[i].s && sec <= tl[i].e + 0.15) { spk = tl[i].spk; break; }
-    }
-    ['W', 'D', 'X'].forEach((k) => {
-      const el = $(`spk-${k}`);
-      if (el) el.classList.toggle('speaking', spk === k);
-    });
-  }
-
-  function updateMediaSession(c) {
+  function updateCityMediaSession(c) {
     if (!('mediaSession' in navigator) || !c) return;
     try {
       navigator.mediaSession.metadata = new MediaMetadata({
         title: `${c.name} · ${c.episode.title}`,
         artist: '锵锵三人行 · 文涛 文道 子东',
-        album: '行途 · 法意六城',
+        album: '行途 · 欧洲冬行',
         artwork: [{ src: new URL(c.cover, location.href).href, sizes: '960x540', type: 'image/jpeg' }],
       });
       navigator.mediaSession.setActionHandler('play', () => { pauseAllExcept('radio'); radioAudio.play().catch(() => {}); });
-      navigator.mediaSession.setActionHandler('pause', () => { radioAudio.pause(); });
+      navigator.mediaSession.setActionHandler('pause', () => radioAudio.pause());
       navigator.mediaSession.setActionHandler('seekbackward', () => { radioAudio.currentTime = Math.max(0, radioAudio.currentTime - 15); });
       navigator.mediaSession.setActionHandler('seekforward', () => { radioAudio.currentTime = Math.min(radioAudio.duration || 9999, radioAudio.currentTime + 30); });
       navigator.mediaSession.setActionHandler('previoustrack', () => loadCity(state.cityIdx - 1, true));
@@ -1099,15 +1269,8 @@
     } catch {}
   }
 
-  /* ==================== RADIO EVENTS ==================== */
-  radioAudio.addEventListener('play', () => {
-    syncRadioButtons();
-    if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
-  });
-  radioAudio.addEventListener('pause', () => {
-    syncRadioButtons();
-    if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
-  });
+  radioAudio.addEventListener('play', () => { syncRadioButtons(); updateCityMediaSession(currentCity()); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing'; });
+  radioAudio.addEventListener('pause', () => { syncRadioButtons(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused'; });
   radioAudio.addEventListener('timeupdate', () => {
     const c = currentCity();
     if (!c) return;
@@ -1117,42 +1280,30 @@
     $('radioScrub').value = t;
     $('radioCur').textContent = fmtTime(t);
     highlightAct(t);
-    highlightSpeaker(t);
+    let spk = '';
+    for (const seg of (c.episode.timeline || [])) { if (t >= seg.s && t <= seg.e + 0.15) { spk = seg.spk; break; } }
+    ['W', 'D', 'X'].forEach((k) => { const el = $(`spk-${k}`); if (el) el.classList.toggle('speaking', spk === k); });
     if ('mediaSession' in navigator && navigator.mediaSession.setPositionState && Number.isFinite(d) && d > 0) {
       try { navigator.mediaSession.setPositionState({ duration: d, playbackRate: radioAudio.playbackRate || 1, position: Math.min(t, d) }); } catch {}
     }
     if (Math.floor(t) % 4 === 0) {
       state.radioPos[c.id] = Math.floor(t);
-      if (t / d >= 0.85 && !state.heard[c.id]) {
-        state.heard[c.id] = Date.now();
-        $('horizonMetric').textContent = `已听 ${Object.keys(state.heard).length} / ${TOUR.cities.length} 城`;
-        syncRadioButtons();
-      }
+      if (t / d >= 0.85 && !state.heard[c.id]) { state.heard[c.id] = Date.now(); updateHorizon(); syncRadioButtons(); }
       saveState();
     }
   });
   radioAudio.addEventListener('ended', () => {
     const c = currentCity();
-    if (c) {
-      state.heard[c.id] = Date.now();
-      state.radioPos[c.id] = 0;
-      saveState();
-      $('horizonMetric').textContent = `已听 ${Object.keys(state.heard).length} / ${TOUR.cities.length} 城`;
-    }
+    if (c) { state.heard[c.id] = Date.now(); state.radioPos[c.id] = 0; saveState(); updateHorizon(); }
     syncRadioButtons();
     if (state.carMode && state.cityIdx < TOUR.cities.length - 1) {
-      toast(`即将进入下一城：${TOUR.cities[state.cityIdx + 1].name}`);
+      toast(`下一城：${TOUR.cities[state.cityIdx + 1].name}`);
       setTimeout(() => loadCity(state.cityIdx + 1, true), 900);
     }
   });
-
   $('btnRadioPlay').addEventListener('click', () => {
-    if (radioAudio.paused) {
-      pauseAllExcept('radio');
-      radioAudio.play().catch(() => toast('轻点重试播放'));
-    } else {
-      radioAudio.pause();
-    }
+    if (radioAudio.paused) { pauseAllExcept('radio'); radioAudio.play().catch(() => toast('轻点重试播放')); }
+    else radioAudio.pause();
   });
   $('btnBack15').addEventListener('click', () => { radioAudio.currentTime = Math.max(0, (radioAudio.currentTime || 0) - 15); });
   $('btnFwd30').addEventListener('click', () => { radioAudio.currentTime = Math.min(radioAudio.duration || 9999, (radioAudio.currentTime || 0) + 30); });
@@ -1165,6 +1316,7 @@
   $('btnRate').addEventListener('click', () => {
     state.rateIdx = (state.rateIdx + 1) % RATES.length;
     radioAudio.playbackRate = RATES[state.rateIdx];
+    routeAudio.playbackRate = RATES[state.rateIdx];
     saveState();
     syncRadioButtons();
   });
@@ -1181,21 +1333,14 @@
     let actTitle = c.episode.acts[0].title;
     c.episode.acts.forEach((a) => { if (t >= a.start) actTitle = a.title; });
     state.memos.unshift({
-      id: `bm_${Date.now()}`,
-      type: 'bookmark',
-      cityId: c.id,
-      cityName: c.name,
-      cityIdx: state.cityIdx,
-      sec: t,
-      text: `${actTitle}（${fmtTime(t)}）`,
-      img: c.cover,
-      ts: Date.now(),
+      id: `bm_${Date.now()}`, type: 'bookmark', cityId: c.id, cityName: c.name, cityIdx: state.cityIdx,
+      sec: t, text: `${actTitle}（${fmtTime(t)}）`, img: c.cover, ts: Date.now(),
     });
     saveState();
-    toast('已收入足迹，随时可回听这一段');
+    toast('已收入行后，随时可回听这一段');
   });
 
-  /* ==================== FILM EVENTS ==================== */
+  /* Film */
   function syncFilmButton() {
     const c = currentCity();
     if (!c) return;
@@ -1203,16 +1348,9 @@
     const watched = !!state.watched[c.id];
     const btn = $('btnFilmPlay');
     $('filmVeil').classList.toggle('hidden', playing);
-    if (playing) {
-      btn.classList.remove('exhaled');
-      btn.innerHTML = `${SVG_PAUSE} <span>暂停短片</span>`;
-    } else if (watched) {
-      btn.classList.add('exhaled');
-      btn.innerHTML = `${SVG_CHECK} <span>已看完 · 重看</span>`;
-    } else {
-      btn.classList.remove('exhaled');
-      btn.innerHTML = `${SVG_PLAY} <span>播放短片</span>`;
-    }
+    if (playing) { btn.classList.remove('exhaled'); btn.innerHTML = `${SVG_PAUSE} <span>暂停短片</span>`; }
+    else if (watched) { btn.classList.add('exhaled'); btn.innerHTML = `${SVG_CHECK} <span>已看完 · 重看</span>`; }
+    else { btn.classList.remove('exhaled'); btn.innerHTML = `${SVG_PLAY} <span>播放短片</span>`; }
   }
   filmVideo.addEventListener('play', syncFilmButton);
   filmVideo.addEventListener('pause', syncFilmButton);
@@ -1228,23 +1366,12 @@
       const cap = $('filmCaption');
       if (hit) { cap.textContent = hit.text; cap.classList.remove('muted'); }
     }
-    if (t / d >= 0.85 && !state.watched[c.id]) {
-      state.watched[c.id] = Date.now();
-      saveState();
-    }
+    if (t / d >= 0.85 && !state.watched[c.id]) { state.watched[c.id] = Date.now(); saveState(); }
   });
-  filmVideo.addEventListener('ended', () => {
-    const c = currentCity();
-    if (c) { state.watched[c.id] = Date.now(); saveState(); }
-    syncFilmButton();
-  });
+  filmVideo.addEventListener('ended', () => { const c = currentCity(); if (c) { state.watched[c.id] = Date.now(); saveState(); } syncFilmButton(); });
   const toggleFilm = () => {
-    if (filmVideo.paused) {
-      pauseAllExcept('film');
-      filmVideo.play().catch(() => toast('轻点重试播放'));
-    } else {
-      filmVideo.pause();
-    }
+    if (filmVideo.paused) { pauseAllExcept('film'); filmVideo.play().catch(() => toast('轻点重试播放')); }
+    else filmVideo.pause();
   };
   $('btnFilmPlay').addEventListener('click', toggleFilm);
   $('filmVeil').addEventListener('click', toggleFilm);
@@ -1255,16 +1382,13 @@
     $('btnSubToggle').textContent = showSubtitles ? '字幕 开' : '字幕 关';
     if (!showSubtitles) $('filmCaption').textContent = '';
   });
-  $('btnFilmNextCity').addEventListener('click', () => {
-    loadCity(state.cityIdx + 1, false);
-    toast(`已切到 ${currentCity().name}`);
-  });
+  $('btnFilmNextCity').addEventListener('click', () => { loadCity(state.cityIdx + 1, false); toast(`已切到 ${currentCity().name}`); });
   $('btnFilmFull').addEventListener('click', () => {
     if (filmVideo.requestFullscreen) filmVideo.requestFullscreen();
     else if (filmVideo.webkitEnterFullscreen) filmVideo.webkitEnterFullscreen();
   });
 
-  /* ==================== POCKET (STREET GUIDE) ==================== */
+  /* ==================== STAGE 2: 行中 (STREET POCKET) ==================== */
   function renderPocketList() {
     const c = currentCity();
     if (!c) return;
@@ -1286,36 +1410,19 @@
           </div>
         </div>`;
     }).join('');
-
-    list.querySelectorAll('[data-open-spot]').forEach((el) => {
-      el.addEventListener('click', () => openSpotSheet(el.dataset.openSpot));
-    });
-    list.querySelectorAll('[data-play-spot]').forEach((el) => {
-      el.addEventListener('click', () => toggleSpotAudio(el.dataset.playSpot));
-    });
-    list.querySelectorAll('[data-visit-spot]').forEach((el) => {
-      el.addEventListener('click', () => toggleSpotVisit(el.dataset.visitSpot));
-    });
+    list.querySelectorAll('[data-open-spot]').forEach((el) => el.addEventListener('click', () => openSpotSheet(el.dataset.openSpot)));
+    list.querySelectorAll('[data-play-spot]').forEach((el) => el.addEventListener('click', () => toggleSpotAudio(el.dataset.playSpot)));
+    list.querySelectorAll('[data-visit-spot]').forEach((el) => el.addEventListener('click', () => toggleSpotVisit(el.dataset.visitSpot)));
   }
 
   function findSpot(sid) {
-    for (const c of TOUR.cities) {
-      const hit = c.spots.find((s) => s.id === sid);
-      if (hit) return { city: c, spot: hit };
-    }
+    for (const c of TOUR.cities) { const hit = c.spots.find((s) => s.id === sid); if (hit) return { city: c, spot: hit }; }
     return null;
   }
-
   function toggleSpotAudio(sid) {
     const found = findSpot(sid);
     if (!found) return;
-    if (playingSpotId === sid && !spotAudio.paused) {
-      spotAudio.pause();
-      playingSpotId = null;
-      renderPocketList();
-      syncSpotSheetButtons();
-      return;
-    }
+    if (playingSpotId === sid && !spotAudio.paused) { spotAudio.pause(); playingSpotId = null; renderPocketList(); syncSpotSheetButtons(); return; }
     pauseAllExcept('spot');
     playingSpotId = sid;
     spotAudio.src = found.spot.audio;
@@ -1323,28 +1430,18 @@
     renderPocketList();
     syncSpotSheetButtons();
   }
-  spotAudio.addEventListener('ended', () => {
-    playingSpotId = null;
-    renderPocketList();
-    syncSpotSheetButtons();
-  });
+  spotAudio.addEventListener('ended', () => { playingSpotId = null; renderPocketList(); syncSpotSheetButtons(); });
 
   function toggleSpotVisit(sid) {
     const found = findSpot(sid);
     if (!found) return;
-    if (state.visited[sid]) {
-      delete state.visited[sid];
-      toast('已取消打卡');
-    } else {
-      state.visited[sid] = { ts: Date.now(), cityId: found.city.id, cityName: found.city.name, name: found.spot.name, img: found.spot.img };
-      toast(`已记入足迹：${found.spot.name}`);
-    }
+    if (state.visited[sid]) { delete state.visited[sid]; toast('已取消打卡'); }
+    else { state.visited[sid] = { ts: Date.now(), cityId: found.city.id, cityName: found.city.name, name: found.spot.name, img: found.spot.img }; toast(`已记入行后：${found.spot.name}`); }
     saveState();
     renderPocketList();
     syncSpotSheetButtons();
     renderJournal();
   }
-
   function openSpotSheet(sid) {
     const found = findSpot(sid);
     if (!found) return;
@@ -1360,16 +1457,13 @@
     syncSpotSheetButtons();
     openModal('spotSheetMask');
   }
-
   function syncSpotSheetButtons() {
     if (!activeSpotId) return;
-    const playing = playingSpotId === activeSpotId && !spotAudio.paused;
-    $('btnSpotVoice').textContent = playing ? '暂停讲解' : '听现场讲解';
+    $('btnSpotVoice').textContent = (playingSpotId === activeSpotId && !spotAudio.paused) ? '暂停讲解' : '听现场讲解';
     const done = !!state.visited[activeSpotId];
     $('btnSpotVisit').classList.toggle('on', done);
     $('btnSpotVisit').textContent = done ? '已到此地' : '标记已到此地';
   }
-
   $('btnSpotVoice').addEventListener('click', () => { if (activeSpotId) toggleSpotAudio(activeSpotId); });
   $('btnSpotVisit').addEventListener('click', () => { if (activeSpotId) toggleSpotVisit(activeSpotId); });
   $('btnSpotClose').addEventListener('click', () => closeAllModals());
@@ -1380,7 +1474,6 @@
     phraseAudio.src = found.spot.phrase.audio;
     phraseAudio.play().catch(() => toast('轻点重试发音'));
   });
-
   $('pocketFilters').querySelectorAll('.filter-tab').forEach((btn) => {
     btn.addEventListener('click', () => {
       pocketFilter = btn.dataset.cat;
@@ -1389,26 +1482,29 @@
     });
   });
 
-  /* ==================== JOURNAL (VOICE + PHOTO + REEL) ==================== */
+  /* ==================== STAGE 3: 行后 (VOICE MEMORY + AI EPILOGUE) ==================== */
   function renderJournal() {
     if (!TOUR) return;
+    const likesN = Object.keys(state.likedRoutes).length;
     const heardN = Object.keys(state.heard).length;
     const visitList = Object.values(state.visited);
     const voiceN = state.memos.filter((m) => m.type === 'voice').length;
-    $('journalStats').textContent = `已听 ${heardN} / ${TOUR.cities.length} 城 · 已到 ${visitList.length} 处 · 留声 ${voiceN} 段`;
+    $('journalStats').textContent = `已心动 ${likesN} 案 · 已听 ${heardN} 城 · 已到 ${visitList.length} 处 · 留声 ${voiceN} 段`;
 
-    // Combine memos + visited spots chronologically
+    const likedEntries = Object.values(state.likedRoutes).map((lr, i) => ({
+      id: `lr_${i}_${lr.ts}`, _kind: 'like', cityName: '选路意向', text: `心动路线：${lr.title}`, img: '', ts: lr.ts,
+    }));
     const entries = [
       ...state.memos.map((m) => ({ ...m, _kind: m.type })),
       ...visitList.map((v, i) => ({ id: `v_${i}_${v.ts}`, _kind: 'visit', cityName: v.cityName, text: `到访 ${v.name}`, img: v.img, ts: v.ts })),
+      ...likedEntries,
     ].sort((a, b) => (b.ts || 0) - (a.ts || 0));
 
     const list = $('journalList');
     if (entries.length === 0) {
-      list.innerHTML = `<div class="empty-whisper">旅途还在前面，听见心动的瞬间点「记一句」，走在街上随时「录一段此刻」，归来后一键放映整段法意声画记忆。</div>`;
+      list.innerHTML = `<div class="empty-whisper">选路时记下全家讨论、路上随时录一句此刻、归来后一键放映声画纪念，再交回 AI 定制专属归来特辑。</div>`;
       return;
     }
-
     list.innerHTML = entries.map((e) => {
       const dt = new Date(e.ts || Date.now());
       const stamp = `${dt.getMonth() + 1}/${dt.getDate()} ${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
@@ -1430,26 +1526,18 @@
           <div class="zen-row-actions">${right}</div>
         </div>`;
     }).join('');
-
-    list.querySelectorAll('[data-play-memo]').forEach((b) => {
-      b.addEventListener('click', () => playVoiceMemo(b.dataset.playMemo));
-    });
+    list.querySelectorAll('[data-play-memo]').forEach((b) => b.addEventListener('click', () => playVoiceMemo(b.dataset.playMemo)));
     list.querySelectorAll('[data-jump-bm]').forEach((b) => {
       b.addEventListener('click', () => {
         const [ci, sc] = b.dataset.jumpBm.split(':').map(Number);
-        switchTab('radio');
-        loadCity(ci, false);
-        pauseAllExcept('radio');
-        radioAudio.currentTime = sc;
-        radioAudio.play().catch(() => {});
+        switchTab('prep'); switchPrepMode('radio'); loadCity(ci, false);
+        pauseAllExcept('radio'); radioAudio.currentTime = sc; radioAudio.play().catch(() => {});
       });
     });
   }
 
   async function playVoiceMemo(id) {
-    if (playingMemoId === id && !memoAudio.paused) {
-      memoAudio.pause(); playingMemoId = null; renderJournal(); return;
-    }
+    if (playingMemoId === id && !memoAudio.paused) { memoAudio.pause(); playingMemoId = null; renderJournal(); return; }
     const blob = await getBlob(id).catch(() => null);
     if (!blob) { toast('录音文件仅保存在录制设备本地'); return; }
     pauseAllExcept('memo');
@@ -1461,10 +1549,7 @@
   memoAudio.addEventListener('ended', () => { playingMemoId = null; renderJournal(); });
 
   async function startRecording() {
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      openMemoTextSheet();
-      return;
-    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { openMemoTextSheet(); return; }
     try {
       pauseAllExcept('mic');
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -1479,13 +1564,10 @@
         try { await putBlob(id, blob); } catch {}
         const c = currentCity();
         state.memos.unshift({
-          id,
-          type: 'voice',
-          cityId: c.id,
-          cityName: c.name,
+          id, type: 'voice', cityId: c ? c.id : 'route',
+          cityName: c ? c.name : '选路讨论',
           text: `语音随记 · ${dur} 秒`,
-          img: c.cover,
-          ts: Date.now(),
+          img: c ? c.cover : '', ts: Date.now(),
         });
         saveState();
         renderJournal();
@@ -1501,9 +1583,7 @@
         const s = Math.floor((Date.now() - recStartMs) / 1000);
         btn.textContent = `录音中 ${fmtTime(s)} · 完成`;
       }, 500);
-    } catch {
-      openMemoTextSheet();
-    }
+    } catch { openMemoTextSheet(); }
   }
   function stopRecording() {
     clearInterval(recTimer);
@@ -1512,15 +1592,11 @@
     btn.textContent = '录一段此刻';
     if (recorder && recorder.state === 'recording') recorder.stop();
   }
-
-  $('btnRecordMemo').addEventListener('click', () => {
-    if (recorder && recorder.state === 'recording') stopRecording();
-    else startRecording();
-  });
+  $('btnRecordMemo').addEventListener('click', () => { if (recorder && recorder.state === 'recording') stopRecording(); else startRecording(); });
 
   function openMemoTextSheet() {
     const c = currentCity();
-    $('memoSheetCity').textContent = c ? c.name : '';
+    $('memoSheetCity').textContent = c ? c.name : '选路';
     $('memoTextInput').value = '';
     pendingPhotoDataUrl = '';
     $('memoPreviewImg').style.display = 'none';
@@ -1533,12 +1609,10 @@
     if (!f) return;
     const reader = new FileReader();
     reader.onload = () => {
-      // Downscale photo gracefully to save local storage room
       const img = new Image();
       img.onload = () => {
         const cv = document.createElement('canvas');
-        const maxW = 960;
-        const sc = Math.min(1, maxW / img.width);
+        const sc = Math.min(1, 960 / img.width);
         cv.width = Math.round(img.width * sc);
         cv.height = Math.round(img.height * sc);
         cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
@@ -1555,21 +1629,15 @@
     if (!txt && !pendingPhotoDataUrl) { toast('写一句话或选张照片吧'); return; }
     const c = currentCity();
     state.memos.unshift({
-      id: `tm_${Date.now()}`,
-      type: 'note',
-      cityId: c.id,
-      cityName: c.name,
-      text: txt || '路上的一帧光影',
-      img: pendingPhotoDataUrl || c.cover,
-      ts: Date.now(),
+      id: `tm_${Date.now()}`, type: 'note', cityId: c.id, cityName: c.name,
+      text: txt || '路上的一帧光影', img: pendingPhotoDataUrl || c.cover, ts: Date.now(),
     });
     saveState();
     closeAllModals();
     renderJournal();
-    toast('已存入足迹');
+    toast('已存入行后');
   });
 
-  /* Post-Trip Memory Cinema (放映此行) */
   function openMemoryReel() {
     pauseAllExcept('none');
     const visitList = Object.values(state.visited);
@@ -1578,7 +1646,7 @@
       ...visitList.map((v) => ({ city: v.cityName, text: `曾驻足于 ${v.name}`, img: v.img, memoId: null })),
     ];
     if (reelItems.length === 0) {
-      reelItems = TOUR.cities.map((c) => ({ city: `${c.num} · ${c.name}`, text: c.episode.sub, img: c.cover, memoId: null }));
+      reelItems = TOUR.routes.map((r) => ({ city: `${r.code} · ${r.short}`, text: r.sub, img: r.cover, memoId: null }));
     }
     reelIdx = 0;
     $('reelMask').classList.add('open');
@@ -1597,15 +1665,9 @@
     $('reelText').textContent = it.text;
     if (it.memoId) {
       const blob = await getBlob(it.memoId).catch(() => null);
-      if (blob) {
-        memoAudio.src = URL.createObjectURL(blob);
-        memoAudio.play().catch(() => {});
-        return;
-      }
+      if (blob) { memoAudio.src = URL.createObjectURL(blob); memoAudio.play().catch(() => {}); return; }
     }
-    reelAutoTimer = setTimeout(() => {
-      if ($('reelMask').classList.contains('open')) showReelSlide(reelIdx + 1);
-    }, 5500);
+    reelAutoTimer = setTimeout(() => { if ($('reelMask').classList.contains('open')) showReelSlide(reelIdx + 1); }, 5500);
   }
   function closeReel() {
     clearTimeout(reelAutoTimer);
@@ -1618,22 +1680,22 @@
   $('btnReelPrev').addEventListener('click', () => showReelSlide(reelIdx - 1));
   $('btnReelNext').addEventListener('click', () => showReelSlide(reelIdx + 1));
 
-  /* Export Post-Trip Memory Summary for PM Twin Epilogue */
   $('btnExportPack').addEventListener('click', () => {
-    const lines = ['# 行途 · 法意归来记忆清单', ''];
-    lines.push(`已听城市：${Object.keys(state.heard).length} / ${TOUR.cities.length}`);
+    const lines = ['# 行途 · 我的选路与旅途记忆', ''];
+    const liked = Object.values(state.likedRoutes).map((x) => x.title);
+    lines.push(`心动路线：${liked.join('、') || '尚未拍板'}`);
     lines.push(`已到地点：${Object.values(state.visited).map((v) => `${v.cityName}·${v.name}`).join('、') || '暂无'}`);
     lines.push('');
     state.memos.forEach((m) => lines.push(`- [${m.cityName}] ${m.text}`));
     const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'grand-tour-memories.md';
+    a.download = 'grand-tour-brief.md';
     a.click();
-    toast('已导出归来记忆，回程交给我为你定制终章电台');
+    toast('已导出清单，发给我立即为你定制后续电台');
   });
 
-  /* ==================== CITY SHEET & OFFLINE CACHE ==================== */
+  /* ==================== CITY / ROUTE SHEET ==================== */
   function renderCitySheet() {
     if (!TOUR) return;
     const totalMin = Math.round(TOUR.cities.reduce((acc, c) => acc + (c.episode.duration_sec || 0), 0) / 60);
@@ -1656,6 +1718,7 @@
     list.querySelectorAll('[data-pick-city]').forEach((b) => {
       b.addEventListener('click', () => {
         closeAllModals();
+        if (activeTab === 'choose') switchTab('prep');
         loadCity(parseInt(b.dataset.pickCity, 10), false);
       });
     });
@@ -1670,11 +1733,7 @@
     saveState();
     syncRadioButtons();
     closeAllModals();
-    if (state.carMode && radioAudio.paused) {
-      switchTab('radio');
-      pauseAllExcept('radio');
-      radioAudio.play().catch(() => {});
-    }
+    if (state.carMode) { switchTab('prep'); switchPrepMode('radio'); pauseAllExcept('radio'); radioAudio.play().catch(() => {}); }
     toast(state.carMode ? '全程车载连播已开启' : '已关闭连播');
   });
 
@@ -1683,6 +1742,7 @@
     if (!c || !('caches' in window)) { toast('当前浏览器不支持离线保存'); return; }
     $('sheetOfflineBtn').textContent = '保存中…';
     const urls = [
+      ...(TOUR.routes || []).flatMap((r) => [r.cover, r.audio]),
       c.cover, c.episode.audio, c.film.video, c.film.vtt,
       ...c.spots.flatMap((s) => [s.img, s.audio, s.phrase.audio]),
     ];
@@ -1692,14 +1752,13 @@
       state.offlineCities[c.id] = Date.now();
       saveState();
       renderCitySheet();
-      toast(`${c.name} 音视频已存好，断网也能听`);
+      toast(`选路与 ${c.name} 已存离线，断网也能听`);
     } catch {
       toast('离线保存未完成，稍后再试');
       renderCitySheet();
     }
   });
 
-  /* ==================== MODALS & SWIPE-DOWN DISMISS ==================== */
   function openModal(id) {
     const el = $(id);
     el.classList.add('open');
@@ -1707,71 +1766,49 @@
     history.pushState({ modal: id }, '');
   }
   function closeAllModals() {
-    document.querySelectorAll('.modal-mask.open').forEach((m) => {
-      m.classList.remove('open');
-      m.setAttribute('aria-hidden', 'true');
-    });
+    document.querySelectorAll('.modal-mask.open').forEach((m) => { m.classList.remove('open'); m.setAttribute('aria-hidden', 'true'); });
     closeReel();
   }
   document.querySelectorAll('.modal-mask').forEach((mask) => {
     mask.addEventListener('click', (e) => { if (e.target === mask) closeAllModals(); });
     const card = mask.querySelector('.modal-card');
     let sy = 0, dy = 0, dragging = false;
-    card.addEventListener('touchstart', (e) => {
-      if (card.scrollTop > 2) return;
-      sy = e.touches[0].clientY; dy = 0; dragging = true;
-    }, { passive: true });
-    card.addEventListener('touchmove', (e) => {
-      if (!dragging) return;
-      dy = Math.max(0, e.touches[0].clientY - sy);
-      if (dy > 6) card.style.transform = `translate3d(0, ${dy}px, 0)`;
-    }, { passive: true });
-    card.addEventListener('touchend', () => {
-      if (!dragging) return;
-      dragging = false;
-      card.style.transform = '';
-      if (dy > 85) closeAllModals();
-    });
+    card.addEventListener('touchstart', (e) => { if (card.scrollTop > 2) return; sy = e.touches[0].clientY; dy = 0; dragging = true; }, { passive: true });
+    card.addEventListener('touchmove', (e) => { if (!dragging) return; dy = Math.max(0, e.touches[0].clientY - sy); if (dy > 6) card.style.transform = `translate3d(0, ${dy}px, 0)`; }, { passive: true });
+    card.addEventListener('touchend', () => { if (!dragging) return; dragging = false; card.style.transform = ''; if (dy > 85) closeAllModals(); });
   });
 
   window.addEventListener('popstate', () => closeAllModals());
-  $('cityTriggerBtn').addEventListener('click', () => { renderCitySheet(); openModal('citySheetMask'); });
-  $('miniCopy').addEventListener('click', () => switchTab('radio'));
+  $('horizonTriggerBtn').addEventListener('click', () => { renderCitySheet(); openModal('citySheetMask'); });
+  $('miniCopy').addEventListener('click', () => {
+    if (!routeAudio.paused) switchTab('choose');
+    else { switchTab('prep'); switchPrepMode('radio'); }
+  });
   $('miniToggle').addEventListener('click', () => {
-    if (radioAudio.paused) { pauseAllExcept('radio'); radioAudio.play().catch(() => {}); }
-    else radioAudio.pause();
+    if (!routeAudio.paused) routeAudio.pause();
+    else if (!radioAudio.paused) radioAudio.pause();
   });
 
-  document.querySelectorAll('[data-tab]').forEach((btn) => {
-    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-  });
+  document.querySelectorAll('[data-tab]').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+  document.querySelectorAll('[data-prep]').forEach((btn) => btn.addEventListener('click', () => switchPrepMode(btn.dataset.prep)));
 
-  /* Tactile 0ms pressed feedback without haptic vibration */
-  document.addEventListener('pointerdown', (e) => {
-    const b = e.target.closest('button, a.sumi-btn');
-    if (b) b.classList.add('is-pressed');
-  }, { passive: true });
+  document.addEventListener('pointerdown', (e) => { const b = e.target.closest('button, a.sumi-btn'); if (b) b.classList.add('is-pressed'); }, { passive: true });
   const clearPressed = () => document.querySelectorAll('.is-pressed').forEach((b) => b.classList.remove('is-pressed'));
   document.addEventListener('pointerup', clearPressed, { passive: true });
   document.addEventListener('pointercancel', clearPressed, { passive: true });
   window.addEventListener('resize', () => requestAnimationFrame(updateThumbBar));
 
-  /* Lock portrait orientation gently where supported */
-  if (screen.orientation && screen.orientation.lock) {
-    screen.orientation.lock('portrait').catch(() => {});
-  }
+  if (screen.orientation && screen.orientation.lock) screen.orientation.lock('portrait').catch(() => {});
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('./sw.js').catch(() => {});
 
-  /* Register offline Service Worker */
-  if ('serviceWorker' in navigator && location.protocol === 'https:') {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-  }
-
-  /* Boot */
   fetch('./data/tour_data.json', { cache: 'no-cache' })
     .then((r) => r.json())
     .then((data) => {
       TOUR = data;
+      (TOUR.routes || []).forEach((rt) => { const im = new Image(); im.src = rt.cover; });
+      loadRoute(state.routeIdx, false);
       loadCity(state.cityIdx, false);
+      switchTab('choose');
       requestAnimationFrame(updateThumbBar);
     })
     .catch(() => toast('内容加载中，请稍候刷新'));
