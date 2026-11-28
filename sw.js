@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'grand-tour-shell-v4';
-const MEDIA_CACHE = 'grand-tour-media-v1';
+const SHELL_CACHE = 'grand-tour-shell-v5';
+const MEDIA_CACHE = 'grand-tour-media-v2';
 const SHELL_URLS = [
   './',
   './index.html',
@@ -28,7 +28,6 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  // Fonts: cache-first for offline Kyoto Zen typography
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
     e.respondWith(
       caches.open(SHELL_CACHE).then((c) =>
@@ -41,10 +40,8 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Only intercept same-origin
   if (url.origin !== self.location.origin) return;
 
-  // Audio / Video / Images: serve offline cache if pinned, else stream seamlessly (respect Range headers!)
   if (/\.(mp3|mp4|vtt|jpg|png|webp)$/i.test(url.pathname)) {
     if (req.headers.has('range')) {
       e.respondWith(
@@ -81,7 +78,6 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // App shell & data: network-first with instant offline fallback
   e.respondWith(
     fetch(req, { cache: 'no-cache' }).then((res) => {
       if (res.ok) {
