@@ -308,10 +308,10 @@
   .ghost-btn.on { color: var(--moss); font-weight: 500; }
   .ghost-btn.accent { color: var(--sumi); font-weight: 500; }
 
-  /* ==================== UNIVERSITY EXAM HALL (笔试 + 车载语音) ==================== */
+  /* ==================== UNIVERSITY EXAM HALL (笔试 + 语音口试) ==================== */
   .exam-top-meta {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 0 0 10px; border-bottom: 1px solid var(--hairline); flex-shrink: 0;
+    padding: 0 0 8px; flex-shrink: 0;
   }
   .exam-meta-left {
     font-size: 12.5px; color: var(--ink-3); font-variant-numeric: tabular-nums;
@@ -327,7 +327,7 @@
   .exam-scroll {
     flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch; scrollbar-width: none;
-    padding: 14px 0 8px; display: flex; flex-direction: column;
+    padding: 10px 0 8px; display: flex; flex-direction: column;
   }
   .exam-scroll::-webkit-scrollbar { display: none; }
   .exam-q-text {
@@ -339,7 +339,7 @@
   }
   .choice-btn {
     width: 100%; text-align: left; white-space: normal;
-    padding: 13px 15px; border-radius: 12px;
+    padding: 13px 15px; border-radius: 10px;
     border: 1px solid var(--hairline-strong); background: var(--sheet);
     box-shadow: inset 0 1px 0 var(--card-rim);
     color: var(--sumi); font-size: 14px; line-height: 1.5; text-wrap: pretty;
@@ -371,7 +371,7 @@
     margin: 0; font-size: 12.5px; line-height: 1.54; color: var(--ochre); text-wrap: pretty;
   }
   .exam-foot {
-    flex-shrink: 0; padding-top: 10px; display: flex; flex-direction: column; gap: 8px;
+    flex-shrink: 0; padding-top: 8px; display: flex; flex-direction: column; gap: 6px;
   }
 
   /* Transcript / Summary State */
@@ -392,67 +392,146 @@
     color: var(--ink-3); text-wrap: balance;
   }
 
-  /* Car Voice Exam Stage */
+  /* Kawase Hasui Shin-Hanga Voice Exam Stage (Editorial Bookplate + Pulled-Out Keywords + Bottom Breath Bar) */
+  @keyframes hasuiListenPulse {
+    0%, 100% { box-shadow: 0 0 0 0 var(--moss-soft); }
+    50% { box-shadow: 0 0 0 7px transparent; }
+  }
   .voice-stage {
     flex: 1; min-height: 0; display: flex; flex-direction: column;
-    align-items: center; justify-content: space-between;
-    padding: 12px 0 6px; overflow: hidden;
+    justify-content: space-between; padding: 4px 0 0; overflow: hidden;
   }
-  .voice-orb-area {
-    display: flex; flex-direction: column; align-items: center; gap: 11px;
-    padding: 6px 0 2px; flex-shrink: 0;
-  }
-  .voice-orb {
-    width: 86px; height: 86px; border-radius: 50%;
-    border: 1.5px solid var(--hairline-strong);
-    background: var(--sheet); color: var(--sumi);
-    box-shadow: inset 0 1px 0 var(--card-rim);
-    display: inline-flex; align-items: center; justify-content: center;
-    position: relative; transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.14s ease;
-  }
-  .voice-orb.listening {
-    background: var(--moss-soft); border-color: var(--moss); color: var(--moss);
-    box-shadow: 0 0 0 10px var(--moss-soft);
-  }
-  .voice-orb.speaking {
-    background: var(--ochre-soft); border-color: var(--ochre); color: var(--ochre);
-  }
-  .voice-orb.active-idle {
-    background: linear-gradient(180deg, var(--cta-top) 0%, var(--cta-bg) 100%);
-    color: var(--cta-fg); border-color: var(--cta-border);
-  }
-  .voice-status {
-    font-size: 14px; font-weight: 500; color: var(--sumi); letter-spacing: 0.04em;
-    text-align: center;
-  }
-  .voice-heard {
-    min-height: 20px; font-size: 12.5px; color: var(--ink-3); text-align: center;
-    max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  }
-  .voice-heard.ok { color: var(--moss); }
-  .voice-heard.ng { color: var(--bengara); }
-
   .voice-card-preview {
     width: 100%; flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none;
-    padding: 10px 0 4px; border-top: 1px solid var(--hairline);
-    display: flex; flex-direction: column; gap: 8px;
+    padding: 4px 0 6px; display: flex; flex-direction: column; gap: 12px;
   }
   .voice-card-preview::-webkit-scrollbar { display: none; }
   .voice-q-line {
-    font-size: 14.5px; line-height: 1.55; color: var(--sumi); text-wrap: pretty; margin: 0;
+    font-size: clamp(16px, 4.3vw, 18.5px); font-weight: 400; line-height: 1.56;
+    color: var(--sumi); text-wrap: pretty; letter-spacing: 0.015em; margin: 0;
+  }
+  .voice-ink-rule {
+    width: 28px; height: 1px; background: var(--hairline-strong); flex-shrink: 0;
   }
   .voice-opt-list {
-    display: flex; flex-direction: column; gap: 5px;
+    display: flex; flex-direction: column; gap: 2px;
   }
   .voice-opt-row {
-    font-size: 12.5px; line-height: 1.48; color: var(--ink-2); text-wrap: pretty;
-    padding: 5px 8px; border-radius: 8px; transition: background 0.18s ease, color 0.18s ease;
+    width: 100%; text-align: left; white-space: normal;
+    display: flex; align-items: flex-start; gap: 11px;
+    padding: 10px 6px; border-radius: 0;
+    border-bottom: 1px solid var(--hairline);
+    color: var(--ink-2); font-size: 13.5px; line-height: 1.52; text-wrap: pretty;
+    transition: background 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+  }
+  .voice-opt-row:last-child { border-bottom-color: transparent; }
+  .voice-opt-row:active { background: var(--tap-bg); border-radius: 6px; }
+  .voice-opt-num {
+    width: 22px; height: 22px; border-radius: 4px; flex-shrink: 0; margin-top: 1px;
+    border: 1px solid var(--hairline-strong); background: var(--sheet);
+    color: var(--sumi); font-size: 11.5px; font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .voice-opt-body {
+    flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;
+  }
+  .voice-opt-kw {
+    color: var(--seal); font-size: 13.5px; font-weight: 500; letter-spacing: 0.04em;
+    line-height: 1.35;
+  }
+  .voice-opt-desc {
+    color: var(--ink-2); font-size: 12.5px; font-weight: 400; line-height: 1.48;
+  }
+  .voice-opt-row.reading {
+    background: var(--soft-bg); border-radius: 6px; border-bottom-color: transparent;
+  }
+  .voice-opt-row.reading .voice-opt-num {
+    background: var(--cta-bg); border-color: var(--cta-bg); color: var(--cta-fg);
   }
   .voice-opt-row.ans {
-    background: var(--moss-soft); color: var(--moss); font-weight: 500;
+    background: var(--moss-soft); border-radius: 6px; border-bottom-color: transparent;
   }
+  .voice-opt-row.ans .voice-opt-num {
+    background: var(--moss); border-color: var(--moss); color: #F7F3EA;
+  }
+  .voice-opt-row.ans .voice-opt-kw, .voice-opt-row.ans .voice-opt-desc { color: var(--moss); }
   .voice-opt-row.miss {
-    background: var(--bengara-soft); color: var(--bengara);
+    background: var(--bengara-soft); border-radius: 6px; border-bottom-color: transparent;
+  }
+  .voice-opt-row.miss .voice-opt-num {
+    background: var(--bengara); border-color: var(--bengara); color: #F7F3EA;
+  }
+  .voice-opt-row.miss .voice-opt-kw, .voice-opt-row.miss .voice-opt-desc { color: var(--bengara); }
+  .voice-opt-row.dim { opacity: 0.42; }
+
+  .voice-debrief-line {
+    margin: 2px 0 0; padding: 10px 2px 2px; border-top: 1px solid var(--hairline);
+    font-size: 12.5px; line-height: 1.56; color: var(--sumi); text-wrap: pretty;
+  }
+  .voice-debrief-line:empty { display: none; }
+
+  /* Grounded Thumb-Zone Zen Breath Console (上看下点) */
+  .voice-console {
+    flex-shrink: 0; display: flex; align-items: center; gap: 11px;
+    padding: 10px 12px; border-radius: 10px;
+    border: 1px solid var(--hairline-strong);
+    background: var(--sheet); box-shadow: inset 0 1px 0 var(--card-rim);
+    transition: border-color 0.22s ease, background 0.22s ease;
+  }
+  .voice-console.listening {
+    border-color: var(--moss-border); background: var(--moss-soft);
+  }
+  .voice-console.speaking {
+    border-color: var(--hairline-strong);
+  }
+  .voice-orb {
+    width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+    border: 1px solid var(--hairline-strong);
+    background: transparent; color: var(--ink-2);
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.14s ease;
+  }
+  .voice-orb.listening {
+    background: var(--moss-soft); border-color: var(--moss); color: var(--moss);
+    animation: hasuiListenPulse 1.6s ease-in-out infinite;
+  }
+  .voice-orb.speaking {
+    border-color: var(--ochre); color: var(--ochre); background: var(--ochre-soft);
+  }
+  .voice-orb.active-idle {
+    background: transparent; color: var(--sumi); border-color: var(--hairline-strong);
+  }
+  .voice-orb.exhaled {
+    background: var(--moss-soft); border-color: var(--moss-border); color: var(--moss);
+  }
+  .voice-console-copy {
+    flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;
+    text-align: left; cursor: pointer;
+  }
+  .voice-status {
+    font-size: 13.5px; font-weight: 500; color: var(--sumi); letter-spacing: 0.03em;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .voice-heard {
+    font-size: 12px; color: var(--ink-3); letter-spacing: 0.015em;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .voice-heard.ok { color: var(--moss); font-weight: 500; }
+  .voice-heard.ng { color: var(--bengara); font-weight: 500; }
+  .voice-heard .kw-cue { color: var(--seal); font-weight: 500; }
+  .voice-action-btn {
+    flex-shrink: 0; height: 34px; padding: 0 13px; border-radius: 8px;
+    font-size: 12.5px; font-weight: 500; letter-spacing: 0.05em;
+    background: linear-gradient(180deg, var(--cta-top) 0%, var(--cta-bg) 100%);
+    color: var(--cta-fg); border: 1px solid var(--cta-border);
+    box-shadow: inset 0 1px 0 var(--cta-rim);
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  }
+  .voice-action-btn.exhaled {
+    background: transparent; color: var(--ink-2); border-color: var(--hairline-strong); box-shadow: none;
   }
 
   /* Cinema */
@@ -718,9 +797,15 @@
     .radio-bottom { gap: 6px; padding-top: 2px; }
     .sumi-btn, .outline-btn { height: 42px; font-size: 14px; }
     .round-ctl { width: 38px; height: 38px; }
-    .exam-q-text { font-size: 15.5px; margin-bottom: 10px; line-height: 1.46; }
+    .exam-q-text, .voice-q-line { font-size: 15px; line-height: 1.46; }
+    .exam-q-text { margin-bottom: 10px; }
     .choice-btn { padding: 10px 12px; font-size: 13px; }
-    .voice-orb { width: 70px; height: 70px; }
+    .voice-card-preview { gap: 8px; padding: 2px 0 4px; }
+    .voice-opt-row { padding: 7px 6px; gap: 9px; }
+    .voice-opt-kw { font-size: 13px; }
+    .voice-opt-desc { font-size: 12px; line-height: 1.42; }
+    .voice-console { padding: 8px 10px; gap: 9px; }
+    .voice-orb { width: 34px; height: 34px; }
     .thumb-nav { padding: 6px 0 0; }
     .thumb-tab { min-height: 32px; font-size: 14px; }
   }
@@ -818,7 +903,7 @@
           </div>
           <button class="exam-mode-switch" id="btnToggleExamMode">
             <span class="pigment-dot ochre" id="examModeDot"></span>
-            <span id="examModeLabel">车载语音考</span>
+            <span id="examModeLabel">语音口试</span>
           </button>
         </div>
 
@@ -866,24 +951,29 @@
           </div>
         </div>
 
-        <!-- Car Hands-Free Voice Exam Body -->
+        <!-- Kawase Hasui Hands-Free Voice Exam Body -->
         <div id="examVoiceWrap" style="display:none;flex-direction:column;flex:1;min-height:0;">
           <div class="voice-stage">
-            <div class="voice-orb-area">
-              <button class="voice-orb active-idle" id="btnVoiceOrb" aria-label="开始或暂停车载语音口试"></button>
-              <div class="voice-status" id="voiceStatus">轻点圆环，免看屏车载开考</div>
-              <div class="voice-heard" id="voiceHeard">听完题目直接说「选二」或说关键词即可</div>
-            </div>
             <div class="voice-card-preview" id="voiceCardPreview">
               <p class="voice-q-line" id="voiceQLine"></p>
+              <div class="voice-ink-rule" aria-hidden="true"></div>
               <div class="voice-opt-list" id="voiceOptList"></div>
+              <p class="voice-debrief-line" id="voiceDebriefLine"></p>
             </div>
           </div>
           <div class="exam-foot">
+            <div class="voice-console" id="voiceConsole">
+              <button class="voice-orb active-idle" id="btnVoiceOrb" aria-label="开始或暂停语音口试"></button>
+              <div class="voice-console-copy" id="voiceConsoleCopy">
+                <div class="voice-status" id="voiceStatus">轻点开始语音口试</div>
+                <div class="voice-heard" id="voiceHeard">可说「选一～四」或红字关键词</div>
+              </div>
+              <button class="voice-action-btn" id="btnVoiceAction">开始</button>
+            </div>
             <div class="helper-strip">
-              <button class="ghost-btn" id="btnVoiceRepeat">重听本题</button>
-              <button class="ghost-btn" id="btnVoiceReveal">直接揭晓</button>
-              <button class="ghost-btn" id="btnVoiceHandsFreeToggle">免麦自测</button>
+              <button class="ghost-btn" id="btnVoiceRepeat">重听</button>
+              <button class="ghost-btn" id="btnVoiceReveal">揭晓</button>
+              <button class="ghost-btn" id="btnVoiceHandsFreeToggle">免麦</button>
             </div>
           </div>
         </div>
@@ -1178,10 +1268,10 @@
   const SVG_PLAY = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
   const SVG_PAUSE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
   const SVG_CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
-  const SVG_MIC = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>';
-  const SVG_WAVE = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="10" x2="4" y2="14"/><line x1="8" y1="6" x2="8" y2="18"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="16" y1="7" x2="16" y2="17"/><line x1="20" y1="10" x2="20" y2="14"/></svg>';
-  const SVG_ORB_PLAY = '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><path d="M8 5v14l11-7z"/></svg>';
-  const SVG_ORB_PAUSE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  const SVG_MIC = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>';
+  const SVG_WAVE = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="10" x2="4" y2="14"/><line x1="9" y1="6" x2="9" y2="18"/><line x1="15" y1="5" x2="15" y2="19"/><line x1="20" y1="10" x2="20" y2="14"/></svg>';
+  const SVG_ORB_PLAY = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><path d="M8 5v14l11-7z"/></svg>';
+  const SVG_ORB_PAUSE = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
 
   const $ = (id) => document.getElementById(id);
 
@@ -1222,11 +1312,13 @@
     onlyWrongRun: false,
   };
 
-  // Car Hands-Free Voice Exam engine state
+  // Hands-Free Voice Exam engine state
   let voiceTok = 0;
   let voiceRunning = false;
   let voicePhase = 'idle'; // idle | speaking_q | listening | speaking_exp | done | paused
   let voiceHandsFreeNoMic = false;
+  let voiceReadingDispIdx = -1; // highlights 0..3 in sync while examiner reads option
+  let voiceUnclearTried = false;
   let voiceTimer = null;
   let activeRecog = null;
   let wakeLockSentinel = null;
@@ -1368,6 +1460,7 @@
     if (!quizAudio.paused) quizAudio.pause();
     voiceRunning = false;
     voicePhase = silentStatus ? 'idle' : 'paused';
+    voiceReadingDispIdx = -1;
     releaseWakeLock();
     renderVoiceExamUI();
   }
@@ -1497,7 +1590,7 @@
       $('courseRightHint').textContent = `本课约 ${Math.round((l.duration_sec || 600) / 60)} 分钟`;
     } else if (courseSubMode === 'exam') {
       const res = state.examResults[l.id];
-      $('courseRightHint').textContent = res && res.passed ? `已通关 · ${res.grade} (${res.bestScore}/${res.total})` : `共 ${l.quiz.length} 题 · 75% 通关`;
+      $('courseRightHint').textContent = res && res.passed ? `已通关 · ${res.grade}` : '75% 通关';
     } else {
       $('courseRightHint').textContent = `高清短片 ${fmtTime(l.film ? l.film.duration_sec : 55)}`;
     }
@@ -1906,7 +1999,7 @@
     // Mode toggle chrome
     const isVoice = examMode === 'voice';
     $('examModeDot').className = `pigment-dot ${isVoice ? 'moss' : 'ochre'}`;
-    $('examModeLabel').textContent = isVoice ? '切回笔试' : '车载语音考';
+    $('examModeLabel').textContent = isVoice ? '切回笔试' : '语音口试';
 
     if (examSession.finished) {
       $('examWrittenWrap').style.display = 'none';
@@ -2127,110 +2220,333 @@
     }
   });
 
-  /* ==================== CAR HANDS-FREE VOICE EXAM ENGINE ==================== */
-  function parseVoiceAnswer(transcripts, q) {
-    const joined = transcripts.map((s) => String(s || '').trim()).filter(Boolean).join(' ');
-    const low = joined.toLowerCase();
-    if (!low) return { kind: 'empty', heard: '' };
-    if (/暂停|停一下|停止|别考了/.test(low)) return { kind: 'cmd', cmd: 'pause', heard: transcripts[0] };
-    if (/重听|再念|再说|没听清|重复|再播/.test(low)) return { kind: 'cmd', cmd: 'repeat', heard: transcripts[0] };
-    if (/不知道|不会|忘了|跳过|听答案|不清楚|不记得/.test(low)) return { kind: 'skip', heard: transcripts[0] };
+  /* ==================== HANDS-FREE VOICE EXAM ENGINE (v4.1 HASUI) ==================== */
+  function escapeHtmlText(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
 
-    // Explicit choice number / letter matching (matches canonical 1/2/3/4 spoken in q_audio!)
-    const pickRules = [
-      { idx: 0, re: /(?:选|第|选项|答案是?)?\s*(?:1|一|a|诶|第一个)\b|(?:选一|第一|选a|第一个)/i },
-      { idx: 1, re: /(?:选|第|选项|答案是?)?\s*(?:2|二|两|b|逼|第二个)\b|(?:选二|第二|选b|第二个)/i },
-      { idx: 2, re: /(?:选|第|选项|答案是?)?\s*(?:3|三|c|西|第三个)\b|(?:选三|第三|选c|第三个)/i },
-      { idx: 3, re: /(?:选|第|选项|答案是?)?\s*(?:4|四|d|迪|第四个)\b|(?:选四|第四|选d|第四个)/i },
-    ];
-    for (const r of pickRules) {
-      if (r.re.test(low)) return { kind: 'pick', idx: r.idx, heard: transcripts[0] };
-    }
-    // Single-char or short exact spoken digits
-    const compact = low.replace(/[，。！？、\s]/g, '');
-    if (compact === '1' || compact === '一' || compact === 'a') return { kind: 'pick', idx: 0, heard: transcripts[0] };
-    if (compact === '2' || compact === '二' || compact === 'b') return { kind: 'pick', idx: 1, heard: transcripts[0] };
-    if (compact === '3' || compact === '三' || compact === 'c') return { kind: 'pick', idx: 2, heard: transcripts[0] };
-    if (compact === '4' || compact === '四' || compact === 'd') return { kind: 'pick', idx: 3, heard: transcripts[0] };
+  function voiceChoiceOrder(q) {
+    if (!q || !Array.isArray(q.choices)) return [0, 1, 2, 3];
+    const m = examSession && Array.isArray(examSession.shuffledMap) && examSession.shuffledMap.length === q.choices.length
+      ? examSession.shuffledMap
+      : q.choices.map((_, i) => i);
+    return m;
+  }
 
-    // Semantic keyword matching for the correct answer!
-    const kws = (q && q.voice_keywords) || [];
-    for (const kw of kws) {
-      if (kw && low.includes(kw.toLowerCase())) {
-        return { kind: 'pick', idx: q.answer_idx, heard: transcripts[0], byKeyword: kw };
+  function hasModularVoiceAudio(q) {
+    const nums = TOUR && Array.isArray(TOUR.voice_nums) ? TOUR.voice_nums : [];
+    const qp = q && q.q_parts;
+    return !!(qp && qp.stem && Array.isArray(qp.opts) && qp.opts.length === 4 && qp.opts.every(Boolean) && nums.length === 4 && nums.every(Boolean));
+  }
+
+  function assembleChineseAlts(results) {
+    if (!results || !results.length) return [];
+    let finalPrefix = '';
+    const interimAlts = [];
+    for (let i = 0; i < results.length; i++) {
+      const r = results[i];
+      if (!r || !r.length) continue;
+      const top = String((r[0] && r[0].transcript) || '').trim();
+      if (r.isFinal) {
+        // Deduplicate Android Chrome continuous repeat segments
+        if (top && !finalPrefix.endsWith(top)) {
+          finalPrefix += top;
+        }
+      } else {
+        for (let j = 0; j < r.length; j++) {
+          const t = String((r[j] && r[j].transcript) || '').trim();
+          if (t && !interimAlts.includes(t)) interimAlts.push(t);
+        }
       }
     }
-    // Check partial text overlap with any of the 4 choices
-    if (q && Array.isArray(q.choices)) {
-      let bestI = -1;
-      let bestHits = 0;
-      q.choices.forEach((ch, ci) => {
-        const segs = ch.split(/[，。、：（）\s]/).filter((w) => w.length >= 2);
-        let hits = 0;
-        segs.forEach((w) => { if (low.includes(w.toLowerCase())) hits += w.length; });
-        if (hits > bestHits) { bestHits = hits; bestI = ci; }
+    const out = [];
+    if (interimAlts.length) {
+      interimAlts.forEach((t) => {
+        const merged = (finalPrefix && t.startsWith(finalPrefix)) ? t : (finalPrefix + t);
+        const clean = merged.trim();
+        if (clean && !out.includes(clean)) out.push(clean);
+        if (t && !out.includes(t)) out.push(t);
       });
-      if (bestI >= 0 && bestHits >= 3) return { kind: 'pick', idx: bestI, heard: transcripts[0] };
+    } else if (finalPrefix) {
+      out.push(finalPrefix.trim());
     }
-    return { kind: 'unknown', heard: transcripts[0] };
+    // Also keep the final segment's top alternatives standalone
+    const lastR = results[results.length - 1];
+    if (lastR && lastR.length) {
+      for (let j = 0; j < lastR.length; j++) {
+        const t = String((lastR[j] && lastR[j].transcript) || '').trim();
+        if (t && !out.includes(t)) out.push(t);
+      }
+    }
+    return out;
+  }
+
+  function parseVoiceAnswer(transcripts, q, shuffledMapOpt) {
+    const arr = (Array.isArray(transcripts) ? transcripts : [transcripts])
+      .map((s) => String(s || '').trim())
+      .filter(Boolean);
+    if (!arr.length) return { kind: 'empty', heard: '' };
+    const primaryHeard = arr[0];
+    const cleanOne = (s) => String(s || '').toLowerCase().replace(/[\s，。！？、,.!?：:“”"'（）()【】「」`~·]+/g, '');
+    const cleaned = arr.map(cleanOne).filter(Boolean);
+    const joined = cleaned.join('');
+    if (!joined) return { kind: 'empty', heard: '' };
+
+    // 1. Voice control commands (never anchor with \b on Chinese!)
+    if (/暂停|停一下|先停|停止|别考了|退出口试/.test(joined)) return { kind: 'cmd', cmd: 'pause', heard: primaryHeard };
+    if (/重听|再念|再读|再说|没听清|重复|再播|再来一遍/.test(joined)) return { kind: 'cmd', cmd: 'repeat', heard: primaryHeard };
+    if (/不知道|不会|忘了|跳过|听答案|不清楚|不记得|直接揭晓|揭晓/.test(joined)) return { kind: 'skip', heard: primaryHeard };
+
+    const dispMap = Array.isArray(shuffledMapOpt) && shuffledMapOpt.length === 4
+      ? shuffledMapOpt
+      : [0, 1, 2, 3];
+    const slotToOrig = (slot) => (slot >= 0 && slot < dispMap.length ? dispMap[slot] : slot);
+
+    // 2. Explicit choice number / letter / Chinese ASR homophone rules (zero \b Chinese bug!)
+    // Ordered carefully so "答案是二" matches 2 (NOT 4 from "是"!)
+    const explicitRules = [
+      { slot: 0, re: /(?:选项|选个|选的?是?|选|第|答案是?|应该是?|可能是?|要)(?:1|１|一|壹|a|诶|衣|医|依)|(?:1|１|一|a)(?:号|项|个|选项)/i },
+      { slot: 1, re: /(?:选项|选个|选的?是?|选|第|答案是?|应该是?|可能是?|要)(?:2|２|二|两|俩|贰|b|逼|儿|而|耳|尔)|(?:2|２|二|两|b)(?:号|项|个|选项)/i },
+      { slot: 2, re: /(?:选项|选个|选的?是?|选|第|答案是?|应该是?|可能是?|要)(?:3|３|三|叁|c|西|山|散|伞)|(?:3|３|三|c)(?:号|项|个|选项)/i },
+      { slot: 3, re: /(?:选项|选个|选的?是?|选|第|答案是?|应该是?|可能是?|要)(?:4|４|四|肆|d|迪|死|试|市|思|寺|似)|(?:4|４|四|d)(?:号|项|个|选项)/i },
+    ];
+    for (const c of cleaned) {
+      for (const r of explicitRules) {
+        if (r.re.test(c)) {
+          return { kind: 'pick', idx: slotToOrig(r.slot), dispSlot: r.slot, heard: primaryHeard, bySlot: r.slot + 1 };
+        }
+      }
+      // Special guard for Chinese ASR turning "选四 / 第四 / 选项四" into "选是 / 第是 / 选项是"
+      if (/(?:选项|选|第)是(?:$|吧|啊|呀|号|项|个)/.test(c)) {
+        return { kind: 'pick', idx: slotToOrig(3), dispSlot: 3, heard: primaryHeard, bySlot: 4 };
+      }
+    }
+
+    // 3. Standalone / short spoken number or homophone (stripping natural speech fillers!)
+    const stripFillers = (c) => c
+      .replace(/^(?:嗯|呃|额|啊|哦|那|那个|就是|应该是|可能是|我选|我想选|我猜)+/, '')
+      .replace(/(?:吧|啊|呀|呢|哦|啦|咯|号|项|个|选项)+$/, '');
+    const shortMap = [
+      { slot: 0, vals: ['1', '１', '一', '壹', '衣', '医', '移', '依', 'a', '诶', 'one', 'first', '第一', '选一'] },
+      { slot: 1, vals: ['2', '２', '二', '两', '俩', '贰', '儿', '而', '耳', '尔', 'b', '逼', 'two', 'second', '第二', '选二'] },
+      { slot: 2, vals: ['3', '３', '三', '叁', '山', '散', '伞', '删', 'c', '西', 'three', 'third', '第三', '选三'] },
+      { slot: 3, vals: ['4', '４', '四', '肆', '是', '事', '死', '试', '市', '思', '寺', '似', 'd', '迪', 'four', 'fourth', '第四', '选四'] },
+    ];
+    for (const c of cleaned) {
+      const stripped = stripFillers(c);
+      if (!stripped) continue;
+      for (const sm of shortMap) {
+        if (sm.vals.includes(stripped)) {
+          return { kind: 'pick', idx: slotToOrig(sm.slot), dispSlot: sm.slot, heard: primaryHeard, bySlot: sm.slot + 1 };
+        }
+      }
+    }
+
+    // 4. All-4-Option Pulled-Out Keyword, Alias & Fuzzy Character/Bigram Scoring!
+    if (q && Array.isArray(q.choices)) {
+      const scores = q.choices.map(() => 0);
+      const matchedKw = q.choices.map(() => '');
+      const cKws = Array.isArray(q.choice_keywords) ? q.choice_keywords : [];
+      const cAliases = Array.isArray(q.choice_aliases) ? q.choice_aliases : [];
+      const ansKws = Array.isArray(q.voice_keywords) ? q.voice_keywords : [];
+
+      for (let oi = 0; oi < q.choices.length; oi++) {
+        const kw = cleanOne(cKws[oi] || '');
+        const aliases = (Array.isArray(cAliases[oi]) ? cAliases[oi] : []).map(cleanOne).filter(Boolean);
+        if (oi === q.answer_idx) {
+          ansKws.forEach((k) => {
+            const ck = cleanOne(k);
+            if (ck && !aliases.includes(ck)) aliases.push(ck);
+          });
+        }
+        const chClean = cleanOne(q.choices[oi] || '');
+
+        for (const c of cleaned) {
+          // Exact pulled-out keyword match
+          if (kw && kw.length >= 2 && c.includes(kw)) {
+            if (scores[oi] < 120) { scores[oi] = 120; matchedKw[oi] = cKws[oi]; }
+          }
+          // Exact alias match
+          for (const al of aliases) {
+            if (al.length >= 2 && c.includes(al)) {
+              const pts = 70 + al.length * 5;
+              if (pts > scores[oi]) { scores[oi] = pts; matchedKw[oi] = cKws[oi] || al; }
+            }
+          }
+          // Fuzzy character hit against pulled-out keyword (handles 1-char ASR homophone drift!)
+          if (kw && kw.length >= 3) {
+            let charHits = 0;
+            const seenCh = new Set();
+            for (const ch of kw) {
+              if (!seenCh.has(ch) && c.includes(ch)) { seenCh.add(ch); charHits += 1; }
+            }
+            const ratio = charHits / kw.length;
+            if (charHits >= 2 && ratio >= 0.6) {
+              const pts = Math.round(52 + ratio * 24);
+              if (pts > scores[oi]) { scores[oi] = pts; matchedKw[oi] = cKws[oi]; }
+            }
+          }
+          // Distinctive 2-gram overlap against option body
+          if (chClean.length >= 4 && c.length >= 2) {
+            let bgHits = 0;
+            const seenBg = new Set();
+            for (let p = 0; p < c.length - 1; p++) {
+              const bg = c.slice(p, p + 2);
+              if (seenBg.has(bg)) continue;
+              if (/^(?:因为|所以|为了|可以|就是|不是|但是|而且|全部|完全|所有|必须|直接|应该|这个|那个|一个|法国|巴黎|欧洲)$/.test(bg)) continue;
+              if (chClean.includes(bg)) {
+                seenBg.add(bg);
+                bgHits += 1;
+              }
+            }
+            if (bgHits >= 2) {
+              const pts = 34 + bgHits * 10;
+              if (pts > scores[oi]) { scores[oi] = pts; matchedKw[oi] = cKws[oi] || ''; }
+            }
+          }
+        }
+      }
+
+      const ranked = scores.map((s, oi) => ({ oi, s })).sort((a, b) => b.s - a.s);
+      if (ranked[0] && ranked[0].s >= 34 && (!ranked[1] || ranked[0].s - ranked[1].s >= 10)) {
+        const bestOrig = ranked[0].oi;
+        return {
+          kind: 'pick',
+          idx: bestOrig,
+          dispSlot: dispMap.indexOf(bestOrig),
+          heard: primaryHeard,
+          byKeyword: matchedKw[bestOrig] || '',
+        };
+      }
+    }
+
+    return { kind: 'unknown', heard: primaryHeard };
   }
 
   function renderVoiceExamUI() {
     const orb = $('btnVoiceOrb');
     const st = $('voiceStatus');
+    const con = $('voiceConsole');
+    const actBtn = $('btnVoiceAction');
     const q = currentQuestion();
-    orb.classList.remove('listening', 'speaking', 'active-idle');
+    orb.classList.remove('listening', 'speaking', 'active-idle', 'exhaled');
+    con.classList.remove('listening', 'speaking');
     if (voicePhase === 'listening') {
       orb.classList.add('listening');
+      con.classList.add('listening');
       orb.innerHTML = SVG_MIC;
-    } else if (voicePhase === 'speaking_q' || voicePhase === 'speaking_exp') {
+    } else if (voicePhase === 'speaking_q') {
       orb.classList.add('speaking');
+      con.classList.add('speaking');
       orb.innerHTML = SVG_WAVE;
+    } else if (voicePhase === 'speaking_exp') {
+      const okExp = q && examSession.pickedOrigIdx === q.answer_idx;
+      orb.classList.add(okExp ? 'exhaled' : 'speaking');
+      orb.innerHTML = okExp ? SVG_CHECK : SVG_WAVE;
     } else if (voiceRunning) {
       orb.classList.add('active-idle');
       orb.innerHTML = SVG_ORB_PAUSE;
     } else {
       orb.classList.add('active-idle');
-      orb.innerHTML = SVG_ORB_PLAY;
+      orb.innerHTML = SVG_MIC;
     }
 
     if (!voiceRunning) {
-      st.textContent = voicePhase === 'paused' ? '已暂停，轻点圆环继续口试' : '轻点圆环，免看屏车载开考';
+      st.textContent = voicePhase === 'paused' ? '已暂停，轻点继续口试' : '轻点开始语音口试';
+      actBtn.textContent = voicePhase === 'paused' ? '继续' : '开始';
+      actBtn.classList.remove('exhaled');
+    } else if (examSession.answered) {
+      actBtn.textContent = examSession.idx + 1 >= examSession.queue.length ? '交卷' : '下一题';
+      actBtn.classList.add('exhaled');
+    } else {
+      actBtn.textContent = '暂停';
+      actBtn.classList.add('exhaled');
     }
+
     $('btnVoiceHandsFreeToggle').classList.toggle('on', voiceHandsFreeNoMic);
-    $('btnVoiceHandsFreeToggle').textContent = voiceHandsFreeNoMic ? '免麦自测 开' : '免麦自测';
+    $('btnVoiceHandsFreeToggle').textContent = voiceHandsFreeNoMic ? '免麦 开' : '免麦';
+    $('btnVoiceReveal').textContent = examSession.answered ? '重听点评' : '揭晓';
 
     if (q) {
       $('voiceQLine').textContent = q.prompt;
       const revealed = examSession.answered;
-      $('voiceOptList').innerHTML = q.choices.map((ch, ci) => {
+      const dispMap = hasModularVoiceAudio(q) ? voiceChoiceOrder(q) : [0, 1, 2, 3];
+      const kws = Array.isArray(q.choice_keywords) ? q.choice_keywords : [];
+      $('voiceOptList').innerHTML = dispMap.map((origIdx, dispIdx) => {
+        const ch = q.choices[origIdx] || '';
+        const kw = kws[origIdx] || '';
         let cls = 'voice-opt-row';
+        let numGlyph = String(dispIdx + 1);
         if (revealed) {
-          if (ci === q.answer_idx) cls += ' ans';
-          else if (ci === examSession.pickedOrigIdx) cls += ' miss';
+          if (origIdx === q.answer_idx) { cls += ' ans'; numGlyph = '✓'; }
+          else if (origIdx === examSession.pickedOrigIdx) { cls += ' miss'; numGlyph = '×'; }
+          else cls += ' dim';
+        } else if (voicePhase === 'speaking_q' && voiceReadingDispIdx === dispIdx) {
+          cls += ' reading';
         }
-        return `<div class="${cls}">${ci + 1}. ${ch}</div>`;
+        return `
+          <button type="button" class="${cls}" data-voice-orig="${origIdx}" data-voice-disp="${dispIdx}" ${revealed ? 'disabled' : ''}>
+            <span class="voice-opt-num">${numGlyph}</span>
+            <span class="voice-opt-body">
+              ${kw ? `<span class="voice-opt-kw">${escapeHtmlText(kw)}</span>` : ''}
+              <span class="voice-opt-desc">${escapeHtmlText(ch)}</span>
+            </span>
+          </button>`;
       }).join('');
+
+      if (!revealed) {
+        $('voiceOptList').querySelectorAll('.voice-opt-row').forEach((row) => {
+          row.addEventListener('click', () => {
+            const oi = parseInt(row.dataset.voiceOrig, 10);
+            const di = parseInt(row.dataset.voiceDisp, 10);
+            const kw = kws[oi] || `第 ${di + 1} 项`;
+            if (!voiceRunning) {
+              voiceTok += 1;
+              voiceRunning = true;
+              acquireWakeLock();
+            }
+            voiceRevealAndContinue(oi, `点选 · ${kw}`, voiceTok);
+          });
+        });
+      }
+      $('voiceDebriefLine').textContent = revealed ? (q.blackboard_note || '') : '';
+    }
+  }
+
+  function playVoiceAudioSteps(steps, runTok, onDone) {
+    if (!steps.length) { if (onDone) onDone(); return; }
+    const [head, ...rest] = steps;
+    if (!head || !head.url) { playVoiceAudioSteps(rest, runTok, onDone); return; }
+    const startClip = () => {
+      if (voiceTok !== runTok || !voiceRunning) return;
+      if (typeof head.onStart === 'function') head.onStart();
+      quizAudio.onended = () => {
+        if (voiceTok !== runTok || !voiceRunning) return;
+        playVoiceAudioSteps(rest, runTok, onDone);
+      };
+      quizAudio.onerror = () => {
+        if (voiceTok !== runTok || !voiceRunning) return;
+        playVoiceAudioSteps(rest, runTok, onDone);
+      };
+      quizAudio.src = head.url;
+      quizAudio.playbackRate = 1.0;
+      quizAudio.play().catch(() => {
+        if (voiceTok === runTok && voiceRunning) playVoiceAudioSteps(rest, runTok, onDone);
+      });
+    };
+    if (head.waitMs > 0) {
+      voiceTimer = setTimeout(startClip, head.waitMs);
+    } else {
+      startClip();
     }
   }
 
   function playVoiceAudioSeq(urls, runTok, onDone) {
-    if (!urls.length) { if (onDone) onDone(); return; }
-    const [head, ...rest] = urls;
-    if (!head) { playVoiceAudioSeq(rest, runTok, onDone); return; }
-    quizAudio.onended = () => {
-      if (voiceTok !== runTok || !voiceRunning) return;
-      playVoiceAudioSeq(rest, runTok, onDone);
-    };
-    quizAudio.onerror = () => {
-      if (voiceTok !== runTok || !voiceRunning) return;
-      playVoiceAudioSeq(rest, runTok, onDone);
-    };
-    quizAudio.src = head;
-    quizAudio.playbackRate = 1.0;
-    quizAudio.play().catch(() => {
-      if (voiceTok === runTok && voiceRunning) playVoiceAudioSeq(rest, runTok, onDone);
-    });
+    playVoiceAudioSteps(urls.filter(Boolean).map((url) => ({ url, waitMs: 0 })), runTok, onDone);
   }
 
   function updateVoiceExamMediaSession() {
@@ -2238,7 +2554,7 @@
     const l = currentLesson();
     try {
       navigator.mediaSession.metadata = new MediaMetadata({
-        title: `车载语音考 · 第 ${examSession.idx + 1}/${examSession.queue.length} 题`,
+        title: `语音口试 · 第 ${examSession.idx + 1}/${examSession.queue.length} 题`,
         artist: `${l ? l.code + ' ' + l.stage : '法国通识课'}`,
         album: '行途 · 免看屏口试',
       });
@@ -2263,9 +2579,10 @@
     const cues = (TOUR && TOUR.voice_cues) || {};
     if (examSession.idx === 0 && !examSession.answered && cues.intro) {
       voicePhase = 'speaking_q';
+      voiceReadingDispIdx = -1;
       $('voiceStatus').textContent = '考官开场说明…';
       $('voiceHeard').className = 'voice-heard';
-      $('voiceHeard').textContent = voiceHandsFreeNoMic ? '当前为免麦自测，听完留五秒思考自动揭晓' : '说完答案停顿一秒自动判分';
+      $('voiceHeard').textContent = voiceHandsFreeNoMic ? '免麦自测已开启，听完留五秒揭晓' : '可说「选一～四」或红字关键词';
       renderVoiceExamUI();
       playVoiceAudioSeq([cues.intro], runTok, () => {
         if (voiceTok === runTok && voiceRunning) runVoiceQuestionStep(runTok);
@@ -2281,30 +2598,67 @@
     if (!q) { finishVoiceExam(runTok); return; }
     examSession.answered = false;
     examSession.pickedOrigIdx = -1;
+    voiceReadingDispIdx = -1;
+    voiceUnclearTried = false;
     voicePhase = 'speaking_q';
     $('examProgress').textContent = `${examSession.onlyWrongRun ? '错题 ' : ''}${examSession.idx + 1} / ${examSession.queue.length}`;
     $('examTag').textContent = q.tag || '';
-    $('voiceStatus').textContent = '考官正在读题…';
+    $('voiceStatus').textContent = '考官读题中…';
     $('voiceHeard').className = 'voice-heard';
-    $('voiceHeard').textContent = '仔细听四个选项';
+    $('voiceHeard').innerHTML = '听完说 <span class="kw-cue">选一～四</span> 或 <span class="kw-cue">红字关键词</span>';
     renderVoiceExamUI();
     updateVoiceExamMediaSession();
 
-    playVoiceAudioSeq([q.q_audio], runTok, () => {
+    const afterRead = () => {
       if (voiceTok !== runTok || !voiceRunning) return;
+      voiceReadingDispIdx = -1;
       if (voiceHandsFreeNoMic || !speechRecognitionCtor()) {
         startHandsFreeCountdown(runTok);
       } else {
         startVoiceRecognitionListen(q, runTok);
       }
-    });
+    };
+
+    if (hasModularVoiceAudio(q)) {
+      const dispMap = voiceChoiceOrder(q);
+      const nums = TOUR.voice_nums;
+      const steps = [
+        {
+          url: q.q_parts.stem,
+          waitMs: 0,
+          onStart: () => {
+            voiceReadingDispIdx = -1;
+            $('voiceStatus').textContent = '考官读题中…';
+            renderVoiceExamUI();
+          },
+        },
+      ];
+      dispMap.forEach((origIdx, dispIdx) => {
+        const kw = (q.choice_keywords && q.choice_keywords[origIdx]) || `选项 ${dispIdx + 1}`;
+        steps.push({
+          url: nums[dispIdx],
+          waitMs: dispIdx === 0 ? 320 : 260,
+          onStart: () => {
+            voiceReadingDispIdx = dispIdx;
+            $('voiceStatus').textContent = `选项 ${dispIdx + 1} · ${kw}`;
+            renderVoiceExamUI();
+          },
+        });
+        steps.push({ url: q.q_parts.opts[origIdx], waitMs: 40 });
+      });
+      playVoiceAudioSteps(steps, runTok, afterRead);
+    } else {
+      playVoiceAudioSeq([q.q_audio], runTok, afterRead);
+    }
   }
 
   function startHandsFreeCountdown(runTok) {
     voicePhase = 'listening';
+    voiceReadingDispIdx = -1;
     let left = 5;
-    $('voiceStatus').textContent = `脑内抢答 · ${left} 秒后揭晓`;
-    $('voiceHeard').textContent = '轻点圆环可立刻揭晓，或静候老师讲答案';
+    $('voiceStatus').textContent = `默答倒计时 · ${left} 秒`;
+    $('voiceHeard').className = 'voice-heard';
+    $('voiceHeard').textContent = '轻点选项直接答，或等老师揭晓';
     renderVoiceExamUI();
     playZenBell('listen');
     const tick = () => {
@@ -2314,7 +2668,7 @@
         voiceRevealAndContinue(-1, '免麦自测揭晓', runTok);
         return;
       }
-      $('voiceStatus').textContent = `脑内抢答 · ${left} 秒后揭晓`;
+      $('voiceStatus').textContent = `默答倒计时 · ${left} 秒`;
       voiceTimer = setTimeout(tick, 1000);
     };
     voiceTimer = setTimeout(tick, 1000);
@@ -2324,91 +2678,151 @@
     const SR = speechRecognitionCtor();
     if (!SR) { startHandsFreeCountdown(runTok); return; }
     voicePhase = 'listening';
-    $('voiceStatus').textContent = '请回答（说「选二」或关键词）';
+    voiceReadingDispIdx = -1;
+    const dispMap = hasModularVoiceAudio(q) ? voiceChoiceOrder(q) : [0, 1, 2, 3];
+    const sampleKw = (q.choice_keywords && q.choice_keywords[dispMap[0]]) || '关键词';
+    $('voiceStatus').textContent = '请开口作答';
     $('voiceHeard').className = 'voice-heard';
-    $('voiceHeard').textContent = '正在听你开口…';
+    $('voiceHeard').innerHTML = `说 <span class="kw-cue">选一～四</span> 或 <span class="kw-cue">${escapeHtmlText(sampleKw)}</span> 等红字`;
     renderVoiceExamUI();
     playZenBell('listen');
 
-    let settled = false;
-    let alts = [];
-    let silenceTimer = null;
-    let maxCapTimer = null;
+    // Wait 360ms after chime so speaker chime decay & Bluetooth A2DP->HFP handoff never clip speech!
+    voiceTimer = setTimeout(() => {
+      if (voiceTok !== runTok || !voiceRunning) return;
+      const listenStartedAt = Date.now();
+      let settled = false;
+      let alts = [];
+      let silenceTimer = null;
+      let maxCapTimer = null;
+      let restartedOnce = false;
 
-    const finishListen = () => {
-      if (settled || voiceTok !== runTok || !voiceRunning) return;
-      settled = true;
-      clearTimeout(silenceTimer);
-      clearTimeout(maxCapTimer);
-      if (activeRecog) {
-        try { activeRecog.onresult = null; activeRecog.onend = null; activeRecog.onerror = null; activeRecog.stop(); } catch {}
-        activeRecog = null;
-      }
-      const parsed = parseVoiceAnswer(alts, q);
-      if (parsed.kind === 'cmd' && parsed.cmd === 'pause') {
-        stopVoiceExamEngine(false);
-        return;
-      }
-      if (parsed.kind === 'cmd' && parsed.cmd === 'repeat') {
-        $('voiceHeard').textContent = '好的，重读这一题';
-        runVoiceQuestionStep(runTok);
-        return;
-      }
-      if (parsed.kind === 'pick') {
-        voiceRevealAndContinue(parsed.idx, parsed.heard, runTok);
-        return;
-      }
-      if (parsed.kind === 'skip' || parsed.kind === 'empty' || parsed.kind === 'unknown') {
-        voiceRevealAndContinue(-1, parsed.heard || '', runTok);
-      }
-    };
-
-    try {
-      const rec = new SR();
-      activeRecog = rec;
-      rec.lang = 'zh-CN';
-      rec.continuous = true;
-      rec.interimResults = true;
-      rec.maxAlternatives = 4;
-
-      rec.onresult = (ev) => {
-        if (settled || voiceTok !== runTok) return;
-        const collected = [];
-        for (let i = 0; i < ev.results.length; i++) {
-          const r = ev.results[i];
-          for (let j = 0; j < r.length; j++) collected.push(r[j].transcript);
+      const cleanupRec = () => {
+        if (activeRecog) {
+          try { activeRecog.onresult = null; activeRecog.onend = null; activeRecog.onerror = null; activeRecog.stop(); } catch {}
+          activeRecog = null;
         }
-        alts = collected;
-        if (collected[0]) {
-          $('voiceHeard').textContent = `听到：${collected[0]}`;
-        }
-        clearTimeout(silenceTimer);
-        // Quick settle once a clear choice or command is recognized
-        const probe = parseVoiceAnswer(collected, q);
-        const waitMs = (probe.kind === 'pick' || probe.kind === 'cmd' || probe.kind === 'skip') ? 650 : 1400;
-        silenceTimer = setTimeout(finishListen, waitMs);
       };
-      rec.onerror = (ev) => {
-        if (settled || voiceTok !== runTok) return;
-        if (ev && (ev.error === 'not-allowed' || ev.error === 'service-not-allowed')) {
+
+      const finishListen = () => {
+        if (settled || voiceTok !== runTok || !voiceRunning) return;
+        settled = true;
+        clearTimeout(silenceTimer);
+        clearTimeout(maxCapTimer);
+        cleanupRec();
+
+        const parsed = parseVoiceAnswer(alts, q, dispMap);
+        if (parsed.kind === 'cmd' && parsed.cmd === 'pause') {
+          stopVoiceExamEngine(false);
+          return;
+        }
+        if (parsed.kind === 'cmd' && parsed.cmd === 'repeat') {
+          $('voiceHeard').textContent = '好的，重读本题';
+          runVoiceQuestionStep(runTok);
+          return;
+        }
+        if (parsed.kind === 'pick') {
+          const pickedKw = (q.choice_keywords && q.choice_keywords[parsed.idx]) || '';
+          const heardLbl = parsed.heard || pickedKw;
+          voiceRevealAndContinue(parsed.idx, heardLbl, runTok);
+          return;
+        }
+        if (parsed.kind === 'unknown' && !voiceUnclearTried) {
+          voiceUnclearTried = true;
+          voicePhase = 'speaking_q';
+          $('voiceStatus').textContent = '没听清，再说一次';
+          $('voiceHeard').className = 'voice-heard ng';
+          $('voiceHeard').textContent = parsed.heard ? `听到「${parsed.heard}」· 请说选一～四或红字` : '请说选一～四或红字关键词';
+          renderVoiceExamUI();
+          const cues = (TOUR && TOUR.voice_cues) || {};
+          if (cues.unclear) {
+            playVoiceAudioSeq([cues.unclear], runTok, () => {
+              if (voiceTok === runTok && voiceRunning) startVoiceRecognitionListen(q, runTok);
+            });
+          } else {
+            voiceTimer = setTimeout(() => startVoiceRecognitionListen(q, runTok), 700);
+          }
+          return;
+        }
+        voiceRevealAndContinue(-1, parsed.heard || '', runTok);
+      };
+
+      const openRecInstance = () => {
+        try {
+          const rec = new SR();
+          activeRecog = rec;
+          rec.lang = 'zh-CN';
+          rec.continuous = true;
+          rec.interimResults = true;
+          rec.maxAlternatives = 5;
+
+          rec.onresult = (ev) => {
+            if (settled || voiceTok !== runTok) return;
+            const collected = assembleChineseAlts(ev.results);
+            if (!collected.length) return;
+            alts = collected;
+            const probe = parseVoiceAnswer(collected, q, dispMap);
+            const hEl = $('voiceHeard');
+            if (probe.kind === 'pick') {
+              const slotNum = dispMap.indexOf(probe.idx) + 1;
+              const kw = (q.choice_keywords && q.choice_keywords[probe.idx]) || '';
+              hEl.className = 'voice-heard ok';
+              hEl.textContent = `锁定 ${slotNum} · ${kw || collected[0]}`;
+            } else {
+              hEl.className = 'voice-heard';
+              hEl.textContent = `听到：「${collected[0]}」`;
+            }
+            clearTimeout(silenceTimer);
+            // Snap-settle in 320ms on unmistakable hit; give 1250ms if still mid-phrase
+            const waitMs = (probe.kind === 'pick' || probe.kind === 'cmd' || probe.kind === 'skip') ? 320 : 1250;
+            silenceTimer = setTimeout(finishListen, waitMs);
+          };
+          rec.onerror = (ev) => {
+            if (settled || voiceTok !== runTok) return;
+            const code = String((ev && ev.error) || '');
+            if (code === 'not-allowed' || code === 'service-not-allowed') {
+              settled = true;
+              clearTimeout(silenceTimer);
+              clearTimeout(maxCapTimer);
+              activeRecog = null;
+              voiceHandsFreeNoMic = true;
+              toast('麦克风未授权，已自动切为免麦自测');
+              startHandsFreeCountdown(runTok);
+              return;
+            }
+            if (alts.length) { finishListen(); return; }
+            if ((code === 'no-speech' || code === 'aborted') && !restartedOnce && (Date.now() - listenStartedAt < 2500)) {
+              restartedOnce = true;
+              cleanupRec();
+              setTimeout(() => { if (!settled && voiceTok === runTok && voiceRunning) openRecInstance(); }, 220);
+              return;
+            }
+            finishListen();
+          };
+          rec.onend = () => {
+            if (settled || voiceTok !== runTok || !voiceRunning) return;
+            // Android Chrome often ends SpeechRecognition prematurely (<2s) before user speaks -> auto re-arm once!
+            if (!alts.length && !restartedOnce && (Date.now() - listenStartedAt < 2400)) {
+              restartedOnce = true;
+              activeRecog = null;
+              setTimeout(() => { if (!settled && voiceTok === runTok && voiceRunning) openRecInstance(); }, 200);
+              return;
+            }
+            finishListen();
+          };
+          rec.start();
+        } catch {
           settled = true;
           clearTimeout(silenceTimer);
           clearTimeout(maxCapTimer);
-          activeRecog = null;
           voiceHandsFreeNoMic = true;
-          toast('麦克风未授权，已自动切为免麦自测模式');
           startHandsFreeCountdown(runTok);
-          return;
         }
-        finishListen();
       };
-      rec.onend = () => { if (!settled) finishListen(); };
-      rec.start();
-      maxCapTimer = setTimeout(finishListen, 9000);
-    } catch {
-      voiceHandsFreeNoMic = true;
-      startHandsFreeCountdown(runTok);
-    }
+
+      openRecInstance();
+      maxCapTimer = setTimeout(finishListen, 10000);
+    }, 360);
   }
 
   function voiceRevealAndContinue(pickedIdx, heardTxt, runTok) {
@@ -2421,20 +2835,24 @@
     const q = currentQuestion();
     if (!q) { finishVoiceExam(runTok); return; }
     const isOk = pickedIdx === q.answer_idx;
+    const dispMap = hasModularVoiceAudio(q) ? voiceChoiceOrder(q) : [0, 1, 2, 3];
+    const ansDispSlot = dispMap.indexOf(q.answer_idx) + 1;
+    const ansKw = (q.choice_keywords && q.choice_keywords[q.answer_idx]) || `第 ${ansDispSlot} 项`;
     examSession.answered = true;
     examSession.pickedOrigIdx = pickedIdx;
+    voiceReadingDispIdx = -1;
     recordQuestionResult(q, isOk);
 
     voicePhase = 'speaking_exp';
     const heardEl = $('voiceHeard');
     if (isOk) {
       playZenBell('ok');
-      $('voiceStatus').textContent = '答对了！听老师点评';
+      $('voiceStatus').textContent = `答对了 · ${ansKw}`;
       heardEl.className = 'voice-heard ok';
       heardEl.textContent = heardTxt ? `✓ 听到「${heardTxt}」` : '✓ 回答正确';
     } else {
       playZenBell('miss');
-      $('voiceStatus').textContent = `正确答案是第 ${q.answer_idx + 1} 项`;
+      $('voiceStatus').textContent = `正解 ${ansDispSlot} · ${ansKw}`;
       heardEl.className = 'voice-heard ng';
       heardEl.textContent = heardTxt ? `听到「${heardTxt}」` : '听老师把这题讲透';
     }
@@ -2457,6 +2875,7 @@
           examSession.idx += 1;
           examSession.answered = false;
           examSession.pickedOrigIdx = -1;
+          examSession.shuffledMap = shuffleIndices(4);
           runVoiceQuestionStep(runTok);
         }
       }, 1150);
@@ -2471,9 +2890,30 @@
     const doneCue = g.passed ? cues.done_pass : cues.done_retry;
     voiceRunning = false;
     voicePhase = 'done';
+    voiceReadingDispIdx = -1;
     releaseWakeLock();
     finalizeExamSession();
     if (doneCue) playQuizClip(doneCue, null);
+  }
+
+  function handleVoicePrimaryToggle() {
+    if (!voiceRunning) {
+      startCarVoiceExam();
+    } else if (examSession.answered) {
+      clearTimeout(voiceTimer);
+      if (!quizAudio.paused) quizAudio.pause();
+      if (examSession.idx + 1 >= examSession.queue.length) {
+        finishVoiceExam(voiceTok);
+      } else {
+        examSession.idx += 1;
+        examSession.answered = false;
+        examSession.pickedOrigIdx = -1;
+        examSession.shuffledMap = shuffleIndices(4);
+        runVoiceQuestionStep(voiceTok);
+      }
+    } else {
+      stopVoiceExamEngine(false);
+    }
   }
 
   $('btnVoiceOrb').addEventListener('click', () => {
@@ -2485,6 +2925,10 @@
       stopVoiceExamEngine(false);
     }
   });
+  $('btnVoiceAction').addEventListener('click', handleVoicePrimaryToggle);
+  $('voiceConsoleCopy').addEventListener('click', () => {
+    if (!voiceRunning) startCarVoiceExam();
+  });
   $('btnVoiceRepeat').addEventListener('click', () => {
     if (!voiceRunning) { startCarVoiceExam(); return; }
     clearTimeout(voiceTimer);
@@ -2493,16 +2937,20 @@
   });
   $('btnVoiceReveal').addEventListener('click', () => {
     if (!voiceRunning) { startCarVoiceExam(); return; }
-    if (!examSession.answered) voiceRevealAndContinue(-1, '跳过揭晓', voiceTok);
-    else {
-      if (examSession.idx + 1 >= examSession.queue.length) finishVoiceExam(voiceTok);
-      else { examSession.idx += 1; runVoiceQuestionStep(voiceTok); }
+    if (!examSession.answered) {
+      voiceRevealAndContinue(-1, '跳过揭晓', voiceTok);
+    } else {
+      const q = currentQuestion();
+      if (q && q.e_audio) {
+        clearTimeout(voiceTimer);
+        playQuizClip(q.e_audio, null);
+      }
     }
   });
   $('btnVoiceHandsFreeToggle').addEventListener('click', () => {
     voiceHandsFreeNoMic = !voiceHandsFreeNoMic;
     renderVoiceExamUI();
-    toast(voiceHandsFreeNoMic ? '已切免麦自测：读题留五秒自动揭晓' : '已开语音识别：直接说出答案即可');
+    toast(voiceHandsFreeNoMic ? '已切免麦自测：读题留五秒自动揭晓' : '已开语音识别：说选一～四或红字关键词');
   });
 
   /* ==================== COURSE 720P FILM ==================== */
@@ -3270,12 +3718,16 @@
   $('sheetOfflineBtn').addEventListener('click', async () => {
     if (!('caches' in window)) { toast('当前浏览器不支持离线保存'); return; }
     try {
-      const cache = await caches.open('grand-tour-media-v2');
+      const cache = await caches.open('grand-tour-media-v3');
       if (sheetKind === 'course') {
         const l = currentLesson();
         if (!l) return;
         toast(`正在缓存${l.code}音频与全部考题…`);
-        const urls = [l.audio, l.cover, ...(l.act_covers || []), ...l.quiz.flatMap((q) => [q.q_audio, q.e_audio])];
+        const urls = [
+          l.audio, l.cover, ...(l.act_covers || []),
+          ...l.quiz.flatMap((q) => [q.q_audio, q.e_audio, q.q_parts && q.q_parts.stem, ...((q.q_parts && q.q_parts.opts) || [])]),
+          ...(TOUR.voice_nums || []),
+        ];
         if (TOUR.voice_cues) urls.push(...Object.values(TOUR.voice_cues));
         await Promise.all([...new Set(urls)].filter(Boolean).map((u) => fetch(u).then((r) => r.ok && cache.put(u, r)).catch(() => {})));
         state.offlineItems[l.id] = true;
@@ -3350,8 +3802,8 @@
   }
 
   /* ==================== BOOT ==================== */
-  // Expose pure voice-answer parser for automated self-testing
-  window.__GRAND_TOUR_TEST__ = { parseVoiceAnswer };
+  // Expose pure voice-answer parser & utterance assembler for automated self-testing
+  window.__GRAND_TOUR_TEST__ = { parseVoiceAnswer, assembleChineseAlts };
 
   fetch('./data/tour_data.json', { cache: 'no-cache' })
     .then((r) => r.json())
