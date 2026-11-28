@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'grand-tour-shell-v2';
+const SHELL_CACHE = 'grand-tour-shell-v3';
 const MEDIA_CACHE = 'grand-tour-media-v1';
 const SHELL_URLS = [
   './',
