@@ -4464,7 +4464,7 @@
           "audio_dur": 25.5,
           "phrase": {
             "native": "Buongiorno, quattro biglietti per la Fondazione Querini Stampalia, per favore.",
-            "zh": "您好，请来四张奎里尼斯坦帕利亚基金会的门票。",
+            "zh": "您好，请来四张 Querini Stampalia 基金会的门票。",
             "lang": "it-IT",
             "audio": "./audio/phrase_s04_scarpa.mp3"
           }
@@ -4813,7 +4813,7 @@
         {
           "id": "s05_oltrarno",
           "cat": "craft",
-          "name": "奥尔特拉诺手作与托斯卡纳庄园",
+          "name": "Oltrarno 手作与托斯卡纳庄园",
           "local": "Oltrarno Workshops & Chianti Agriturismo",
           "hook": "一月打折季逛南岸手作鞋坊，城外住家族酒庄",
           "img": "./img/c05_04.jpg",
@@ -4840,7 +4840,7 @@
       "accent": "bengara",
       "episode": {
         "title": "秦汉对望与罗马第五份菜",
-        "sub": "万神殿自愈混凝土、地下三层古迹与泰斯塔乔牛尾",
+        "sub": "万神殿自愈混凝土、地下三层古迹与 Testaccio 牛尾",
         "audio": "./audio/ep_06_rome.mp3",
         "duration_sec": 427.1,
         "acts": [
@@ -5108,7 +5108,7 @@
         {
           "id": "s06_quinto",
           "cat": "food",
-          "name": "泰斯塔乔老馆 · 第五份内脏料理",
+          "name": "Testaccio 老馆 · 第五份内脏料理",
           "local": "Checchino dal 1887 / Da Bucatino",
           "hook": "五小时红酒可可炖牛尾、薄荷牛肚与炸朝鲜蓟",
           "img": "./img/c06_06.jpg",
