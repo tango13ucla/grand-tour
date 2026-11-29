@@ -1,11 +1,11 @@
 {
-  "name": "行途 · 法意声画",
+  "name": "行途 · 欧洲通识声画课",
   "short_name": "行途",
-  "description": "法意六城文化声画旅伴：锵锵三人行立体声电台、艺术建筑纪录短片、实地语音锦囊与声画手账",
+  "description": "大学通识课式欧洲声画旅伴：锵锵三人行立体声长课、笔试与车载语音口试、高清艺术短片与实地锦囊",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#F5F1E8",
   "theme_color": "#D5E0EC",
   "icons": [

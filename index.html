@@ -177,7 +177,7 @@
   }
   .sub-pair-bar {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 0 0 11px; flex-shrink: 0; gap: 10px;
+    padding: 0 0 11px; flex-shrink: 0; gap: 10px; min-height: 36px;
   }
   .sub-pair-group { display: flex; align-items: center; gap: 20px; }
   .sub-pair-btn {
@@ -192,6 +192,7 @@
   .sub-pane { display: none; flex: 1; min-height: 0; flex-direction: column; justify-content: space-between; }
   .sub-pane.active { display: flex; }
 
+  /* Museum Harikomi Woodblock Plate Framing (版画貼り込み装裱 · uniform across ALL photos & videos) */
   .plate-wrap {
     width: 100%; aspect-ratio: 16 / 9; padding: 4px; border-radius: 4px; overflow: hidden;
     background: var(--sheet-top); position: relative; flex-shrink: 0;
@@ -200,11 +201,12 @@
   }
   .plate-wrap::after {
     content: ""; position: absolute; inset: 4px; border-radius: 2px; pointer-events: none;
-    background: linear-gradient(180deg, rgba(15, 24, 38, 0.06) 0%, transparent 26%, transparent 74%, rgba(11, 18, 28, 0.28) 100%);
+    background: linear-gradient(180deg, rgba(15, 24, 38, 0.05) 0%, transparent 26%, transparent 74%, rgba(11, 18, 28, 0.24) 100%);
   }
   .plate-wrap.playing {
     box-shadow: 0 0 0 1px rgba(228, 164, 82, 0.30), 0 14px 36px rgba(14, 24, 38, 0.34);
   }
+  .plate-wrap.plate-sheet { margin-bottom: 14px; }
   .plate-img {
     width: 100%; height: 100%; border-radius: 2px; object-fit: cover; display: block;
     transform: scale(1.0); transition: transform 14s ease-in-out, opacity 0.35s ease;
@@ -213,7 +215,7 @@
   .plate-wrap.playing .plate-img { transform: scale(1.06); }
 
   .radio-editorial {
-    margin-top: 13px; display: flex; flex-direction: column; gap: 5px;
+    margin-top: 14px; display: flex; flex-direction: column; gap: 6px;
   }
   .radio-kicker {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -228,36 +230,42 @@
   .host-dot { color: var(--ink-3); opacity: 0.35; }
   .focal-title {
     margin: 0; font-size: clamp(18.5px, 4.9vw, 22px); font-weight: 400;
-    line-height: 1.36; letter-spacing: 0.02em; color: var(--sumi);
+    line-height: 1.38; letter-spacing: 0.02em; color: var(--sumi);
     text-wrap: balance;
   }
   .focal-sub {
-    margin: 0; font-size: 13px; font-weight: 400; line-height: 1.54;
+    margin: 0; font-size: 13px; font-weight: 400; line-height: 1.56;
     color: var(--ink-2); text-wrap: pretty;
   }
 
+  /* Borderless Chapter / Cue Strip with soft right-edge fade if scrollable */
   .act-strip {
-    display: flex; align-items: center; justify-content: space-between; gap: 6px;
-    padding: 10px 0 6px; border-bottom: 1px solid var(--hairline);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 13px 0 4px; margin-top: 2px;
     overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .act-strip.has-overflow {
+    justify-content: flex-start; gap: 16px; padding-right: 26px;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 28px), transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 28px), transparent 100%);
   }
   .act-strip::-webkit-scrollbar { display: none; }
   .act-btn {
     font-size: 12.5px; color: var(--ink-3); letter-spacing: 0.02em;
-    padding: 5px 0; position: relative; transition: color 0.18s ease;
+    padding: 5px 0 8px; position: relative; transition: color 0.18s ease;
     display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
   }
   .act-btn.active { color: var(--sumi); font-weight: 500; }
   .act-btn.active::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: -7px;
-    height: 1.5px; background: var(--sumi); border-radius: 2px;
+    content: ""; position: absolute; left: 50%; transform: translateX(-50%); bottom: 0;
+    width: 16px; height: 1.5px; background: var(--sumi); border-radius: 2px;
   }
   .mini-moss-dot {
     width: 5.5px; height: 5.5px; border-radius: 50%; background: var(--moss); display: inline-block;
   }
 
   .radio-bottom {
-    display: flex; flex-direction: column; gap: 10px; margin-top: auto; padding-top: 6px;
+    display: flex; flex-direction: column; gap: 10px; margin-top: auto; padding-top: 8px;
   }
   .scrub-wrap { display: flex; flex-direction: column; gap: 4px; }
   .scrub-range {
@@ -308,52 +316,58 @@
   .ghost-btn.on { color: var(--moss); font-weight: 500; }
   .ghost-btn.accent { color: var(--sumi); font-weight: 500; }
 
-  /* ==================== UNIVERSITY EXAM HALL (笔试 + 语音口试) ==================== */
-  .exam-top-meta {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 0 0 8px; flex-shrink: 0;
-  }
-  .exam-meta-left {
-    font-size: 12.5px; color: var(--ink-3); font-variant-numeric: tabular-nums;
-    letter-spacing: 0.04em; display: inline-flex; align-items: center; gap: 8px;
-  }
-  .exam-tag {
-    color: var(--ochre); font-weight: 500; letter-spacing: 0.04em;
-  }
+  /* ==================== UNIVERSITY EXAM HALL (笔试 + 车载语音 · ZERO 3RD TOP BAR) ==================== */
   .exam-mode-switch {
     font-size: 12.5px; color: var(--sumi); font-weight: 500; letter-spacing: 0.03em;
-    padding: 4px 2px; display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 0 4px 6px; display: inline-flex; align-items: center; gap: 6px;
   }
+  .exam-eyebrow {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums;
+    letter-spacing: 0.05em; margin-bottom: 12px; flex-shrink: 0;
+  }
+  .exam-eyebrow .eyebrow-sep { opacity: 0.4; }
+  .exam-eyebrow .eyebrow-tag { color: var(--ochre); font-weight: 500; letter-spacing: 0.04em; }
+
   .exam-scroll {
     flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch; scrollbar-width: none;
-    padding: 10px 0 8px; display: flex; flex-direction: column;
+    padding: 16px 0 8px; display: flex; flex-direction: column;
   }
   .exam-scroll::-webkit-scrollbar { display: none; }
+  .exam-q-block {
+    margin: auto 0; padding: 8px 0 18px;
+  }
+  .exam-scroll.is-answered .exam-q-block {
+    margin: 0; padding: 0 0 12px;
+  }
   .exam-q-text {
-    margin: 0 0 16px; font-size: clamp(16.5px, 4.4vw, 19px); font-weight: 400;
+    margin: 0; font-size: clamp(17.5px, 4.6vw, 20px); font-weight: 400;
     line-height: 1.56; color: var(--sumi); text-wrap: pretty; letter-spacing: 0.015em;
   }
   .exam-choices {
-    display: flex; flex-direction: column; gap: 9px;
+    display: flex; flex-direction: column; gap: 9px; margin-top: auto;
   }
+  .exam-scroll.is-answered .exam-choices { margin-top: 0; }
   .choice-btn {
     width: 100%; text-align: left; white-space: normal;
-    padding: 13px 15px; border-radius: 10px;
-    border: 1px solid var(--hairline-strong); background: var(--sheet);
-    box-shadow: inset 0 1px 0 var(--card-rim);
-    color: var(--sumi); font-size: 14px; line-height: 1.5; text-wrap: pretty;
+    padding: 13.5px 16px; border-radius: 12px;
+    border: 1px solid var(--hairline); background: var(--sheet);
+    box-shadow: inset 0 1px 0 var(--card-rim), 0 1px 2px rgba(21, 36, 56, 0.035);
+    color: var(--sumi); font-size: 14px; line-height: 1.52; text-wrap: pretty;
     display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
-    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, opacity 0.18s ease;
   }
   .choice-btn:active { background: var(--tap-bg); }
   .choice-btn.correct {
-    background: var(--moss-soft); border-color: var(--moss-border); color: var(--moss); font-weight: 500;
+    background: var(--moss-soft); border-color: var(--moss-border); color: var(--moss);
+    font-weight: 500; box-shadow: none;
   }
   .choice-btn.wrong {
     background: var(--bengara-soft); border-color: var(--bengara-border); color: var(--bengara);
+    box-shadow: none;
   }
-  .choice-btn.dim { opacity: 0.48; }
+  .choice-btn.dim { opacity: 0.44; box-shadow: none; }
   .choice-mark { flex-shrink: 0; margin-top: 2px; display: inline-flex; align-items: center; }
 
   .exam-debrief {
@@ -365,237 +379,241 @@
     font-size: 12px; color: var(--ink-3); letter-spacing: 0.04em;
   }
   .debrief-note {
-    margin: 0; font-size: 13.5px; line-height: 1.58; color: var(--sumi); text-wrap: pretty;
+    margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--sumi); text-wrap: pretty;
   }
   .debrief-cue {
     margin: 0; font-size: 12.5px; line-height: 1.54; color: var(--ochre); text-wrap: pretty;
   }
   .exam-foot {
-    flex-shrink: 0; padding-top: 8px; display: flex; flex-direction: column; gap: 6px;
+    flex-shrink: 0; padding: 10px 0 4px; display: flex; flex-direction: column; gap: 8px;
   }
 
   /* Transcript / Summary State */
   .exam-summary-box {
     flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; padding: 14px 8px; gap: 10px;
+    text-align: center; padding: 16px 8px; gap: 10px;
+  }
+  .summary-kicker {
+    font-size: 12px; color: var(--ink-3); letter-spacing: 0.08em;
   }
   .grade-glyph {
-    font-size: 56px; font-weight: 300; line-height: 1.05; letter-spacing: 0.04em;
-    color: var(--sumi); font-variant-numeric: tabular-nums;
+    font-size: 62px; font-weight: 300; line-height: 1.04; letter-spacing: 0.04em;
+    color: var(--ochre); font-variant-numeric: tabular-nums;
   }
   .grade-glyph.passed { color: var(--moss); }
   .grade-score {
-    font-size: 14px; color: var(--ink-2); letter-spacing: 0.06em; font-variant-numeric: tabular-nums;
+    font-size: 13.5px; color: var(--ink-2); letter-spacing: 0.06em; font-variant-numeric: tabular-nums;
   }
   .grade-desc {
-    margin: 4px 0 0; max-width: 310px; font-size: 13.5px; line-height: 1.65;
+    margin: 6px 0 0; max-width: 296px; font-size: 13.5px; line-height: 1.68;
     color: var(--ink-3); text-wrap: balance;
   }
 
-  /* Kawase Hasui Shin-Hanga Voice Exam Stage (Editorial Bookplate + Pulled-Out Keywords + Bottom Breath Bar) */
-  @keyframes hasuiListenPulse {
-    0%, 100% { box-shadow: 0 0 0 0 var(--moss-soft); }
-    50% { box-shadow: 0 0 0 7px transparent; }
+  /* Car Voice Exam Stage (挂轴 Kakemono + 上看下点 Lower-Thumb Zen Ensō Altar) */
+  .voice-wrap {
+    flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between;
   }
-  .voice-stage {
-    flex: 1; min-height: 0; display: flex; flex-direction: column;
-    justify-content: space-between; padding: 4px 0 0; overflow: hidden;
+  .voice-reading-stage {
+    flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+    padding: 14px 0 10px; display: flex; flex-direction: column; justify-content: center; gap: 14px;
   }
-  .voice-card-preview {
-    width: 100%; flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none;
-    padding: 4px 0 6px; display: flex; flex-direction: column; gap: 12px;
-  }
-  .voice-card-preview::-webkit-scrollbar { display: none; }
+  .voice-reading-stage::-webkit-scrollbar { display: none; }
   .voice-q-line {
-    font-size: clamp(16px, 4.3vw, 18.5px); font-weight: 400; line-height: 1.56;
+    font-size: clamp(17px, 4.5vw, 19.5px); font-weight: 400; line-height: 1.54;
     color: var(--sumi); text-wrap: pretty; letter-spacing: 0.015em; margin: 0;
   }
-  .voice-ink-rule {
-    width: 28px; height: 1px; background: var(--hairline-strong); flex-shrink: 0;
-  }
   .voice-opt-list {
-    display: flex; flex-direction: column; gap: 2px;
+    display: flex; flex-direction: column; gap: 4px;
   }
   .voice-opt-row {
-    width: 100%; text-align: left; white-space: normal;
-    display: flex; align-items: flex-start; gap: 11px;
-    padding: 10px 6px; border-radius: 0;
-    border-bottom: 1px solid var(--hairline);
-    color: var(--ink-2); font-size: 13.5px; line-height: 1.52; text-wrap: pretty;
-    transition: background 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+    width: 100%; display: grid; grid-template-columns: 22px 1fr auto; gap: 8px;
+    align-items: baseline; text-align: left; white-space: normal;
+    padding: 8px 6px; margin: 0; border-radius: 10px;
+    transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
   }
-  .voice-opt-row:last-child { border-bottom-color: transparent; }
-  .voice-opt-row:active { background: var(--tap-bg); border-radius: 6px; }
+  .voice-opt-row:active { background: var(--soft-bg); }
   .voice-opt-num {
-    width: 22px; height: 22px; border-radius: 4px; flex-shrink: 0; margin-top: 1px;
-    border: 1px solid var(--hairline-strong); background: var(--sheet);
-    color: var(--sumi); font-size: 11.5px; font-weight: 500;
-    font-variant-numeric: tabular-nums;
-    display: inline-flex; align-items: center; justify-content: center;
-    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    font-size: 11.5px; color: var(--ink-3); font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em; opacity: 0.78;
   }
-  .voice-opt-body {
-    flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;
+  .voice-opt-txt {
+    font-size: 13.5px; line-height: 1.52; color: var(--ink-2); text-wrap: pretty;
   }
   .voice-opt-kw {
-    color: var(--seal); font-size: 13.5px; font-weight: 500; letter-spacing: 0.04em;
-    line-height: 1.35;
+    color: var(--seal); font-weight: 500; letter-spacing: 0.02em;
   }
-  .voice-opt-desc {
-    color: var(--ink-2); font-size: 12.5px; font-weight: 400; line-height: 1.48;
+  .voice-opt-sep {
+    color: var(--ink-3); opacity: 0.55; margin: 0 3px;
   }
   .voice-opt-row.reading {
-    background: var(--soft-bg); border-radius: 6px; border-bottom-color: transparent;
+    background: var(--soft-bg);
   }
-  .voice-opt-row.reading .voice-opt-num {
-    background: var(--cta-bg); border-color: var(--cta-bg); color: var(--cta-fg);
-  }
+  .voice-opt-row.reading .voice-opt-num { color: var(--sumi); font-weight: 500; opacity: 1; }
   .voice-opt-row.ans {
-    background: var(--moss-soft); border-radius: 6px; border-bottom-color: transparent;
+    background: var(--moss-soft);
   }
-  .voice-opt-row.ans .voice-opt-num {
-    background: var(--moss); border-color: var(--moss); color: #F7F3EA;
-  }
-  .voice-opt-row.ans .voice-opt-kw, .voice-opt-row.ans .voice-opt-desc { color: var(--moss); }
+  .voice-opt-row.ans .voice-opt-num,
+  .voice-opt-row.ans .voice-opt-kw,
+  .voice-opt-row.ans .voice-opt-txt { color: var(--moss); font-weight: 500; opacity: 1; }
   .voice-opt-row.miss {
-    background: var(--bengara-soft); border-radius: 6px; border-bottom-color: transparent;
+    background: var(--bengara-soft);
   }
-  .voice-opt-row.miss .voice-opt-num {
-    background: var(--bengara); border-color: var(--bengara); color: #F7F3EA;
-  }
-  .voice-opt-row.miss .voice-opt-kw, .voice-opt-row.miss .voice-opt-desc { color: var(--bengara); }
+  .voice-opt-row.miss .voice-opt-num,
+  .voice-opt-row.miss .voice-opt-kw,
+  .voice-opt-row.miss .voice-opt-txt { color: var(--bengara); opacity: 1; }
   .voice-opt-row.dim { opacity: 0.42; }
+  .voice-cue-whisper {
+    margin: 2px 0 0; font-size: 12.5px; line-height: 1.54; color: var(--ochre); text-wrap: pretty;
+  }
 
-  .voice-debrief-line {
-    margin: 2px 0 0; padding: 10px 2px 2px; border-top: 1px solid var(--hairline);
-    font-size: 12.5px; line-height: 1.56; color: var(--sumi); text-wrap: pretty;
+  @keyframes zenOrbSpeak {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(186, 116, 46, 0.22); }
+    50% { box-shadow: 0 0 0 11px rgba(186, 116, 46, 0.06); }
   }
-  .voice-debrief-line:empty { display: none; }
-
-  /* Grounded Thumb-Zone Zen Breath Console (上看下点) */
-  .voice-console {
-    flex-shrink: 0; display: flex; align-items: center; gap: 11px;
-    padding: 10px 12px; border-radius: 10px;
-    border: 1px solid var(--hairline-strong);
-    background: var(--sheet); box-shadow: inset 0 1px 0 var(--card-rim);
-    transition: border-color 0.22s ease, background 0.22s ease;
+  @keyframes zenOrbListen {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(38, 93, 83, 0.24); }
+    50% { box-shadow: 0 0 0 12px rgba(38, 93, 83, 0.07); }
   }
-  .voice-console.listening {
-    border-color: var(--moss-border); background: var(--moss-soft);
-  }
-  .voice-console.speaking {
-    border-color: var(--hairline-strong);
+  .voice-altar {
+    flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 11px;
+    padding: 12px 0 4px;
   }
   .voice-orb {
-    width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+    width: 74px; height: 74px; border-radius: 50%;
     border: 1px solid var(--hairline-strong);
-    background: transparent; color: var(--ink-2);
+    background: var(--sheet); color: var(--sumi);
+    box-shadow: inset 0 1px 0 var(--card-rim);
     display: inline-flex; align-items: center; justify-content: center;
-    transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.14s ease;
+    position: relative; transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.14s ease;
   }
   .voice-orb.listening {
     background: var(--moss-soft); border-color: var(--moss); color: var(--moss);
-    animation: hasuiListenPulse 1.6s ease-in-out infinite;
+    animation: zenOrbListen 1.9s ease-in-out infinite;
   }
   .voice-orb.speaking {
-    border-color: var(--ochre); color: var(--ochre); background: var(--ochre-soft);
-  }
-  .voice-orb.active-idle {
-    background: transparent; color: var(--sumi); border-color: var(--hairline-strong);
+    background: var(--ochre-soft); border-color: var(--ochre); color: var(--ochre);
+    animation: zenOrbSpeak 2.3s ease-in-out infinite;
   }
   .voice-orb.exhaled {
     background: var(--moss-soft); border-color: var(--moss-border); color: var(--moss);
   }
-  .voice-console-copy {
-    flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;
-    text-align: left; cursor: pointer;
-  }
-  .voice-status {
-    font-size: 13.5px; font-weight: 500; color: var(--sumi); letter-spacing: 0.03em;
-    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  }
-  .voice-heard {
-    font-size: 12px; color: var(--ink-3); letter-spacing: 0.015em;
-    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  }
-  .voice-heard.ok { color: var(--moss); font-weight: 500; }
-  .voice-heard.ng { color: var(--bengara); font-weight: 500; }
-  .voice-heard .kw-cue { color: var(--seal); font-weight: 500; }
-  .voice-action-btn {
-    flex-shrink: 0; height: 34px; padding: 0 13px; border-radius: 8px;
-    font-size: 12.5px; font-weight: 500; letter-spacing: 0.05em;
+  .voice-orb.active-idle {
     background: linear-gradient(180deg, var(--cta-top) 0%, var(--cta-bg) 100%);
-    color: var(--cta-fg); border: 1px solid var(--cta-border);
-    box-shadow: inset 0 1px 0 var(--cta-rim);
-    display: inline-flex; align-items: center; justify-content: center;
-    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    color: var(--cta-fg); border-color: var(--cta-border);
+    box-shadow: inset 0 1px 0 var(--cta-rim), var(--cta-shadow);
   }
-  .voice-action-btn.exhaled {
-    background: transparent; color: var(--ink-2); border-color: var(--hairline-strong); box-shadow: none;
+  .voice-whisper {
+    font-size: 13px; font-weight: 400; color: var(--ink-3); letter-spacing: 0.03em;
+    text-align: center; min-height: 20px; max-width: 320px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
+  .voice-whisper.active { color: var(--sumi); font-weight: 500; }
+  .voice-whisper.ok { color: var(--moss); font-weight: 500; }
+  .voice-whisper.ng { color: var(--bengara); font-weight: 500; }
 
-  /* Cinema */
+  /* Cinema (Museum Harikomi Frame + Scrubbable Timeline + 90-deg Landscape Theater) */
   .cinema-box {
-    width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden;
-    background: #0B121C; position: relative; border: 1px solid var(--hairline);
-    box-shadow: var(--print-shadow); flex-shrink: 0;
+    width: 100%; aspect-ratio: 16 / 9; padding: 4px; border-radius: 4px; overflow: hidden;
+    background: var(--sheet-top); position: relative; flex-shrink: 0;
+    border: 1px solid var(--hairline-strong); box-shadow: var(--print-shadow);
   }
-  .cinema-prog {
-    position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px;
-    background: rgba(245, 242, 235, 0.18); pointer-events: none;
+  .cinema-inner {
+    width: 100%; height: 100%; border-radius: 2px; overflow: hidden;
+    position: relative; background: #0B121C;
   }
-  .cinema-prog-fill { height: 100%; width: 0%; background: var(--moss); transition: width 0.18s linear; }
-  .cinema-video { width: 100%; height: 100%; object-fit: cover; display: block; background: #121110; }
+  .cinema-video { width: 100%; height: 100%; object-fit: cover; display: block; background: #0B121C; }
   .cinema-veil {
     position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    background: rgba(16, 15, 13, 0.24); transition: opacity 0.22s ease; cursor: pointer;
+    background: rgba(11, 18, 28, 0.16); transition: opacity 0.22s ease; cursor: pointer;
   }
   .cinema-veil.hidden { opacity: 0; pointer-events: none; }
   .cinema-play-orb {
-    width: 52px; height: 52px; border-radius: 50%;
-    background: rgba(245, 242, 235, 0.90); color: #1C1B18;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(15, 24, 38, 0.62); color: #F5F1E8;
+    border: 1px solid rgba(245, 241, 232, 0.34);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
     display: inline-flex; align-items: center; justify-content: center;
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
   }
   .film-caption {
-    min-height: 44px; padding: 8px 0 2px;
-    font-size: 13.5px; line-height: 1.58; color: var(--sumi); text-wrap: pretty;
+    min-height: 0; padding: 12px 0 0;
+    font-size: 13.5px; line-height: 1.6; color: var(--sumi); text-wrap: pretty;
   }
-  .film-caption:empty { min-height: 0; padding: 0; }
-  .film-caption.muted { color: var(--ink-3); font-size: 12.5px; }
+  .film-caption:empty { padding: 0; }
   .cue-strip {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 7px 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 13px 0 4px; margin-top: 2px;
   }
   .cue-link {
-    font-size: 12.5px; color: var(--ink-2); padding: 4px 0; letter-spacing: 0.03em;
+    font-size: 12.5px; color: var(--ink-2); padding: 4px 0; letter-spacing: 0.02em;
     display: inline-flex; align-items: center; gap: 5px;
   }
   .cue-link span { font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 
-  /* 行中 & 行后 */
+  /* True 90-deg Landscape Fullscreen Video Theater */
+  .gt-fs-overlay {
+    position: fixed; inset: 0; z-index: 160; background: #05090F; color: #F1ECE2;
+    display: none; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .gt-fs-overlay.open { display: flex; }
+  .gt-fs-viewport {
+    position: relative; width: 100vw; height: 100dvh; background: #05090F;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  @media (orientation: portrait) {
+    .gt-fs-overlay.force-rot .gt-fs-viewport {
+      width: 100dvh; height: 100vw;
+      transform: rotate(90deg); transform-origin: center center;
+    }
+  }
+  .gt-fs-stage { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; }
+  .gt-fs-stage video { width: 100%; height: 100%; object-fit: contain; background: #05090F; }
+  .gt-fs-sub {
+    position: absolute; left: 8%; right: 8%; bottom: 64px; text-align: center;
+    font-size: 15px; line-height: 1.5; color: #F5F1E8;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.85), 0 0 3px rgba(0,0,0,0.9);
+    pointer-events: none;
+  }
+  .gt-fs-hud {
+    position: absolute; inset: 0; pointer-events: none;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 16px 24px 18px;
+    background: linear-gradient(180deg, rgba(5,9,15,0.52) 0%, transparent 22%, transparent 74%, rgba(5,9,15,0.68) 100%);
+    transition: opacity 0.25s ease;
+  }
+  .gt-fs-hud.hidden-hud { opacity: 0; }
+  .gt-fs-top, .gt-fs-bot { display: flex; align-items: center; justify-content: space-between; gap: 14px; pointer-events: auto; }
+  .gt-fs-hud.hidden-hud .gt-fs-top, .gt-fs-hud.hidden-hud .gt-fs-bot { pointer-events: none; }
+  .gt-fs-title { font-size: 13.5px; color: rgba(241, 236, 226, 0.88); letter-spacing: 0.04em; }
+  .gt-fs-btn {
+    font-size: 13px; color: #F1ECE2; padding: 6px 12px; border-radius: 999px;
+    background: rgba(241, 236, 226, 0.14); border: 1px solid rgba(241, 236, 226, 0.22);
+  }
+
+  /* 行中 & 行后 (Uniform 上看下点 Ergonomics) */
   .list-pane { padding: 12px 0 4px; overflow: hidden; }
   .filter-bar {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 2px 0 10px; border-bottom: 1px solid var(--hairline); flex-shrink: 0;
+    padding: 0 0 11px; flex-shrink: 0;
   }
   .filter-group { display: flex; align-items: center; gap: 18px; }
   .filter-tab {
-    font-size: 13px; color: var(--ink-3); padding: 4px 0; letter-spacing: 0.04em; position: relative;
+    font-size: 13.5px; color: var(--ink-3); padding: 2px 0; letter-spacing: 0.05em; position: relative;
   }
   .filter-tab.active { color: var(--sumi); font-weight: 500; }
   .filter-tab.active::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: -11px; height: 1.5px; background: var(--sumi);
+    content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1.5px; background: var(--sumi); border-radius: 2px;
   }
   .scroll-list {
     flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 14px;
+    display: flex; flex-direction: column;
   }
   .scroll-list::-webkit-scrollbar { display: none; }
   .zen-row {
     display: flex; align-items: center; justify-content: space-between; gap: 14px;
-    padding: 15px 0; border-bottom: 1px solid var(--hairline);
+    padding: 15px 0; border-bottom: 1px solid var(--hairline); flex-shrink: 0;
   }
+  .zen-row:last-child { border-bottom: none; }
   .zen-row-left { min-width: 0; flex: 1; cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
   .zen-row-title {
     font-size: 15.5px; font-weight: 500; color: var(--sumi); letter-spacing: 0.02em;
@@ -603,41 +621,44 @@
   }
   .row-chev { color: var(--ink-3); font-weight: 400; font-size: 16px; flex-shrink: 0; }
   .zen-row-sub { font-size: 13px; color: var(--ink-2); line-height: 1.48; white-space: normal; text-wrap: pretty; }
-  .zen-row-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .zen-row-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .circle-btn {
     width: 34px; height: 34px; border-radius: 50%;
     border: 1px solid var(--hairline-strong); color: var(--ink-2);
     display: inline-flex; align-items: center; justify-content: center;
     transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
   }
-  .circle-btn.play-quiet { border-color: transparent; color: var(--ink-3); }
+  .circle-btn.play-quiet { border-color: transparent; color: var(--ink-3); width: 32px; height: 32px; }
   .circle-btn.play-quiet:active { color: var(--sumi); }
   .circle-btn.playing { background: var(--cta-bg); color: var(--cta-fg); border-color: var(--cta-border); }
   .circle-btn.done { background: var(--moss-soft); color: var(--moss); border-color: var(--moss-border); }
 
-  .journal-summary {
-    font-size: 12.5px; color: var(--ink-3); letter-spacing: 0.04em;
-    font-variant-numeric: tabular-nums; padding-bottom: 12px;
-    border-bottom: 1px solid var(--hairline); flex-shrink: 0;
+  /* 行后 Bottom Thumb Dock */
+  .after-dock {
+    flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; padding: 10px 0 4px;
   }
-  .journal-actions { display: flex; gap: 10px; padding: 14px 0 12px; flex-shrink: 0; }
+  .journal-actions { display: flex; gap: 10px; }
   .outline-btn {
     height: 48px; padding: 0 18px; border-radius: 12px;
     border: 1px solid var(--hairline-strong); color: var(--sumi);
+    background: var(--sheet);
     font-size: 14px; font-weight: 500; letter-spacing: 0.05em;
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   }
   .empty-whisper {
-    padding: 40px 12px; text-align: center; color: var(--ink-3);
-    font-size: 14px; line-height: 1.82; text-wrap: balance;
+    margin: auto; padding: 28px 18px; text-align: center; color: var(--ink-3);
+    font-size: 14px; line-height: 1.88; text-wrap: balance; max-width: 316px;
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+  }
+  .empty-whisper::before {
+    content: ""; width: 28px; height: 1px; background: var(--hairline-strong);
+  }
+  .memo-thumb-frame {
+    padding: 2px; border-radius: 3px; background: var(--sheet-top);
+    border: 1px solid var(--hairline-strong); flex-shrink: 0; display: block;
   }
   .memo-thumb {
-    width: 48px; height: 36px; border-radius: 6px; object-fit: cover;
-    border: 1px solid var(--hairline); flex-shrink: 0;
-  }
-  .journal-foot {
-    padding: 10px 0 2px; display: flex; justify-content: space-between; align-items: center;
-    border-top: 1px solid var(--hairline); flex-shrink: 0;
+    width: 46px; height: 34px; border-radius: 1.5px; object-fit: cover; display: block;
   }
 
   /* Floating Mini Audio Bar */
@@ -656,6 +677,7 @@
   .thumb-nav {
     flex-shrink: 0; display: flex; align-items: center; justify-content: flex-end;
     padding: 7px 0 4px; border-top: 1px solid var(--hairline); position: relative;
+    background: transparent;
   }
   .thumb-tabs { display: flex; align-items: center; gap: 26px; position: relative; }
   .thumb-tab {
@@ -734,29 +756,34 @@
   .city-opt-name { font-size: 15px; font-weight: 500; color: var(--sumi); }
   .city-opt-tag { font-size: 12px; color: var(--ink-3); white-space: normal; line-height: 1.42; }
   .city-opt-tag.moss { color: var(--moss); font-weight: 500; }
+  .sheet-check-mark { color: var(--moss); display: inline-flex; align-items: center; flex-shrink: 0; }
   .sheet-footer {
     margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--hairline);
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
+  .sheet-footer.single { justify-content: center; }
 
-  /* Kyoto Blackboard Handout Items */
+  /* Kyoto Blackboard Handout Items (custom Kyoto pigment hair-dots, zero raw HTML bullets) */
   .bb-block {
-    padding: 14px 0; border-bottom: 1px solid var(--hairline);
-    display: flex; flex-direction: column; gap: 7px;
+    padding: 15px 0; border-bottom: 1px solid var(--hairline);
+    display: flex; flex-direction: column; gap: 8px;
   }
   .bb-block:last-of-type { border-bottom: none; }
   .bb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .bb-label { font-size: 13px; font-weight: 500; color: var(--sumi); letter-spacing: 0.04em; }
+  .bb-label { font-size: 12.5px; font-weight: 500; color: var(--ink-3); letter-spacing: 0.06em; }
   .bb-jump { font-size: 12px; color: var(--ochre); padding: 3px 0; }
-  .bb-thesis { margin: 0; font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--sumi); text-wrap: pretty; }
-  .bb-pts { margin: 0; padding: 0 0 0 15px; display: flex; flex-direction: column; gap: 4px; }
-  .bb-pts li { font-size: 12.5px; line-height: 1.54; color: var(--ink-2); text-wrap: pretty; }
-  .bb-cue { margin: 2px 0 0; font-size: 12px; line-height: 1.52; color: var(--moss); text-wrap: pretty; }
-
-  .spot-photo {
-    width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; object-fit: cover;
-    border: 1px solid var(--hairline); box-shadow: var(--print-shadow); margin-bottom: 14px; display: block;
+  .bb-thesis { margin: 0; font-size: 14.5px; font-weight: 500; line-height: 1.52; color: var(--sumi); text-wrap: pretty; }
+  .bb-pts { margin: 2px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .bb-pts li {
+    position: relative; padding-left: 14px;
+    font-size: 12.5px; line-height: 1.56; color: var(--ink-2); text-wrap: pretty;
   }
+  .bb-pts li::before {
+    content: ""; position: absolute; left: 2px; top: 8px;
+    width: 4px; height: 4px; border-radius: 50%; background: var(--ink-3); opacity: 0.55;
+  }
+  .bb-cue { margin: 2px 0 0; font-size: 12px; line-height: 1.54; color: var(--moss); text-wrap: pretty; }
+
   .phrase-box {
     margin: 12px 0; padding: 12px 0;
     border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline);
@@ -766,48 +793,74 @@
   .phrase-native { font-size: 14.5px; font-weight: 500; color: var(--sumi); line-height: 1.45; }
   .phrase-zh { font-size: 12.5px; color: var(--ink-2); margin-top: 4px; line-height: 1.45; }
   .sheet-cta-row { display: flex; gap: 10px; margin-top: 16px; }
+  .memo-textarea {
+    width: 100%; padding: 12px 14px; border-radius: 12px;
+    border: 1px solid var(--hairline-strong); background: var(--soft-bg);
+    color: var(--sumi); font-size: 14.5px; line-height: 1.62; resize: none;
+    outline: none; transition: border-color 0.18s ease;
+  }
+  .memo-textarea:focus { border-color: var(--ink-2); }
 
+  /* Memory Cinema Modal (Kawase Hasui Berorin-ai Darkroom + Harikomi Plate) */
   .reel-mask {
-    position: fixed; inset: 0; z-index: 140; background: #0B121C; color: #F0EBE1;
+    position: fixed; inset: 0; z-index: 140;
+    background-color: #0B121D;
+    background-image:
+      radial-gradient(60% 38% at 86% 94%, rgba(232, 156, 68, 0.14) 0%, transparent 70%),
+      linear-gradient(180deg, #142945 0%, #0D1726 38%, #090F19 100%);
+    color: #F1ECE2;
     display: none; flex-direction: column; justify-content: space-between;
     padding: calc(20px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
   }
   .reel-mask.open { display: flex; }
+  .reel-top { display: flex; justify-content: space-between; align-items: center; }
+  .reel-step { font-size: 12.5px; letter-spacing: 0.12em; color: #7C8CA0; font-variant-numeric: tabular-nums; }
+  .reel-close { font-size: 13.5px; color: #B7C2D0; padding: 6px 4px; }
   .reel-stage {
     flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 18px; max-width: 520px; width: 100%; margin: 0 auto; text-align: center;
+    gap: 20px; max-width: 520px; width: 100%; margin: 0 auto; text-align: center;
   }
-  .reel-img { width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; object-fit: cover; opacity: 0.94; box-shadow: var(--print-shadow); }
-  .reel-city { font-size: 12.5px; letter-spacing: 0.14em; color: #E0A254; }
-  .reel-text { font-size: 18px; font-weight: 300; line-height: 1.7; text-wrap: balance; margin: 0; }
+  .reel-plate {
+    width: 100%; aspect-ratio: 16 / 9; padding: 5px; border-radius: 4px;
+    background: #18273B; border: 1px solid rgba(188, 208, 234, 0.20);
+    box-shadow: 0 16px 38px rgba(3, 8, 16, 0.56);
+  }
+  .reel-img { width: 100%; height: 100%; border-radius: 2px; object-fit: cover; display: block; opacity: 0.96; }
+  .reel-city { font-size: 12.5px; letter-spacing: 0.14em; color: #E4A452; }
+  .reel-text { font-size: 18px; font-weight: 300; line-height: 1.72; text-wrap: balance; margin: 0; color: #F1ECE2; }
+  .reel-nav { display: flex; justify-content: center; gap: 32px; }
+  .reel-nav-btn { font-size: 13.5px; color: #B7C2D0; padding: 8px 12px; letter-spacing: 0.05em; }
+  .reel-nav-btn.primary { color: #F1ECE2; }
 
   /* Compact phones (375x667 SE): guaranteed 0px vertical overflow */
   @media (max-height: 700px) {
     body { padding: calc(8px + env(safe-area-inset-top)) 18px calc(6px + env(safe-area-inset-bottom)); }
     .zen-horizon { padding: 0 0 8px; }
     .editorial-pane { padding: 8px 0 4px; }
-    .sub-pair-bar { padding: 0 0 7px; }
+    .sub-pair-bar { padding: 0 0 7px; min-height: 30px; }
     .plate-wrap, .cinema-box { aspect-ratio: 16 / 8.2; }
     .radio-editorial { margin-top: 8px; gap: 4px; }
     .focal-title { font-size: 17.5px; line-height: 1.28; }
     .focal-sub { font-size: 12px; line-height: 1.42; }
-    .act-strip { padding: 6px 0 5px; gap: 12px; }
-    .film-caption { min-height: 34px; padding: 4px 0 0; font-size: 12.5px; line-height: 1.45; }
-    .cue-strip { padding: 5px 0; }
-    .radio-bottom { gap: 6px; padding-top: 2px; }
+    .act-strip, .cue-strip { padding: 7px 0 2px; }
+    .film-caption { padding: 6px 0 0; font-size: 12.5px; line-height: 1.44; }
+    .radio-bottom, .after-dock { gap: 6px; padding-top: 4px; }
     .sumi-btn, .outline-btn { height: 42px; font-size: 14px; }
     .round-ctl { width: 38px; height: 38px; }
-    .exam-q-text, .voice-q-line { font-size: 15px; line-height: 1.46; }
-    .exam-q-text { margin-bottom: 10px; }
+    .exam-eyebrow { margin-bottom: 8px; }
+    .exam-scroll { padding: 8px 0 4px; }
+    .exam-q-block { padding: 4px 0 10px; }
+    .exam-q-text { font-size: 15.5px; line-height: 1.46; }
     .choice-btn { padding: 10px 12px; font-size: 13px; }
-    .voice-card-preview { gap: 8px; padding: 2px 0 4px; }
-    .voice-opt-row { padding: 7px 6px; gap: 9px; }
-    .voice-opt-kw { font-size: 13px; }
-    .voice-opt-desc { font-size: 12px; line-height: 1.42; }
-    .voice-console { padding: 8px 10px; gap: 9px; }
-    .voice-orb { width: 34px; height: 34px; }
-    .thumb-nav { padding: 6px 0 0; }
-    .thumb-tab { min-height: 32px; font-size: 14px; }
+    .voice-reading-stage { padding: 6px 0 4px; gap: 8px; justify-content: flex-start; }
+    .voice-q-line { font-size: 15px; line-height: 1.44; }
+    .voice-opt-row { padding: 5px 4px; }
+    .voice-opt-txt { font-size: 12.5px; line-height: 1.42; }
+    .voice-altar { padding: 6px 0 2px; gap: 7px; }
+    .voice-orb { width: 58px; height: 58px; }
+    .exam-foot { padding: 4px 0 2px; }
+    .thumb-nav { padding: 5px 0 2px; }
+    .thumb-tab { min-height: 34px; font-size: 14px; padding: 4px 2px 8px; }
   }
 
   @media (min-width: 860px) {
@@ -837,7 +890,7 @@
       <button class="desktop-tab" data-tab="during">行中</button>
       <button class="desktop-tab" data-tab="after">行后</button>
     </nav>
-    <div class="horizon-metric" id="horizonMetric">法国学分 0 / 3</div>
+    <div class="horizon-metric" id="horizonMetric">学分 0 / 3</div>
   </header>
 
   <main class="stage">
@@ -849,7 +902,11 @@
           <button class="sub-pair-btn" data-cmode="exam" id="btnExamSubTab">考试</button>
           <button class="sub-pair-btn" data-cmode="film" id="btnCourseFilmTab">短片</button>
         </div>
-        <span class="sheet-sub" id="courseRightHint">本课约 43 分钟</span>
+        <span class="sheet-sub" id="courseRightHint">41 分钟</span>
+        <button class="exam-mode-switch" id="btnToggleExamMode" style="display:none;">
+          <span class="pigment-dot ochre" id="examModeDot"></span>
+          <span id="examModeLabel">车载语音</span>
+        </button>
       </div>
 
       <!-- Sub A: Stereo University Lecture -->
@@ -860,7 +917,7 @@
           </div>
           <div class="radio-editorial">
             <div class="radio-kicker">
-              <span id="courseKicker">法国通识课 · 第一课 WHY</span>
+              <span id="courseKicker">法国通识课</span>
               <span class="host-trio" aria-label="主讲">
                 <span class="host-name" id="cspk-W">文涛</span><span class="host-dot">·</span>
                 <span class="host-name" id="cspk-D">文道</span><span class="host-dot">·</span>
@@ -868,7 +925,7 @@
               </span>
             </div>
             <h1 class="focal-title" id="courseTitle">为什么是法国：从浮世绘与权谋剧场，到今日街头大考</h1>
-            <p class="focal-sub" id="courseSub">五讲长课彻底打通法国四百年骨血，考完再去现场处处起鸡皮疙瘩</p>
+            <p class="focal-sub" id="courseSub">五讲长课讲透法国四百年骨血，考完再去现场处处有感</p>
           </div>
           <div class="act-strip" id="courseActStrip"></div>
         </div>
@@ -894,28 +951,24 @@
         </div>
       </div>
 
-      <!-- Sub B: University Exam Hall (Written + Car Hands-Free Voice Exam) -->
+      <!-- Sub B: University Exam Hall (Written + Car Hands-Free Voice Exam · Zero 3rd Top Bar) -->
       <div class="sub-pane" id="course-exam">
-        <div class="exam-top-meta">
-          <div class="exam-meta-left">
-            <span id="examProgress">第 1 / 12 题</span>
-            <span class="exam-tag" id="examTag">东亚镜像</span>
-          </div>
-          <button class="exam-mode-switch" id="btnToggleExamMode">
-            <span class="pigment-dot ochre" id="examModeDot"></span>
-            <span id="examModeLabel">语音口试</span>
-          </button>
-        </div>
-
         <!-- Written Exam Body -->
         <div id="examWrittenWrap" style="display:flex;flex-direction:column;flex:1;min-height:0;">
           <div class="exam-scroll" id="examScrollArea">
-            <p class="exam-q-text" id="examPrompt"></p>
+            <div class="exam-q-block">
+              <div class="exam-eyebrow">
+                <span id="examProgress">1 / 12</span>
+                <span class="eyebrow-sep">·</span>
+                <span class="eyebrow-tag" id="examTag">东亚镜像</span>
+              </div>
+              <p class="exam-q-text" id="examPrompt"></p>
+            </div>
             <div class="exam-choices" id="examChoices"></div>
             <div class="exam-debrief" id="examDebrief" style="display:none;">
               <div class="debrief-head">
                 <span id="debriefStatus">老师点评</span>
-                <button class="ghost-btn" id="btnReplayExp" style="min-height:24px;padding:0;font-size:12px;">重听点评</button>
+                <button class="ghost-btn" id="btnReplayExp" style="min-height:24px;padding:0;font-size:12px;">重听</button>
               </div>
               <p class="debrief-note" id="debriefNote"></p>
               <p class="debrief-cue" id="debriefCue"></p>
@@ -935,6 +988,7 @@
         <!-- Exam Result Transcript -->
         <div id="examSummaryWrap" style="display:none;flex-direction:column;flex:1;min-height:0;">
           <div class="exam-summary-box">
+            <div class="summary-kicker" id="summaryKicker">第一课 · WHY 成绩单</div>
             <div class="grade-glyph" id="summaryGrade">A+</div>
             <div class="grade-score" id="summaryScore">12 / 12 · 100%</div>
             <p class="grade-desc" id="summaryDesc"></p>
@@ -944,73 +998,78 @@
               <button class="sumi-btn" id="btnSummaryPrimary">进入下一课</button>
             </div>
             <div class="helper-strip">
-              <button class="ghost-btn" id="btnRetryWrong" style="display:none;">只重考错题</button>
+              <button class="ghost-btn" id="btnRetryWrong" style="display:none;">错题回炉</button>
               <button class="ghost-btn" id="btnRetryAll">重新全考</button>
-              <button class="ghost-btn" id="btnSummaryToVoice">车载语音再刷</button>
+              <button class="ghost-btn" id="btnSummaryToVoice">语音再刷</button>
             </div>
           </div>
         </div>
 
-        <!-- Kawase Hasui Hands-Free Voice Exam Body -->
-        <div id="examVoiceWrap" style="display:none;flex-direction:column;flex:1;min-height:0;">
-          <div class="voice-stage">
-            <div class="voice-card-preview" id="voiceCardPreview">
-              <p class="voice-q-line" id="voiceQLine"></p>
-              <div class="voice-ink-rule" aria-hidden="true"></div>
-              <div class="voice-opt-list" id="voiceOptList"></div>
-              <p class="voice-debrief-line" id="voiceDebriefLine"></p>
+        <!-- Car Hands-Free Voice Exam Body (Kakemono Reading Stage + Lower-Thumb Zen Ensō Altar) -->
+        <div id="examVoiceWrap" class="voice-wrap" style="display:none;">
+          <div class="voice-reading-stage" id="voiceCardPreview">
+            <div class="exam-eyebrow">
+              <span id="voiceProgress">1 / 12</span>
+              <span class="eyebrow-sep">·</span>
+              <span class="eyebrow-tag" id="voiceTag">东亚镜像</span>
             </div>
+            <p class="voice-q-line" id="voiceQLine"></p>
+            <div class="voice-opt-list" id="voiceOptList"></div>
+            <p class="voice-cue-whisper" id="voiceCueWhisper" style="display:none;"></p>
+          </div>
+          <div class="voice-altar">
+            <button class="voice-orb active-idle" id="btnVoiceOrb" aria-label="开始或暂停车载语音口试"></button>
+            <div class="voice-whisper" id="voiceStatus">轻点开考 · 听完说序号或关键词</div>
           </div>
           <div class="exam-foot">
-            <div class="voice-console" id="voiceConsole">
-              <button class="voice-orb active-idle" id="btnVoiceOrb" aria-label="开始或暂停语音口试"></button>
-              <div class="voice-console-copy" id="voiceConsoleCopy">
-                <div class="voice-status" id="voiceStatus">轻点开始语音口试</div>
-                <div class="voice-heard" id="voiceHeard">可说「选一～四」或红字关键词</div>
-              </div>
-              <button class="voice-action-btn" id="btnVoiceAction">开始</button>
-            </div>
             <div class="helper-strip">
               <button class="ghost-btn" id="btnVoiceRepeat">重听</button>
               <button class="ghost-btn" id="btnVoiceReveal">揭晓</button>
-              <button class="ghost-btn" id="btnVoiceHandsFreeToggle">免麦</button>
+              <button class="ghost-btn" id="btnVoiceHandsFreeToggle">免麦自测</button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Sub C: 720p HD France Mini-Film -->
+      <!-- Sub C: 720p HD France Mini-Film (Harikomi Museum Frame + Scrubbable Timeline) -->
       <div class="sub-pane" id="course-film">
         <div>
           <div class="cinema-box">
-            <video class="cinema-video" id="courseFilmVideo" playsinline preload="metadata"></video>
-            <div class="cinema-veil" id="courseFilmVeil" aria-label="播放短片">
-              <div class="cinema-play-orb">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <div class="cinema-inner">
+              <video class="cinema-video" id="courseFilmVideo" playsinline preload="metadata"></video>
+              <div class="cinema-veil" id="courseFilmVeil" aria-label="播放短片">
+                <div class="cinema-play-orb">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><path d="M8 5v14l11-7z"/></svg>
+                </div>
               </div>
             </div>
-            <div class="cinema-prog"><div class="cinema-prog-fill" id="courseFilmProgFill"></div></div>
           </div>
           <div class="radio-editorial">
             <div class="radio-kicker">
               <span id="courseFilmKicker">法国通识课 · 艺术短片</span>
-              <span id="courseFilmTime">00:00 / 00:00</span>
             </div>
             <h2 class="focal-title" id="courseFilmTitle"></h2>
             <p class="focal-sub" id="courseFilmSub"></p>
           </div>
-          <div class="film-caption muted" id="courseFilmCaption">轻点画面播放，配室内乐一分钟看懂法国四面</div>
+          <div class="cue-strip" id="courseFilmCueStrip"></div>
+          <div class="film-caption" id="courseFilmCaption"></div>
         </div>
 
         <div class="radio-bottom">
-          <div class="cue-strip" id="courseFilmCueStrip"></div>
+          <div class="scrub-wrap">
+            <input type="range" class="scrub-range" id="courseFilmScrub" min="0" max="55" value="0" step="0.1" aria-label="短片进度" />
+            <div class="scrub-times">
+              <span id="courseFilmCur">00:00</span>
+              <span id="courseFilmDur">00:54</span>
+            </div>
+          </div>
           <div class="primary-dock">
             <button class="sumi-btn" id="btnCourseFilmPlay">播放短片</button>
           </div>
           <div class="helper-strip">
             <button class="ghost-btn on" id="btnCourseSubToggle">字幕 开</button>
-            <button class="ghost-btn" id="btnCourseFilmToExam">去做本课考试</button>
-            <button class="ghost-btn" id="btnCourseFilmFull">全屏</button>
+            <button class="ghost-btn" id="btnCourseFilmToExam">去考试</button>
+            <button class="ghost-btn" id="btnCourseFilmFull">横屏全屏</button>
           </div>
         </div>
       </div>
@@ -1023,7 +1082,7 @@
           <button class="sub-pair-btn active" data-prep="radio">锵锵电台</button>
           <button class="sub-pair-btn" data-prep="film">艺术短片</button>
         </div>
-        <span class="sheet-sub" id="prepRightHint">六城连播 43 分钟</span>
+        <span class="sheet-sub" id="prepRightHint">8 分钟</span>
       </div>
 
       <div class="sub-pane active" id="prep-radio">
@@ -1070,34 +1129,41 @@
       <div class="sub-pane" id="prep-film">
         <div>
           <div class="cinema-box">
-            <video class="cinema-video" id="filmVideo" playsinline preload="metadata"></video>
-            <div class="cinema-veil" id="filmVeil" aria-label="播放短片">
-              <div class="cinema-play-orb">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <div class="cinema-inner">
+              <video class="cinema-video" id="filmVideo" playsinline preload="metadata"></video>
+              <div class="cinema-veil" id="filmVeil" aria-label="播放短片">
+                <div class="cinema-play-orb">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><path d="M8 5v14l11-7z"/></svg>
+                </div>
               </div>
             </div>
-            <div class="cinema-prog"><div class="cinema-prog-fill" id="filmProgFill"></div></div>
           </div>
           <div class="radio-editorial">
             <div class="radio-kicker">
               <span id="filmKicker"></span>
-              <span id="filmTime">00:00 / 00:00</span>
             </div>
             <h2 class="focal-title" id="filmTitle"></h2>
             <p class="focal-sub" id="filmSub"></p>
           </div>
-          <div class="film-caption muted" id="filmCaption">轻点画面播放，配室内乐一分钟看懂本城眼法</div>
+          <div class="cue-strip" id="filmCueStrip"></div>
+          <div class="film-caption" id="filmCaption"></div>
         </div>
 
         <div class="radio-bottom">
-          <div class="cue-strip" id="filmCueStrip"></div>
+          <div class="scrub-wrap">
+            <input type="range" class="scrub-range" id="filmScrub" min="0" max="55" value="0" step="0.1" aria-label="短片进度" />
+            <div class="scrub-times">
+              <span id="filmCur">00:00</span>
+              <span id="filmDur">00:54</span>
+            </div>
+          </div>
           <div class="primary-dock">
             <button class="sumi-btn" id="btnFilmPlay">播放短片</button>
           </div>
           <div class="helper-strip">
             <button class="ghost-btn on" id="btnSubToggle">字幕 开</button>
-            <button class="ghost-btn" id="btnFilmNextCity">看下一城</button>
-            <button class="ghost-btn" id="btnFilmFull">全屏</button>
+            <button class="ghost-btn" id="btnFilmNextCity">下一城</button>
+            <button class="ghost-btn" id="btnFilmFull">横屏全屏</button>
           </div>
         </div>
       </div>
@@ -1112,24 +1178,23 @@
           <button class="filter-tab" data-cat="food">吃喝</button>
           <button class="filter-tab" data-cat="craft">栖居</button>
         </div>
-        <span class="sheet-sub" id="pocketCount">4 处</span>
+        <span class="sheet-sub" id="pocketCount">5 处</span>
       </div>
       <div class="scroll-list" id="pocketList"></div>
     </section>
 
-    <!-- STAGE 3: 行后 (Academic Transcript + Voice Memory + AI Export) -->
+    <!-- STAGE 3: 行后 (Academic Transcript + Voice Memory · Uniform 上看下点 Bottom Thumb Dock) -->
     <section class="view-pane list-pane" id="view-after">
-      <div class="journal-summary">
-        <span id="journalStats">法国学分 0 / 3 · 已到 0 处 · 留声 0 段</span>
-      </div>
-      <div class="journal-actions">
-        <button class="sumi-btn" id="btnRecordMemo">录一段此刻</button>
-        <button class="outline-btn" id="btnPlayReel">放映此行</button>
-      </div>
       <div class="scroll-list" id="journalList"></div>
-      <div class="journal-foot">
-        <button class="ghost-btn" id="btnAddPhotoMemo">加照片随记</button>
-        <button class="ghost-btn" id="btnExportPack">导出学习与足迹</button>
+      <div class="after-dock">
+        <div class="journal-actions">
+          <button class="sumi-btn" id="btnRecordMemo">录一段此刻</button>
+          <button class="outline-btn" id="btnPlayReel">放映此行</button>
+        </div>
+        <div class="helper-strip">
+          <button class="ghost-btn" id="btnAddPhotoMemo">照片随记</button>
+          <button class="ghost-btn" id="btnExportPack">导出足迹</button>
+        </div>
       </div>
       <input type="file" id="photoInput" accept="image/*" style="display:none" />
     </section>
@@ -1161,35 +1226,36 @@
   <div class="modal-card" id="citySheetCard">
     <div class="sheet-head">
       <h3 class="sheet-title" id="sheetMainTitle">法国通识课 · 课程大纲</h3>
-      <span class="sheet-sub" id="sheetTotalMin">修完一课考过再进下一课</span>
+      <span class="sheet-sub" id="sheetTotalMin">已拿学分 0 / 3</span>
     </div>
     <div id="cityList"></div>
     <div class="sheet-footer">
-      <button class="ghost-btn" id="sheetCarToggle">查看六城电台</button>
+      <button class="ghost-btn" id="sheetCarToggle">切换六城电台</button>
       <button class="ghost-btn" id="sheetOfflineBtn">存本课离线用</button>
     </div>
   </div>
 </div>
 
-<!-- Kyoto Blackboard Handout Sheet -->
+<!-- Kyoto Blackboard Handout Sheet (Zero redundant 收起 button) -->
 <div class="modal-mask" id="blackboardSheetMask" aria-hidden="true">
   <div class="modal-card" id="blackboardSheetCard">
     <div class="sheet-head">
       <h3 class="sheet-title" id="bbSheetTitle">黑板讲义</h3>
-      <span class="sheet-sub" id="bbSheetSub">考前三十秒速览</span>
+      <span class="sheet-sub" id="bbSheetSub">考前速览</span>
     </div>
     <div id="bbSheetBody"></div>
-    <div class="sheet-footer">
-      <button class="ghost-btn accent" id="btnBbToExam">去考试检验</button>
-      <button class="ghost-btn" id="btnBbClose">收起</button>
+    <div class="sheet-footer single">
+      <button class="ghost-btn accent" id="btnBbToExam">去做本课考试 ›</button>
     </div>
   </div>
 </div>
 
-<!-- Spot Detail Sheet -->
+<!-- Spot Detail Sheet (Harikomi Museum Plate + Zero redundant 收起 button) -->
 <div class="modal-mask" id="spotSheetMask" aria-hidden="true">
   <div class="modal-card" id="spotSheetCard">
-    <img class="spot-photo" id="spotImg" alt="" />
+    <div class="plate-wrap plate-sheet">
+      <img class="plate-img" id="spotImg" alt="" />
+    </div>
     <div class="sheet-head"><h3 class="sheet-title" id="spotTitle"></h3></div>
     <p class="focal-sub" id="spotLocal" style="font-size:12px;color:var(--ink-3);margin-bottom:6px;"></p>
     <p class="focal-sub" id="spotHook"></p>
@@ -1198,7 +1264,7 @@
         <div class="phrase-native" id="spotPhraseNative"></div>
         <div class="phrase-zh" id="spotPhraseZh"></div>
       </div>
-      <button class="circle-btn" id="btnPlayPhrase" aria-label="播报当地语言">
+      <button class="circle-btn play-quiet" id="btnPlayPhrase" aria-label="播报当地语言">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
       </button>
     </div>
@@ -1206,9 +1272,8 @@
       <button class="outline-btn" id="btnSpotVoice" style="flex:1">听现场讲解</button>
       <a class="sumi-btn" id="btnSpotMap" target="_blank" rel="noopener" style="flex:1">地图导航</a>
     </div>
-    <div class="sheet-footer">
+    <div class="sheet-footer single">
       <button class="ghost-btn" id="btnSpotVisit">标记已到此地</button>
-      <button class="ghost-btn" id="btnSpotClose">收起</button>
     </div>
   </div>
 </div>
@@ -1220,8 +1285,10 @@
       <h3 class="sheet-title">留一段此刻</h3>
       <span class="sheet-sub" id="memoSheetCity"></span>
     </div>
-    <img class="spot-photo" id="memoPreviewImg" alt="" style="display:none;" />
-    <textarea id="memoTextInput" rows="3" placeholder="记一句课堂顿悟、眼前光影，或家人刚才的一句笑谈" style="width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--hairline-strong);background:var(--soft-bg);color:var(--sumi);font-size:14.5px;line-height:1.6;resize:none;"></textarea>
+    <div class="plate-wrap plate-sheet" id="memoPreviewWrap" style="display:none;">
+      <img class="plate-img" id="memoPreviewImg" alt="" />
+    </div>
+    <textarea id="memoTextInput" class="memo-textarea" rows="3" placeholder="记一句课堂顿悟、眼前光影，或家人刚才的一句笑谈"></textarea>
     <div class="sheet-cta-row">
       <button class="outline-btn" id="btnPickMemoPhoto" style="flex:1">选张照片</button>
       <button class="sumi-btn" id="btnSaveTextMemo" style="flex:1">存入行后</button>
@@ -1229,20 +1296,41 @@
   </div>
 </div>
 
-<!-- Memory Cinema Modal -->
+<!-- Memory Cinema Modal (Kawase Hasui Berorin-ai Darkroom + Harikomi Plate) -->
 <div class="reel-mask" id="reelMask" aria-hidden="true">
-  <div style="display:flex;justify-content:space-between;align-items:center;">
-    <span style="font-size:12.5px;letter-spacing:0.12em;color:#868074;" id="reelStep">1 / 4</span>
-    <button style="font-size:13.5px;color:#B9B2A5;padding:6px 4px;" id="btnCloseReel">结束放映</button>
+  <div class="reel-top">
+    <span class="reel-step" id="reelStep">1 / 4</span>
+    <button class="reel-close" id="btnCloseReel">结束放映</button>
   </div>
   <div class="reel-stage">
-    <img class="reel-img" id="reelImg" alt="" />
+    <div class="reel-plate">
+      <img class="reel-img" id="reelImg" alt="" />
+    </div>
     <div class="reel-city" id="reelCity"></div>
     <p class="reel-text" id="reelText"></p>
   </div>
-  <div style="display:flex;justify-content:center;gap:28px;">
-    <button style="font-size:13.5px;color:#B9B2A5;padding:8px 12px;" id="btnReelPrev">上一幕</button>
-    <button style="font-size:13.5px;color:#F2EDE3;padding:8px 12px;" id="btnReelNext">下一幕</button>
+  <div class="reel-nav">
+    <button class="reel-nav-btn" id="btnReelPrev">上一幕</button>
+    <button class="reel-nav-btn primary" id="btnReelNext">下一幕</button>
+  </div>
+</div>
+
+<!-- True 90-deg Landscape Fullscreen Video Theater -->
+<div class="gt-fs-overlay" id="gtFsOverlay" aria-hidden="true">
+  <div class="gt-fs-viewport" id="gtFsViewport">
+    <div class="gt-fs-stage" id="gtFsStage"></div>
+    <div class="gt-fs-sub" id="gtFsSub"></div>
+    <div class="gt-fs-hud" id="gtFsHud">
+      <div class="gt-fs-top">
+        <span class="gt-fs-title" id="gtFsTitle">艺术短片</span>
+        <button class="gt-fs-btn" id="btnGtFsClose">退出</button>
+      </div>
+      <div class="gt-fs-bot">
+        <button class="gt-fs-btn" id="btnGtFsPlay">暂停</button>
+        <input type="range" class="scrub-range" id="gtFsScrub" min="0" max="55" value="0" step="0.1" style="flex:1;" aria-label="全屏进度" />
+        <span class="gt-fs-title" id="gtFsTime" style="font-variant-numeric:tabular-nums;">00:00 / 00:54</span>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1268,10 +1356,10 @@
   const SVG_PLAY = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
   const SVG_PAUSE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
   const SVG_CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
-  const SVG_MIC = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>';
-  const SVG_WAVE = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="10" x2="4" y2="14"/><line x1="9" y1="6" x2="9" y2="18"/><line x1="15" y1="5" x2="15" y2="19"/><line x1="20" y1="10" x2="20" y2="14"/></svg>';
-  const SVG_ORB_PLAY = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><path d="M8 5v14l11-7z"/></svg>';
-  const SVG_ORB_PAUSE = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  const SVG_MIC = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>';
+  const SVG_WAVE = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="10" x2="4" y2="14"/><line x1="8" y1="6" x2="8" y2="18"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="16" y1="7" x2="16" y2="17"/><line x1="20" y1="10" x2="20" y2="14"/></svg>';
+  const SVG_ORB_PLAY = '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><path d="M8 5v14l11-7z"/></svg>';
+  const SVG_ORB_PAUSE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
 
   const $ = (id) => document.getElementById(id);
 
@@ -1312,12 +1400,12 @@
     onlyWrongRun: false,
   };
 
-  // Hands-Free Voice Exam engine state
+  // Car Hands-Free Voice Exam engine state
   let voiceTok = 0;
   let voiceRunning = false;
   let voicePhase = 'idle'; // idle | speaking_q | listening | speaking_exp | done | paused
   let voiceHandsFreeNoMic = false;
-  let voiceReadingDispIdx = -1; // highlights 0..3 in sync while examiner reads option
+  let voiceReadingDispIdx = -1;
   let voiceUnclearTried = false;
   let voiceTimer = null;
   let activeRecog = null;
@@ -1521,7 +1609,14 @@
         $('horizonDot').className = `pigment-dot ${res && res.passed ? 'moss' : (l ? l.accent : 'ochre')}`;
         $('horizonLabel').textContent = l ? `${l.code} · ${l.stage}` : '法国通识课';
       }
-      $('horizonMetric').textContent = credits >= TOUR.lessons.length ? '法国学分已满 ✓' : `法国学分 ${credits} / ${TOUR.lessons.length}`;
+      $('horizonMetric').textContent = credits >= TOUR.lessons.length ? '学分已满 ✓' : `学分 ${credits} / ${TOUR.lessons.length}`;
+    } else if (activeTab === 'after') {
+      const credits = passedCreditsCount();
+      const visitN = Object.keys(state.visited).length;
+      const voiceN = state.memos.filter((m) => m.type === 'voice').length;
+      $('horizonDot').className = `pigment-dot ${credits >= TOUR.lessons.length ? 'moss' : 'ochre'}`;
+      $('horizonLabel').textContent = '旅途手记';
+      $('horizonMetric').textContent = `学分 ${credits}/${TOUR.lessons.length} · ${visitN} 处 · ${voiceN} 声`;
     } else {
       const c = currentCity();
       const heardN = Object.keys(state.heard).length;
@@ -1529,6 +1624,13 @@
       $('horizonLabel').textContent = c ? `${c.num} ${c.name}` : '行途';
       $('horizonMetric').textContent = heardN > 0 ? `已听 ${heardN} / ${TOUR.cities.length} 城` : `${state.cityIdx + 1} / ${TOUR.cities.length} 城`;
     }
+  }
+
+  function refreshStripFade(el) {
+    if (!el) return;
+    requestAnimationFrame(() => {
+      el.classList.toggle('has-overflow', el.scrollWidth > el.clientWidth + 4);
+    });
   }
 
   function updateThumbBar() {
@@ -1542,6 +1644,8 @@
 
   function switchTab(tab) {
     if (tab !== 'course' && voiceRunning) stopVoiceExamEngine(false);
+    clearTimeout(toastTimer);
+    $('zenToast').classList.remove('show');
     activeTab = tab;
     document.querySelectorAll('.view-pane').forEach((p) => p.classList.toggle('active', p.id === `view-${tab}`));
     document.querySelectorAll('[data-tab]').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
@@ -1560,6 +1664,8 @@
     }
     if (mode !== 'exam' && voiceRunning) stopVoiceExamEngine(false);
     if (mode !== 'exam' && !quizAudio.paused) quizAudio.pause();
+    clearTimeout(toastTimer);
+    $('zenToast').classList.remove('show');
     courseSubMode = mode;
     document.querySelectorAll('[data-cmode]').forEach((b) => b.classList.toggle('active', b.dataset.cmode === mode));
     $('course-lecture').classList.toggle('active', mode === 'lecture');
@@ -1580,19 +1686,31 @@
 
   function updateCourseRightHint() {
     const up = currentPreview();
+    const hintEl = $('courseRightHint');
+    const toggleEl = $('btnToggleExamMode');
     if (up) {
-      $('courseRightHint').textContent = `路线速览 · ${Math.max(1, Math.round((up.duration_sec || 240) / 60))} 分钟`;
+      toggleEl.style.display = 'none';
+      hintEl.style.display = '';
+      hintEl.textContent = `速览 · ${Math.max(1, Math.round((up.duration_sec || 240) / 60))} 分钟`;
       return;
     }
     const l = currentLesson();
     if (!l) return;
+    if (courseSubMode === 'exam' && !examSession.finished) {
+      hintEl.style.display = 'none';
+      toggleEl.style.display = 'inline-flex';
+      return;
+    }
+    toggleEl.style.display = 'none';
+    hintEl.style.display = '';
     if (courseSubMode === 'lecture') {
-      $('courseRightHint').textContent = `本课约 ${Math.round((l.duration_sec || 600) / 60)} 分钟`;
+      hintEl.textContent = `${Math.round((l.duration_sec || 600) / 60)} 分钟`;
     } else if (courseSubMode === 'exam') {
       const res = state.examResults[l.id];
-      $('courseRightHint').textContent = res && res.passed ? `已通关 · ${res.grade}` : '75% 通关';
+      hintEl.textContent = res && res.passed ? `已通关 ${res.grade}` : '成绩单';
     } else {
-      $('courseRightHint').textContent = `高清短片 ${fmtTime(l.film ? l.film.duration_sec : 55)}`;
+      const sec = Math.floor((l.film && l.film.duration_sec) || 55);
+      hintEl.textContent = sec >= 90 ? `${Math.round(sec / 60)} 分钟` : `${sec} 秒`;
     }
   }
 
@@ -1602,9 +1720,12 @@
     $('prep-radio').classList.toggle('active', mode === 'radio');
     $('prep-film').classList.toggle('active', mode === 'film');
     const c = currentCity();
-    $('prepRightHint').textContent = mode === 'radio'
-      ? `本期约 ${Math.round((c ? c.episode.duration_sec : 420) / 60)} 分钟`
-      : `高清短片 ${fmtTime(c ? c.film.duration_sec : 55)}`;
+    if (mode === 'radio') {
+      $('prepRightHint').textContent = `${Math.round((c ? c.episode.duration_sec : 420) / 60)} 分钟`;
+    } else {
+      const sec = Math.floor((c && c.film ? c.film.duration_sec : 55));
+      $('prepRightHint').textContent = sec >= 90 ? `${Math.round(sec / 60)} 分钟` : `${sec} 秒`;
+    }
     updateMiniBar();
   }
 
@@ -1657,7 +1778,7 @@
     $('courseCover').dataset.curSrc = l.cover;
     $('courseCover').src = l.cover;
     $('courseCover').alt = l.short;
-    $('courseKicker').textContent = `法国通识课 · ${l.code} ${l.stage}`;
+    $('courseKicker').textContent = '法国通识课';
     $('courseTitle').textContent = l.title;
     $('courseSub').textContent = l.sub;
     $('courseDur').textContent = fmtTime(l.duration_sec);
@@ -1677,6 +1798,7 @@
         highlightCourseAct(s);
       });
     });
+    refreshStripFade(strip);
 
     if (courseAudio.dataset.lid !== l.id) {
       courseAudio.pause();
@@ -1711,7 +1833,12 @@
       courseFilmVideo.src = l.film.video;
       $('courseFilmTitle').textContent = l.film.title;
       $('courseFilmSub').textContent = l.film.sub;
-      $('courseFilmTime').textContent = `00:00 / ${fmtTime(l.film.duration_sec)}`;
+      const dur = l.film.duration_sec || 55;
+      $('courseFilmScrub').max = dur;
+      $('courseFilmScrub').value = 0;
+      $('courseFilmCur').textContent = '00:00';
+      $('courseFilmDur').textContent = fmtTime(dur);
+      $('courseFilmCaption').textContent = '';
       $('courseFilmCueStrip').innerHTML = (l.film.cues || []).map((q) =>
         `<button class="cue-link" data-csec="${q.sec}">${q.label} <span>${fmtTime(q.sec)}</span></button>`
       ).join('');
@@ -1787,18 +1914,19 @@
     } else if (l) {
       const heard = !!state.heardLessons[l.id];
       const passed = !!(state.examResults[l.id] && state.examResults[l.id].passed);
+      const hasProgress = (state.lessonPos[l.id] || 0) > 5;
       if (playing) {
         btn.classList.remove('exhaled');
-        btn.innerHTML = `${SVG_PAUSE} <span>暂停讲课</span>`;
+        btn.innerHTML = `${SVG_PAUSE} <span>暂停</span>`;
       } else if (passed) {
         btn.classList.add('exhaled');
         btn.innerHTML = `${SVG_CHECK} <span>已通关 · 重听本课</span>`;
       } else if (heard) {
         btn.classList.add('exhaled');
-        btn.innerHTML = `${SVG_CHECK} <span>听完本课 · 去考试</span>`;
+        btn.innerHTML = `${SVG_CHECK} <span>已听完 · 去考试</span>`;
       } else {
         btn.classList.remove('exhaled');
-        btn.innerHTML = `${SVG_PLAY} <span>播放${l.code} · ${l.stage}</span>`;
+        btn.innerHTML = `${SVG_PLAY} <span>${hasProgress ? '继续听课' : '开始听课'}</span>`;
       }
       // Subtle moss dot on 考试 tab when passed
       const tabEx = $('btnExamSubTab');
@@ -1860,7 +1988,7 @@
       state.lessonPos[l.id] = 0;
       saveState();
       syncCourseButtons();
-      toast('本课听完！点「考试」检验一下，开车可切语音考');
+      toast('本课听完，点「考试」检验一下');
     } else {
       syncCourseButtons();
     }
@@ -1912,7 +2040,7 @@
     const l = currentLesson();
     if (!l) return;
     $('bbSheetTitle').textContent = `${l.code} ${l.stage} · 黑板讲义`;
-    $('bbSheetSub').textContent = `共 ${(l.acts || []).length} 讲 · 考前速背`;
+    $('bbSheetSub').textContent = `共 ${(l.acts || []).length} 讲`;
     $('bbSheetBody').innerHTML = (l.acts || []).map((a) => {
       const bb = a.blackboard || {};
       const pts = (bb.points || []).map((p) => `<li>${p}</li>`).join('');
@@ -1941,7 +2069,6 @@
     openModal('blackboardSheetMask');
   });
   $('btnBbToExam').addEventListener('click', () => { closeAllModals(); switchCourseSubMode('exam'); });
-  $('btnBbClose').addEventListener('click', () => closeAllModals());
 
   /* ==================== UNIVERSITY EXAM ENGINE (WRITTEN + CAR VOICE) ==================== */
   function shuffleIndices(n) {
@@ -1991,15 +2118,23 @@
     quizAudio.play().catch(() => { if (onDone) onDone(); });
   }
 
+  function setVoiceWhisper(text, tone = '') {
+    const el = $('voiceStatus');
+    if (!el) return;
+    el.textContent = text;
+    el.className = tone ? `voice-whisper ${tone}` : 'voice-whisper';
+  }
+
   function renderExamState() {
     const l = currentLesson();
     if (!l) return;
     const total = examSession.queue.length || l.quiz.length;
 
-    // Mode toggle chrome
+    // Mode toggle chrome inside sub-pair-bar (zero 3rd top bar!)
     const isVoice = examMode === 'voice';
     $('examModeDot').className = `pigment-dot ${isVoice ? 'moss' : 'ochre'}`;
-    $('examModeLabel').textContent = isVoice ? '切回笔试' : '语音口试';
+    $('examModeLabel').textContent = isVoice ? '切回笔试' : '车载语音';
+    updateCourseRightHint();
 
     if (examSession.finished) {
       $('examWrittenWrap').style.display = 'none';
@@ -2007,8 +2142,7 @@
       $('examSummaryWrap').style.display = 'flex';
       const g = calcGrade(examSession.score, total);
       const pct = Math.round((examSession.score / Math.max(1, total)) * 100);
-      $('examProgress').textContent = `${l.code} ${l.stage} · 成绩单`;
-      $('examTag').textContent = g.label;
+      $('summaryKicker').textContent = `${l.code} · ${l.stage} 成绩单`;
       const glyph = $('summaryGrade');
       glyph.textContent = g.letter;
       glyph.classList.toggle('passed', g.passed);
@@ -2017,32 +2151,40 @@
       const hasNext = nextIdx < TOUR.lessons.length;
       if (g.passed) {
         $('summaryDesc').textContent = hasNext
-          ? `本课核心脉络已经刻进脑子！现在可以带着这副眼镜进入${TOUR.lessons[nextIdx].code}：${TOUR.lessons[nextIdx].short}。`
-          : '恭喜修满《法国通识课》全部三门学分！等你落地戴高乐机场，整座法国都会对你开口说话。';
+          ? `本课脉络已刻进脑子，现在可以带着这副眼镜进入${TOUR.lessons[nextIdx].code}：${TOUR.lessons[nextIdx].short}。`
+          : '已修满《法国通识课》全部三门学分，等你落地戴高乐机场，整座法国都会对你开口说话。';
       } else {
-        $('summaryDesc').textContent = '大学好课就是考一遍才记得牢！错题已自动收进回炉本，点下方「只重考错题」刷一遍就能稳稳过关。';
+        $('summaryDesc').textContent = '好课考一遍才记得牢，错题已自动收进回炉本，再刷一遍就能稳稳过关。';
       }
       const pBtn = $('btnSummaryPrimary');
       if (g.passed && hasNext) {
         pBtn.classList.add('exhaled');
-        pBtn.textContent = `解锁 ${TOUR.lessons[nextIdx].code} · ${TOUR.lessons[nextIdx].stage}`;
+        pBtn.textContent = `进入 ${TOUR.lessons[nextIdx].code} · ${TOUR.lessons[nextIdx].stage}`;
+      } else if (g.passed) {
+        pBtn.classList.add('exhaled');
+        pBtn.textContent = '已通关 · 回听课程';
       } else if (examSession.wrongIds.length) {
         pBtn.classList.remove('exhaled');
         pBtn.textContent = `重考错题（${examSession.wrongIds.length} 题）`;
       } else {
-        pBtn.classList.add('exhaled');
-        pBtn.textContent = '满分通关 · 回听课程';
+        pBtn.classList.remove('exhaled');
+        pBtn.textContent = '重新开考';
       }
       $('btnRetryWrong').style.display = examSession.wrongIds.length ? '' : 'none';
       $('btnRetryWrong').textContent = `错题回炉（${examSession.wrongIds.length}）`;
+      $('btnRetryAll').style.display = (g.passed || examSession.wrongIds.length) ? '' : 'none';
       return;
     }
 
     $('examSummaryWrap').style.display = 'none';
     const q = currentQuestion();
     if (!q) return;
-    $('examProgress').textContent = `${examSession.onlyWrongRun ? '错题 ' : ''}${examSession.idx + 1} / ${total}`;
-    $('examTag').textContent = q.tag || l.stage;
+    const progTxt = `${examSession.onlyWrongRun ? '错题 ' : ''}${examSession.idx + 1} / ${total}`;
+    const tagTxt = q.tag || l.stage;
+    $('examProgress').textContent = progTxt;
+    $('examTag').textContent = tagTxt;
+    $('voiceProgress').textContent = progTxt;
+    $('voiceTag').textContent = tagTxt;
 
     if (isVoice) {
       $('examWrittenWrap').style.display = 'none';
@@ -2051,13 +2193,14 @@
       return;
     }
 
-    // Written Mode UI
+    // Written Mode UI (上看下点: open sky above, choices anchored in lower thumb arc)
     $('examVoiceWrap').style.display = 'none';
     $('examWrittenWrap').style.display = 'flex';
     $('examPrompt').textContent = q.prompt;
+    $('examScrollArea').classList.toggle('is-answered', !!examSession.answered);
 
     const choicesBox = $('examChoices');
-    choicesBox.innerHTML = examSession.shuffledMap.map((origIdx, dispIdx) => {
+    choicesBox.innerHTML = examSession.shuffledMap.map((origIdx) => {
       const txt = q.choices[origIdx];
       let cls = 'choice-btn';
       let mark = '';
@@ -2112,7 +2255,6 @@
     const g = calcGrade(examSession.score, total);
     const prev = state.examResults[l.id] || { bestScore: 0, total: l.quiz.length, passed: false, grade: '', wrongIds: [] };
     if (examSession.onlyWrongRun) {
-      // Remove newly mastered wrong IDs
       const stillWrong = new Set(examSession.wrongIds);
       const updatedWrong = (prev.wrongIds || []).filter((id) => stillWrong.has(id));
       const newBest = Math.max(prev.bestScore || 0, l.quiz.length - updatedWrong.length);
@@ -2146,7 +2288,6 @@
     recordQuestionResult(q, isOk);
     playZenBell(isOk ? 'ok' : 'miss');
     renderExamState();
-    // Auto-play professor audio debrief at 0ms!
     if (q.e_audio) playQuizClip(q.e_audio, null);
   }
 
@@ -2176,16 +2317,19 @@
 
   $('btnSummaryPrimary').addEventListener('click', () => {
     const l = currentLesson();
-    const res = l && state.examResults[l.id];
+    const total = examSession.queue.length || (l ? l.quiz.length : 1);
+    const g = calcGrade(examSession.score, total);
     const nextIdx = state.lessonIdx + 1;
-    if (res && res.passed && nextIdx < TOUR.lessons.length) {
+    if (g.passed && nextIdx < TOUR.lessons.length) {
       loadLesson(nextIdx, false);
       switchCourseSubMode('lecture');
-      toast(`已解锁 ${TOUR.lessons[nextIdx].code} · ${TOUR.lessons[nextIdx].short}`);
+      toast(`已进入 ${TOUR.lessons[nextIdx].code} · ${TOUR.lessons[nextIdx].short}`);
+    } else if (g.passed) {
+      switchCourseSubMode('lecture');
     } else if (examSession.wrongIds.length) {
       startExamSession(l, true);
     } else {
-      switchCourseSubMode('lecture');
+      startExamSession(l, false);
     }
   });
   $('btnRetryWrong').addEventListener('click', () => startExamSession(currentLesson(), true));
@@ -2220,7 +2364,7 @@
     }
   });
 
-  /* ==================== HANDS-FREE VOICE EXAM ENGINE (v4.1 HASUI) ==================== */
+  /* ==================== CAR HANDS-FREE VOICE EXAM ENGINE (v4.2 MODULAR + KAKEMONO ZEN) ==================== */
   function escapeHtmlText(s) {
     return String(s || '')
       .replace(/&/g, '&amp;')
@@ -2231,10 +2375,9 @@
 
   function voiceChoiceOrder(q) {
     if (!q || !Array.isArray(q.choices)) return [0, 1, 2, 3];
-    const m = examSession && Array.isArray(examSession.shuffledMap) && examSession.shuffledMap.length === q.choices.length
+    return examSession && Array.isArray(examSession.shuffledMap) && examSession.shuffledMap.length === q.choices.length
       ? examSession.shuffledMap
       : q.choices.map((_, i) => i);
-    return m;
   }
 
   function hasModularVoiceAudio(q) {
@@ -2252,10 +2395,7 @@
       if (!r || !r.length) continue;
       const top = String((r[0] && r[0].transcript) || '').trim();
       if (r.isFinal) {
-        // Deduplicate Android Chrome continuous repeat segments
-        if (top && !finalPrefix.endsWith(top)) {
-          finalPrefix += top;
-        }
+        if (top && !finalPrefix.endsWith(top)) finalPrefix += top;
       } else {
         for (let j = 0; j < r.length; j++) {
           const t = String((r[j] && r[j].transcript) || '').trim();
@@ -2274,7 +2414,6 @@
     } else if (finalPrefix) {
       out.push(finalPrefix.trim());
     }
-    // Also keep the final segment's top alternatives standalone
     const lastR = results[results.length - 1];
     if (lastR && lastR.length) {
       for (let j = 0; j < lastR.length; j++) {
@@ -2296,7 +2435,6 @@
     const joined = cleaned.join('');
     if (!joined) return { kind: 'empty', heard: '' };
 
-    // 1. Voice control commands (never anchor with \b on Chinese!)
     if (/暂停|停一下|先停|停止|别考了|退出口试/.test(joined)) return { kind: 'cmd', cmd: 'pause', heard: primaryHeard };
     if (/重听|再念|再读|再说|没听清|重复|再播|再来一遍/.test(joined)) return { kind: 'cmd', cmd: 'repeat', heard: primaryHeard };
     if (/不知道|不会|忘了|跳过|听答案|不清楚|不记得|直接揭晓|揭晓/.test(joined)) return { kind: 'skip', heard: primaryHeard };
@@ -2306,8 +2444,6 @@
       : [0, 1, 2, 3];
     const slotToOrig = (slot) => (slot >= 0 && slot < dispMap.length ? dispMap[slot] : slot);
 
-    // 2. Explicit choice number / letter / Chinese ASR homophone rules (zero \b Chinese bug!)
-    // Ordered carefully so "答案是二" matches 2 (NOT 4 from "是"!)
     const explicitRules = [
       { slot: 0, re: /(?:选项|选个|选的?是?|选|第|答案是?|应该是?|可能是?|要)(?:1|１|一|壹|a|诶|衣|医|依)|(?:1|１|一|a)(?:号|项|个|选项)/i },
       { slot: 1, re: /(?:选项|选个|选的?是?|选|第|答案是?|应该是?|可能是?|要)(?:2|２|二|两|俩|贰|b|逼|儿|而|耳|尔)|(?:2|２|二|两|b)(?:号|项|个|选项)/i },
@@ -2320,13 +2456,11 @@
           return { kind: 'pick', idx: slotToOrig(r.slot), dispSlot: r.slot, heard: primaryHeard, bySlot: r.slot + 1 };
         }
       }
-      // Special guard for Chinese ASR turning "选四 / 第四 / 选项四" into "选是 / 第是 / 选项是"
       if (/(?:选项|选|第)是(?:$|吧|啊|呀|号|项|个)/.test(c)) {
         return { kind: 'pick', idx: slotToOrig(3), dispSlot: 3, heard: primaryHeard, bySlot: 4 };
       }
     }
 
-    // 3. Standalone / short spoken number or homophone (stripping natural speech fillers!)
     const stripFillers = (c) => c
       .replace(/^(?:嗯|呃|额|啊|哦|那|那个|就是|应该是|可能是|我选|我想选|我猜)+/, '')
       .replace(/(?:吧|啊|呀|呢|哦|啦|咯|号|项|个|选项)+$/, '');
@@ -2346,7 +2480,6 @@
       }
     }
 
-    // 4. All-4-Option Pulled-Out Keyword, Alias & Fuzzy Character/Bigram Scoring!
     if (q && Array.isArray(q.choices)) {
       const scores = q.choices.map(() => 0);
       const matchedKw = q.choices.map(() => '');
@@ -2366,18 +2499,15 @@
         const chClean = cleanOne(q.choices[oi] || '');
 
         for (const c of cleaned) {
-          // Exact pulled-out keyword match
           if (kw && kw.length >= 2 && c.includes(kw)) {
             if (scores[oi] < 120) { scores[oi] = 120; matchedKw[oi] = cKws[oi]; }
           }
-          // Exact alias match
           for (const al of aliases) {
             if (al.length >= 2 && c.includes(al)) {
               const pts = 70 + al.length * 5;
               if (pts > scores[oi]) { scores[oi] = pts; matchedKw[oi] = cKws[oi] || al; }
             }
           }
-          // Fuzzy character hit against pulled-out keyword (handles 1-char ASR homophone drift!)
           if (kw && kw.length >= 3) {
             let charHits = 0;
             const seenCh = new Set();
@@ -2390,7 +2520,6 @@
               if (pts > scores[oi]) { scores[oi] = pts; matchedKw[oi] = cKws[oi]; }
             }
           }
-          // Distinctive 2-gram overlap against option body
           if (chClean.length >= 4 && c.length >= 2) {
             let bgHits = 0;
             const seenBg = new Set();
@@ -2429,19 +2558,13 @@
 
   function renderVoiceExamUI() {
     const orb = $('btnVoiceOrb');
-    const st = $('voiceStatus');
-    const con = $('voiceConsole');
-    const actBtn = $('btnVoiceAction');
     const q = currentQuestion();
     orb.classList.remove('listening', 'speaking', 'active-idle', 'exhaled');
-    con.classList.remove('listening', 'speaking');
     if (voicePhase === 'listening') {
       orb.classList.add('listening');
-      con.classList.add('listening');
       orb.innerHTML = SVG_MIC;
     } else if (voicePhase === 'speaking_q') {
       orb.classList.add('speaking');
-      con.classList.add('speaking');
       orb.innerHTML = SVG_WAVE;
     } else if (voicePhase === 'speaking_exp') {
       const okExp = q && examSession.pickedOrigIdx === q.answer_idx;
@@ -2452,68 +2575,64 @@
       orb.innerHTML = SVG_ORB_PAUSE;
     } else {
       orb.classList.add('active-idle');
-      orb.innerHTML = SVG_MIC;
+      orb.innerHTML = SVG_ORB_PLAY;
     }
 
     if (!voiceRunning) {
-      st.textContent = voicePhase === 'paused' ? '已暂停，轻点继续口试' : '轻点开始语音口试';
-      actBtn.textContent = voicePhase === 'paused' ? '继续' : '开始';
-      actBtn.classList.remove('exhaled');
-    } else if (examSession.answered) {
-      actBtn.textContent = examSession.idx + 1 >= examSession.queue.length ? '交卷' : '下一题';
-      actBtn.classList.add('exhaled');
-    } else {
-      actBtn.textContent = '暂停';
-      actBtn.classList.add('exhaled');
+      setVoiceWhisper(voicePhase === 'paused' ? '已暂停 · 轻点圆环继续' : '轻点开考 · 听完说序号或红字关键词');
     }
-
     $('btnVoiceHandsFreeToggle').classList.toggle('on', voiceHandsFreeNoMic);
-    $('btnVoiceHandsFreeToggle').textContent = voiceHandsFreeNoMic ? '免麦 开' : '免麦';
+    $('btnVoiceHandsFreeToggle').textContent = voiceHandsFreeNoMic ? '免麦自测 开' : '免麦自测';
     $('btnVoiceReveal').textContent = examSession.answered ? '重听点评' : '揭晓';
 
     if (q) {
+      const total = examSession.queue.length || 1;
+      $('voiceProgress').textContent = `${examSession.onlyWrongRun ? '错题 ' : ''}${examSession.idx + 1} / ${total}`;
+      $('voiceTag').textContent = q.tag || '';
       $('voiceQLine').textContent = q.prompt;
       const revealed = examSession.answered;
       const dispMap = hasModularVoiceAudio(q) ? voiceChoiceOrder(q) : [0, 1, 2, 3];
       const kws = Array.isArray(q.choice_keywords) ? q.choice_keywords : [];
-      $('voiceOptList').innerHTML = dispMap.map((origIdx, dispIdx) => {
+      const optEl = $('voiceOptList');
+      optEl.innerHTML = dispMap.map((origIdx, dispIdx) => {
         const ch = q.choices[origIdx] || '';
         const kw = kws[origIdx] || '';
         let cls = 'voice-opt-row';
-        let numGlyph = String(dispIdx + 1);
+        let mark = '';
         if (revealed) {
-          if (origIdx === q.answer_idx) { cls += ' ans'; numGlyph = '✓'; }
-          else if (origIdx === examSession.pickedOrigIdx) { cls += ' miss'; numGlyph = '×'; }
-          else cls += ' dim';
+          if (origIdx === q.answer_idx) { cls += ' ans'; mark = `<span class="choice-mark">${SVG_CHECK}</span>`; }
+          else if (origIdx === examSession.pickedOrigIdx) { cls += ' miss'; mark = `<span class="choice-mark">×</span>`; }
+          else { cls += ' dim'; }
         } else if (voicePhase === 'speaking_q' && voiceReadingDispIdx === dispIdx) {
           cls += ' reading';
         }
-        return `
-          <button type="button" class="${cls}" data-voice-orig="${origIdx}" data-voice-disp="${dispIdx}" ${revealed ? 'disabled' : ''}>
-            <span class="voice-opt-num">${numGlyph}</span>
-            <span class="voice-opt-body">
-              ${kw ? `<span class="voice-opt-kw">${escapeHtmlText(kw)}</span>` : ''}
-              <span class="voice-opt-desc">${escapeHtmlText(ch)}</span>
-            </span>
-          </button>`;
+        const kwHead = kw ? `<span class="voice-opt-kw">${escapeHtmlText(kw)}</span><span class="voice-opt-sep">·</span>` : '';
+        return `<button type="button" class="${cls}" data-voice-orig="${origIdx}" data-voice-disp="${dispIdx}" ${revealed ? 'disabled' : ''}><span class="voice-opt-num">0${dispIdx + 1}</span><span class="voice-opt-txt">${kwHead}${escapeHtmlText(ch)}</span>${mark}</button>`;
       }).join('');
-
       if (!revealed) {
-        $('voiceOptList').querySelectorAll('.voice-opt-row').forEach((row) => {
-          row.addEventListener('click', () => {
-            const oi = parseInt(row.dataset.voiceOrig, 10);
-            const di = parseInt(row.dataset.voiceDisp, 10);
-            const kw = kws[oi] || `第 ${di + 1} 项`;
+        optEl.querySelectorAll('[data-voice-orig]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const oi = parseInt(b.dataset.voiceOrig, 10);
+            const di = parseInt(b.dataset.voiceDisp, 10);
+            const kw = kws[oi] || `选${di + 1}`;
             if (!voiceRunning) {
+              pauseAllExcept('voiceExam');
               voiceTok += 1;
               voiceRunning = true;
               acquireWakeLock();
+              updateVoiceExamMediaSession();
             }
-            voiceRevealAndContinue(oi, `点选 · ${kw}`, voiceTok);
+            voiceRevealAndContinue(oi, kw, voiceTok);
           });
         });
       }
-      $('voiceDebriefLine').textContent = revealed ? (q.blackboard_note || '') : '';
+      const cueEl = $('voiceCueWhisper');
+      if (revealed && q.field_cue) {
+        cueEl.textContent = `现场毒眼：${q.field_cue}`;
+        cueEl.style.display = 'block';
+      } else {
+        cueEl.style.display = 'none';
+      }
     }
   }
 
@@ -2554,7 +2673,7 @@
     const l = currentLesson();
     try {
       navigator.mediaSession.metadata = new MediaMetadata({
-        title: `语音口试 · 第 ${examSession.idx + 1}/${examSession.queue.length} 题`,
+        title: `车载语音考 · 第 ${examSession.idx + 1}/${examSession.queue.length} 题`,
         artist: `${l ? l.code + ' ' + l.stage : '法国通识课'}`,
         album: '行途 · 免看屏口试',
       });
@@ -2580,9 +2699,7 @@
     if (examSession.idx === 0 && !examSession.answered && cues.intro) {
       voicePhase = 'speaking_q';
       voiceReadingDispIdx = -1;
-      $('voiceStatus').textContent = '考官开场说明…';
-      $('voiceHeard').className = 'voice-heard';
-      $('voiceHeard').textContent = voiceHandsFreeNoMic ? '免麦自测已开启，听完留五秒揭晓' : '可说「选一～四」或红字关键词';
+      setVoiceWhisper(voiceHandsFreeNoMic ? '开场说明 · 免麦留五秒自动揭晓' : '开场说明 · 说序号或红字关键词', 'active');
       renderVoiceExamUI();
       playVoiceAudioSeq([cues.intro], runTok, () => {
         if (voiceTok === runTok && voiceRunning) runVoiceQuestionStep(runTok);
@@ -2601,11 +2718,7 @@
     voiceReadingDispIdx = -1;
     voiceUnclearTried = false;
     voicePhase = 'speaking_q';
-    $('examProgress').textContent = `${examSession.onlyWrongRun ? '错题 ' : ''}${examSession.idx + 1} / ${examSession.queue.length}`;
-    $('examTag').textContent = q.tag || '';
-    $('voiceStatus').textContent = '考官读题中…';
-    $('voiceHeard').className = 'voice-heard';
-    $('voiceHeard').innerHTML = '听完说 <span class="kw-cue">选一～四</span> 或 <span class="kw-cue">红字关键词</span>';
+    setVoiceWhisper('考官读题中', 'active');
     renderVoiceExamUI();
     updateVoiceExamMediaSession();
 
@@ -2628,7 +2741,7 @@
           waitMs: 0,
           onStart: () => {
             voiceReadingDispIdx = -1;
-            $('voiceStatus').textContent = '考官读题中…';
+            setVoiceWhisper('考官读题中', 'active');
             renderVoiceExamUI();
           },
         },
@@ -2640,7 +2753,7 @@
           waitMs: dispIdx === 0 ? 320 : 260,
           onStart: () => {
             voiceReadingDispIdx = dispIdx;
-            $('voiceStatus').textContent = `选项 ${dispIdx + 1} · ${kw}`;
+            setVoiceWhisper(`0${dispIdx + 1} · ${kw}`, 'active');
             renderVoiceExamUI();
           },
         });
@@ -2656,19 +2769,17 @@
     voicePhase = 'listening';
     voiceReadingDispIdx = -1;
     let left = 5;
-    $('voiceStatus').textContent = `默答倒计时 · ${left} 秒`;
-    $('voiceHeard').className = 'voice-heard';
-    $('voiceHeard').textContent = '轻点选项直接答，或等老师揭晓';
+    setVoiceWhisper(`脑内抢答 · ${left} 秒后揭晓`, 'active');
     renderVoiceExamUI();
     playZenBell('listen');
     const tick = () => {
       if (voiceTok !== runTok || !voiceRunning) return;
       left -= 1;
       if (left <= 0) {
-        voiceRevealAndContinue(-1, '免麦自测揭晓', runTok);
+        voiceRevealAndContinue(-1, '', runTok);
         return;
       }
-      $('voiceStatus').textContent = `默答倒计时 · ${left} 秒`;
+      setVoiceWhisper(`脑内抢答 · ${left} 秒后揭晓`, 'active');
       voiceTimer = setTimeout(tick, 1000);
     };
     voiceTimer = setTimeout(tick, 1000);
@@ -2680,14 +2791,12 @@
     voicePhase = 'listening';
     voiceReadingDispIdx = -1;
     const dispMap = hasModularVoiceAudio(q) ? voiceChoiceOrder(q) : [0, 1, 2, 3];
-    const sampleKw = (q.choice_keywords && q.choice_keywords[dispMap[0]]) || '关键词';
-    $('voiceStatus').textContent = '请开口作答';
-    $('voiceHeard').className = 'voice-heard';
-    $('voiceHeard').innerHTML = `说 <span class="kw-cue">选一～四</span> 或 <span class="kw-cue">${escapeHtmlText(sampleKw)}</span> 等红字`;
+    const sampleKw = (q.choice_keywords && q.choice_keywords[dispMap[0]]) || '红字关键词';
+    setVoiceWhisper(`请说选一～四，或「${sampleKw}」等红字`, 'ok');
     renderVoiceExamUI();
     playZenBell('listen');
 
-    // Wait 360ms after chime so speaker chime decay & Bluetooth A2DP->HFP handoff never clip speech!
+    // Wait 360ms after chime so speaker chime decay & Bluetooth A2DP->HFP handoff never clip speech
     voiceTimer = setTimeout(() => {
       if (voiceTok !== runTok || !voiceRunning) return;
       const listenStartedAt = Date.now();
@@ -2717,22 +2826,19 @@
           return;
         }
         if (parsed.kind === 'cmd' && parsed.cmd === 'repeat') {
-          $('voiceHeard').textContent = '好的，重读本题';
+          setVoiceWhisper('重读本题', 'active');
           runVoiceQuestionStep(runTok);
           return;
         }
         if (parsed.kind === 'pick') {
           const pickedKw = (q.choice_keywords && q.choice_keywords[parsed.idx]) || '';
-          const heardLbl = parsed.heard || pickedKw;
-          voiceRevealAndContinue(parsed.idx, heardLbl, runTok);
+          voiceRevealAndContinue(parsed.idx, parsed.heard || pickedKw, runTok);
           return;
         }
         if (parsed.kind === 'unknown' && !voiceUnclearTried) {
           voiceUnclearTried = true;
           voicePhase = 'speaking_q';
-          $('voiceStatus').textContent = '没听清，再说一次';
-          $('voiceHeard').className = 'voice-heard ng';
-          $('voiceHeard').textContent = parsed.heard ? `听到「${parsed.heard}」· 请说选一～四或红字` : '请说选一～四或红字关键词';
+          setVoiceWhisper(parsed.heard ? `没听清「${parsed.heard}」· 再说一次` : '没听清 · 请说选一～四或红字', 'ng');
           renderVoiceExamUI();
           const cues = (TOUR && TOUR.voice_cues) || {};
           if (cues.unclear) {
@@ -2762,18 +2868,14 @@
             if (!collected.length) return;
             alts = collected;
             const probe = parseVoiceAnswer(collected, q, dispMap);
-            const hEl = $('voiceHeard');
             if (probe.kind === 'pick') {
               const slotNum = dispMap.indexOf(probe.idx) + 1;
-              const kw = (q.choice_keywords && q.choice_keywords[probe.idx]) || '';
-              hEl.className = 'voice-heard ok';
-              hEl.textContent = `锁定 ${slotNum} · ${kw || collected[0]}`;
+              const kw = (q.choice_keywords && q.choice_keywords[probe.idx]) || collected[0];
+              setVoiceWhisper(`锁定 0${slotNum} · ${kw}`, 'ok');
             } else {
-              hEl.className = 'voice-heard';
-              hEl.textContent = `听到：「${collected[0]}」`;
+              setVoiceWhisper(`听到「${collected[0]}」`, 'active');
             }
             clearTimeout(silenceTimer);
-            // Snap-settle in 320ms on unmistakable hit; give 1250ms if still mid-phrase
             const waitMs = (probe.kind === 'pick' || probe.kind === 'cmd' || probe.kind === 'skip') ? 320 : 1250;
             silenceTimer = setTimeout(finishListen, waitMs);
           };
@@ -2786,7 +2888,7 @@
               clearTimeout(maxCapTimer);
               activeRecog = null;
               voiceHandsFreeNoMic = true;
-              toast('麦克风未授权，已自动切为免麦自测');
+              toast('麦克风未授权，已切免麦自测');
               startHandsFreeCountdown(runTok);
               return;
             }
@@ -2801,7 +2903,6 @@
           };
           rec.onend = () => {
             if (settled || voiceTok !== runTok || !voiceRunning) return;
-            // Android Chrome often ends SpeechRecognition prematurely (<2s) before user speaks -> auto re-arm once!
             if (!alts.length && !restartedOnce && (Date.now() - listenStartedAt < 2400)) {
               restartedOnce = true;
               activeRecog = null;
@@ -2844,17 +2945,12 @@
     recordQuestionResult(q, isOk);
 
     voicePhase = 'speaking_exp';
-    const heardEl = $('voiceHeard');
     if (isOk) {
       playZenBell('ok');
-      $('voiceStatus').textContent = `答对了 · ${ansKw}`;
-      heardEl.className = 'voice-heard ok';
-      heardEl.textContent = heardTxt ? `✓ 听到「${heardTxt}」` : '✓ 回答正确';
+      setVoiceWhisper(`✓ 答对了 · ${ansKw}`, 'ok');
     } else {
       playZenBell('miss');
-      $('voiceStatus').textContent = `正解 ${ansDispSlot} · ${ansKw}`;
-      heardEl.className = 'voice-heard ng';
-      heardEl.textContent = heardTxt ? `听到「${heardTxt}」` : '听老师把这题讲透';
+      setVoiceWhisper(`正解 0${ansDispSlot} · ${ansKw}`, 'ng');
     }
     renderVoiceExamUI();
 
@@ -2896,9 +2992,11 @@
     if (doneCue) playQuizClip(doneCue, null);
   }
 
-  function handleVoicePrimaryToggle() {
+  $('btnVoiceOrb').addEventListener('click', () => {
     if (!voiceRunning) {
       startCarVoiceExam();
+    } else if (voicePhase === 'listening') {
+      voiceRevealAndContinue(-1, '', voiceTok);
     } else if (examSession.answered) {
       clearTimeout(voiceTimer);
       if (!quizAudio.paused) quizAudio.pause();
@@ -2914,20 +3012,6 @@
     } else {
       stopVoiceExamEngine(false);
     }
-  }
-
-  $('btnVoiceOrb').addEventListener('click', () => {
-    if (!voiceRunning) {
-      startCarVoiceExam();
-    } else if (voicePhase === 'listening') {
-      voiceRevealAndContinue(-1, '手动揭晓', voiceTok);
-    } else {
-      stopVoiceExamEngine(false);
-    }
-  });
-  $('btnVoiceAction').addEventListener('click', handleVoicePrimaryToggle);
-  $('voiceConsoleCopy').addEventListener('click', () => {
-    if (!voiceRunning) startCarVoiceExam();
   });
   $('btnVoiceRepeat').addEventListener('click', () => {
     if (!voiceRunning) { startCarVoiceExam(); return; }
@@ -2938,7 +3022,7 @@
   $('btnVoiceReveal').addEventListener('click', () => {
     if (!voiceRunning) { startCarVoiceExam(); return; }
     if (!examSession.answered) {
-      voiceRevealAndContinue(-1, '跳过揭晓', voiceTok);
+      voiceRevealAndContinue(-1, '', voiceTok);
     } else {
       const q = currentQuestion();
       if (q && q.e_audio) {
@@ -2950,7 +3034,77 @@
   $('btnVoiceHandsFreeToggle').addEventListener('click', () => {
     voiceHandsFreeNoMic = !voiceHandsFreeNoMic;
     renderVoiceExamUI();
-    toast(voiceHandsFreeNoMic ? '已切免麦自测：读题留五秒自动揭晓' : '已开语音识别：说选一～四或红字关键词');
+    toast(voiceHandsFreeNoMic ? '已切免麦自测：留五秒自动揭晓' : '已开语音识别：说选一～四或红字关键词');
+  });
+
+  /* ==================== TRUE 90-DEG LANDSCAPE FULLSCREEN THEATER ==================== */
+  let fsVideo = null;
+  let fsHomeParent = null;
+  let fsHomeBefore = null;
+  let fsHudTimer = null;
+
+  function showFsHud() {
+    $('gtFsHud').classList.remove('hidden-hud');
+    clearTimeout(fsHudTimer);
+    if (fsVideo && !fsVideo.paused) {
+      fsHudTimer = setTimeout(() => $('gtFsHud').classList.add('hidden-hud'), 3000);
+    }
+  }
+  function openGtFullscreen(videoEl, title) {
+    if (!videoEl || fsVideo) return;
+    const wasPlaying = !videoEl.paused;
+    fsVideo = videoEl;
+    fsHomeParent = videoEl.parentElement;
+    fsHomeBefore = videoEl.nextSibling;
+    $('gtFsTitle').textContent = title || '艺术短片';
+    $('gtFsStage').appendChild(videoEl);
+    const ov = $('gtFsOverlay');
+    ov.classList.add('open', 'force-rot');
+    ov.setAttribute('aria-hidden', 'false');
+    $('btnGtFsPlay').textContent = wasPlaying ? '暂停' : '播放';
+    showFsHud();
+    history.pushState({ modal: 'gtfs' }, '');
+    try {
+      if (ov.requestFullscreen) ov.requestFullscreen().catch(() => {});
+      if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {});
+    } catch {}
+    if (wasPlaying) videoEl.play().catch(() => {});
+  }
+  function closeGtFullscreen() {
+    if (!fsVideo) return;
+    const v = fsVideo;
+    const wasPlaying = !v.paused;
+    clearTimeout(fsHudTimer);
+    if (fsHomeParent) fsHomeParent.insertBefore(v, fsHomeBefore);
+    fsVideo = null; fsHomeParent = null; fsHomeBefore = null;
+    const ov = $('gtFsOverlay');
+    ov.classList.remove('open', 'force-rot');
+    ov.setAttribute('aria-hidden', 'true');
+    $('gtFsSub').textContent = '';
+    try {
+      if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
+    } catch {}
+    if (wasPlaying) v.play().catch(() => {});
+  }
+  $('btnGtFsClose').addEventListener('click', (e) => { e.stopPropagation(); closeGtFullscreen(); });
+  $('btnGtFsPlay').addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!fsVideo) return;
+    if (fsVideo.paused) fsVideo.play().catch(() => {});
+    else fsVideo.pause();
+    $('btnGtFsPlay').textContent = fsVideo.paused ? '播放' : '暂停';
+    showFsHud();
+  });
+  $('gtFsScrub').addEventListener('input', (e) => {
+    e.stopPropagation();
+    if (!fsVideo) return;
+    fsVideo.currentTime = parseFloat(e.target.value || '0');
+    showFsHud();
+  });
+  $('gtFsViewport').addEventListener('click', () => {
+    if ($('gtFsHud').classList.contains('hidden-hud')) showFsHud();
+    else { clearTimeout(fsHudTimer); $('gtFsHud').classList.add('hidden-hud'); }
   });
 
   /* ==================== COURSE 720P FILM ==================== */
@@ -2958,6 +3112,7 @@
     const playing = !courseFilmVideo.paused;
     const btn = $('btnCourseFilmPlay');
     $('courseFilmVeil').classList.toggle('hidden', playing);
+    if (fsVideo === courseFilmVideo) $('btnGtFsPlay').textContent = playing ? '暂停' : '播放';
     if (playing) { btn.classList.remove('exhaled'); btn.innerHTML = `${SVG_PAUSE} <span>暂停短片</span>`; }
     else if (state.watchedFilm) { btn.classList.add('exhaled'); btn.innerHTML = `${SVG_CHECK} <span>已看完 · 重看</span>`; }
     else { btn.classList.remove('exhaled'); btn.innerHTML = `${SVG_PLAY} <span>播放短片</span>`; }
@@ -2969,35 +3124,51 @@
     if (!l || !l.film) return;
     const t = courseFilmVideo.currentTime || 0;
     const d = courseFilmVideo.duration || l.film.duration_sec || 55;
-    $('courseFilmTime').textContent = `${fmtTime(t)} / ${fmtTime(d)}`;
-    $('courseFilmProgFill').style.width = `${Math.min(100, (t / d) * 100).toFixed(1)}%`;
+    $('courseFilmScrub').max = d;
+    $('courseFilmScrub').value = t;
+    $('courseFilmCur').textContent = fmtTime(t);
+    $('courseFilmDur').textContent = fmtTime(d);
+    if (fsVideo === courseFilmVideo) {
+      $('gtFsScrub').max = d;
+      $('gtFsScrub').value = t;
+      $('gtFsTime').textContent = `${fmtTime(t)} / ${fmtTime(d)}`;
+    }
     if (showSubtitles) {
       const hit = (l.film.subtitles || []).find((s) => t >= s.s - 0.15 && t <= s.e + 0.35);
-      const cap = $('courseFilmCaption');
-      if (hit) { cap.textContent = hit.text; cap.classList.remove('muted'); }
+      const txt = hit ? hit.text : '';
+      if (txt) $('courseFilmCaption').textContent = txt;
+      if (fsVideo === courseFilmVideo) $('gtFsSub').textContent = txt;
     }
     if (t / d >= 0.85 && !state.watchedFilm) { state.watchedFilm = true; saveState(); }
   });
   courseFilmVideo.addEventListener('ended', () => { state.watchedFilm = true; saveState(); syncCourseFilmButton(); });
   const toggleCourseFilm = () => {
+    if (fsVideo === courseFilmVideo) return;
     if (courseFilmVideo.paused) { pauseAllExcept('courseFilm'); courseFilmVideo.play().catch(() => toast('轻点重试播放')); }
     else courseFilmVideo.pause();
   };
   $('btnCourseFilmPlay').addEventListener('click', toggleCourseFilm);
   $('courseFilmVeil').addEventListener('click', toggleCourseFilm);
   courseFilmVideo.addEventListener('click', toggleCourseFilm);
+  $('courseFilmScrub').addEventListener('input', (e) => {
+    const v = parseFloat(e.target.value || '0');
+    courseFilmVideo.currentTime = v;
+    $('courseFilmCur').textContent = fmtTime(v);
+  });
   $('btnCourseSubToggle').addEventListener('click', () => {
     showSubtitles = !showSubtitles;
     $('btnCourseSubToggle').classList.toggle('on', showSubtitles);
     $('btnCourseSubToggle').textContent = showSubtitles ? '字幕 开' : '字幕 关';
     $('btnSubToggle').classList.toggle('on', showSubtitles);
     $('btnSubToggle').textContent = showSubtitles ? '字幕 开' : '字幕 关';
-    if (!showSubtitles) { $('courseFilmCaption').textContent = ''; $('filmCaption').textContent = ''; }
+    if (!showSubtitles) { $('courseFilmCaption').textContent = ''; $('filmCaption').textContent = ''; $('gtFsSub').textContent = ''; }
   });
   $('btnCourseFilmToExam').addEventListener('click', () => switchCourseSubMode('exam'));
   $('btnCourseFilmFull').addEventListener('click', () => {
-    if (courseFilmVideo.requestFullscreen) courseFilmVideo.requestFullscreen();
-    else if (courseFilmVideo.webkitEnterFullscreen) courseFilmVideo.webkitEnterFullscreen();
+    const l = currentLesson();
+    pauseAllExcept('courseFilm');
+    openGtFullscreen(courseFilmVideo, l && l.film ? l.film.title : '法国四面');
+    if (courseFilmVideo.paused) courseFilmVideo.play().catch(() => {});
   });
 
   /* ==================== STAGE 1/2: CITIES (行前 · 行中) ==================== */
@@ -3014,9 +3185,10 @@
     $('radioTitle').textContent = c.episode.title;
     $('radioSub').textContent = c.episode.sub;
     $('radioDur').textContent = fmtTime(c.episode.duration_sec);
+    const fSec = Math.floor((c.film && c.film.duration_sec) || 55);
     $('prepRightHint').textContent = prepMode === 'radio'
-      ? `本期约 ${Math.round(c.episode.duration_sec / 60)} 分钟`
-      : `高清短片 ${fmtTime(c.film.duration_sec)}`;
+      ? `${Math.round(c.episode.duration_sec / 60)} 分钟`
+      : (fSec >= 90 ? `${Math.round(fSec / 60)} 分钟` : `${fSec} 秒`);
 
     const actStrip = $('actStrip');
     actStrip.innerHTML = c.episode.acts.map((a, i) =>
@@ -3031,6 +3203,7 @@
         highlightAct(s);
       });
     });
+    refreshStripFade(actStrip);
 
     if (radioAudio.dataset.cid !== c.id) {
       radioAudio.pause();
@@ -3065,14 +3238,16 @@
       filmVideo.dataset.cid = c.id;
       filmVideo.poster = c.film.poster;
       filmVideo.src = c.film.video;
-      $('filmProgFill').style.width = '0%';
     }
+    const fdur = c.film.duration_sec || 55;
     $('filmKicker').textContent = `${c.name} · 艺术与建筑短片`;
     $('filmTitle').textContent = c.film.title;
     $('filmSub').textContent = c.film.sub;
-    $('filmTime').textContent = `00:00 / ${fmtTime(c.film.duration_sec)}`;
-    $('filmCaption').textContent = showSubtitles ? '轻点画面播放，配室内乐一分钟看懂本城眼法' : '';
-    $('filmCaption').classList.add('muted');
+    $('filmScrub').max = fdur;
+    $('filmScrub').value = 0;
+    $('filmCur').textContent = '00:00';
+    $('filmDur').textContent = fmtTime(fdur);
+    $('filmCaption').textContent = '';
     $('filmVeil').classList.remove('hidden');
 
     const cueStrip = $('filmCueStrip');
@@ -3209,6 +3384,7 @@
     const watched = !!state.watched[c.id];
     const btn = $('btnFilmPlay');
     $('filmVeil').classList.toggle('hidden', playing);
+    if (fsVideo === filmVideo) $('btnGtFsPlay').textContent = playing ? '暂停' : '播放';
     if (playing) { btn.classList.remove('exhaled'); btn.innerHTML = `${SVG_PAUSE} <span>暂停短片</span>`; }
     else if (watched) { btn.classList.add('exhaled'); btn.innerHTML = `${SVG_CHECK} <span>已看完 · 重看</span>`; }
     else { btn.classList.remove('exhaled'); btn.innerHTML = `${SVG_PLAY} <span>播放短片</span>`; }
@@ -3220,38 +3396,54 @@
     if (!c) return;
     const t = filmVideo.currentTime || 0;
     const d = filmVideo.duration || c.film.duration_sec || 60;
-    $('filmTime').textContent = `${fmtTime(t)} / ${fmtTime(d)}`;
-    $('filmProgFill').style.width = `${Math.min(100, (t / d) * 100).toFixed(1)}%`;
+    $('filmScrub').max = d;
+    $('filmScrub').value = t;
+    $('filmCur').textContent = fmtTime(t);
+    $('filmDur').textContent = fmtTime(d);
+    if (fsVideo === filmVideo) {
+      $('gtFsScrub').max = d;
+      $('gtFsScrub').value = t;
+      $('gtFsTime').textContent = `${fmtTime(t)} / ${fmtTime(d)}`;
+    }
     if (showSubtitles) {
       const hit = (c.film.subtitles || []).find((s) => t >= s.s - 0.15 && t <= s.e + 0.35);
-      const cap = $('filmCaption');
-      if (hit) { cap.textContent = hit.text; cap.classList.remove('muted'); }
+      const txt = hit ? hit.text : '';
+      if (txt) $('filmCaption').textContent = txt;
+      if (fsVideo === filmVideo) $('gtFsSub').textContent = txt;
     }
     if (t / d >= 0.85 && !state.watched[c.id]) { state.watched[c.id] = Date.now(); saveState(); }
   });
   filmVideo.addEventListener('ended', () => { const c = currentCity(); if (c) { state.watched[c.id] = Date.now(); saveState(); } syncFilmButton(); });
   const toggleFilm = () => {
+    if (fsVideo === filmVideo) return;
     if (filmVideo.paused) { pauseAllExcept('film'); filmVideo.play().catch(() => toast('轻点重试播放')); }
     else filmVideo.pause();
   };
   $('btnFilmPlay').addEventListener('click', toggleFilm);
   $('filmVeil').addEventListener('click', toggleFilm);
   filmVideo.addEventListener('click', toggleFilm);
+  $('filmScrub').addEventListener('input', (e) => {
+    const v = parseFloat(e.target.value || '0');
+    filmVideo.currentTime = v;
+    $('filmCur').textContent = fmtTime(v);
+  });
   $('btnSubToggle').addEventListener('click', () => {
     showSubtitles = !showSubtitles;
     $('btnSubToggle').classList.toggle('on', showSubtitles);
     $('btnSubToggle').textContent = showSubtitles ? '字幕 开' : '字幕 关';
     $('btnCourseSubToggle').classList.toggle('on', showSubtitles);
     $('btnCourseSubToggle').textContent = showSubtitles ? '字幕 开' : '字幕 关';
-    if (!showSubtitles) { $('filmCaption').textContent = ''; $('courseFilmCaption').textContent = ''; }
+    if (!showSubtitles) { $('filmCaption').textContent = ''; $('courseFilmCaption').textContent = ''; $('gtFsSub').textContent = ''; }
   });
   $('btnFilmNextCity').addEventListener('click', () => { loadCity(state.cityIdx + 1, false); toast(`已切到 ${currentCity().name}`); });
   $('btnFilmFull').addEventListener('click', () => {
-    if (filmVideo.requestFullscreen) filmVideo.requestFullscreen();
-    else if (filmVideo.webkitEnterFullscreen) filmVideo.webkitEnterFullscreen();
+    const c = currentCity();
+    pauseAllExcept('film');
+    openGtFullscreen(filmVideo, c ? `${c.name} · ${c.film.title}` : '艺术短片');
+    if (filmVideo.paused) filmVideo.play().catch(() => {});
   });
 
-  /* ==================== STAGE 2: 行中 (STREET POCKET) ==================== */
+  /* ==================== STAGE 2: 行中 (STREET POCKET · UNBOXED PLAY + SINGLE CHECK RING) ==================== */
   function renderPocketList() {
     const c = currentCity();
     if (!c) return;
@@ -3268,7 +3460,7 @@
             <div class="zen-row-sub">${s.hook}</div>
           </div>
           <div class="zen-row-actions">
-            <button class="circle-btn${playing ? ' playing' : ''}" data-play-spot="${s.id}" aria-label="听现场讲解">${playing ? SVG_PAUSE : SVG_PLAY}</button>
+            <button class="circle-btn play-quiet${playing ? ' playing' : ''}" data-play-spot="${s.id}" aria-label="听现场讲解">${playing ? SVG_PAUSE : SVG_PLAY}</button>
             <button class="circle-btn${done ? ' done' : ''}" data-visit-spot="${s.id}" aria-label="标记已到此地">${SVG_CHECK}</button>
           </div>
         </div>`;
@@ -3325,11 +3517,10 @@
     $('btnSpotVoice').textContent = (playingSpotId === activeSpotId && !spotAudio.paused) ? '暂停讲解' : '听现场讲解';
     const done = !!state.visited[activeSpotId];
     $('btnSpotVisit').classList.toggle('on', done);
-    $('btnSpotVisit').textContent = done ? '已到此地' : '标记已到此地';
+    $('btnSpotVisit').innerHTML = done ? `${SVG_CHECK} <span>已到此地</span>` : '标记已到此地';
   }
   $('btnSpotVoice').addEventListener('click', () => { if (activeSpotId) toggleSpotAudio(activeSpotId); });
   $('btnSpotVisit').addEventListener('click', () => { if (activeSpotId) toggleSpotVisit(activeSpotId); });
-  $('btnSpotClose').addEventListener('click', () => closeAllModals());
   $('btnPlayPhrase').addEventListener('click', () => {
     const found = findSpot(activeSpotId);
     if (!found) return;
@@ -3348,18 +3539,16 @@
   /* ==================== STAGE 3: 行后 (TRANSCRIPT + VOICE MEMORIES) ==================== */
   function renderJournal() {
     if (!TOUR) return;
-    const credits = passedCreditsCount();
     const visitList = Object.values(state.visited);
-    const voiceN = state.memos.filter((m) => m.type === 'voice').length;
-    $('journalStats').textContent = `法国学分 ${credits} / ${TOUR.lessons.length} · 已到 ${visitList.length} 处 · 留声 ${voiceN} 段`;
+    if (activeTab === 'after') updateHorizon();
 
     const examEntries = TOUR.lessons
       .map((l, i) => ({ l, i, res: state.examResults[l.id] }))
       .filter((x) => x.res)
       .map((x) => ({
-        id: `ex_${x.l.id}`, _kind: 'exam', lessonIdx: x.i,
+        id: `ex_${x.l.id}`, _kind: 'exam', lessonIdx: x.i, passed: !!x.res.passed,
         cityName: `${x.l.code} · ${x.l.stage} 成绩`,
-        text: `${x.res.grade}（${x.res.bestScore}/${x.res.total}）${x.res.passed ? ' · 已通关' : ' · 待重修错题'}`,
+        text: `${x.res.grade}（${x.res.bestScore}/${x.res.total}）${x.res.passed ? ' · 已通关' : ' · 待重修'}`,
         img: x.l.cover, ts: x.res.ts || Date.now(),
       }));
 
@@ -3371,23 +3560,25 @@
 
     const list = $('journalList');
     if (entries.length === 0) {
-      list.innerHTML = `<div class="empty-whisper">修完《法国通识课》并考过每一关，成绩单会自动记在这里；路上随时录一段此刻，归来一键放映声画纪念。</div>`;
+      list.innerHTML = `<div class="empty-whisper">修完通识课并考过每一关，成绩单会自动收在这里；路上随时录一段此刻，归来一键放映声画纪念。</div>`;
       return;
     }
     list.innerHTML = entries.map((e) => {
       const dt = new Date(e.ts || Date.now());
       const stamp = `${dt.getMonth() + 1}/${dt.getDate()} ${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
-      const thumb = e.img ? `<img class="memo-thumb" src="${e.img}" alt="" />` : '';
+      const thumb = e.img ? `<span class="memo-thumb-frame"><img class="memo-thumb" src="${e.img}" alt="" /></span>` : '';
       let right = '';
       if (e._kind === 'voice') {
         const playing = playingMemoId === e.id && !memoAudio.paused;
-        right = `<button class="circle-btn${playing ? ' playing' : ''}" data-play-memo="${e.id}" aria-label="回放录音">${playing ? SVG_PAUSE : SVG_PLAY}</button>`;
+        right = `<button class="circle-btn play-quiet${playing ? ' playing' : ''}" data-play-memo="${e.id}" aria-label="回放录音">${playing ? SVG_PAUSE : SVG_PLAY}</button>`;
       } else if (e._kind === 'bookmark') {
-        right = `<button class="circle-btn" data-jump-bm="${e.cityIdx}:${e.sec}" aria-label="回听电台">${SVG_PLAY}</button>`;
+        right = `<button class="circle-btn play-quiet" data-jump-bm="${e.cityIdx}:${e.sec}" aria-label="回听电台">${SVG_PLAY}</button>`;
       } else if (e._kind === 'lbookmark') {
-        right = `<button class="circle-btn" data-jump-lbm="${e.lessonIdx}:${e.sec}" aria-label="回听课程">${SVG_PLAY}</button>`;
+        right = `<button class="circle-btn play-quiet" data-jump-lbm="${e.lessonIdx}:${e.sec}" aria-label="回听课程">${SVG_PLAY}</button>`;
       } else if (e._kind === 'exam') {
-        right = `<button class="circle-btn done" data-jump-ex="${e.lessonIdx}" aria-label="查看考场">${SVG_CHECK}</button>`;
+        right = e.passed
+          ? `<button class="circle-btn done" data-jump-ex="${e.lessonIdx}" aria-label="查看通关成绩">${SVG_CHECK}</button>`
+          : `<button class="circle-btn play-quiet" data-jump-ex="${e.lessonIdx}" aria-label="重修考场">${SVG_PLAY}</button>`;
       }
       return `
         <div class="zen-row">
@@ -3486,7 +3677,7 @@
     $('memoSheetCity').textContent = activeTab === 'course' && l ? `${l.code} · ${l.stage}` : (currentCity() ? currentCity().name : '随记');
     $('memoTextInput').value = '';
     pendingPhotoDataUrl = '';
-    $('memoPreviewImg').style.display = 'none';
+    $('memoPreviewWrap').style.display = 'none';
     openModal('memoSheetMask');
   }
   $('btnAddPhotoMemo').addEventListener('click', openMemoTextSheet);
@@ -3505,7 +3696,7 @@
         cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
         pendingPhotoDataUrl = cv.toDataURL('image/jpeg', 0.78);
         $('memoPreviewImg').src = pendingPhotoDataUrl;
-        $('memoPreviewImg').style.display = 'block';
+        $('memoPreviewWrap').style.display = 'block';
       };
       img.src = reader.result;
     };
@@ -3607,11 +3798,11 @@
         const mins = Math.round((l.duration_sec || 600) / 60);
         let statusTxt = `${mins} 分钟 · ${l.quiz.length} 题`;
         let tagCls = 'city-opt-tag';
-        let dotCls = active ? l.accent : '';
+        let indicator = `<span class="pigment-dot ${active ? l.accent : ''}" style="opacity:${active ? 1 : 0.22}"></span>`;
         if (res && res.passed) {
           statusTxt = `已通关 ${res.grade}（${res.bestScore}/${res.total}）· ${mins} 分钟`;
           tagCls = 'city-opt-tag moss';
-          dotCls = 'moss';
+          indicator = `<span class="sheet-check-mark">${SVG_CHECK}</span>`;
         } else if (!prevPassed) {
           statusTxt = `建议先过上一课考试 · 也可旁听（${mins} 分钟）`;
         } else if (state.heardLessons[l.id]) {
@@ -3626,7 +3817,7 @@
               </span>
               <span class="${tagCls}">${statusTxt}</span>
             </span>
-            <span class="pigment-dot ${dotCls}" style="opacity:${active || (res && res.passed) ? 1 : 0.22}"></span>
+            ${indicator}
           </button>`;
       }).join('');
 
@@ -3673,7 +3864,9 @@
       list.innerHTML = TOUR.cities.map((c, i) => {
         const active = i === state.cityIdx;
         const heard = !!state.heard[c.id];
-        const dotCls = heard ? 'moss' : (active ? c.accent : '');
+        const indicator = heard
+          ? `<span class="sheet-check-mark">${SVG_CHECK}</span>`
+          : `<span class="pigment-dot ${active ? c.accent : ''}" style="opacity:${active ? 1 : 0.18}"></span>`;
         return `
           <button class="city-option" data-pick-city="${i}">
             <span class="city-opt-col">
@@ -3683,13 +3876,13 @@
               </span>
               <span class="city-opt-tag">${c.tagline}</span>
             </span>
-            <span class="pigment-dot ${dotCls}" style="opacity:${active || heard ? 1 : 0.16}"></span>
+            ${indicator}
           </button>`;
       }).join('');
       list.querySelectorAll('[data-pick-city]').forEach((b) => {
         b.addEventListener('click', () => {
           closeAllModals();
-          if (activeTab === 'course') switchTab('prep');
+          if (activeTab === 'course' || activeTab === 'after') switchTab('prep');
           loadCity(parseInt(b.dataset.pickCity, 10), false);
         });
       });
@@ -3766,12 +3959,13 @@
     mask.addEventListener('click', (e) => { if (e.target === mask) closeAllModals(); });
   });
   window.addEventListener('popstate', () => {
+    if ($('gtFsOverlay').classList.contains('open')) { closeGtFullscreen(); return; }
     if ($('reelMask').classList.contains('open')) { closeReel(); return; }
     if (document.querySelector('.modal-mask.open')) { closeAllModals(); return; }
   });
 
   $('horizonTriggerBtn').addEventListener('click', () => {
-    renderSwitcherSheet(activeTab === 'course' ? 'course' : 'city');
+    renderSwitcherSheet((activeTab === 'course' || activeTab === 'after') ? 'course' : 'city');
     openModal('citySheetMask');
   });
   document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
@@ -3795,15 +3989,23 @@
   const clearPress = () => document.querySelectorAll('.is-pressed').forEach((el) => el.classList.remove('is-pressed'));
   document.addEventListener('pointerup', clearPress);
   document.addEventListener('pointercancel', clearPress);
-  window.addEventListener('resize', () => requestAnimationFrame(updateThumbBar));
+  window.addEventListener('resize', () => {
+    requestAnimationFrame(updateThumbBar);
+    refreshStripFade($('courseActStrip'));
+    refreshStripFade($('actStrip'));
+  });
 
   if ('serviceWorker' in navigator && !['127.0.0.1', 'localhost'].includes(location.hostname)) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
 
   /* ==================== BOOT ==================== */
-  // Expose pure voice-answer parser & utterance assembler for automated self-testing
-  window.__GRAND_TOUR_TEST__ = { parseVoiceAnswer, assembleChineseAlts };
+  // Expose pure voice-answer parser & visual QA helpers for automated self-testing
+  window.__GRAND_TOUR_TEST__ = {
+    parseVoiceAnswer, assembleChineseAlts, finalizeExamSession, setVoiceWhisper, renderVoiceExamUI,
+    openGtFullscreen, closeGtFullscreen,
+    clearExamResults: () => { state.examResults = {}; state.memos = []; state.visited = {}; renderJournal(); updateHorizon(); },
+  };
 
   fetch('./data/tour_data.json', { cache: 'no-cache' })
     .then((r) => r.json())
