@@ -1407,6 +1407,8 @@
   let voiceHandsFreeNoMic = false;
   let voiceReadingDispIdx = -1;
   let voiceUnclearTried = false;
+  let voiceMicLive = false;
+  let voiceSilentStreak = 0;
   let voiceTimer = null;
   let activeRecog = null;
   let wakeLockSentinel = null;
@@ -1500,10 +1502,10 @@
       const gain = audioCtx.createGain();
       osc.type = 'sine';
       if (kind === 'listen') {
-        osc.frequency.setValueAtTime(528, now);
+        osc.frequency.setValueAtTime(587.3, now);
         gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(0.11, now + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.42);
+        gain.gain.exponentialRampToValueAtTime(0.065, now + 0.014);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.11);
       } else if (kind === 'ok') {
         osc.frequency.setValueAtTime(587.3, now);
         osc.frequency.setValueAtTime(784.0, now + 0.09);
@@ -1519,7 +1521,7 @@
       osc.connect(gain);
       gain.connect(audioCtx.destination);
       osc.start(now);
-      osc.stop(now + 0.46);
+      osc.stop(now + (kind === 'listen' ? 0.13 : 0.46));
     } catch {}
   }
 
@@ -1540,13 +1542,14 @@
     clearTimeout(voiceTimer);
     voiceTimer = null;
     if (activeRecog) {
-      try { activeRecog.onresult = null; activeRecog.onend = null; activeRecog.onerror = null; activeRecog.abort(); } catch {}
+      try { activeRecog.onaudiostart = null; activeRecog.onresult = null; activeRecog.onend = null; activeRecog.onerror = null; activeRecog.abort(); } catch {}
       activeRecog = null;
     }
     quizAudio.onended = null;
     quizAudio.onerror = null;
     if (!quizAudio.paused) quizAudio.pause();
     voiceRunning = false;
+    voiceMicLive = false;
     voicePhase = silentStatus ? 'idle' : 'paused';
     voiceReadingDispIdx = -1;
     releaseWakeLock();
@@ -2386,16 +2389,104 @@
     return !!(qp && qp.stem && Array.isArray(qp.opts) && qp.opts.length === 4 && qp.opts.every(Boolean) && nums.length === 4 && nums.every(Boolean));
   }
 
+  // Compact 3,805-Hanzi Mandarin & Sichuanese fuzzy-pinyin index for short-utterance ASR resilience (v4.3)
+  const ZH_PY_PACK = "a:啊阿|ai:埃挨哎唉哀皑癌蔼矮艾碍爱隘|an:鞍氨安俺按暗岸胺案|ang:肮昂盎|ao:凹敖熬翱袄傲奥懊澳|ba:芭捌扒叭吧笆八疤巴拔跋靶把耙坝霸罢爸|bai:白柏百摆佰败拜稗|ban:斑班搬扳般颁板版扮拌伴瓣半办绊|bang:邦帮梆榜膀绑棒磅蚌镑傍谤|bao:苞胞包褒剥薄雹保堡饱宝抱报暴豹鲍爆|bei:杯碑悲卑北辈背贝钡倍狈备惫焙被|ben:奔苯本笨|beng:崩绷甭泵蹦迸|bi:逼鼻比鄙笔彼碧蓖蔽毕毙毖币庇痹闭敝弊必辟壁臂避陛|bian:鞭边编贬扁便变卞辨辩辫遍|biao:标彪膘表|bie:鳖憋别瘪|bin:彬斌濒滨宾摈|bing:兵冰柄丙秉饼炳病并|bo:玻菠播拨钵波博勃搏铂箔伯帛舶脖膊渤泊驳捕卜|bu:哺补埠不布步簿部怖|ca:擦|cai:猜裁材才财睬踩采彩菜蔡|can:餐参蚕残惭惨灿|cang:苍舱仓沧藏|cao:操糙槽曹草|ce:厕策侧册测|ceng:层蹭|cha:插叉茬茶查碴搽察岔差诧|chai:拆柴豺|chan:搀掺蝉馋谗缠铲产阐颤禅禪|chang:昌猖场尝常长偿肠厂敞畅唱倡|chao:超抄钞朝嘲潮巢吵炒|che:车扯撤掣彻澈|chen:郴臣辰尘晨忱沉陈趁衬|cheng:撑称城橙成呈乘程惩澄诚承逞骋秤|chi:吃痴持匙池迟弛驰耻齿侈尺赤翅斥炽|chong:充冲虫崇宠|chou:抽酬畴踌稠愁筹仇绸瞅丑臭綢|chu:初出橱厨躇锄雏滁除楚础储矗搐触处|chuai:揣|chuan:川穿椽传船喘串|chuang:疮窗幢床闯创|chui:吹炊捶锤垂|chun:春椿醇唇淳纯蠢|chuo:戳绰|ci:疵茨磁雌辞慈瓷词此刺赐次|cong:聪葱囱匆从丛|cou:凑|cu:粗醋簇促|cuan:蹿篡窜|cui:摧崔催脆瘁粹淬翠|cun:村存寸|cuo:磋撮搓措挫错|da:搭达答瘩打大達|dai:呆歹傣戴带殆代贷袋待逮怠|dan:耽担丹单郸掸胆旦氮但惮淡诞弹蛋|dang:当挡党荡档|dao:刀捣蹈倒岛祷导到稻悼道盗|de:德得的|deng:蹬灯登等瞪凳邓镫鐙|di:堤低滴迪敌笛狄涤翟嫡抵底地蒂第帝弟递缔|dian:颠掂滇碘点典靛垫电佃甸店惦奠淀殿|diao:碉叼雕凋刁掉吊钓调|die:跌爹碟蝶迭谍叠|ding:丁盯叮钉顶鼎锭定订|diu:丢|dong:东冬董懂动栋侗恫冻洞|dou:兜抖斗陡豆逗痘|du:都督毒犊独读堵睹赌杜镀肚度渡妒|duan:端短锻段断缎|dui:堆兑队对|dun:墩吨蹲敦顿囤钝盾遁|duo:掇哆多夺垛躲朵跺舵剁惰堕|e:蛾峨鹅俄额讹娥恶厄扼遏鄂饿呃|en:恩嗯|er:而儿耳尔饵洱二贰貳兒爾|fa:发罚筏伐乏阀法珐|fan:藩帆番翻樊矾钒繁凡烦反返范贩犯饭泛|fang:坊芳方肪房防妨仿访纺放|fei:菲非啡飞肥匪诽吠肺废沸费|fen:芬酚吩氛分纷坟焚汾粉奋份忿愤粪|feng:丰封枫蜂峰锋风疯烽逢冯缝讽奉凤|fo:佛|fou:否|fu:夫敷肤孵扶拂辐幅氟符伏俘服浮涪福袱弗甫抚辅俯釜斧脯腑府腐赴副覆赋复傅付阜父腹负富讣附妇缚咐|ga:噶嘎|gai:该改概钙盖溉|gan:干甘杆柑竿肝赶感秆敢赣|gang:冈刚钢缸肛纲岗港杠|gao:篙皋高膏羔糕搞镐稿告|ge:哥歌搁戈鸽胳疙割革葛格蛤阁隔铬个各個|gei:给|gen:根跟|geng:耕更庚羹埂耿梗|gong:工攻功恭龚供躬公宫弓巩汞拱贡共|gou:钩勾沟苟狗垢构购够|gu:辜菇咕箍估沽孤姑鼓古蛊骨谷股故顾固雇|gua:刮瓜剐寡挂褂|guai:乖拐怪|guan:棺关官冠观管馆罐惯灌贯|guang:光广逛|gui:瑰规圭硅归龟闺轨鬼诡癸桂柜跪贵刽|gun:辊滚棍|guo:锅郭国果裹过過|ha:哈|hai:骸孩海氦亥害骇|han:酣憨邯韩含涵寒函喊罕翰撼捍旱憾悍焊汗汉|hang:夯杭航|hao:壕嚎豪毫郝好耗号浩號|he:呵喝荷菏核禾和何合盒貉阂河涸赫褐鹤贺|hei:嘿黑|hen:痕很狠恨|heng:哼亨横衡恒|hong:轰哄烘虹鸿洪宏弘红|hou:喉侯猴吼厚候后|hu:呼乎忽瑚壶葫胡蝴狐糊湖弧虎唬护互沪户|hua:花哗华猾滑画划化话|huai:槐徊怀淮坏|huan:欢环桓还缓换患唤痪豢焕涣宦幻還|huang:荒慌黄磺蝗簧皇凰惶煌晃幌恍谎|hui:灰挥辉徽恢蛔回毁悔慧卉惠晦贿秽会烩汇讳诲绘會|hun:荤昏婚魂浑混|huo:豁活伙火获或惑霍货祸|ji:击圾基机畸稽积箕肌饥迹激讥鸡姬绩缉吉极棘辑籍集及急疾汲即嫉级挤几脊己蓟技冀季伎祭剂悸济寄寂计记既忌际妓继纪|jia:嘉枷夹佳家加荚颊贾甲钾假稼价架驾嫁戛|jian:歼监坚尖笺间煎兼肩艰奸缄茧检柬碱硷拣捡简俭剪减荐槛鉴践贱见键箭件健舰剑饯渐溅涧建|jiang:僵姜将浆江疆蒋桨奖讲匠酱降|jiao:蕉椒礁焦胶交郊浇骄娇嚼搅铰矫侥脚狡角饺缴绞剿教酵轿较叫窖|jie:揭接皆秸街阶截劫节桔杰捷睫竭洁结解姐戒藉芥界借介疥诫届|jin:巾筋斤金今津襟紧锦仅谨进靳晋禁近烬浸尽劲|jing:荆兢茎睛晶鲸京惊精粳经井警景颈静境敬镜径痉靖竟竞净|jiong:炯窘|jiu:揪究纠玖韭久灸九酒厩救旧臼舅咎就疚|ju:鞠拘狙疽居驹菊局咀矩举沮聚拒据巨具距踞锯俱句惧炬剧橘|juan:捐鹃娟倦眷卷绢|jue:撅攫抉掘倔爵觉决诀绝|jun:均菌钧军君峻俊竣浚郡骏|ka:喀咖卡咯|kai:开揩楷凯慨铠鎧|kan:刊堪勘坎砍看|kang:康慷糠扛抗亢炕|kao:考拷烤靠|ke:坷苛柯棵磕颗科壳咳可渴克刻客课|ken:肯啃垦恳|keng:坑吭|kong:空恐孔控|kou:抠口扣寇|ku:枯哭窟苦酷库裤|kua:夸垮挎跨胯|kuai:块筷侩快|kuan:宽款|kuang:匡筐狂框矿眶旷况|kui:亏盔岿窥葵奎魁傀馈愧溃|kun:坤昆捆困|kuo:括扩廓阔|la:垃拉喇蜡腊辣啦|lai:莱来赖|lan:蓝婪栏拦篮阑兰澜谰揽览懒缆烂滥|lang:琅榔狼廊郎朗浪|lao:捞劳牢老佬姥酪烙涝|le:勒乐|lei:雷镭蕾磊累儡垒擂肋类泪|leng:棱楞冷|li:厘梨犁黎篱狸离漓理李里鲤礼莉荔吏栗丽厉励砾历利傈例俐痢立粒沥隶力璃哩|lia:俩倆|lian:联莲连镰廉怜涟帘敛脸链恋炼练|liang:粮凉梁粱良两辆量晾亮谅兩|liao:撩聊僚疗燎寥辽潦了撂镣廖料|lie:列裂烈劣猎|lin:琳林磷霖临邻鳞淋凛赁吝拎|ling:玲菱零龄铃伶羚凌灵陵岭领另令〇|liu:溜琉榴硫馏留刘瘤流柳六|long:龙聋咙笼窿隆垄拢陇|lou:楼娄搂篓漏陋|lu:芦卢颅庐炉掳卤虏鲁麓碌露路赂鹿潞禄录陆戮盧|lv:驴吕铝侣旅履屡缕虑氯律率滤绿|luan:峦挛孪滦卵乱|lue:掠略|lun:抡轮伦仑沦纶论|luo:萝螺罗逻锣箩骡裸落洛骆络啰囉|ma:妈麻玛码蚂马骂嘛吗|mai:埋买麦卖迈脉霾|man:瞒馒蛮满蔓曼慢漫谩|mang:芒茫盲氓忙莽|mao:猫茅锚毛矛铆卯茂冒帽貌贸|me:么|mei:玫枚梅酶霉煤没眉媒镁每美昧寐妹媚|men:门闷们|meng:萌蒙檬盟锰猛梦孟|mi:眯醚靡糜迷谜弥米秘觅泌蜜密幂|mian:棉眠绵冕免勉娩缅面|miao:苗描瞄藐秒渺庙妙|mie:蔑灭|min:民抿皿敏悯闽|ming:明螟鸣铭名命|miu:谬|mo:摸摹蘑模膜磨摩魔抹末莫墨默沫漠寞陌|mou:谋牟某|mu:拇牡亩姆母墓暮幕募慕木目睦牧穆|na:拿哪呐钠那娜纳|nai:氖乃奶耐奈|nan:南男难|nang:囊|nao:挠脑恼闹淖|ne:呢|nei:馁内|nen:嫩|neng:能|ni:妮霓倪泥尼拟你匿腻逆溺|nian:蔫拈年碾撵捻念|niang:娘酿|niao:鸟尿|nie:捏聂孽啮镊镍涅|nin:您|ning:柠狞凝宁拧泞|niu:牛扭钮纽|nong:脓浓农弄|nu:奴努怒|nv:女|nuan:暖|nue:虐疟|nuo:挪懦糯诺|o:哦|ou:欧鸥殴藕呕偶沤|pa:啪趴爬帕怕琶|pai:拍排牌徘湃派|pan:攀潘盘磐盼畔判叛|pang:乓庞旁耪胖|pao:抛咆刨炮袍跑泡|pei:呸胚培裴赔陪配佩沛|pen:喷盆|peng:砰抨烹澎彭蓬棚硼篷膨朋鹏捧碰|pi:坯砒霹批披劈琵毗啤脾疲皮匹痞僻屁譬|pian:篇偏片骗|piao:飘漂瓢票|pie:撇瞥|pin:拼频贫品聘|ping:乒坪苹萍平凭瓶评屏|po:坡泼颇婆破魄迫粕剖|pu:扑铺仆莆葡菩蒲埔朴圃普浦谱曝瀑|qi:期欺栖戚妻七凄漆柒沏其棋奇歧畦崎脐齐旗祈祁骑起岂乞企启契砌器气迄弃汽泣讫|qia:掐恰洽|qian:牵扦钎铅千迁签仟谦乾黔钱钳前潜遣浅谴堑嵌欠歉|qiang:枪呛腔羌墙蔷强抢|qiao:橇锹敲悄桥瞧乔侨巧鞘撬翘峭俏窍|qie:切茄且怯窃|qin:钦侵亲秦琴勤芹擒禽寝沁|qing:青轻氢倾卿清擎晴氰情顷请庆|qiong:琼穷穹|qiu:秋丘邱球求囚酋泅|qu:趋区蛆曲躯屈驱渠取娶龋趣去|quan:圈颧权醛泉全痊拳犬券劝|que:缺炔瘸却鹊榷确雀|qun:裙群|ran:然燃冉染|rang:瓤壤攘嚷让|rao:饶扰绕|re:惹热|ren:壬仁人忍韧任认刃妊纫|reng:扔仍|ri:日|rong:戎茸蓉荣融熔溶容绒冗|rou:揉柔肉|ru:茹蠕儒孺如辱乳汝入褥|ruan:软阮|rui:蕊瑞锐|run:闰润|ruo:若弱|sa:撒洒萨|sai:腮鳃塞赛|san:三叁伞散參|sang:桑嗓丧|sao:搔骚扫嫂|se:瑟色涩|sen:森|seng:僧|sha:莎砂杀刹沙纱傻啥煞|shai:筛晒|shan:珊苫杉山删煽衫闪陕擅赡膳善汕扇缮|shang:墒伤商赏晌上尚裳|shao:梢捎稍烧芍勺韶少哨邵绍|she:奢赊蛇舌舍赦摄射慑涉社设|shen:砷申呻伸身深娠绅神沈审婶甚肾慎渗|sheng:声生甥牲升绳省盛剩胜圣|shi:师失狮施湿诗尸虱十石拾时什食蚀实识史矢使屎驶始式示士世柿事拭誓逝势是嗜噬适仕侍释饰氏市恃室视试|shou:收手首守寿授售受瘦兽|shu:蔬枢梳殊抒输叔舒淑疏书赎孰熟薯暑曙署蜀黍鼠属术述树束戍竖墅庶数漱恕|shua:刷耍|shuai:摔衰甩帅|shuan:栓拴|shuang:霜双爽|shui:谁水睡税|shun:吮瞬顺舜|shuo:说硕朔烁|si:斯撕嘶思私司丝死肆寺嗣四伺似饲巳絲|song:松耸怂颂送宋讼诵|sou:搜艘擞|su:嗽苏酥俗素速粟僳塑溯宿诉肃|suan:酸蒜算|sui:虽隋随绥髓碎岁穗遂隧祟|sun:孙损笋榫|suo:蓑梭唆缩琐索锁所|ta:塌他它她塔獭挞蹋踏|tai:胎苔抬台泰酞太态汰|tan:坍摊贪瘫滩坛檀痰潭谭谈坦毯袒碳探叹炭|tang:汤塘搪堂棠膛唐糖倘躺淌趟烫|tao:掏涛滔绦萄桃逃淘陶讨套|te:特|teng:藤腾疼誊|ti:梯剔踢锑提题蹄啼体替嚏惕涕剃屉|tian:天添填田甜恬舔腆|tiao:挑条迢眺跳|tie:贴铁帖|ting:厅听烃汀廷停亭庭挺艇聽|tong:通桐酮瞳同铜彤童桶捅筒统痛|tou:偷投头透|tu:凸秃突图徒途涂屠土吐兔|tuan:湍团|tui:推颓腿蜕褪退|tun:吞屯臀|tuo:拖托脱鸵陀驮驼椭妥拓唾|wa:挖哇蛙洼娃瓦袜|wai:歪外|wan:豌弯湾玩顽丸烷完碗挽晚皖惋宛婉万腕|wang:汪王亡枉网往旺望忘妄|wei:威巍微危韦违桅围唯惟为潍维苇萎委伟伪尾纬未蔚味畏胃喂魏位渭谓尉慰卫|wen:瘟温蚊文闻纹吻稳紊问|weng:嗡翁瓮|wo:挝蜗涡窝我斡卧握沃|wu:巫呜钨乌污诬屋无芜梧吾吴毋武五捂午舞伍侮坞戊雾晤物勿务悟误|xi:昔熙析西硒矽晰嘻吸锡牺稀息希悉膝夕惜熄烯溪汐犀檄袭席习媳喜铣洗系隙戏细|xia:瞎虾匣霞辖暇峡侠狭下厦夏吓|xian:掀锨先仙鲜纤咸贤衔舷闲涎弦嫌显险现献县腺馅羡宪陷限线憲|xiang:相厢镶香箱襄湘乡翔祥详想响享项巷橡像向象項響|xiao:萧硝霄削哮嚣销消宵淆晓小孝校肖啸笑效|xie:楔些歇蝎鞋协挟携邪斜胁谐写械卸蟹懈泄泻谢屑|xin:薪芯锌欣辛新忻心信衅|xing:星腥猩惺兴刑型形邢行醒幸杏性姓|xiong:兄凶胸匈汹雄熊|xiu:休修羞朽嗅锈秀袖绣|xu:墟戌需虚嘘须徐许蓄酗叙旭序畜恤絮婿绪续|xuan:轩喧宣悬旋玄选癣眩绚炫選懸|xue:靴薛学穴雪血|xun:勋熏循旬询寻驯巡殉汛训讯逊迅|ya:压押鸦鸭呀丫芽牙蚜崖衙涯雅哑亚讶|yan:焉咽阉烟淹盐严研蜒岩延言颜阎炎沿奄掩眼衍演艳堰燕厌砚雁唁彦焰宴谚验|yang:殃央鸯秧杨扬佯疡羊洋阳氧仰痒养样漾|yao:邀腰妖瑶摇尧遥窑谣姚咬舀药要耀|ye:椰噎耶爷野冶也页掖业叶曳腋夜液|yi:一壹医揖铱依伊衣颐夷遗移仪胰疑沂宜姨彝椅蚁倚已乙矣以艺抑易邑屹亿役臆逸肄疫亦裔意毅忆义益溢诣议谊译异翼翌绎義藝議異億醫|yin:茵荫因殷音阴姻吟银淫寅饮尹引隐印|ying:英樱婴鹰应缨莹萤营荧蝇迎赢盈影颖硬映|yo:哟|yong:拥佣臃痈庸雍踊蛹咏泳涌永恿勇用|you:幽优悠忧尤由邮铀犹油游酉有友右佑釉诱又幼|yu:迂淤于盂榆虞愚舆余俞逾鱼愉渝渔隅予娱雨与屿禹宇语羽玉域芋郁吁遇喻峪御愈欲狱育誉浴寓裕预豫驭|yuan:鸳渊冤元垣袁原援辕园员圆猿源缘远苑愿怨院|yue:曰约越跃钥岳粤月悦阅|yun:耘云郧匀陨允运蕴酝晕韵孕|za:匝砸杂|zai:栽哉灾宰载再在|zan:咱攒暂赞暫|zang:赃脏葬|zao:遭糟凿藻枣早澡蚤躁噪造皂灶燥|ze:责择则泽|zei:贼|zen:怎|zeng:增憎曾赠|zha:扎喳渣札轧铡闸眨栅榨咋乍炸诈|zhai:摘斋宅窄债寨|zhan:瞻毡詹粘沾盏斩辗崭展蘸栈占战站湛绽戰|zhang:樟章彰漳张掌涨杖丈帐账仗胀瘴障|zhao:招昭找沼赵照罩兆肇召|zhe:遮折哲蛰辙者锗蔗这浙這|zhen:珍斟真甄砧臻贞针侦枕疹诊震振镇阵|zheng:蒸挣睁征狰争怔整拯正政帧症郑证|zhi:芝枝支吱蜘知肢脂汁之织职直植殖执值侄址指止趾只旨纸志挚掷至致置帜峙制智秩稚质炙痔滞治窒製|zhong:中盅忠钟衷终种肿重仲众|zhou:舟周州洲诌粥轴肘帚咒皱宙昼骤|zhu:珠株蛛朱猪诸诛逐竹烛煮拄瞩嘱主著柱助蛀贮铸筑住注祝驻|zhua:抓爪|zhuai:拽|zhuan:专砖转撰赚篆桩|zhuang:庄装妆撞壮状椎锥|zhui:追赘坠缀|zhun:谆准|zhuo:捉拙卓桌琢茁酌啄着灼浊|zi:兹咨资姿滋淄孜紫仔籽滓子自渍字鬃棕踪|zong:宗综总纵|zou:邹走奏揍|zu:租足卒族祖诅阻组|zuan:钻纂|zui:嘴醉最罪|zun:尊遵|zuo:昨左佐柞做作坐座|ei:诶誒";
+  const ZH_PY_MAP = Object.create(null);
+  ZH_PY_PACK.split('|').forEach((seg) => {
+    const idx = seg.indexOf(':');
+    if (idx < 0) return;
+    const py = seg.slice(0, idx);
+    const chs = seg.slice(idx + 1);
+    for (let i = 0; i < chs.length; i++) ZH_PY_MAP[chs[i]] = py;
+  });
+
+  function toFuzzyPy(py) {
+    if (!py) return '';
+    let s = py;
+    if (s.startsWith('zh')) s = 'z' + s.slice(2);
+    else if (s.startsWith('ch')) s = 'c' + s.slice(2);
+    else if (s.startsWith('sh')) s = 's' + s.slice(2);
+    if (s.startsWith('l')) s = 'n' + s.slice(1);
+    if (s.endsWith('ang')) s = s.slice(0, -1);
+    else if (s.endsWith('eng')) s = s.slice(0, -1);
+    else if (s.endsWith('ing')) s = s.slice(0, -1);
+    return s;
+  }
+
+  function tokenizeToPy(cleanStr) {
+    const exact = [];
+    const fuzzy = [];
+    let i = 0;
+    while (i < cleanStr.length) {
+      const ch = cleanStr[i];
+      if (ZH_PY_MAP[ch]) {
+        const p = ZH_PY_MAP[ch];
+        exact.push(p);
+        fuzzy.push(toFuzzyPy(p));
+        i += 1;
+      } else if (/[0-9]/.test(ch)) {
+        exact.push(ch);
+        fuzzy.push(ch);
+        i += 1;
+      } else if (/[a-z]/.test(ch)) {
+        let j = i;
+        while (j < cleanStr.length && /[a-z]/.test(cleanStr[j])) j += 1;
+        const w = cleanStr.slice(i, j);
+        exact.push(w);
+        fuzzy.push(w);
+        i = j;
+      } else {
+        i += 1;
+      }
+    }
+    return { exact, fuzzy };
+  }
+
+  function hasPySubseq(hay, needle) {
+    if (!needle.length || needle.length > hay.length) return false;
+    for (let i = 0; i <= hay.length - needle.length; i++) {
+      let ok = true;
+      for (let j = 0; j < needle.length; j++) {
+        if (hay[i + j] !== needle[j]) { ok = false; break; }
+      }
+      if (ok) return true;
+    }
+    return false;
+  }
+
+  function pyClose(a, b) {
+    if (a === b) return true;
+    if (a.length < 3 || b.length < 3 || a[0] !== b[0] || Math.abs(a.length - b.length) > 1) return false;
+    let i = 0, j = 0, diff = 0;
+    while (i < a.length && j < b.length) {
+      if (a[i] === b[j]) { i++; j++; }
+      else {
+        diff++;
+        if (diff > 1) return false;
+        if (a.length > b.length) i++;
+        else if (b.length > a.length) j++;
+        else { i++; j++; }
+      }
+    }
+    return diff + (a.length - i) + (b.length - j) <= 1;
+  }
+
   function assembleChineseAlts(results) {
     if (!results || !results.length) return [];
     let finalPrefix = '';
     const interimAlts = [];
+    const lastFinalAlts = [];
     for (let i = 0; i < results.length; i++) {
       const r = results[i];
       if (!r || !r.length) continue;
       const top = String((r[0] && r[0].transcript) || '').trim();
       if (r.isFinal) {
         if (top && !finalPrefix.endsWith(top)) finalPrefix += top;
+        lastFinalAlts.length = 0;
+        for (let j = 0; j < r.length; j++) {
+          const t = String((r[j] && r[j].transcript) || '').trim();
+          if (t && !lastFinalAlts.includes(t)) lastFinalAlts.push(t);
+        }
       } else {
         for (let j = 0; j < r.length; j++) {
           const t = String((r[j] && r[j].transcript) || '').trim();
@@ -2404,21 +2495,25 @@
       }
     }
     const out = [];
+    const pushU = (s) => { const v = String(s || '').trim(); if (v && !out.includes(v)) out.push(v); };
     if (interimAlts.length) {
       interimAlts.forEach((t) => {
         const merged = (finalPrefix && t.startsWith(finalPrefix)) ? t : (finalPrefix + t);
-        const clean = merged.trim();
-        if (clean && !out.includes(clean)) out.push(clean);
-        if (t && !out.includes(t)) out.push(t);
+        pushU(merged);
+        pushU(t);
       });
-    } else if (finalPrefix) {
-      out.push(finalPrefix.trim());
     }
+    if (lastFinalAlts.length) {
+      lastFinalAlts.forEach((t) => {
+        if (finalPrefix && !finalPrefix.endsWith(t)) pushU(finalPrefix + t);
+        pushU(t);
+      });
+    }
+    if (finalPrefix) pushU(finalPrefix);
     const lastR = results[results.length - 1];
     if (lastR && lastR.length) {
       for (let j = 0; j < lastR.length; j++) {
-        const t = String((lastR[j] && lastR[j].transcript) || '').trim();
-        if (t && !out.includes(t)) out.push(t);
+        pushU((lastR[j] && lastR[j].transcript) || '');
       }
     }
     return out;
@@ -2430,56 +2525,49 @@
       .filter(Boolean);
     if (!arr.length) return { kind: 'empty', heard: '' };
     const primaryHeard = arr[0];
-    const cleanOne = (s) => String(s || '').toLowerCase().replace(/[\s，。！？、,.!?：:“”"'（）()【】「」`~·]+/g, '');
-    const cleaned = arr.map(cleanOne).filter(Boolean);
-    const joined = cleaned.join('');
-    if (!joined) return { kind: 'empty', heard: '' };
+    const cleanOne = (s) => String(s || '')
+      .replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))
+      .toLowerCase()
+      .replace(/[\s，。！？、,.!?：:“”"'（）()【】「」`~·\-_]+/g, '');
+    const cleaned = [];
+    for (const s of arr) {
+      const c = cleanOne(s);
+      if (c && !cleaned.includes(c)) cleaned.push(c);
+    }
+    if (!cleaned.length) return { kind: 'empty', heard: '' };
 
-    if (/暂停|停一下|先停|停止|别考了|退出口试/.test(joined)) return { kind: 'cmd', cmd: 'pause', heard: primaryHeard };
-    if (/重听|再念|再读|再说|没听清|重复|再播|再来一遍/.test(joined)) return { kind: 'cmd', cmd: 'repeat', heard: primaryHeard };
-    if (/不知道|不会|忘了|跳过|听答案|不清楚|不记得|直接揭晓|揭晓/.test(joined)) return { kind: 'skip', heard: primaryHeard };
+    const tokList = cleaned.map((c) => ({ raw: c, ...tokenizeToPy(c) }));
+
+    // Tier 0: Voice Control Commands (exact + fuzzy pinyin, top 3 hypotheses)
+    const cmdLim = Math.min(3, tokList.length);
+    for (let i = 0; i < cmdLim; i++) {
+      const tk = tokList[i];
+      const c = tk.raw;
+      const fz = tk.fuzzy.join(' ');
+      if (/暂停|停一下|先停|停止|别考了|退出口试/.test(c) || /\b(?:zan tin|tin zi|xian tin)\b/.test(fz)) {
+        return { kind: 'cmd', cmd: 'pause', heard: primaryHeard, confidence: 'high' };
+      }
+      if (/重听|再念|再读|再说|没听清|重复|再播|再来一遍/.test(c) || /\b(?:zong tin|cong tin|zai nian|zai du|cong fu)\b/.test(fz)) {
+        return { kind: 'cmd', cmd: 'repeat', heard: primaryHeard, confidence: 'high' };
+      }
+      if (/不知道|不会|忘了|跳过|听答案|不清楚|不记得|直接揭晓|揭晓/.test(c) || /\b(?:bu zi dao|tiao guo|jie xiao)\b/.test(fz)) {
+        return { kind: 'skip', heard: primaryHeard, confidence: 'high' };
+      }
+    }
+
+    // Early incomplete-prefix guard so "选项"/"第"/"答案是" waits and carries instead of failing or mis-matching
+    const INCOMPLETE_PREFIX_RE = /^(?:(?:嗯|呃|额|啊|哦|哎|那|那个|这个|就是|我觉得|我猜|好像是|应该是|可能是|答案|答案是|我选|我想选)+|(?:嗯|呃|额|啊|哦|哎|那|那个|这个|就是|我觉得|我猜|好像是|应该是|可能是|我)?(?:选项|选|选个|选的|选了|第|零|0))$/;
+    if (tokList.every((tk) => INCOMPLETE_PREFIX_RE.test(tk.raw))) {
+      return { kind: 'prefix', heard: primaryHeard };
+    }
 
     const dispMap = Array.isArray(shuffledMapOpt) && shuffledMapOpt.length === 4
       ? shuffledMapOpt
       : [0, 1, 2, 3];
     const slotToOrig = (slot) => (slot >= 0 && slot < dispMap.length ? dispMap[slot] : slot);
 
-    const explicitRules = [
-      { slot: 0, re: /(?:选项|选个|选的?是?|选|第|答案是?|应该是?|可能是?|要)(?:1|１|一|壹|a|诶|衣|医|依)|(?:1|１|一|a)(?:号|项|个|选项)/i },
-      { slot: 1, re: /(?:选项|选个|选的?是?|选|第|答案是?|应该是?|可能是?|要)(?:2|２|二|两|俩|贰|b|逼|儿|而|耳|尔)|(?:2|２|二|两|b)(?:号|项|个|选项)/i },
-      { slot: 2, re: /(?:选项|选个|选的?是?|选|第|答案是?|应该是?|可能是?|要)(?:3|３|三|叁|c|西|山|散|伞)|(?:3|３|三|c)(?:号|项|个|选项)/i },
-      { slot: 3, re: /(?:选项|选个|选的?是?|选|第|答案是?|应该是?|可能是?|要)(?:4|４|四|肆|d|迪|死|试|市|思|寺|似)|(?:4|４|四|d)(?:号|项|个|选项)/i },
-    ];
-    for (const c of cleaned) {
-      for (const r of explicitRules) {
-        if (r.re.test(c)) {
-          return { kind: 'pick', idx: slotToOrig(r.slot), dispSlot: r.slot, heard: primaryHeard, bySlot: r.slot + 1 };
-        }
-      }
-      if (/(?:选项|选|第)是(?:$|吧|啊|呀|号|项|个)/.test(c)) {
-        return { kind: 'pick', idx: slotToOrig(3), dispSlot: 3, heard: primaryHeard, bySlot: 4 };
-      }
-    }
-
-    const stripFillers = (c) => c
-      .replace(/^(?:嗯|呃|额|啊|哦|那|那个|就是|应该是|可能是|我选|我想选|我猜)+/, '')
-      .replace(/(?:吧|啊|呀|呢|哦|啦|咯|号|项|个|选项)+$/, '');
-    const shortMap = [
-      { slot: 0, vals: ['1', '１', '一', '壹', '衣', '医', '移', '依', 'a', '诶', 'one', 'first', '第一', '选一'] },
-      { slot: 1, vals: ['2', '２', '二', '两', '俩', '贰', '儿', '而', '耳', '尔', 'b', '逼', 'two', 'second', '第二', '选二'] },
-      { slot: 2, vals: ['3', '３', '三', '叁', '山', '散', '伞', '删', 'c', '西', 'three', 'third', '第三', '选三'] },
-      { slot: 3, vals: ['4', '４', '四', '肆', '是', '事', '死', '试', '市', '思', '寺', '似', 'd', '迪', 'four', 'fourth', '第四', '选四'] },
-    ];
-    for (const c of cleaned) {
-      const stripped = stripFillers(c);
-      if (!stripped) continue;
-      for (const sm of shortMap) {
-        if (sm.vals.includes(stripped)) {
-          return { kind: 'pick', idx: slotToOrig(sm.slot), dispSlot: sm.slot, heard: primaryHeard, bySlot: sm.slot + 1 };
-        }
-      }
-    }
-
+    // Pre-score option keywords, aliases & choice text in BOTH exact Hanzi AND exact/fuzzy Pinyin across ALL N-best alts
+    let bestKwPick = null;
     if (q && Array.isArray(q.choices)) {
       const scores = q.choices.map(() => 0);
       const matchedKw = q.choices.map(() => '');
@@ -2488,53 +2576,96 @@
       const ansKws = Array.isArray(q.voice_keywords) ? q.voice_keywords : [];
 
       for (let oi = 0; oi < q.choices.length; oi++) {
-        const kw = cleanOne(cKws[oi] || '');
-        const aliases = (Array.isArray(cAliases[oi]) ? cAliases[oi] : []).map(cleanOne).filter(Boolean);
+        const kwClean = cleanOne(cKws[oi] || '');
+        const kwTok = tokenizeToPy(kwClean);
+        const aliasList = (Array.isArray(cAliases[oi]) ? cAliases[oi] : []).map(cleanOne).filter(Boolean);
         if (oi === q.answer_idx) {
           ansKws.forEach((k) => {
             const ck = cleanOne(k);
-            if (ck && !aliases.includes(ck)) aliases.push(ck);
+            if (ck && !aliasList.includes(ck)) aliasList.push(ck);
           });
         }
+        const aliasToks = aliasList.map((al) => ({ al, ...tokenizeToPy(al) }));
         const chClean = cleanOne(q.choices[oi] || '');
+        const chTok = tokenizeToPy(chClean);
 
-        for (const c of cleaned) {
-          if (kw && kw.length >= 2 && c.includes(kw)) {
-            if (scores[oi] < 120) { scores[oi] = 120; matchedKw[oi] = cKws[oi]; }
+        for (let ai = 0; ai < tokList.length; ai++) {
+          const tk = tokList[ai];
+          const c = tk.raw;
+          if (INCOMPLETE_PREFIX_RE.test(c)) continue;
+          const rankPenalty = Math.min(8, ai * 2);
+
+          if (kwClean.length >= 2 && c.includes(kwClean)) {
+            const pts = 152 - rankPenalty;
+            if (pts > scores[oi]) { scores[oi] = pts; matchedKw[oi] = cKws[oi]; }
           }
-          for (const al of aliases) {
-            if (al.length >= 2 && c.includes(al)) {
-              const pts = 70 + al.length * 5;
-              if (pts > scores[oi]) { scores[oi] = pts; matchedKw[oi] = cKws[oi] || al; }
+          if (kwTok.exact.length >= 2 && hasPySubseq(tk.exact, kwTok.exact)) {
+            const pts = 136 - rankPenalty;
+            if (pts > scores[oi]) { scores[oi] = pts; matchedKw[oi] = cKws[oi]; }
+          }
+          if (kwTok.fuzzy.length >= 2 && hasPySubseq(tk.fuzzy, kwTok.fuzzy)) {
+            const pts = 122 - rankPenalty;
+            if (pts > scores[oi]) { scores[oi] = pts; matchedKw[oi] = cKws[oi]; }
+          }
+          for (const ao of aliasToks) {
+            if (ao.al.length >= 2 && c.includes(ao.al)) {
+              const pts = 96 + ao.al.length * 5 - rankPenalty;
+              if (pts > scores[oi]) { scores[oi] = pts; matchedKw[oi] = cKws[oi] || ao.al; }
+            } else if (ao.exact.length >= 2 && hasPySubseq(tk.exact, ao.exact)) {
+              const pts = 92 + ao.exact.length * 5 - rankPenalty;
+              if (pts > scores[oi]) { scores[oi] = pts; matchedKw[oi] = cKws[oi] || ao.al; }
+            } else if (ao.fuzzy.length >= 2 && hasPySubseq(tk.fuzzy, ao.fuzzy)) {
+              const pts = 84 + ao.fuzzy.length * 4 - rankPenalty;
+              if (pts > scores[oi]) { scores[oi] = pts; matchedKw[oi] = cKws[oi] || ao.al; }
             }
           }
-          if (kw && kw.length >= 3) {
-            let charHits = 0;
-            const seenCh = new Set();
-            for (const ch of kw) {
-              if (!seenCh.has(ch) && c.includes(ch)) { seenCh.add(ch); charHits += 1; }
+          if (kwTok.fuzzy.length >= 3 && tk.fuzzy.length >= 2) {
+            let sylHits = 0;
+            const used = new Set();
+            for (let ki = 0; ki < kwTok.fuzzy.length; ki++) {
+              const ks = kwTok.fuzzy[ki];
+              for (let ti = 0; ti < tk.fuzzy.length; ti++) {
+                if (used.has(ti)) continue;
+                if (pyClose(tk.fuzzy[ti], ks)) {
+                  used.add(ti);
+                  sylHits += 1;
+                  break;
+                }
+              }
             }
-            const ratio = charHits / kw.length;
-            if (charHits >= 2 && ratio >= 0.6) {
-              const pts = Math.round(52 + ratio * 24);
+            const ratio = sylHits / kwTok.fuzzy.length;
+            if (sylHits >= 2 && ratio >= 0.6) {
+              const pts = Math.round(64 + ratio * 28) - rankPenalty;
               if (pts > scores[oi]) { scores[oi] = pts; matchedKw[oi] = cKws[oi]; }
             }
           }
           if (chClean.length >= 4 && c.length >= 2) {
+            const stopBg = /^(?:因为|所以|为了|可以|就是|不是|但是|而且|全部|完全|所有|必须|直接|应该|这个|那个|一个|法国|巴黎|欧洲|选项|选择|答案)$/;
             let bgHits = 0;
             const seenBg = new Set();
             for (let p = 0; p < c.length - 1; p++) {
               const bg = c.slice(p, p + 2);
-              if (seenBg.has(bg)) continue;
-              if (/^(?:因为|所以|为了|可以|就是|不是|但是|而且|全部|完全|所有|必须|直接|应该|这个|那个|一个|法国|巴黎|欧洲)$/.test(bg)) continue;
-              if (chClean.includes(bg)) {
-                seenBg.add(bg);
-                bgHits += 1;
-              }
+              if (seenBg.has(bg) || stopBg.test(bg)) continue;
+              if (chClean.includes(bg)) { seenBg.add(bg); bgHits += 1; }
             }
             if (bgHits >= 2) {
-              const pts = 34 + bgHits * 10;
+              const pts = 40 + bgHits * 10 - rankPenalty;
               if (pts > scores[oi]) { scores[oi] = pts; matchedKw[oi] = cKws[oi] || ''; }
+            }
+            if (tk.fuzzy.length >= 3 && chTok.fuzzy.length >= 4) {
+              let pyBgHits = 0;
+              const seenPyBg = new Set();
+              for (let p = 0; p < tk.fuzzy.length - 1; p++) {
+                const b0 = tk.fuzzy[p], b1 = tk.fuzzy[p + 1];
+                const key = b0 + '|' + b1;
+                if (seenPyBg.has(key)) continue;
+                if (/^(?:xuan|xian|da|wo|ze|na|yi|bu|fa|ba|ou)\|(?:xian|an|xuan|ge|si|guo|ni|zou)$/.test(key)) continue;
+                if (hasPySubseq(chTok.fuzzy, [b0, b1])) { seenPyBg.add(key); pyBgHits += 1; }
+              }
+              if (pyBgHits >= 2) {
+                const pts = 36 + pyBgHits * 9 - rankPenalty;
+                if (pts > scores[oi]) { scores[oi] = pts; matchedKw[oi] = cKws[oi] || ''; }
+              }
             }
           }
         }
@@ -2543,16 +2674,139 @@
       const ranked = scores.map((s, oi) => ({ oi, s })).sort((a, b) => b.s - a.s);
       if (ranked[0] && ranked[0].s >= 34 && (!ranked[1] || ranked[0].s - ranked[1].s >= 10)) {
         const bestOrig = ranked[0].oi;
-        return {
+        bestKwPick = {
           kind: 'pick',
           idx: bestOrig,
           dispSlot: dispMap.indexOf(bestOrig),
           heard: primaryHeard,
           byKeyword: matchedKw[bestOrig] || '',
+          score: ranked[0].s,
+          confidence: ranked[0].s >= 84 ? 'high' : 'medium',
         };
       }
     }
 
+    // Tier 1: Strong option keyword / phonetic alias match wins over accidental numbers inside options (e.g. 两小时直飞 / 二战未归还 / 雪山)
+    if (bestKwPick && bestKwPick.score >= 88) {
+      return bestKwPick;
+    }
+
+    // Tier 2A: High-precision explicit ordinal / 01-04 / letter across ALL N-best alternatives
+    const explicitRules = [
+      { slot: 0, re: /(?:选项|选个|选了|选的?是?|选|第|零|0|答案是?|好像是?|应该是?|可能是?|要)(?:0?1|一|壹|a|诶|衣|医|依)|(?:0?1|一|a)(?:号|项|个|选项)/i },
+      { slot: 1, re: /(?:选项|选个|选了|选的?是?|选|第|零|0|答案是?|好像是?|应该是?|可能是?|要)(?:0?2|二|两|俩|贰|b|逼|儿|而|耳|尔)|(?:0?2|二|两|b)(?:号|项|个|选项)/i },
+      { slot: 2, re: /(?:选项|选个|选了|选的?是?|选|第|零|0|答案是?|好像是?|应该是?|可能是?|要)(?:0?3|三|叁|c|西|山|散|伞|删|善|商|上|算|酸|参)|(?:0?3|三|c)(?:号|项|个|选项)/i },
+      { slot: 3, re: /(?:选项|选个|选了|选的?是?|选|第|零|0|答案是?|好像是?|应该是?|可能是?|要)(?:0?4|四|肆|d|迪|死|试|市|思|寺|似|事|十|时|实|世|式|视|示|士|史|司|私|丝|斯)|(?:0?4|四|d)(?:号|项|个|选项)/i },
+    ];
+    for (const tk of tokList) {
+      const c = tk.raw;
+      for (const r of explicitRules) {
+        if (r.re.test(c)) {
+          return { kind: 'pick', idx: slotToOrig(r.slot), dispSlot: r.slot, heard: primaryHeard, bySlot: r.slot + 1, confidence: 'high' };
+        }
+      }
+      if (/(?:选项|选的?|第|零|0)是(?:$|吧|啊|呀|呢|哦|啦|号|项|个)/.test(c)) {
+        const conf = /选的是$/.test(c) ? 'fuzzy' : 'high';
+        return { kind: 'pick', idx: slotToOrig(3), dispSlot: 3, heard: primaryHeard, bySlot: 4, confidence: conf };
+      }
+      if (/(?:选项|选)(?:啊|额|饿|恶|鹅|阿)$/.test(c)) {
+        return { kind: 'pick', idx: slotToOrig(1), dispSlot: 1, heard: primaryHeard, bySlot: 2, confidence: 'high' };
+      }
+    }
+
+    // Tier 2B: Phonetic & clipped-prefix ordinal across ALL N-best alternatives (项三/像三/香山/向善/现象三/选上/悬疑/宣誓/相似/像是/选词)
+    const stripFillers = (c) => c
+      .replace(/^(?:嗯|呃|额|啊|哦|哎|那|那个|这个|就是|我觉得|我想|我猜|好像是|应该是|可能是|应该是选|我选|我想选|答案是|答案)+/, '')
+      .replace(/(?:吧|啊|呀|呢|哦|啦|咯|哈|呗|嘛|号|项|个|选项)+$/, '');
+    const SLOT_PHONEMES_AFTER_PREFIX = [
+      ['1', 'yi', 'a', 'ei', 'ai', 'one', 'first'],
+      ['2', 'er', 'nian', 'nia', 'b', 'bi', 'e', 'a', 'two', 'second'],
+      ['3', 'san', 'suan', 'can', 'sen', 'zan', 'sa', 'sai', 'c', 'xi', 'three', 'third', 'tree'],
+      ['4', 'si', 'ci', 'zi', 'd', 'di', 'four', 'fourth'],
+    ];
+    const PREFIX_SYLS = new Set(['xuan', 'xian', 'quan', 'xue', 'xun', 'di', 'nin', '0']);
+    const SUFFIX_SYLS = new Set(['hao', 'xian', 'ge']);
+
+    for (const tk of tokList) {
+      const stripped = stripFillers(tk.raw);
+      if (!stripped) continue;
+      const st = tokenizeToPy(stripped);
+      const fz = st.fuzzy;
+      if (!fz.length || fz.length > 5) continue;
+
+      let pEnd = 0;
+      if (PREFIX_SYLS.has(fz[0])) {
+        pEnd = 1;
+        if (pEnd < fz.length && (fz[pEnd] === 'xian' || fz[pEnd] === 'san' || fz[pEnd] === 'di') && pEnd + 1 < fz.length) {
+          pEnd += 1;
+        }
+        if (pEnd < fz.length && (fz[pEnd] === 'de' || fz[pEnd] === 'si' || fz[pEnd] === 'ge' || fz[pEnd] === 'ne') && pEnd + 1 < fz.length) {
+          pEnd += 1;
+        }
+        if (pEnd === fz.length - 1) {
+          const tail = fz[pEnd];
+          for (let slot = 0; slot < 4; slot++) {
+            if (slot === 1 && (tail === 'e' || tail === 'a') && fz[0] !== 'xuan' && fz[0] !== 'xian') continue;
+            if (slot === 3 && tail === 'zi' && fz[0] !== 'xuan') continue;
+            if (slot === 3 && tail === 'di' && fz[0] !== 'xuan' && fz[0] !== '0' && fz[0] !== 'nin') continue;
+            if (SLOT_PHONEMES_AFTER_PREFIX[slot].includes(tail)) {
+              return { kind: 'pick', idx: slotToOrig(slot), dispSlot: slot, heard: primaryHeard, bySlot: slot + 1, confidence: 'high' };
+            }
+          }
+        }
+      }
+      if (fz.length === 2 && SUFFIX_SYLS.has(fz[1])) {
+        const head = fz[0];
+        const strictStand = [
+          ['1', 'yi', 'a', 'ei'],
+          ['2', 'er', 'nian', 'nia', 'b', 'bi'],
+          ['3', 'san', 'suan', 'can', 'sen', 'c', 'xi'],
+          ['4', 'si', 'ci', 'd'],
+        ];
+        for (let slot = 0; slot < 4; slot++) {
+          if (strictStand[slot].includes(head)) {
+            return { kind: 'pick', idx: slotToOrig(slot), dispSlot: slot, heard: primaryHeard, bySlot: slot + 1, confidence: 'high' };
+          }
+        }
+      }
+    }
+
+    // Tier 3: Moderate keyword / choice bigram overlap
+    if (bestKwPick) {
+      return bestKwPick;
+    }
+
+    // Tier 4: Bare standalone 1-syllable phonetic number/letter or 01-04
+    const standaloneFuzzy = [
+      { slot: 0, vals: ['1', 'yi', 'a', 'ei', 'one', 'first'] },
+      { slot: 1, vals: ['2', 'er', 'nian', 'nia', 'b', 'bi', 'two', 'second'] },
+      { slot: 2, vals: ['3', 'san', 'suan', 'can', 'sen', 'c', 'xi', 'three', 'third', 'tree'] },
+      { slot: 3, vals: ['4', 'si', 'ci', 'd', 'four', 'fourth'] },
+    ];
+    for (const tk of tokList) {
+      const stripped = stripFillers(tk.raw);
+      if (!stripped || INCOMPLETE_PREFIX_RE.test(stripped)) continue;
+      if (/^0[1-4]$/.test(stripped)) {
+        const sl = parseInt(stripped[1], 10) - 1;
+        return { kind: 'pick', idx: slotToOrig(sl), dispSlot: sl, heard: primaryHeard, bySlot: sl + 1, confidence: 'high' };
+      }
+      if (stripped === '迪') {
+        return { kind: 'pick', idx: slotToOrig(3), dispSlot: 3, heard: primaryHeard, bySlot: 4, confidence: 'fuzzy' };
+      }
+      const st = tokenizeToPy(stripped);
+      if (st.fuzzy.length === 1) {
+        const tok = st.fuzzy[0];
+        for (const sm of standaloneFuzzy) {
+          if (sm.vals.includes(tok)) {
+            return { kind: 'pick', idx: slotToOrig(sm.slot), dispSlot: sm.slot, heard: primaryHeard, bySlot: sm.slot + 1, confidence: 'fuzzy' };
+          }
+        }
+      }
+    }
+
+    if (INCOMPLETE_PREFIX_RE.test(cleaned[0])) {
+      return { kind: 'prefix', heard: primaryHeard };
+    }
     return { kind: 'unknown', heard: primaryHeard };
   }
 
@@ -2561,8 +2815,13 @@
     const q = currentQuestion();
     orb.classList.remove('listening', 'speaking', 'active-idle', 'exhaled');
     if (voicePhase === 'listening') {
-      orb.classList.add('listening');
-      orb.innerHTML = SVG_MIC;
+      if (voiceMicLive || voiceHandsFreeNoMic) {
+        orb.classList.add('listening');
+        orb.innerHTML = SVG_MIC;
+      } else {
+        orb.classList.add('active-idle');
+        orb.innerHTML = SVG_MIC;
+      }
     } else if (voicePhase === 'speaking_q') {
       orb.classList.add('speaking');
       orb.innerHTML = SVG_WAVE;
@@ -2615,6 +2874,7 @@
             const oi = parseInt(b.dataset.voiceOrig, 10);
             const di = parseInt(b.dataset.voiceDisp, 10);
             const kw = kws[oi] || `选${di + 1}`;
+            voiceSilentStreak = 0;
             if (!voiceRunning) {
               pauseAllExcept('voiceExam');
               voiceTok += 1;
@@ -2692,6 +2952,8 @@
     voiceTok += 1;
     const runTok = voiceTok;
     voiceRunning = true;
+    voiceMicLive = false;
+    voiceSilentStreak = 0;
     acquireWakeLock();
     updateVoiceExamMediaSession();
 
@@ -2717,6 +2979,7 @@
     examSession.pickedOrigIdx = -1;
     voiceReadingDispIdx = -1;
     voiceUnclearTried = false;
+    voiceMicLive = false;
     voicePhase = 'speaking_q';
     setVoiceWhisper('考官读题中', 'active');
     renderVoiceExamUI();
@@ -2767,6 +3030,7 @@
 
   function startHandsFreeCountdown(runTok) {
     voicePhase = 'listening';
+    voiceMicLive = true;
     voiceReadingDispIdx = -1;
     let left = 5;
     setVoiceWhisper(`脑内抢答 · ${left} 秒后揭晓`, 'active');
@@ -2789,56 +3053,110 @@
     const SR = speechRecognitionCtor();
     if (!SR) { startHandsFreeCountdown(runTok); return; }
     voicePhase = 'listening';
+    voiceMicLive = false;
     voiceReadingDispIdx = -1;
     const dispMap = hasModularVoiceAudio(q) ? voiceChoiceOrder(q) : [0, 1, 2, 3];
-    const sampleKw = (q.choice_keywords && q.choice_keywords[dispMap[0]]) || '红字关键词';
-    setVoiceWhisper(`请说选一～四，或「${sampleKw}」等红字`, 'ok');
+    const isAndroid = /Android/i.test(navigator.userAgent || '');
+    // v4.3: open mic FIRST, ring subtle chime & pulse green ONLY once hardware mic is live (onaudiostart), so short "选项3" is never clipped!
+    setVoiceWhisper('准备收音…', 'active');
     renderVoiceExamUI();
-    playZenBell('listen');
 
-    // Wait 360ms after chime so speaker chime decay & Bluetooth A2DP->HFP handoff never clip speech
     voiceTimer = setTimeout(() => {
       if (voiceTok !== runTok || !voiceRunning) return;
-      const listenStartedAt = Date.now();
+      let readyFired = false;
+      let readyAt = Date.now();
       let settled = false;
       let alts = [];
+      let carriedPrefix = '';
+      let rearmCount = 0;
       let silenceTimer = null;
       let maxCapTimer = null;
-      let restartedOnce = false;
+      let readyFallbackTimer = null;
 
       const cleanupRec = () => {
         if (activeRecog) {
-          try { activeRecog.onresult = null; activeRecog.onend = null; activeRecog.onerror = null; activeRecog.stop(); } catch {}
+          try {
+            activeRecog.onaudiostart = null;
+            activeRecog.onresult = null;
+            activeRecog.onend = null;
+            activeRecog.onerror = null;
+            activeRecog.stop();
+          } catch {}
           activeRecog = null;
         }
+      };
+
+      const fireMicReady = () => {
+        if (readyFired || settled || voiceTok !== runTok || !voiceRunning) return;
+        readyFired = true;
+        readyAt = Date.now();
+        clearTimeout(readyFallbackTimer);
+        voiceMicLive = true;
+        setVoiceWhisper('请说「选项一～四」或红字词', 'ok');
+        renderVoiceExamUI();
+        playZenBell('listen');
+        clearTimeout(maxCapTimer);
+        maxCapTimer = setTimeout(finishListen, 10000);
       };
 
       const finishListen = () => {
         if (settled || voiceTok !== runTok || !voiceRunning) return;
         settled = true;
+        voiceMicLive = false;
         clearTimeout(silenceTimer);
         clearTimeout(maxCapTimer);
+        clearTimeout(readyFallbackTimer);
         cleanupRec();
 
-        const parsed = parseVoiceAnswer(alts, q, dispMap);
+        const effectiveAlts = alts.length ? alts : (carriedPrefix ? [carriedPrefix] : []);
+        const parsed = parseVoiceAnswer(effectiveAlts, q, dispMap);
         if (parsed.kind === 'cmd' && parsed.cmd === 'pause') {
+          voiceSilentStreak = 0;
           stopVoiceExamEngine(false);
           return;
         }
         if (parsed.kind === 'cmd' && parsed.cmd === 'repeat') {
+          voiceSilentStreak = 0;
           setVoiceWhisper('重读本题', 'active');
           runVoiceQuestionStep(runTok);
           return;
         }
         if (parsed.kind === 'pick') {
+          voiceSilentStreak = 0;
           const pickedKw = (q.choice_keywords && q.choice_keywords[parsed.idx]) || '';
           voiceRevealAndContinue(parsed.idx, parsed.heard || pickedKw, runTok);
           return;
         }
-        if (parsed.kind === 'unknown' && !voiceUnclearTried) {
+        if (parsed.kind === 'skip') {
+          voiceSilentStreak = 0;
+          voiceRevealAndContinue(-1, parsed.heard || '跳过', runTok);
+          return;
+        }
+        if (parsed.kind === 'empty') {
+          if (!voiceUnclearTried) {
+            voiceUnclearTried = true;
+            voicePhase = 'speaking_q';
+            setVoiceWhisper('没听到声音 · 请说「第三个」或红字词', 'active');
+            renderVoiceExamUI();
+            voiceTimer = setTimeout(() => startVoiceRecognitionListen(q, runTok), 360);
+            return;
+          }
+          voiceSilentStreak += 1;
+          if (voiceSilentStreak >= 2) {
+            voiceSilentStreak = 0;
+            stopVoiceExamEngine(false);
+            setVoiceWhisper('连续两题无声音 · 已自动暂停', 'active');
+            return;
+          }
+          voiceRevealAndContinue(-1, '', runTok);
+          return;
+        }
+        voiceSilentStreak = 0;
+        if ((parsed.kind === 'unknown' || parsed.kind === 'prefix') && !voiceUnclearTried) {
           voiceUnclearTried = true;
           voicePhase = 'speaking_q';
-          setVoiceWhisper(parsed.heard ? `没听清「${parsed.heard}」· 再说一次` : '没听清 · 请说选一～四或红字', 'ng');
+          const shortH = String(parsed.heard || '').slice(0, 10);
+          setVoiceWhisper(shortH ? `听成「${shortH}」· 可说「第几」或红字词` : '没听清 · 请说「第几」或红字词', 'ng');
           renderVoiceExamUI();
           const cues = (TOUR && TOUR.voice_cues) || {};
           if (cues.unclear) {
@@ -2846,11 +3164,19 @@
               if (voiceTok === runTok && voiceRunning) startVoiceRecognitionListen(q, runTok);
             });
           } else {
-            voiceTimer = setTimeout(() => startVoiceRecognitionListen(q, runTok), 700);
+            voiceTimer = setTimeout(() => startVoiceRecognitionListen(q, runTok), 650);
           }
           return;
         }
         voiceRevealAndContinue(-1, parsed.heard || '', runTok);
+      };
+
+      const scheduleSilentRearm = () => {
+        rearmCount += 1;
+        cleanupRec();
+        voiceTimer = setTimeout(() => {
+          if (!settled && voiceTok === runTok && voiceRunning) openRecInstance();
+        }, 130);
       };
 
       const openRecInstance = () => {
@@ -2858,79 +3184,134 @@
           const rec = new SR();
           activeRecog = rec;
           rec.lang = 'zh-CN';
-          rec.continuous = true;
+          // Android Chrome single-utterance mode gives much sharper short-word capture & full maxAlternatives without duplicate-segment drops!
+          rec.continuous = !isAndroid;
           rec.interimResults = true;
-          rec.maxAlternatives = 5;
+          rec.maxAlternatives = 10;
+
+          rec.onaudiostart = () => {
+            fireMicReady();
+          };
 
           rec.onresult = (ev) => {
             if (settled || voiceTok !== runTok) return;
-            const collected = assembleChineseAlts(ev.results);
-            if (!collected.length) return;
+            if (!readyFired) fireMicReady();
+            const rawCollected = assembleChineseAlts(ev.results);
+            if (!rawCollected.length) return;
+            const collected = [];
+            const addU = (s) => { const v = String(s || '').trim(); if (v && !collected.includes(v)) collected.push(v); };
+            if (carriedPrefix) {
+              rawCollected.forEach((t) => {
+                addU(t.startsWith(carriedPrefix) ? t : (carriedPrefix + t));
+              });
+            }
+            rawCollected.forEach(addU);
             alts = collected;
+
+            let hasFinal = false;
+            for (let i = 0; i < ev.results.length; i++) {
+              if (ev.results[i] && ev.results[i].isFinal) { hasFinal = true; break; }
+            }
+
             const probe = parseVoiceAnswer(collected, q, dispMap);
             if (probe.kind === 'pick') {
               const slotNum = dispMap.indexOf(probe.idx) + 1;
               const kw = (q.choice_keywords && q.choice_keywords[probe.idx]) || collected[0];
               setVoiceWhisper(`锁定 0${slotNum} · ${kw}`, 'ok');
+            } else if (probe.kind === 'prefix') {
+              setVoiceWhisper(`听到「${collected[0]}」· 继续说序号或词`, 'active');
             } else {
               setVoiceWhisper(`听到「${collected[0]}」`, 'active');
             }
             clearTimeout(silenceTimer);
-            const waitMs = (probe.kind === 'pick' || probe.kind === 'cmd' || probe.kind === 'skip') ? 320 : 1250;
+            let waitMs = 1150;
+            if (probe.kind === 'cmd' || probe.kind === 'skip') {
+              waitMs = hasFinal ? 180 : 420;
+            } else if (probe.kind === 'pick') {
+              waitMs = (hasFinal || probe.confidence === 'high') ? 240 : 720;
+            } else if (probe.kind === 'prefix') {
+              waitMs = 1850;
+            }
             silenceTimer = setTimeout(finishListen, waitMs);
           };
+
           rec.onerror = (ev) => {
             if (settled || voiceTok !== runTok) return;
             const code = String((ev && ev.error) || '');
             if (code === 'not-allowed' || code === 'service-not-allowed') {
               settled = true;
+              voiceMicLive = false;
               clearTimeout(silenceTimer);
               clearTimeout(maxCapTimer);
+              clearTimeout(readyFallbackTimer);
               activeRecog = null;
               voiceHandsFreeNoMic = true;
               toast('麦克风未授权，已切免麦自测');
               startHandsFreeCountdown(runTok);
               return;
             }
-            if (alts.length) { finishListen(); return; }
-            if ((code === 'no-speech' || code === 'aborted') && !restartedOnce && (Date.now() - listenStartedAt < 2500)) {
-              restartedOnce = true;
-              cleanupRec();
-              setTimeout(() => { if (!settled && voiceTok === runTok && voiceRunning) openRecInstance(); }, 220);
+            if (alts.length) {
+              const pr = parseVoiceAnswer(alts, q, dispMap);
+              if (pr.kind === 'prefix' && rearmCount < 3 && (Date.now() - readyAt < 8000)) {
+                carriedPrefix = alts[0];
+                alts = [];
+                scheduleSilentRearm();
+                return;
+              }
+              finishListen();
+              return;
+            }
+            if ((code === 'no-speech' || code === 'aborted') && rearmCount < 3 && (Date.now() - readyAt < 7800)) {
+              scheduleSilentRearm();
               return;
             }
             finishListen();
           };
+
           rec.onend = () => {
             if (settled || voiceTok !== runTok || !voiceRunning) return;
-            if (!alts.length && !restartedOnce && (Date.now() - listenStartedAt < 2400)) {
-              restartedOnce = true;
-              activeRecog = null;
-              setTimeout(() => { if (!settled && voiceTok === runTok && voiceRunning) openRecInstance(); }, 200);
+            if (alts.length) {
+              const pr = parseVoiceAnswer(alts, q, dispMap);
+              if (pr.kind === 'prefix' && rearmCount < 3 && (Date.now() - readyAt < 8000)) {
+                carriedPrefix = alts[0];
+                alts = [];
+                scheduleSilentRearm();
+                return;
+              }
+              finishListen();
+              return;
+            }
+            if (rearmCount < 3 && (Date.now() - readyAt < 7800)) {
+              scheduleSilentRearm();
               return;
             }
             finishListen();
           };
+
           rec.start();
         } catch {
           settled = true;
+          voiceMicLive = false;
           clearTimeout(silenceTimer);
           clearTimeout(maxCapTimer);
+          clearTimeout(readyFallbackTimer);
           voiceHandsFreeNoMic = true;
           startHandsFreeCountdown(runTok);
         }
       };
 
+      readyFallbackTimer = setTimeout(fireMicReady, 1100);
       openRecInstance();
-      maxCapTimer = setTimeout(finishListen, 10000);
-    }, 360);
+      maxCapTimer = setTimeout(finishListen, 11200);
+    }, 90);
   }
 
   function voiceRevealAndContinue(pickedIdx, heardTxt, runTok) {
     if (voiceTok !== runTok || !voiceRunning) return;
     clearTimeout(voiceTimer);
+    voiceMicLive = false;
     if (activeRecog) {
-      try { activeRecog.onresult = null; activeRecog.onend = null; activeRecog.onerror = null; activeRecog.abort(); } catch {}
+      try { activeRecog.onaudiostart = null; activeRecog.onresult = null; activeRecog.onend = null; activeRecog.onerror = null; activeRecog.abort(); } catch {}
       activeRecog = null;
     }
     const q = currentQuestion();
@@ -2950,7 +3331,8 @@
       setVoiceWhisper(`✓ 答对了 · ${ansKw}`, 'ok');
     } else {
       playZenBell('miss');
-      setVoiceWhisper(`正解 0${ansDispSlot} · ${ansKw}`, 'ng');
+      const shortHeard = (pickedIdx < 0 && heardTxt && heardTxt !== '跳过') ? String(heardTxt).slice(0, 8) : '';
+      setVoiceWhisper(shortHeard ? `听成「${shortHeard}」· 正解 0${ansDispSlot} · ${ansKw}` : `正解 0${ansDispSlot} · ${ansKw}`, 'ng');
     }
     renderVoiceExamUI();
 
@@ -3016,7 +3398,11 @@
   $('btnVoiceRepeat').addEventListener('click', () => {
     if (!voiceRunning) { startCarVoiceExam(); return; }
     clearTimeout(voiceTimer);
-    if (activeRecog) { try { activeRecog.abort(); } catch {} activeRecog = null; }
+    voiceMicLive = false;
+    if (activeRecog) {
+      try { activeRecog.onaudiostart = null; activeRecog.onresult = null; activeRecog.onend = null; activeRecog.onerror = null; activeRecog.abort(); } catch {}
+      activeRecog = null;
+    }
     runVoiceQuestionStep(voiceTok);
   });
   $('btnVoiceReveal').addEventListener('click', () => {
@@ -4002,8 +4388,9 @@
   /* ==================== BOOT ==================== */
   // Expose pure voice-answer parser & visual QA helpers for automated self-testing
   window.__GRAND_TOUR_TEST__ = {
-    parseVoiceAnswer, assembleChineseAlts, finalizeExamSession, setVoiceWhisper, renderVoiceExamUI,
+    parseVoiceAnswer, assembleChineseAlts, tokenizeToPy, finalizeExamSession, setVoiceWhisper, renderVoiceExamUI,
     openGtFullscreen, closeGtFullscreen,
+    getTour: () => TOUR,
     clearExamResults: () => { state.examResults = {}; state.memos = []; state.visited = {}; renderJournal(); updateHorizon(); },
   };
 
