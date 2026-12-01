@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'grand-tour-shell-v15';
+const SHELL_CACHE = 'grand-tour-shell-v16';
 const IMMUTABLE_CACHE = 'grand-tour-immutable-v1';
 const MEDIA_CACHE = 'grand-tour-media-v6';
 const SHELL_URLS = [
@@ -7,6 +7,8 @@ const SHELL_URLS = [
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
+  './icon-monochrome-192.png',
+  './icon-monochrome-512.png',
   './data/tour_data.json'
 ];
 
