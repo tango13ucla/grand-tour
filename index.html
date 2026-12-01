@@ -14,83 +14,110 @@
 <link rel="apple-touch-icon" href="./icon-192.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" /></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet" /></noscript>
 <title>行途 · 欧洲通识声画课</title>
 <style>
   :root {
-    /* Kawase Hasui Shin-Hanga (川瀬巴水 新版画): 雪晴浅葱空 · 越前奉書雪紙 · 藍墨 · 青磁苔 · 行灯琥珀 · 巴水朱印 */
+    /* Kawase Hasui Shin-Hanga Core (川瀬巴水 新版画 · 从表面到底芯): 雪晴浅葱空 · 越前奉書雪紙 · 藍墨 · 常盤苔 · 行灯琥珀 · 芝朱印 */
     --washi: #F5F1E8;
-    --sheet: #FBF8F2;
+    --sheet: #FBF8F1;
     --sheet-top: #FEFDF9;
+    --slip-bg: rgba(254, 252, 247, 0.76);
     --sumi: #152130;
     --ink-2: #3A495B;
-    --ink-3: #717F8F;
-    --hairline: rgba(21, 36, 56, 0.10);
-    --hairline-strong: rgba(21, 36, 56, 0.20);
-    --track: #D8D3C8;
+    --ink-3: #6C7B8C;
+    --hairline: rgba(21, 36, 56, 0.11);
+    --hairline-strong: rgba(21, 36, 56, 0.22);
+    --track: #D7D2C6;
     --moss: #265D53;
     --moss-soft: rgba(38, 93, 83, 0.095);
-    --moss-border: rgba(38, 93, 83, 0.30);
-    --ochre: #BA742E;
-    --ochre-soft: rgba(186, 116, 46, 0.11);
+    --moss-border: rgba(38, 93, 83, 0.34);
+    --ochre: #A56120;
+    --ochre-soft: rgba(165, 97, 32, 0.11);
     --bengara: #B8382C;
-    --bengara-soft: rgba(184, 56, 44, 0.10);
-    --bengara-border: rgba(184, 56, 44, 0.32);
+    --bengara-soft: rgba(184, 56, 44, 0.095);
+    --bengara-border: rgba(184, 56, 44, 0.34);
     --seal: #B8382C;
-    --cta-bg: #1B2D44;
-    --cta-top: #233A57;
+    --cta-bg: #1A2D45;
+    --cta-top: #233B59;
     --cta-fg: #F7F3EA;
-    --cta-border: rgba(21, 36, 56, 0.18);
-    --cta-rim: rgba(255, 251, 242, 0.17);
-    --cta-shadow: 0 3px 12px rgba(18, 32, 52, 0.18);
+    --cta-border: rgba(21, 36, 56, 0.20);
+    --cta-rim: rgba(255, 251, 242, 0.18);
+    --cta-shadow: 0 3px 12px rgba(18, 32, 52, 0.18), 0 1px 2px rgba(18, 32, 52, 0.12);
     --soft-bg: rgba(24, 42, 66, 0.048);
-    --tap-bg: rgba(24, 42, 66, 0.08);
+    --tap-bg: rgba(24, 42, 66, 0.085);
+    --lantern-glow: rgba(214, 142, 64, 0.24);
+    /* Default Yukibare Clear Winter Sky-to-Snow Bokashi + quiet indigo water reflection at foot (matches theme-color #D5E0EC 0%) */
     --bokashi:
-      radial-gradient(66% 36% at 88% 96%, rgba(206, 138, 56, 0.088) 0%, transparent 72%),
-      linear-gradient(180deg, #D5E0EC 0%, #E4EBF1 14%, #F1EFE9 30%, #F5F1E8 56%, #F1EBE0 100%);
-    --card-rim: rgba(255, 254, 250, 0.78);
-    --sheet-shadow: 0 12px 34px rgba(15, 28, 46, 0.13), inset 0 1px 0 rgba(255, 254, 250, 0.80);
-    --print-shadow: 0 9px 24px rgba(16, 28, 44, 0.14), 0 1px 3px rgba(16, 28, 44, 0.08);
-    --grain-op: 0.068;
+      radial-gradient(66% 34% at 88% 96%, rgba(206, 138, 56, 0.09) 0%, transparent 72%),
+      linear-gradient(180deg, #D5E0EC 0%, #E3EAF1 13%, #F0EEE8 28%, #F5F1E8 58%, #EFE9DD 91%, #E8E2D6 100%);
+    --card-rim: rgba(255, 254, 250, 0.82);
+    --sheet-shadow: 0 14px 36px rgba(15, 28, 46, 0.14), inset 0 1px 0 rgba(255, 254, 250, 0.84);
+    --print-shadow: 0 10px 26px rgba(16, 28, 44, 0.14), 0 1px 3px rgba(16, 28, 44, 0.08);
+    --grain-op: 0.072;
     --grain-blend: multiply;
+    --ease-baren: cubic-bezier(0.22, 1, 0.36, 1);
     --sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    --serif: "Hiragino Mincho ProN", "Songti SC", "Yu Mincho", "Noto Serif CJK SC", "Noto Serif SC", "Noto Serif CJK JP", Georgia, serif;
+  }
+  /* Hasui Diurnal Light I: Asa Morning Mist (晨雾浅葱 · 05:00-10:59) */
+  :root[data-hasui-light="asa"] {
+    --bokashi:
+      radial-gradient(76% 24% at 24% 18%, rgba(255, 254, 248, 0.36) 0%, transparent 72%),
+      radial-gradient(60% 32% at 86% 96%, rgba(182, 148, 92, 0.07) 0%, transparent 72%),
+      linear-gradient(180deg, #CFDDE7 0%, #DFEAEF 14%, #EEF0EC 30%, #F4F1E9 60%, #ECE9E0 92%, #E4E2D8 100%);
+  }
+  /* Hasui Diurnal Light III: Tasogare Twilight Apricot (黄昏牛堀 · 16:30-19:29) */
+  :root[data-hasui-light="tasogare"] {
+    --bokashi:
+      radial-gradient(92% 28% at 50% 24%, rgba(220, 134, 76, 0.16) 0%, transparent 74%),
+      radial-gradient(64% 36% at 86% 95%, rgba(218, 132, 62, 0.13) 0%, transparent 70%),
+      linear-gradient(180deg, #C6D2E2 0%, #DADBE0 15%, #EFE6DB 32%, #F5EFE4 62%, #EEE5D6 92%, #E6DCCB 100%);
   }
   @media (prefers-color-scheme: dark) {
-    :root {
+    :root,
+    :root[data-hasui-light="asa"],
+    :root[data-hasui-light="yukibare"],
+    :root[data-hasui-light="tasogare"] {
+      /* Hasui Berorin-ai Moonlit Snow Night (巴水暮藍 · 馬込の月 · 行灯暖光 · 芝朱印) */
       --washi: #0B121D;
       --sheet: #131F2F;
       --sheet-top: #18273B;
+      --slip-bg: rgba(20, 33, 50, 0.78);
       --sumi: #F1ECE2;
-      --ink-2: #B7C2D0;
-      --ink-3: #7C8CA0;
-      --hairline: rgba(188, 208, 234, 0.11);
-      --hairline-strong: rgba(188, 208, 234, 0.22);
-      --track: #1F2E43;
-      --moss: #68B29A;
-      --moss-soft: rgba(104, 178, 154, 0.14);
-      --moss-border: rgba(104, 178, 154, 0.36);
-      --ochre: #E4A452;
-      --ochre-soft: rgba(228, 164, 82, 0.14);
+      --ink-2: #BCC6D4;
+      --ink-3: #8394A9;
+      --hairline: rgba(188, 208, 234, 0.12);
+      --hairline-strong: rgba(188, 208, 234, 0.24);
+      --track: #203046;
+      --moss: #6BB69D;
+      --moss-soft: rgba(107, 182, 157, 0.14);
+      --moss-border: rgba(107, 182, 157, 0.38);
+      --ochre: #E6A856;
+      --ochre-soft: rgba(230, 168, 86, 0.14);
       --bengara: #E26554;
       --bengara-soft: rgba(226, 101, 84, 0.15);
-      --bengara-border: rgba(226, 101, 84, 0.36);
+      --bengara-border: rgba(226, 101, 84, 0.38);
       --seal: #E26554;
-      --cta-bg: #1B2D44;
-      --cta-top: #243B58;
-      --cta-fg: #F5F0E6;
-      --cta-border: rgba(198, 218, 242, 0.24);
-      --cta-rim: rgba(214, 232, 252, 0.18);
-      --cta-shadow: 0 4px 16px rgba(3, 8, 16, 0.44);
-      --soft-bg: rgba(188, 208, 234, 0.06);
-      --tap-bg: rgba(188, 208, 234, 0.10);
+      /* Brightened Berorin-ai woodblock stamp for unmistakable primary hierarchy over dark --sheet */
+      --cta-bg: #223B59;
+      --cta-top: #2B496D;
+      --cta-fg: #F6F1E7;
+      --cta-border: rgba(204, 224, 248, 0.28);
+      --cta-rim: rgba(224, 238, 255, 0.22);
+      --cta-shadow: 0 5px 18px rgba(3, 8, 16, 0.48), 0 1px 2px rgba(3, 8, 16, 0.36);
+      --soft-bg: rgba(188, 208, 234, 0.065);
+      --tap-bg: rgba(188, 208, 234, 0.11);
+      --lantern-glow: rgba(236, 158, 68, 0.26);
       --bokashi:
-        radial-gradient(60% 38% at 86% 94%, rgba(232, 156, 68, 0.14) 0%, transparent 70%),
-        linear-gradient(180deg, #142945 0%, #102036 18%, #0D1726 38%, #0B121D 68%, #090F19 100%);
-      --card-rim: rgba(202, 222, 246, 0.11);
-      --sheet-shadow: 0 18px 46px rgba(3, 8, 16, 0.58), inset 0 1px 0 rgba(202, 222, 246, 0.12);
-      --print-shadow: 0 14px 34px rgba(3, 8, 16, 0.52), 0 1px 3px rgba(3, 8, 16, 0.35);
-      --grain-op: 0.068;
+        radial-gradient(64% 26% at 20% 4%, rgba(164, 198, 236, 0.09) 0%, transparent 72%),
+        radial-gradient(58% 36% at 86% 94%, rgba(236, 158, 68, 0.17) 0%, transparent 68%),
+        linear-gradient(180deg, #142945 0%, #0F2036 18%, #0C1726 40%, #0B121D 70%, #080E17 100%);
+      --card-rim: rgba(204, 224, 248, 0.12);
+      --sheet-shadow: 0 18px 46px rgba(3, 8, 16, 0.60), inset 0 1px 0 rgba(204, 224, 248, 0.13);
+      --print-shadow: 0 14px 36px rgba(3, 8, 16, 0.56), 0 1px 3px rgba(3, 8, 16, 0.36);
+      --grain-op: 0.070;
       --grain-blend: soft-light;
     }
   }
@@ -108,6 +135,7 @@
     display: flex; flex-direction: column; align-items: center;
     padding: calc(12px + env(safe-area-inset-top)) 22px calc(10px + env(safe-area-inset-bottom));
   }
+  /* Echizen Hosho Laid Mulberry Paper & Baren Fiber (越前奉書簀目和紙) */
   body::after {
     content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 115;
     opacity: var(--grain-op); mix-blend-mode: var(--grain-blend);
@@ -123,41 +151,59 @@
     padding: 0; color: inherit; cursor: pointer; text-decoration: none;
     touch-action: manipulation;
   }
-  button.is-pressed { transform: scale(0.975); opacity: 0.84; transition: transform 0.06s ease-out, opacity 0.06s ease-out !important; }
+  button.is-pressed, a.sumi-btn.is-pressed { transform: scale(0.982); opacity: 0.86; transition: transform 0.06s ease-out, opacity 0.06s ease-out !important; }
   input, textarea { font-family: inherit; -webkit-user-select: text; user-select: text; }
 
-  /* Top Horizon */
+  /* Authentic Carved Square Hasui Rakkan Artist Seal (川瀬巴水 落款朱印 · ceremonial completion only) */
+  .hasui-rakkan {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border: 1.5px solid var(--seal); border-radius: 2px;
+    color: var(--seal); font-family: var(--serif); font-size: 11.5px; font-weight: 500;
+    line-height: 1; letter-spacing: 0; flex-shrink: 0;
+    transform: rotate(-2.5deg);
+    box-shadow: inset 0 0 0 1px rgba(184, 56, 44, 0.14);
+  }
+  .hasui-rakkan.sm { width: 18px; height: 18px; font-size: 10px; border-width: 1.25px; }
+
+  /* Top Horizon with center-weighted Sumi keyblock bokashi rule */
   .zen-horizon {
     flex-shrink: 0; display: flex; align-items: center; justify-content: space-between;
-    padding: 2px 0 11px; border-bottom: 1px solid var(--hairline); gap: 12px;
+    padding: 2px 0 11px; gap: 12px; position: relative;
+  }
+  .zen-horizon::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--hairline) 7%, var(--hairline) 93%, transparent 100%);
+    pointer-events: none;
   }
   .city-trigger {
-    display: inline-flex; align-items: center; gap: 8px; min-height: 32px;
+    display: inline-flex; align-items: center; gap: 7px; min-height: 32px;
     font-size: 14px; font-weight: 500; color: var(--sumi); letter-spacing: 0.04em;
     padding: 2px 4px 2px 0;
   }
   .pigment-dot {
-    width: 6.5px; height: 6.5px; border-radius: 50%; flex-shrink: 0;
-    background: var(--ochre); transition: background 0.25s ease;
+    width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+    background: var(--ochre); transition: background 0.25s var(--ease-baren);
   }
   .pigment-dot.moss { background: var(--moss); }
   .pigment-dot.ochre { background: var(--ochre); }
   .pigment-dot.bengara { background: var(--bengara); }
   .pigment-dot.sumi { background: var(--sumi); }
-  .city-caret { font-size: 11px; color: var(--ink-3); margin-left: -2px; }
+  .pigment-dot.muted { background: transparent; border: 1.25px solid var(--hairline-strong); }
+  .city-caret { display: inline-flex; align-items: center; color: var(--ink-3); margin-left: -1px; opacity: 0.85; }
   .horizon-metric {
     font-size: 12.5px; color: var(--ink-3); font-variant-numeric: tabular-nums;
-    letter-spacing: 0.03em; display: inline-flex; align-items: center; gap: 10px;
+    letter-spacing: 0.04em; display: inline-flex; align-items: center; gap: 8px;
   }
-  .desktop-nav { display: none; align-items: center; gap: 24px; }
+  .desktop-nav { display: none; align-items: center; gap: 26px; }
   .desktop-tab {
-    font-size: 14px; font-weight: 400; color: var(--ink-3); padding: 4px 2px;
-    letter-spacing: 0.06em; position: relative; transition: color 0.18s ease;
+    font-size: 14px; font-weight: 400; color: var(--ink-3); padding: 4px 2px 6px;
+    letter-spacing: 0.07em; position: relative; transition: color 0.18s var(--ease-baren);
   }
   .desktop-tab.active { color: var(--sumi); font-weight: 500; }
+  /* Uniform Hasui Vermilion Rakkan Seal on Desktop Top Nav (matches mobile bottom nav 1:1) */
   .desktop-tab.active::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: -11px;
-    height: 1.5px; background: var(--sumi); border-radius: 2px;
+    content: ""; position: absolute; left: 50%; transform: translateX(-50%); bottom: -5px;
+    width: 14px; height: 2.5px; background: var(--seal); border-radius: 1.5px;
   }
 
   /* Main Stage */
@@ -179,66 +225,74 @@
     display: flex; align-items: center; justify-content: space-between;
     padding: 0 0 11px; flex-shrink: 0; gap: 10px; min-height: 36px;
   }
-  .sub-pair-group { display: flex; align-items: center; gap: 20px; }
+  .sub-pair-group { display: flex; align-items: center; gap: 22px; }
   .sub-pair-btn {
-    font-size: 13.5px; color: var(--ink-3); letter-spacing: 0.05em; padding: 2px 0;
+    font-size: 13.5px; color: var(--ink-3); letter-spacing: 0.06em; padding: 2px 0;
     position: relative; display: inline-flex; align-items: center; gap: 5px;
+    transition: color 0.18s var(--ease-baren);
   }
   .sub-pair-btn.active { color: var(--sumi); font-weight: 500; }
   .sub-pair-btn.active::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: -4px;
-    height: 1.5px; background: var(--sumi); border-radius: 2px;
+    content: ""; position: absolute; left: 50%; transform: translateX(-50%); bottom: -4px;
+    width: 14px; height: 1.5px; background: var(--sumi); border-radius: 1px;
   }
   .sub-pane { display: none; flex: 1; min-height: 0; flex-direction: column; justify-content: space-between; }
   .sub-pane.active { display: flex; }
 
-  /* Museum Harikomi Woodblock Plate Framing (版画貼り込み装裱 · uniform across ALL photos & videos) */
+  /* Museum Harikomi Woodblock Plate Framing (版画貼り込み装裱 · 5px Echizen mat + 1px sumi inner keyblock + Andon glow) */
+  @keyframes hasuiLanternGlow {
+    0%, 100% { box-shadow: 0 0 0 1px rgba(228, 164, 82, 0.24), 0 12px 32px var(--lantern-glow), var(--print-shadow); }
+    50% { box-shadow: 0 0 0 1px rgba(228, 164, 82, 0.44), 0 14px 40px var(--lantern-glow), var(--print-shadow); }
+  }
   .plate-wrap {
-    width: 100%; aspect-ratio: 16 / 9; padding: 4px; border-radius: 4px; overflow: hidden;
+    width: 100%; aspect-ratio: 16 / 9; padding: 5px; border-radius: 3px; overflow: hidden;
     background: var(--sheet-top); position: relative; flex-shrink: 0;
-    border: 1px solid var(--hairline-strong); box-shadow: var(--print-shadow);
-    transition: box-shadow 0.45s ease;
+    border: 1px solid var(--hairline-strong);
+    box-shadow: inset 0 1px 0 var(--card-rim), var(--print-shadow);
+    transition: box-shadow 0.55s var(--ease-baren);
   }
   .plate-wrap::after {
-    content: ""; position: absolute; inset: 4px; border-radius: 2px; pointer-events: none;
-    background: linear-gradient(180deg, rgba(15, 24, 38, 0.05) 0%, transparent 26%, transparent 74%, rgba(11, 18, 28, 0.24) 100%);
+    content: ""; position: absolute; inset: 5px; border-radius: 1.5px; pointer-events: none;
+    border: 1px solid rgba(21, 33, 48, 0.14);
+    background: linear-gradient(180deg, rgba(15, 24, 38, 0.04) 0%, transparent 24%, transparent 74%, rgba(11, 18, 28, 0.22) 100%);
   }
   .plate-wrap.playing {
-    box-shadow: 0 0 0 1px rgba(228, 164, 82, 0.30), 0 14px 36px rgba(14, 24, 38, 0.34);
+    animation: hasuiLanternGlow 4.2s ease-in-out infinite;
   }
   .plate-wrap.plate-sheet { margin-bottom: 14px; }
   .plate-img {
-    width: 100%; height: 100%; border-radius: 2px; object-fit: cover; display: block;
-    transform: scale(1.0); transition: transform 14s ease-in-out, opacity 0.35s ease;
+    width: 100%; height: 100%; border-radius: 1.5px; object-fit: cover; display: block;
+    transform: scale(1.0); transition: transform 16s ease-in-out, opacity 0.35s var(--ease-baren);
     will-change: transform;
   }
-  .plate-wrap.playing .plate-img { transform: scale(1.06); }
+  .plate-wrap.playing .plate-img { transform: scale(1.055); }
 
   .radio-editorial {
-    margin-top: 14px; display: flex; flex-direction: column; gap: 6px;
+    margin-top: 15px; display: flex; flex-direction: column; gap: 6px;
   }
   .radio-kicker {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    font-size: 12px; color: var(--ink-3); letter-spacing: 0.05em;
+    font-size: 11.5px; color: var(--ink-3); letter-spacing: 0.08em;
   }
   .host-trio { display: inline-flex; align-items: center; gap: 7px; }
   .host-name {
-    color: var(--ink-3); transition: color 0.25s ease, opacity 0.25s ease;
+    color: var(--ink-3); transition: color 0.28s var(--ease-baren), opacity 0.28s var(--ease-baren);
     opacity: 0.62; font-weight: 400;
   }
   .host-name.speaking { color: var(--sumi); opacity: 1; font-weight: 500; }
   .host-dot { color: var(--ink-3); opacity: 0.35; }
+  /* Woodblock Mincho Editorial Headline (雕版明朝主标题) */
   .focal-title {
-    margin: 0; font-size: clamp(18.5px, 4.9vw, 22px); font-weight: 400;
-    line-height: 1.38; letter-spacing: 0.02em; color: var(--sumi);
-    text-wrap: balance;
+    margin: 0; font-family: var(--serif); font-size: clamp(19px, 5vw, 22.5px); font-weight: 400;
+    line-height: 1.42; letter-spacing: 0.03em; color: var(--sumi);
+    text-wrap: balance; word-break: auto-phrase;
   }
   .focal-sub {
-    margin: 0; font-size: 13px; font-weight: 400; line-height: 1.56;
-    color: var(--ink-2); text-wrap: pretty;
+    margin: 0; font-size: 13px; font-weight: 400; line-height: 1.58;
+    color: var(--ink-2); text-wrap: pretty; word-break: auto-phrase;
   }
 
-  /* Borderless Chapter / Cue Strip with soft right-edge fade if scrollable */
+  /* Borderless Chapter / Cue Strip with soft bokashi right-edge dissolve if scrollable */
   .act-strip {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
     padding: 13px 0 4px; margin-top: 2px;
@@ -251,17 +305,17 @@
   }
   .act-strip::-webkit-scrollbar { display: none; }
   .act-btn {
-    font-size: 12.5px; color: var(--ink-3); letter-spacing: 0.02em;
-    padding: 5px 0 8px; position: relative; transition: color 0.18s ease;
+    font-size: 12.5px; color: var(--ink-3); letter-spacing: 0.03em;
+    padding: 5px 0 8px; position: relative; transition: color 0.2s var(--ease-baren);
     display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
   }
   .act-btn.active { color: var(--sumi); font-weight: 500; }
   .act-btn.active::after {
     content: ""; position: absolute; left: 50%; transform: translateX(-50%); bottom: 0;
-    width: 16px; height: 1.5px; background: var(--sumi); border-radius: 2px;
+    width: 14px; height: 1.5px; background: var(--sumi); border-radius: 1px;
   }
   .mini-moss-dot {
-    width: 5.5px; height: 5.5px; border-radius: 50%; background: var(--moss); display: inline-block;
+    width: 5px; height: 5px; border-radius: 50%; background: var(--moss); display: inline-block;
   }
 
   .radio-bottom {
@@ -272,25 +326,26 @@
     -webkit-appearance: none; appearance: none; width: 100%; height: 22px;
     background: transparent; margin: 0; cursor: pointer;
   }
-  .scrub-range::-webkit-slider-runnable-track { height: 2px; border-radius: 2px; background: var(--track); }
+  .scrub-range::-webkit-slider-runnable-track { height: 1.75px; border-radius: 1px; background: var(--track); }
   .scrub-range::-webkit-slider-thumb {
-    -webkit-appearance: none; appearance: none; width: 11px; height: 11px;
-    border-radius: 50%; background: var(--sumi); margin-top: -4.5px;
-    border: 2px solid var(--washi);
+    -webkit-appearance: none; appearance: none; width: 10px; height: 10px;
+    border-radius: 50%; background: var(--sumi); margin-top: -4.1px;
+    border: 2px solid var(--washi); box-shadow: 0 0 0 1px var(--hairline-strong);
   }
   .scrub-times {
     display: flex; justify-content: space-between; font-size: 11.5px;
-    color: var(--ink-3); font-variant-numeric: tabular-nums; letter-spacing: 0.04em;
+    color: var(--ink-3); font-variant-numeric: tabular-nums; letter-spacing: 0.05em;
   }
   .primary-dock { display: flex; align-items: center; gap: 10px; }
+  /* Carved Woodblock Prussian-Blue Stamp Button (藍版主印 · 7px chiselled corners, karazuri top lip) */
   .sumi-btn {
-    flex: 1; height: 48px; border-radius: 12px;
+    flex: 1; height: 47px; border-radius: 7px;
     background: linear-gradient(180deg, var(--cta-top) 0%, var(--cta-bg) 100%);
     color: var(--cta-fg); border: 1px solid var(--cta-border);
     box-shadow: inset 0 1px 0 var(--cta-rim), var(--cta-shadow);
-    font-size: 15px; font-weight: 500; letter-spacing: 0.07em;
+    font-size: 14.5px; font-weight: 500; letter-spacing: 0.09em;
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.08s ease;
+    transition: background 0.24s var(--ease-baren), color 0.24s var(--ease-baren), border-color 0.24s var(--ease-baren), transform 0.08s ease;
   }
   .sumi-btn.exhaled {
     background: var(--moss-soft); color: var(--moss); border-color: var(--moss-border); box-shadow: none;
@@ -301,33 +356,36 @@
   .round-ctl {
     width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
     border: 1px solid var(--hairline-strong); color: var(--ink-2);
+    background: transparent;
     display: inline-flex; align-items: center; justify-content: center;
-    font-size: 11.5px; font-variant-numeric: tabular-nums;
+    font-size: 11.5px; font-variant-numeric: tabular-nums; letter-spacing: 0.02em;
+    transition: border-color 0.18s var(--ease-baren), color 0.18s var(--ease-baren);
   }
   .helper-strip {
     display: flex; align-items: center; justify-content: space-between;
     padding: 2px 2px 0;
   }
+  .helper-strip.single { justify-content: center; }
   .ghost-btn {
     font-size: 13px; color: var(--ink-3); padding: 6px 4px; min-height: 34px;
-    display: inline-flex; align-items: center; gap: 5px; letter-spacing: 0.03em;
-    transition: color 0.18s ease;
+    display: inline-flex; align-items: center; gap: 5px; letter-spacing: 0.04em;
+    transition: color 0.18s var(--ease-baren);
   }
   .ghost-btn.on { color: var(--moss); font-weight: 500; }
   .ghost-btn.accent { color: var(--sumi); font-weight: 500; }
 
-  /* ==================== UNIVERSITY EXAM HALL (笔试 + 车载语音 · ZERO 3RD TOP BAR) ==================== */
+  /* ==================== UNIVERSITY EXAM HALL (笔试 + 车载语音 · Carved Tanzaku Slips) ==================== */
   .exam-mode-switch {
-    font-size: 12.5px; color: var(--sumi); font-weight: 500; letter-spacing: 0.03em;
+    font-size: 12.5px; color: var(--sumi); font-weight: 500; letter-spacing: 0.04em;
     padding: 4px 0 4px 6px; display: inline-flex; align-items: center; gap: 6px;
   }
   .exam-eyebrow {
-    display: flex; align-items: center; gap: 7px;
+    display: flex; align-items: center; gap: 8px;
     font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums;
-    letter-spacing: 0.05em; margin-bottom: 12px; flex-shrink: 0;
+    letter-spacing: 0.06em; margin-bottom: 13px; flex-shrink: 0;
   }
   .exam-eyebrow .eyebrow-sep { opacity: 0.4; }
-  .exam-eyebrow .eyebrow-tag { color: var(--ochre); font-weight: 500; letter-spacing: 0.04em; }
+  .exam-eyebrow .eyebrow-tag { color: var(--ochre); font-weight: 500; letter-spacing: 0.05em; }
 
   .exam-scroll {
     flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
@@ -342,85 +400,100 @@
     margin: 0; padding: 0 0 12px;
   }
   .exam-q-text {
-    margin: 0; font-size: clamp(17.5px, 4.6vw, 20px); font-weight: 400;
-    line-height: 1.56; color: var(--sumi); text-wrap: pretty; letter-spacing: 0.015em;
+    margin: 0; font-family: var(--serif); font-size: clamp(18px, 4.7vw, 20.5px); font-weight: 400;
+    line-height: 1.62; color: var(--sumi); text-wrap: pretty; word-break: auto-phrase; letter-spacing: 0.02em;
   }
   .exam-choices {
-    display: flex; flex-direction: column; gap: 9px; margin-top: auto;
+    display: flex; flex-direction: column; gap: 8px; margin-top: auto;
   }
   .exam-scroll.is-answered .exam-choices { margin-top: 0; }
+  /* Woodblock Tanzaku Option Slips (木版短冊 · 6px carved corners + left registration spine + Mincho ordinal) */
   .choice-btn {
     width: 100%; text-align: left; white-space: normal;
-    padding: 13.5px 16px; border-radius: 12px;
-    border: 1px solid var(--hairline); background: var(--sheet);
-    box-shadow: inset 0 1px 0 var(--card-rim), 0 1px 2px rgba(21, 36, 56, 0.035);
-    color: var(--sumi); font-size: 14px; line-height: 1.52; text-wrap: pretty;
-    display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
-    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, opacity 0.18s ease;
+    padding: 12.5px 14px 12.5px 13px; border-radius: 6px;
+    border: 1px solid var(--hairline); border-left: 2.5px solid transparent;
+    background: var(--slip-bg);
+    box-shadow: inset 0 1px 0 var(--card-rim);
+    color: var(--sumi); font-size: 13.8px; line-height: 1.54; text-wrap: pretty; word-break: auto-phrase;
+    display: grid; grid-template-columns: 20px 1fr auto; align-items: baseline; gap: 9px;
+    transition: background 0.2s var(--ease-baren), border-color 0.2s var(--ease-baren), color 0.2s var(--ease-baren), opacity 0.2s var(--ease-baren);
   }
   .choice-btn:active { background: var(--tap-bg); }
+  .choice-ord {
+    font-family: var(--serif); font-size: 12px; color: var(--ink-3);
+    opacity: 0.78; letter-spacing: 0;
+  }
   .choice-btn.correct {
-    background: var(--moss-soft); border-color: var(--moss-border); color: var(--moss);
-    font-weight: 500; box-shadow: none;
+    background: var(--moss-soft); border-color: var(--moss-border); border-left-color: var(--moss);
+    color: var(--moss); font-weight: 500; box-shadow: none;
   }
+  .choice-btn.correct .choice-ord { color: var(--moss); opacity: 1; }
   .choice-btn.wrong {
-    background: var(--bengara-soft); border-color: var(--bengara-border); color: var(--bengara);
-    box-shadow: none;
+    background: var(--bengara-soft); border-color: var(--bengara-border); border-left-color: var(--bengara);
+    color: var(--bengara); box-shadow: none;
   }
-  .choice-btn.dim { opacity: 0.44; box-shadow: none; }
-  .choice-mark { flex-shrink: 0; margin-top: 2px; display: inline-flex; align-items: center; }
+  .choice-btn.wrong .choice-ord { color: var(--bengara); opacity: 1; }
+  .choice-btn.dim { opacity: 0.38; box-shadow: none; }
+  .choice-mark { flex-shrink: 0; display: inline-flex; align-items: center; align-self: center; }
 
   .exam-debrief {
-    margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--hairline);
+    margin-top: 14px; padding-top: 12px; position: relative;
     display: flex; flex-direction: column; gap: 7px;
+  }
+  .exam-debrief::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+    background: linear-gradient(90deg, var(--hairline-strong) 0%, var(--hairline) 75%, transparent 100%);
   }
   .debrief-head {
     display: flex; align-items: center; justify-content: space-between;
-    font-size: 12px; color: var(--ink-3); letter-spacing: 0.04em;
+    font-size: 12px; color: var(--ink-3); letter-spacing: 0.05em;
   }
   .debrief-note {
-    margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--sumi); text-wrap: pretty;
+    margin: 0; font-size: 13.5px; line-height: 1.62; color: var(--sumi); text-wrap: pretty; word-break: auto-phrase;
   }
   .debrief-cue {
-    margin: 0; font-size: 12.5px; line-height: 1.54; color: var(--ochre); text-wrap: pretty;
+    margin: 0; font-size: 12.5px; line-height: 1.56; color: var(--ochre); text-wrap: pretty; word-break: auto-phrase;
   }
   .exam-foot {
     flex-shrink: 0; padding: 10px 0 4px; display: flex; flex-direction: column; gap: 8px;
   }
 
-  /* Transcript / Summary State */
+  /* Ceremonial Woodblock Transcript / Summary State */
   .exam-summary-box {
     flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; padding: 16px 8px; gap: 10px;
+    text-align: center; padding: 18px 12px; gap: 10px; position: relative;
   }
   .summary-kicker {
-    font-size: 12px; color: var(--ink-3); letter-spacing: 0.08em;
+    font-size: 12px; color: var(--ink-3); letter-spacing: 0.12em;
+  }
+  .grade-row {
+    display: inline-flex; align-items: flex-end; justify-content: center; gap: 10px;
   }
   .grade-glyph {
-    font-size: 62px; font-weight: 300; line-height: 1.04; letter-spacing: 0.04em;
+    font-family: var(--serif); font-size: 64px; font-weight: 300; line-height: 1.02; letter-spacing: 0.04em;
     color: var(--ochre); font-variant-numeric: tabular-nums;
   }
   .grade-glyph.passed { color: var(--moss); }
   .grade-score {
-    font-size: 13.5px; color: var(--ink-2); letter-spacing: 0.06em; font-variant-numeric: tabular-nums;
+    font-size: 13.5px; color: var(--ink-2); letter-spacing: 0.07em; font-variant-numeric: tabular-nums;
   }
   .grade-desc {
-    margin: 6px 0 0; max-width: 296px; font-size: 13.5px; line-height: 1.68;
-    color: var(--ink-3); text-wrap: balance;
+    margin: 6px 0 0; max-width: 296px; font-size: 13.5px; line-height: 1.72;
+    color: var(--ink-3); text-wrap: balance; word-break: auto-phrase;
   }
 
-  /* Car Voice Exam Stage (挂轴 Kakemono + 上看下点 Lower-Thumb Zen Ensō Altar) */
+  /* Car Voice Exam Stage (挂轴 Kakemono + 馬込の月 Moonlit Ensō Altar) */
   .voice-wrap {
     flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between;
   }
   .voice-reading-stage {
     flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
-    padding: 14px 0 10px; display: flex; flex-direction: column; justify-content: center; gap: 14px;
+    padding: 18px 0 10px; display: flex; flex-direction: column; justify-content: flex-start; gap: 14px;
   }
   .voice-reading-stage::-webkit-scrollbar { display: none; }
   .voice-q-line {
-    font-size: clamp(17px, 4.5vw, 19.5px); font-weight: 400; line-height: 1.54;
-    color: var(--sumi); text-wrap: pretty; letter-spacing: 0.015em; margin: 0;
+    font-family: var(--serif); font-size: clamp(17.5px, 4.6vw, 20px); font-weight: 400; line-height: 1.58;
+    color: var(--sumi); text-wrap: pretty; word-break: auto-phrase; letter-spacing: 0.02em; margin: 0;
   }
   .voice-opt-list {
     display: flex; flex-direction: column; gap: 4px;
@@ -428,80 +501,84 @@
   .voice-opt-row {
     width: 100%; display: grid; grid-template-columns: 22px 1fr auto; gap: 8px;
     align-items: baseline; text-align: left; white-space: normal;
-    padding: 8px 6px; margin: 0; border-radius: 10px;
-    transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+    padding: 8px 8px; margin: 0; border-radius: 6px; border-left: 2px solid transparent;
+    transition: background 0.2s var(--ease-baren), border-color 0.2s var(--ease-baren), color 0.2s var(--ease-baren), opacity 0.2s var(--ease-baren);
   }
   .voice-opt-row:active { background: var(--soft-bg); }
   .voice-opt-num {
-    font-size: 11.5px; color: var(--ink-3); font-variant-numeric: tabular-nums;
+    font-family: var(--serif); font-size: 11.5px; color: var(--ink-3); font-variant-numeric: tabular-nums;
     letter-spacing: 0.04em; opacity: 0.78;
   }
   .voice-opt-txt {
-    font-size: 13.5px; line-height: 1.52; color: var(--ink-2); text-wrap: pretty;
+    font-size: 13.5px; line-height: 1.54; color: var(--ink-2); text-wrap: pretty; word-break: auto-phrase;
   }
+  /* Warm Andon Lantern Ochre for keywords (preserves sacred single Shiba Vermilion drop per screen!) */
   .voice-opt-kw {
-    color: var(--seal); font-weight: 500; letter-spacing: 0.02em;
+    color: var(--ochre); font-weight: 500; letter-spacing: 0.03em;
   }
   .voice-opt-sep {
-    color: var(--ink-3); opacity: 0.55; margin: 0 3px;
+    color: var(--ink-3); opacity: 0.50; margin: 0 3px;
   }
   .voice-opt-row.reading {
-    background: var(--ochre-soft);
+    background: var(--ochre-soft); border-left-color: var(--ochre);
   }
   .voice-opt-row.reading .voice-opt-num { color: var(--ochre); font-weight: 600; opacity: 1; }
   #examSummaryWrap .helper-strip { justify-content: center; gap: 36px; }
   .voice-opt-row.ans {
-    background: var(--moss-soft);
+    background: var(--moss-soft); border-left-color: var(--moss);
   }
   .voice-opt-row.ans .voice-opt-num,
   .voice-opt-row.ans .voice-opt-kw,
   .voice-opt-row.ans .voice-opt-txt { color: var(--moss); font-weight: 500; opacity: 1; }
   .voice-opt-row.miss {
-    background: var(--bengara-soft);
+    background: var(--bengara-soft); border-left-color: var(--bengara);
   }
   .voice-opt-row.miss .voice-opt-num,
   .voice-opt-row.miss .voice-opt-kw,
   .voice-opt-row.miss .voice-opt-txt { color: var(--bengara); opacity: 1; }
-  .voice-opt-row.dim { opacity: 0.42; }
+  .voice-opt-row.dim { opacity: 0.38; }
+  .voice-opt-row.dim .voice-opt-kw { color: var(--ink-3); font-weight: 400; }
   .voice-cue-whisper {
-    margin: 2px 0 0; font-size: 12.5px; line-height: 1.54; color: var(--ochre); text-wrap: pretty;
+    margin: 2px 0 0; font-size: 12.5px; line-height: 1.56; color: var(--ochre); text-wrap: pretty; word-break: auto-phrase;
   }
 
   @keyframes zenOrbSpeak {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(186, 116, 46, 0.22); }
-    50% { box-shadow: 0 0 0 11px rgba(186, 116, 46, 0.06); }
+    0%, 100% { box-shadow: 0 0 0 0 rgba(214, 142, 64, 0.24), 0 0 0 6px rgba(214, 142, 64, 0.06); }
+    50% { box-shadow: 0 0 0 11px rgba(214, 142, 64, 0.07), 0 0 0 20px rgba(214, 142, 64, 0.02); }
   }
   @keyframes zenOrbListen {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(38, 93, 83, 0.24); }
-    50% { box-shadow: 0 0 0 12px rgba(38, 93, 83, 0.07); }
+    0%, 100% { box-shadow: 0 0 0 0 rgba(38, 93, 83, 0.26), 0 0 0 6px rgba(38, 93, 83, 0.07); }
+    50% { box-shadow: 0 0 0 12px rgba(38, 93, 83, 0.08), 0 0 0 22px rgba(38, 93, 83, 0.02); }
   }
   .voice-altar {
     flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 11px;
     padding: 12px 0 4px;
   }
+  /* Hasui Moon at Magome Voice Orb (馬込の月 · subtle concentric moonlight rim) */
   .voice-orb {
-    width: 74px; height: 74px; border-radius: 50%;
+    width: 72px; height: 72px; border-radius: 50%;
     border: 1px solid var(--hairline-strong);
     background: var(--sheet); color: var(--sumi);
-    box-shadow: inset 0 1px 0 var(--card-rim);
+    box-shadow: inset 0 1px 0 var(--card-rim), 0 0 0 6px var(--soft-bg);
     display: inline-flex; align-items: center; justify-content: center;
-    position: relative; transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.14s ease;
+    position: relative; transition: background 0.26s var(--ease-baren), border-color 0.26s var(--ease-baren), color 0.26s var(--ease-baren), transform 0.14s ease;
   }
   .voice-orb.listening {
     background: var(--moss-soft); border-color: var(--moss); color: var(--moss);
-    animation: zenOrbListen 1.9s ease-in-out infinite;
+    animation: zenOrbListen 2.1s ease-in-out infinite;
   }
   .voice-orb.speaking {
     background: var(--ochre-soft); border-color: var(--ochre); color: var(--ochre);
-    animation: zenOrbSpeak 2.3s ease-in-out infinite;
+    animation: zenOrbSpeak 2.5s ease-in-out infinite;
   }
   .voice-orb.exhaled {
     background: var(--moss-soft); border-color: var(--moss-border); color: var(--moss);
+    box-shadow: 0 0 0 5px var(--moss-soft);
   }
   .voice-orb.active-idle {
     background: linear-gradient(180deg, var(--cta-top) 0%, var(--cta-bg) 100%);
     color: var(--cta-fg); border-color: var(--cta-border);
-    box-shadow: inset 0 1px 0 var(--cta-rim), var(--cta-shadow);
+    box-shadow: inset 0 1px 0 var(--cta-rim), 0 0 0 6px var(--soft-bg), var(--cta-shadow);
   }
   .voice-whisper {
     font-size: 13px; font-weight: 400; color: var(--ink-3); letter-spacing: 0.03em;
@@ -512,32 +589,43 @@
   .voice-whisper.ok { color: var(--moss); font-weight: 500; }
   .voice-whisper.ng { color: var(--bengara); font-weight: 500; }
 
-  /* Cinema (Museum Harikomi Frame + Scrubbable Timeline + 90-deg Landscape Theater) */
+  /* Cinema (Museum Harikomi Frame + Photographic Poster Inside Veil + 90-deg Landscape Theater) */
   .cinema-box {
-    width: 100%; aspect-ratio: 16 / 9; padding: 4px; border-radius: 4px; overflow: hidden;
+    width: 100%; aspect-ratio: 16 / 9; padding: 5px; border-radius: 3px; overflow: hidden;
     background: var(--sheet-top); position: relative; flex-shrink: 0;
-    border: 1px solid var(--hairline-strong); box-shadow: var(--print-shadow);
+    border: 1px solid var(--hairline-strong);
+    box-shadow: inset 0 1px 0 var(--card-rim), var(--print-shadow);
   }
   .cinema-inner {
-    width: 100%; height: 100%; border-radius: 2px; overflow: hidden;
-    position: relative; background: #0B121C;
+    width: 100%; height: 100%; border-radius: 1.5px; overflow: hidden;
+    position: relative; background: #0B121C; border: 1px solid rgba(21, 33, 48, 0.14);
   }
   .cinema-video { width: 100%; height: 100%; object-fit: cover; display: block; background: #0B121C; }
   .cinema-veil {
     position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    background: rgba(11, 18, 28, 0.16); transition: opacity 0.22s ease; cursor: pointer;
+    background: #0B121C; transition: opacity 0.26s var(--ease-baren); cursor: pointer;
+  }
+  .cinema-poster {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+    filter: brightness(0.90);
+  }
+  .cinema-veil::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(11, 18, 28, 0.08) 0%, rgba(11, 18, 28, 0.14) 55%, rgba(11, 18, 28, 0.34) 100%);
   }
   .cinema-veil.hidden { opacity: 0; pointer-events: none; }
   .cinema-play-orb {
-    width: 44px; height: 44px; border-radius: 50%;
-    background: rgba(15, 24, 38, 0.62); color: #F5F1E8;
-    border: 1px solid rgba(245, 241, 232, 0.34);
+    position: relative; z-index: 2;
+    width: 46px; height: 46px; border-radius: 50%;
+    background: rgba(15, 26, 42, 0.64); color: #F5F1E8;
+    border: 1px solid rgba(245, 241, 232, 0.42);
     backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
     display: inline-flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 20px rgba(4, 10, 18, 0.42);
   }
   .film-caption {
     min-height: 0; padding: 12px 0 0;
-    font-size: 13.5px; line-height: 1.6; color: var(--sumi); text-wrap: pretty;
+    font-size: 13.5px; line-height: 1.6; color: var(--sumi); text-wrap: pretty; word-break: auto-phrase;
   }
   .film-caption:empty { padding: 0; }
   .cue-strip {
@@ -545,69 +633,74 @@
     padding: 13px 0 4px; margin-top: 2px;
   }
   .cue-link {
-    font-size: 12.5px; color: var(--ink-2); padding: 4px 0; letter-spacing: 0.02em;
+    font-size: 12.5px; color: var(--ink-2); padding: 4px 0; letter-spacing: 0.03em;
     display: inline-flex; align-items: center; gap: 5px;
   }
   .cue-link span { font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 
-  /* True 90-deg Landscape Fullscreen Video Theater */
+  /* True 90-deg Landscape Fullscreen Video Theater (Zero Flex Squash · Full 100dvh x 100vw) */
   .gt-fs-overlay {
-    position: fixed; inset: 0; z-index: 160; background: #05090F; color: #F1ECE2;
+    position: fixed; inset: 0; z-index: 160; background: #060B12; color: #F1ECE2;
     display: none; align-items: center; justify-content: center; overflow: hidden;
   }
   .gt-fs-overlay.open { display: flex; }
   .gt-fs-viewport {
-    position: relative; width: 100vw; height: 100dvh; background: #05090F;
+    position: relative; width: 100vw; height: 100dvh; flex-shrink: 0; background: #060B12;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
   }
   @media (orientation: portrait) {
     .gt-fs-overlay.force-rot .gt-fs-viewport {
-      width: 100dvh; height: 100vw;
-      transform: rotate(90deg); transform-origin: center center;
+      position: absolute; top: 50%; left: 50%;
+      width: 100dvh; height: 100vw; flex-shrink: 0;
+      transform: translate(-50%, -50%) rotate(90deg); transform-origin: center center;
     }
   }
   .gt-fs-stage { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; }
-  .gt-fs-stage video { width: 100%; height: 100%; object-fit: contain; background: #05090F; }
+  .gt-fs-stage video { width: 100%; height: 100%; object-fit: contain; background: #060B12; }
   .gt-fs-sub {
-    position: absolute; left: 8%; right: 8%; bottom: 64px; text-align: center;
-    font-size: 15px; line-height: 1.5; color: #F5F1E8;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.85), 0 0 3px rgba(0,0,0,0.9);
-    pointer-events: none;
+    position: absolute; left: 9%; right: 9%; bottom: 72px; text-align: center;
+    font-family: var(--serif); font-size: 15.5px; line-height: 1.54; color: #F5F1E8;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.88), 0 0 3px rgba(0, 0, 0, 0.92);
+    pointer-events: none; word-break: auto-phrase;
   }
   .gt-fs-hud {
     position: absolute; inset: 0; pointer-events: none;
     display: flex; flex-direction: column; justify-content: space-between;
-    padding: 16px 24px 18px;
-    background: linear-gradient(180deg, rgba(5,9,15,0.52) 0%, transparent 22%, transparent 74%, rgba(5,9,15,0.68) 100%);
-    transition: opacity 0.25s ease;
+    padding: 16px 26px 18px;
+    background: linear-gradient(180deg, rgba(6, 11, 18, 0.56) 0%, transparent 24%, transparent 74%, rgba(6, 11, 18, 0.72) 100%);
+    transition: opacity 0.25s var(--ease-baren);
   }
   .gt-fs-hud.hidden-hud { opacity: 0; }
   .gt-fs-top, .gt-fs-bot { display: flex; align-items: center; justify-content: space-between; gap: 14px; pointer-events: auto; }
   .gt-fs-hud.hidden-hud .gt-fs-top, .gt-fs-hud.hidden-hud .gt-fs-bot { pointer-events: none; }
-  .gt-fs-title { font-size: 13.5px; color: rgba(241, 236, 226, 0.88); letter-spacing: 0.04em; }
+  .gt-fs-title { font-size: 13.5px; color: rgba(241, 236, 226, 0.90); letter-spacing: 0.05em; }
   .gt-fs-btn {
-    font-size: 13px; color: #F1ECE2; padding: 6px 12px; border-radius: 999px;
-    background: rgba(241, 236, 226, 0.14); border: 1px solid rgba(241, 236, 226, 0.22);
+    font-size: 13px; color: #F1ECE2; padding: 6px 13px; border-radius: 6px; letter-spacing: 0.05em;
+    background: rgba(20, 41, 69, 0.72); border: 1px solid rgba(241, 236, 226, 0.24);
   }
 
-  /* 行中 & 行后 (Uniform 上看下点 Ergonomics) */
+  /* 行中 & 行后 (Uniform 上看下点 Ergonomics + Soft Bokashi Bottom Dissolve) */
   .list-pane { padding: 12px 0 4px; overflow: hidden; }
   .filter-bar {
     display: flex; align-items: center; justify-content: space-between;
     padding: 0 0 11px; flex-shrink: 0;
   }
-  .filter-group { display: flex; align-items: center; gap: 18px; }
+  .filter-group { display: flex; align-items: center; gap: 20px; }
   .filter-tab {
-    font-size: 13.5px; color: var(--ink-3); padding: 2px 0; letter-spacing: 0.05em; position: relative;
+    font-size: 13.5px; color: var(--ink-3); padding: 2px 0; letter-spacing: 0.06em; position: relative;
+    transition: color 0.18s var(--ease-baren);
   }
   .filter-tab.active { color: var(--sumi); font-weight: 500; }
   .filter-tab.active::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1.5px; background: var(--sumi); border-radius: 2px;
+    content: ""; position: absolute; left: 50%; transform: translateX(-50%); bottom: -4px;
+    width: 14px; height: 1.5px; background: var(--sumi); border-radius: 1px;
   }
   .scroll-list {
     flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 14px;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 22px;
     display: flex; flex-direction: column;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 calc(100% - 22px), transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 calc(100% - 22px), transparent 100%);
   }
   .scroll-list::-webkit-scrollbar { display: none; }
   .zen-row {
@@ -617,17 +710,21 @@
   .zen-row:last-child { border-bottom: none; }
   .zen-row-left { min-width: 0; flex: 1; cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
   .zen-row-title {
-    font-size: 15.5px; font-weight: 500; color: var(--sumi); letter-spacing: 0.02em;
-    display: flex; align-items: center; gap: 5px; white-space: normal; line-height: 1.35;
+    font-size: 15px; font-weight: 500; color: var(--sumi); letter-spacing: 0.02em;
+    display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 6px; white-space: normal; line-height: 1.38;
   }
-  .row-chev { color: var(--ink-3); font-weight: 400; font-size: 16px; flex-shrink: 0; }
-  .zen-row-sub { font-size: 13px; color: var(--ink-2); line-height: 1.48; white-space: normal; text-wrap: pretty; }
+  .row-stamp {
+    font-size: 11.5px; font-weight: 400; color: var(--ink-3); font-variant-numeric: tabular-nums;
+    white-space: nowrap; letter-spacing: 0.03em;
+  }
+  .row-chev { color: var(--ink-3); font-weight: 400; font-size: 15px; flex-shrink: 0; }
+  .zen-row-sub { font-size: 13px; color: var(--ink-2); line-height: 1.5; white-space: normal; text-wrap: pretty; word-break: auto-phrase; }
   .zen-row-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .circle-btn {
     width: 34px; height: 34px; border-radius: 50%;
     border: 1px solid var(--hairline-strong); color: var(--ink-2);
     display: inline-flex; align-items: center; justify-content: center;
-    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    transition: background 0.18s var(--ease-baren), color 0.18s var(--ease-baren), border-color 0.18s var(--ease-baren);
   }
   .circle-btn.play-quiet { border-color: transparent; color: var(--ink-3); width: 32px; height: 32px; }
   .circle-btn.play-quiet:active { color: var(--sumi); }
@@ -640,109 +737,129 @@
   }
   .journal-actions { display: flex; gap: 10px; }
   .outline-btn {
-    height: 48px; padding: 0 18px; border-radius: 12px;
+    height: 47px; padding: 0 18px; border-radius: 7px;
     border: 1px solid var(--hairline-strong); color: var(--sumi);
-    background: var(--sheet);
-    font-size: 14px; font-weight: 500; letter-spacing: 0.05em;
+    background: transparent;
+    font-size: 14px; font-weight: 500; letter-spacing: 0.06em;
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: background 0.2s var(--ease-baren), border-color 0.2s var(--ease-baren);
   }
+  .outline-btn:active { background: var(--soft-bg); }
   .empty-whisper {
     margin: auto; padding: 28px 18px; text-align: center; color: var(--ink-3);
-    font-size: 14px; line-height: 1.88; text-wrap: balance; max-width: 316px;
-    display: flex; flex-direction: column; align-items: center; gap: 16px;
+    font-family: var(--serif); font-size: 14.5px; line-height: 1.94; text-wrap: balance; word-break: auto-phrase;
+    max-width: 316px; display: flex; flex-direction: column; align-items: center; gap: 16px;
   }
   .empty-whisper::before {
     content: ""; width: 28px; height: 1px; background: var(--hairline-strong);
   }
   .memo-thumb-frame {
-    padding: 2px; border-radius: 3px; background: var(--sheet-top);
+    padding: 3px; border-radius: 2.5px; background: var(--sheet-top);
     border: 1px solid var(--hairline-strong); flex-shrink: 0; display: block;
+    box-shadow: 0 2px 6px rgba(15, 28, 46, 0.10);
   }
   .memo-thumb {
-    width: 46px; height: 34px; border-radius: 1.5px; object-fit: cover; display: block;
+    width: 46px; height: 34px; border-radius: 1px; object-fit: cover; display: block;
   }
 
-  /* Floating Mini Audio Bar */
+  /* Quiet Woodblock Mini Audio Strip (mounted cleanly below top horizon so it NEVER wedges below bottom docks!) */
   .mini-bar {
     flex-shrink: 0; display: none; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 8px 12px; margin-bottom: 6px; border-radius: 12px;
-    background: linear-gradient(180deg, var(--sheet-top) 0%, var(--sheet) 100%);
-    border: 1px solid var(--hairline-strong); box-shadow: var(--sheet-shadow);
+    padding: 7px 12px; margin: 8px 0 0; border-radius: 7px;
+    background: var(--slip-bg);
+    border: 1px solid var(--hairline-strong); border-left: 2.5px solid var(--ochre);
+    box-shadow: inset 0 1px 0 var(--card-rim), 0 4px 14px rgba(15, 28, 46, 0.08);
   }
   .mini-bar.show { display: flex; }
   .mini-copy { min-width: 0; flex: 1; cursor: pointer; }
-  .mini-title { font-size: 13px; font-weight: 500; color: var(--sumi); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .mini-sub { font-size: 11.5px; color: var(--ink-3); margin-top: 1px; }
+  .mini-title { font-size: 12.8px; font-weight: 500; color: var(--sumi); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mini-sub { font-size: 11px; color: var(--ink-3); margin-top: 1px; letter-spacing: 0.03em; }
 
-  /* Bottom Right-Thumb Nav (修课 · 行前 · 行中 · 行后) */
+  /* Bottom Right-Thumb Nav (修课 · 行前 · 行中 · 行后 · transparent into water-reflection bokashi) */
   .thumb-nav {
     flex-shrink: 0; display: flex; align-items: center; justify-content: flex-end;
-    padding: 7px 0 4px; border-top: 1px solid var(--hairline); position: relative;
-    background: transparent;
+    padding: 7px 0 4px; position: relative; background: transparent;
+  }
+  .thumb-nav::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--hairline) 7%, var(--hairline) 93%, transparent 100%);
+    pointer-events: none;
   }
   .thumb-tabs { display: flex; align-items: center; gap: 26px; position: relative; }
   .thumb-tab {
     font-size: 14.5px; font-weight: 400; color: var(--ink-3);
-    padding: 6px 2px 10px; min-height: 40px; letter-spacing: 0.06em;
-    transition: color 0.18s ease;
+    padding: 6px 2px 10px; min-height: 40px; letter-spacing: 0.07em;
+    transition: color 0.2s var(--ease-baren);
   }
   .thumb-tab.active { color: var(--sumi); font-weight: 600; }
   /* Kawase Hasui Vermilion Rakkan Seal Indicator (巴水朱印 · sits cleanly beneath active tab, never collides above) */
   .thumb-bar {
-    position: absolute; left: 0; top: auto; bottom: 2px; height: 3px; width: 14px;
-    background: var(--seal); border-radius: 2px; pointer-events: none;
+    position: absolute; left: 0; top: auto; bottom: 2px; height: 2.5px; width: 14px;
+    background: var(--seal); border-radius: 1.5px; pointer-events: none;
     will-change: transform, width;
-    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.26s var(--ease-baren), width 0.26s var(--ease-baren);
   }
 
+  /* Woodblock Toast Plaque (positioned cleanly inside open Ma below row-2 sub-tabs, ZERO collision!) */
   .zen-toast {
-    position: fixed; left: 50%; top: calc(54px + env(safe-area-inset-top)); bottom: auto;
+    position: fixed; left: 50%; top: calc(96px + env(safe-area-inset-top)); bottom: auto;
     transform: translate(-50%, -8px); opacity: 0; pointer-events: none; z-index: 120;
     background: var(--cta-bg); color: var(--cta-fg); border: 1px solid var(--cta-border);
-    box-shadow: var(--cta-shadow);
-    padding: 8px 16px; border-radius: 999px; font-size: 13px; letter-spacing: 0.03em;
-    transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: inset 0 1px 0 var(--cta-rim), var(--cta-shadow);
+    padding: 8px 16px; border-radius: 6px; font-size: 13px; letter-spacing: 0.04em;
+    transition: opacity 0.22s var(--ease-baren), transform 0.24s var(--ease-baren);
     max-width: calc(100vw - 44px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .zen-toast.show { opacity: 0.96; transform: translate(-50%, 0); }
 
-  /* 120Hz Native Bottom Sheets */
+  /* 120Hz Native Woodblock Folio Bottom Sheets */
   .modal-mask {
-    position: fixed; inset: 0; background: rgba(15, 24, 38, 0.36);
+    position: fixed; inset: 0; background: rgba(13, 23, 38, 0.38);
     backdrop-filter: blur(2.5px); -webkit-backdrop-filter: blur(2.5px);
     display: flex; align-items: flex-end; justify-content: center;
     padding: 16px 14px calc(18px + env(safe-area-inset-bottom));
     z-index: 100; opacity: 0; visibility: hidden; pointer-events: none;
-    transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.22s;
+    transition: opacity 0.24s var(--ease-baren), visibility 0s linear 0.24s;
   }
   @media (prefers-color-scheme: dark) {
-    .modal-mask { background: rgba(5, 10, 18, 0.72); }
+    .modal-mask { background: rgba(5, 10, 18, 0.74); }
   }
   .modal-mask.open {
     opacity: 1; visibility: visible; pointer-events: auto;
-    transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+    transition: opacity 0.24s var(--ease-baren), visibility 0s linear 0s;
   }
   .modal-card {
     width: 100%; max-width: 448px; max-height: 84dvh; overflow-y: auto;
     overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none;
     background: linear-gradient(180deg, var(--sheet-top) 0%, var(--sheet) 100%);
     border: 1px solid var(--hairline-strong); box-shadow: var(--sheet-shadow);
-    border-radius: 16px; padding: 26px 22px 22px; position: relative;
+    border-radius: 11px; padding: 24px 22px 22px; position: relative;
     will-change: transform, opacity; transform: translate3d(0, 100%, 0);
-    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    transition: transform 0.28s var(--ease-baren), opacity 0.22s ease;
   }
   .modal-card::before {
     content: ""; position: absolute; top: 9px; left: 50%; transform: translateX(-50%);
-    width: 36px; height: 4px; border-radius: 999px; background: var(--hairline-strong);
+    width: 32px; height: 3px; border-radius: 2px; background: var(--hairline-strong);
     opacity: 0.72; pointer-events: none;
   }
   .modal-mask.open .modal-card { transform: translate3d(0, 0, 0); opacity: 1; }
   .modal-card::-webkit-scrollbar { display: none; }
-  .sheet-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; gap: 10px; }
-  .sheet-title { margin: 0; font-size: 17.5px; font-weight: 500; letter-spacing: 0.04em; }
-  .sheet-sub { font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  /* Sticky-frame scrollable folio sheet (黑板讲义: sticky header & footer + bokashi inner scroll) */
+  .modal-card.folio-flex {
+    display: flex; flex-direction: column; overflow: hidden; padding-bottom: 18px;
+  }
+  .folio-scroll-body {
+    flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 2px 0 18px;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 calc(100% - 22px), transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 calc(100% - 22px), transparent 100%);
+  }
+  .folio-scroll-body::-webkit-scrollbar { display: none; }
+  .sheet-head { flex-shrink: 0; display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; gap: 10px; }
+  .sheet-title { margin: 0; font-family: var(--serif); font-size: 18px; font-weight: 500; letter-spacing: 0.04em; }
+  .sheet-sub { font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; letter-spacing: 0.03em; }
   .sheet-section-label {
-    font-size: 11.5px; color: var(--ink-3); letter-spacing: 0.08em;
+    font-size: 11.5px; color: var(--ink-3); letter-spacing: 0.10em;
     padding: 12px 0 4px; border-top: 1px solid var(--hairline); margin-top: 6px;
   }
 
@@ -755,35 +872,37 @@
   .city-opt-top { display: flex; align-items: baseline; gap: 8px; }
   .city-num { font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; flex-shrink: 0; }
   .city-opt-name { font-size: 15px; font-weight: 500; color: var(--sumi); }
-  .city-opt-tag { font-size: 12px; color: var(--ink-3); white-space: normal; line-height: 1.42; }
+  .city-opt-tag { font-size: 12px; color: var(--ink-3); white-space: normal; line-height: 1.45; }
   .city-opt-tag.moss { color: var(--moss); font-weight: 500; }
+  .city-opt-tag.ochre { color: var(--ochre); font-weight: 500; }
+  .sheet-ind-group { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .sheet-check-mark { color: var(--moss); display: inline-flex; align-items: center; flex-shrink: 0; }
   .sheet-footer {
-    margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--hairline);
+    flex-shrink: 0; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--hairline);
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
   .sheet-footer.single { justify-content: center; }
 
-  /* Kyoto Blackboard Handout Items (custom Kyoto pigment hair-dots, zero raw HTML bullets) */
+  /* Kyoto Blackboard Handout Items */
   .bb-block {
     padding: 15px 0; border-bottom: 1px solid var(--hairline);
     display: flex; flex-direction: column; gap: 8px;
   }
   .bb-block:last-of-type { border-bottom: none; }
   .bb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .bb-label { font-size: 12.5px; font-weight: 500; color: var(--ink-3); letter-spacing: 0.06em; }
+  .bb-label { font-size: 12px; font-weight: 500; color: var(--ink-3); letter-spacing: 0.08em; }
   .bb-jump { font-size: 12px; color: var(--ochre); padding: 3px 0; }
-  .bb-thesis { margin: 0; font-size: 14.5px; font-weight: 500; line-height: 1.52; color: var(--sumi); text-wrap: pretty; }
+  .bb-thesis { margin: 0; font-family: var(--serif); font-size: 15px; font-weight: 500; line-height: 1.56; color: var(--sumi); text-wrap: pretty; word-break: auto-phrase; }
   .bb-pts { margin: 2px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
   .bb-pts li {
     position: relative; padding-left: 14px;
-    font-size: 12.5px; line-height: 1.56; color: var(--ink-2); text-wrap: pretty;
+    font-size: 12.5px; line-height: 1.58; color: var(--ink-2); text-wrap: pretty; word-break: auto-phrase;
   }
   .bb-pts li::before {
     content: ""; position: absolute; left: 2px; top: 8px;
     width: 4px; height: 4px; border-radius: 50%; background: var(--ink-3); opacity: 0.55;
   }
-  .bb-cue { margin: 2px 0 0; font-size: 12px; line-height: 1.54; color: var(--moss); text-wrap: pretty; }
+  .bb-cue { margin: 2px 0 0; font-size: 12px; line-height: 1.56; color: var(--moss); text-wrap: pretty; word-break: auto-phrase; }
 
   .phrase-box {
     margin: 12px 0; padding: 12px 0;
@@ -791,23 +910,24 @@
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
   }
   .phrase-text { min-width: 0; flex: 1; white-space: normal; }
-  .phrase-native { font-size: 14.5px; font-weight: 500; color: var(--sumi); line-height: 1.45; }
-  .phrase-zh { font-size: 12.5px; color: var(--ink-2); margin-top: 4px; line-height: 1.45; }
+  .phrase-native { font-family: var(--serif); font-size: 15px; font-weight: 500; color: var(--sumi); line-height: 1.48; }
+  .phrase-zh { font-size: 12.5px; color: var(--ink-2); margin-top: 4px; line-height: 1.48; }
   .sheet-cta-row { display: flex; gap: 10px; margin-top: 16px; }
   .memo-textarea {
-    width: 100%; padding: 12px 14px; border-radius: 12px;
+    width: 100%; padding: 12px 14px; border-radius: 7px;
     border: 1px solid var(--hairline-strong); background: var(--soft-bg);
     color: var(--sumi); font-size: 14.5px; line-height: 1.62; resize: none;
-    outline: none; transition: border-color 0.18s ease;
+    outline: none; transition: border-color 0.18s var(--ease-baren);
   }
   .memo-textarea:focus { border-color: var(--ink-2); }
 
-  /* Memory Cinema Modal (Kawase Hasui Berorin-ai Darkroom + Harikomi Plate) */
+  /* Memory Cinema Modal (Kawase Hasui Berorin-ai Darkroom + Harikomi Plate + Rakkan Colophon) */
   .reel-mask {
     position: fixed; inset: 0; z-index: 140;
     background-color: #0B121D;
     background-image:
-      radial-gradient(60% 38% at 86% 94%, rgba(232, 156, 68, 0.14) 0%, transparent 70%),
+      radial-gradient(64% 26% at 20% 4%, rgba(164, 198, 236, 0.09) 0%, transparent 72%),
+      radial-gradient(60% 38% at 86% 94%, rgba(236, 158, 68, 0.17) 0%, transparent 68%),
       linear-gradient(180deg, #142945 0%, #0D1726 38%, #090F19 100%);
     color: #F1ECE2;
     display: none; flex-direction: column; justify-content: space-between;
@@ -815,47 +935,60 @@
   }
   .reel-mask.open { display: flex; }
   .reel-top { display: flex; justify-content: space-between; align-items: center; }
-  .reel-step { font-size: 12.5px; letter-spacing: 0.12em; color: #7C8CA0; font-variant-numeric: tabular-nums; }
-  .reel-close { font-size: 13.5px; color: #B7C2D0; padding: 6px 4px; }
+  .reel-step-wrap { display: inline-flex; align-items: center; gap: 10px; }
+  /* WCAG AA compliant luminous silver-indigo on #142945 darkroom sky */
+  .reel-step { font-size: 12.5px; letter-spacing: 0.14em; color: #A5B4C6; font-variant-numeric: tabular-nums; }
+  .reel-close { font-size: 13.5px; color: #C5D0DF; padding: 6px 4px; letter-spacing: 0.05em; }
   .reel-stage {
     flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 20px; max-width: 520px; width: 100%; margin: 0 auto; text-align: center;
   }
   .reel-plate {
-    width: 100%; aspect-ratio: 16 / 9; padding: 5px; border-radius: 4px;
-    background: #18273B; border: 1px solid rgba(188, 208, 234, 0.20);
-    box-shadow: 0 16px 38px rgba(3, 8, 16, 0.56);
+    width: 100%; aspect-ratio: 16 / 9; padding: 5px; border-radius: 3px;
+    background: #18273B; border: 1px solid rgba(188, 208, 234, 0.24);
+    box-shadow: 0 18px 42px rgba(3, 8, 16, 0.60);
   }
-  .reel-img { width: 100%; height: 100%; border-radius: 2px; object-fit: cover; display: block; opacity: 0.96; }
-  .reel-city { font-size: 12.5px; letter-spacing: 0.14em; color: #E4A452; }
-  .reel-text { font-size: 18px; font-weight: 300; line-height: 1.72; text-wrap: balance; margin: 0; color: #F1ECE2; }
-  .reel-nav { display: flex; justify-content: center; gap: 32px; }
-  .reel-nav-btn { font-size: 13.5px; color: #B7C2D0; padding: 8px 12px; letter-spacing: 0.05em; }
-  .reel-nav-btn.primary { color: #F1ECE2; }
+  .reel-img { width: 100%; height: 100%; border-radius: 1.5px; object-fit: cover; display: block; opacity: 0.96; }
+  .reel-city { font-size: 12.5px; letter-spacing: 0.16em; color: #E6A856; }
+  .reel-text {
+    font-family: var(--serif); font-size: 18.5px; font-weight: 300; line-height: 1.76;
+    text-wrap: balance; word-break: auto-phrase; margin: 0; color: #F1ECE2;
+  }
+  .reel-nav { display: flex; justify-content: center; gap: 36px; }
+  .reel-nav-btn { font-size: 13.5px; color: #B7C2D0; padding: 8px 12px; letter-spacing: 0.06em; }
+  .reel-nav-btn.primary { color: #F1ECE2; font-weight: 500; }
 
-  /* Compact phones (375x667 SE): guaranteed 0px vertical overflow */
+  /* Compact phones (375x667 SE): guaranteed 0px vertical overflow across ALL 26 answered questions & sub-pages */
   @media (max-height: 700px) {
     body { padding: calc(8px + env(safe-area-inset-top)) 18px calc(6px + env(safe-area-inset-bottom)); }
     .zen-horizon { padding: 0 0 8px; }
+    .zen-toast { top: calc(84px + env(safe-area-inset-top)); }
     .editorial-pane { padding: 8px 0 4px; }
     .sub-pair-bar { padding: 0 0 7px; min-height: 30px; }
     .plate-wrap, .cinema-box { aspect-ratio: 16 / 8.2; }
     .radio-editorial { margin-top: 8px; gap: 4px; }
-    .focal-title { font-size: 17.5px; line-height: 1.28; }
-    .focal-sub { font-size: 12px; line-height: 1.42; }
+    .focal-title { font-size: 17.5px; line-height: 1.32; }
+    .focal-sub { font-size: 12px; line-height: 1.44; }
     .act-strip, .cue-strip { padding: 7px 0 2px; }
     .film-caption { padding: 6px 0 0; font-size: 12.5px; line-height: 1.44; }
     .radio-bottom, .after-dock { gap: 6px; padding-top: 4px; }
     .sumi-btn, .outline-btn { height: 42px; font-size: 14px; }
     .round-ctl { width: 38px; height: 38px; }
-    .exam-eyebrow { margin-bottom: 8px; }
+    .exam-eyebrow { margin-bottom: 7px; }
     .exam-scroll { padding: 8px 0 4px; }
     .exam-q-block { padding: 4px 0 10px; }
-    .exam-q-text { font-size: 15.5px; line-height: 1.46; }
-    .choice-btn { padding: 10px 12px; font-size: 13px; }
+    .exam-scroll.is-answered .exam-q-block { padding: 0 0 8px; }
+    .exam-q-text { font-size: 15.5px; line-height: 1.48; }
+    .exam-choices { gap: 7px; }
+    .choice-btn { padding: 9.5px 12px; font-size: 13px; line-height: 1.44; }
+    /* Kobun radical subtraction on 375x667 SE once answered: fold unpicked distractors so debrief + field cue fit 100% with 0px clipping! */
+    .exam-scroll.is-answered .choice-btn.dim { display: none; }
+    .exam-debrief { margin-top: 9px; padding-top: 9px; gap: 5px; }
+    .debrief-note { font-size: 12.8px; line-height: 1.5; }
+    .debrief-cue { font-size: 12px; line-height: 1.46; }
     .voice-reading-stage { padding: 6px 0 4px; gap: 8px; justify-content: flex-start; }
-    .voice-q-line { font-size: 15px; line-height: 1.44; }
-    .voice-opt-row { padding: 5px 4px; }
+    .voice-q-line { font-size: 15.5px; line-height: 1.46; }
+    .voice-opt-row { padding: 5px 5px; }
     .voice-opt-txt { font-size: 12.5px; line-height: 1.42; }
     .voice-altar { padding: 6px 0 2px; gap: 7px; }
     .voice-orb { width: 58px; height: 58px; }
@@ -883,7 +1016,7 @@
     <button class="city-trigger" id="horizonTriggerBtn" aria-label="打开课程大纲或切换城市">
       <span class="pigment-dot ochre" id="horizonDot"></span>
       <span id="horizonLabel">第一课 · WHY</span>
-      <span class="city-caret">▾</span>
+      <span class="city-caret" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 6 8 10 12 6"/></svg></span>
     </button>
     <nav class="desktop-nav" aria-label="主导航">
       <button class="desktop-tab active" data-tab="course">修课</button>
@@ -893,6 +1026,15 @@
     </nav>
     <div class="horizon-metric" id="horizonMetric">学分 0 / 3</div>
   </header>
+
+  <!-- Quiet Woodblock Mini Audio Strip (below horizon so bottom docks stay pure) -->
+  <div class="mini-bar" id="miniBar">
+    <div class="mini-copy" id="miniCopy">
+      <div class="mini-title" id="miniTitle"></div>
+      <div class="mini-sub" id="miniSub">锵锵三人行正在播放</div>
+    </div>
+    <button class="circle-btn playing" id="miniToggle" aria-label="播放或暂停"></button>
+  </div>
 
   <main class="stage">
     <!-- STAGE 0: 修课 (University Course: WHY -> 考试 -> WHAT -> 考试 -> HOW -> 考试) -->
@@ -990,7 +1132,10 @@
         <div id="examSummaryWrap" style="display:none;flex-direction:column;flex:1;min-height:0;">
           <div class="exam-summary-box">
             <div class="summary-kicker" id="summaryKicker">第一课 · WHY 成绩单</div>
-            <div class="grade-glyph" id="summaryGrade">A+</div>
+            <div class="grade-row">
+              <div class="grade-glyph" id="summaryGrade">A+</div>
+              <span class="hasui-rakkan" id="summaryRakkan" style="display:none;" aria-hidden="true">通</span>
+            </div>
             <div class="grade-score" id="summaryScore">12 / 12 · 100%</div>
             <p class="grade-desc" id="summaryDesc"></p>
           </div>
@@ -1032,13 +1177,14 @@
         </div>
       </div>
 
-      <!-- Sub C: 720p HD France Mini-Film (Harikomi Museum Frame + Scrubbable Timeline) -->
+      <!-- Sub C: 720p HD France Mini-Film (Harikomi Museum Frame + Poster Inside Veil + Scrubbable Timeline) -->
       <div class="sub-pane" id="course-film">
         <div>
           <div class="cinema-box">
             <div class="cinema-inner">
               <video class="cinema-video" id="courseFilmVideo" playsinline preload="metadata"></video>
               <div class="cinema-veil" id="courseFilmVeil" aria-label="播放短片">
+                <img class="cinema-poster" id="courseFilmPoster" alt="" />
                 <div class="cinema-play-orb">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><path d="M8 5v14l11-7z"/></svg>
                 </div>
@@ -1133,6 +1279,7 @@
             <div class="cinema-inner">
               <video class="cinema-video" id="filmVideo" playsinline preload="metadata"></video>
               <div class="cinema-veil" id="filmVeil" aria-label="播放短片">
+                <img class="cinema-poster" id="filmPoster" alt="" />
                 <div class="cinema-play-orb">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><path d="M8 5v14l11-7z"/></svg>
                 </div>
@@ -1201,15 +1348,6 @@
     </section>
   </main>
 
-  <!-- Floating Mini Audio Bar -->
-  <div class="mini-bar" id="miniBar">
-    <div class="mini-copy" id="miniCopy">
-      <div class="mini-title" id="miniTitle"></div>
-      <div class="mini-sub" id="miniSub">锵锵三人行正在播放</div>
-    </div>
-    <button class="circle-btn playing" id="miniToggle" aria-label="播放或暂停"></button>
-  </div>
-
   <!-- Mobile Bottom Ergonomic Right-Thumb Nav -->
   <nav class="thumb-nav" aria-label="主导航">
     <div class="thumb-tabs" id="thumbTabs">
@@ -1237,14 +1375,14 @@
   </div>
 </div>
 
-<!-- Kyoto Blackboard Handout Sheet (Zero redundant 收起 button) -->
+<!-- Kyoto Blackboard Handout Sheet (Sticky Header & Footer + Bokashi Scroll) -->
 <div class="modal-mask" id="blackboardSheetMask" aria-hidden="true">
-  <div class="modal-card" id="blackboardSheetCard">
+  <div class="modal-card folio-flex" id="blackboardSheetCard">
     <div class="sheet-head">
       <h3 class="sheet-title" id="bbSheetTitle">黑板讲义</h3>
       <span class="sheet-sub" id="bbSheetSub">考前速览</span>
     </div>
-    <div id="bbSheetBody"></div>
+    <div class="folio-scroll-body" id="bbSheetBody"></div>
     <div class="sheet-footer single">
       <button class="ghost-btn accent" id="btnBbToExam">去做本课考试 ›</button>
     </div>
@@ -1297,10 +1435,13 @@
   </div>
 </div>
 
-<!-- Memory Cinema Modal (Kawase Hasui Berorin-ai Darkroom + Harikomi Plate) -->
+<!-- Memory Cinema Modal (Kawase Hasui Berorin-ai Darkroom + Harikomi Plate + Rakkan Colophon) -->
 <div class="reel-mask" id="reelMask" aria-hidden="true">
   <div class="reel-top">
-    <span class="reel-step" id="reelStep">1 / 4</span>
+    <span class="reel-step-wrap">
+      <span class="hasui-rakkan sm" aria-hidden="true">旅</span>
+      <span class="reel-step" id="reelStep">1 / 4</span>
+    </span>
     <button class="reel-close" id="btnCloseReel">结束放映</button>
   </div>
   <div class="reel-stage">
@@ -1364,11 +1505,38 @@
 
   const SVG_PLAY = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
   const SVG_PAUSE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
-  const SVG_CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+  const SVG_CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+  const SVG_CROSS = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
+  const SVG_CHEVRON_RIGHT = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>';
   const SVG_MIC = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>';
   const SVG_WAVE = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="10" x2="4" y2="14"/><line x1="8" y1="6" x2="8" y2="18"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="16" y1="7" x2="16" y2="17"/><line x1="20" y1="10" x2="20" y2="14"/></svg>';
   const SVG_ORB_PLAY = '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><path d="M8 5v14l11-7z"/></svg>';
   const SVG_ORB_PAUSE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  const ORD_ZH = ['一', '二', '三', '四'];
+
+  /* Kawase Hasui Living Diurnal Atmosphere (晨雾 asa · 雪晴 yukibare · 黄昏 tasogare + 0px status bar theme-color sync) */
+  const HASUI_SKY_HEX = { asa: '#CFDDE7', yukibare: '#D5E0EC', tasogare: '#C6D2E2' };
+  function applyHasuiLight(override) {
+    let phase = override || '';
+    if (!phase) {
+      try {
+        const qp = new URLSearchParams(location.search).get('light');
+        if (qp && HASUI_SKY_HEX[qp]) phase = qp;
+      } catch {}
+    }
+    if (!phase) {
+      const hr = new Date().getHours();
+      if (hr >= 5 && hr < 11) phase = 'asa';
+      else if (hr >= 16 && hr < 20) phase = 'tasogare';
+      else phase = 'yukibare';
+    }
+    document.documentElement.dataset.hasuiLight = phase;
+    const metaLight = document.querySelector('meta[name="theme-color"][media="(prefers-color-scheme: light)"]');
+    if (metaLight && HASUI_SKY_HEX[phase]) metaLight.setAttribute('content', HASUI_SKY_HEX[phase]);
+    return phase;
+  }
+  applyHasuiLight();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) applyHasuiLight(); });
 
   const $ = (id) => document.getElementById(id);
 
@@ -1727,8 +1895,8 @@
     if (courseSubMode === 'lecture') {
       hintEl.textContent = `${Math.round((l.duration_sec || 600) / 60)} 分钟`;
     } else if (courseSubMode === 'exam') {
-      const res = state.examResults[l.id];
-      hintEl.textContent = res && res.passed ? `已通关 ${res.grade}` : '成绩单';
+      hintEl.textContent = '';
+      hintEl.style.display = 'none';
     } else {
       const sec = Math.floor((l.film && l.film.duration_sec) || 55);
       hintEl.textContent = sec >= 90 ? `${Math.round(sec / 60)} 分钟` : `${sec} 秒`;
@@ -1805,9 +1973,13 @@
     $('courseDur').textContent = fmtTime(l.duration_sec);
 
     const strip = $('courseActStrip');
-    const COMPACT_WHY = { why_01_mirror: '一·镜子', why_02_power: '二·权谋', why_03_1789: '三·1789', why_04_rebel: '四·街头', why_05_today: '五·今日' };
+    const COMPACT_ACTS = {
+      why_01_mirror: '一·镜子', why_02_power: '二·权谋', why_03_1789: '三·1789', why_04_rebel: '四·街头', why_05_today: '五·今日',
+      what_01_paris: '一·巴黎', what_02_loire: '二·卢瓦尔', what_03_lyon: '三·里昂', what_04_south: '四·南法',
+      how_01_spine: '一·纵贯', how_02_parents: '二·节奏', how_03_gateway: '三·接口',
+    };
     strip.innerHTML = (l.acts || []).map((a, i) => {
-      const lbl = ((l.acts || []).length >= 5 && COMPACT_WHY[a.id]) ? COMPACT_WHY[a.id] : a.short;
+      const lbl = COMPACT_ACTS[a.id] || a.short;
       return `<button class="act-btn${i === 0 ? ' active' : ''}" data-lstart="${a.start}">${lbl}</button>`;
     }).join('');
     strip.querySelectorAll('[data-lstart]').forEach((b) => {
@@ -1847,10 +2019,11 @@
       courseAudio.play().catch(() => {});
     }
 
-    // Load 720p HD France film once
+    // Load 720p HD France film once (and bind photographic poster inside veil so frame 0 is never black!)
     if (l.film && courseFilmVideo.dataset.loaded !== '1') {
       courseFilmVideo.dataset.loaded = '1';
       courseFilmVideo.poster = l.film.poster;
+      if ($('courseFilmPoster')) $('courseFilmPoster').src = l.film.poster;
       courseFilmVideo.src = l.film.video;
       $('courseFilmTitle').textContent = l.film.title;
       $('courseFilmSub').textContent = l.film.sub;
@@ -1899,11 +2072,11 @@
     $('courseCover').src = up.cover;
     $('courseCover').alt = up.short;
     $('courseKicker').textContent = `${up.code} · 路线速览`;
-    $('courseTitle').textContent = up.title;
+    $('courseTitle').textContent = String(up.title || '').replace(/（待深做）/g, '');
     $('courseSub').textContent = up.sub;
     $('courseDur').textContent = fmtTime(up.duration_sec);
     $('courseActStrip').innerHTML = `
-      <span style="font-size:12px;color:var(--ink-3);">完整三门大学课待制作 · 现为路线速览</span>
+      <span style="font-size:12px;color:var(--ink-3);">路线速览导听 · 完整三课筹备中</span>
       <button class="act-btn" id="btnBackToFranceCourse" style="color:var(--sumi);margin-left:auto;">回法国通识课 ›</button>
     `;
     $('btnBackToFranceCourse').addEventListener('click', () => loadLesson(state.lessonIdx, false));
@@ -2151,9 +2324,9 @@
     if (!l) return;
     const total = examSession.queue.length || l.quiz.length;
 
-    // Mode toggle chrome inside sub-pair-bar (zero 3rd top bar!)
+    // Mode toggle chrome inside sub-pair-bar (zero 3rd top bar, zero double green dot!)
     const isVoice = examMode === 'voice';
-    $('examModeDot').className = `pigment-dot ${isVoice ? 'moss' : 'ochre'}`;
+    $('examModeDot').className = `pigment-dot ${isVoice ? 'muted' : 'ochre'}`;
     $('examModeLabel').textContent = isVoice ? '切回笔试' : '车载语音';
     updateCourseRightHint();
 
@@ -2167,6 +2340,7 @@
       const glyph = $('summaryGrade');
       glyph.textContent = g.letter;
       glyph.classList.toggle('passed', g.passed);
+      if ($('summaryRakkan')) $('summaryRakkan').style.display = g.passed ? 'inline-flex' : 'none';
       $('summaryScore').textContent = `${examSession.score} / ${total} · ${pct}% · ${g.label}`;
       const nextIdx = state.lessonIdx + 1;
       const hasNext = nextIdx < TOUR.lessons.length;
@@ -2191,9 +2365,14 @@
         pBtn.classList.remove('exhaled');
         pBtn.textContent = '重新开考';
       }
-      $('btnRetryWrong').style.display = examSession.wrongIds.length ? '' : 'none';
+      // Show 错题回炉 in secondary strip ONLY when passed with minor misses (avoid duplicating failed primary CTA!)
+      const showSecondaryWrong = g.passed && examSession.wrongIds.length > 0;
+      $('btnRetryWrong').style.display = showSecondaryWrong ? '' : 'none';
       $('btnRetryWrong').textContent = `错题回炉（${examSession.wrongIds.length}）`;
-      $('btnRetryAll').style.display = (g.passed || examSession.wrongIds.length) ? '' : 'none';
+      const showRetryAll = (g.passed || examSession.wrongIds.length > 0);
+      $('btnRetryAll').style.display = showRetryAll ? '' : 'none';
+      const sumStrip = $('btnSummaryToVoice') && $('btnSummaryToVoice').parentElement;
+      if (sumStrip) sumStrip.classList.toggle('single', !showSecondaryWrong && !showRetryAll);
       return;
     }
 
@@ -2214,14 +2393,14 @@
       return;
     }
 
-    // Written Mode UI (上看下点: open sky above, choices anchored in lower thumb arc)
+    // Written Mode UI (上看下点: open sky above, carved woodblock Tanzaku slips in lower thumb arc)
     $('examVoiceWrap').style.display = 'none';
     $('examWrittenWrap').style.display = 'flex';
     $('examPrompt').textContent = q.prompt;
     $('examScrollArea').classList.toggle('is-answered', !!examSession.answered);
 
     const choicesBox = $('examChoices');
-    choicesBox.innerHTML = examSession.shuffledMap.map((origIdx) => {
+    choicesBox.innerHTML = examSession.shuffledMap.map((origIdx, dispIdx) => {
       const txt = q.choices[origIdx];
       let cls = 'choice-btn';
       let mark = '';
@@ -2231,12 +2410,12 @@
           mark = `<span class="choice-mark">${SVG_CHECK}</span>`;
         } else if (origIdx === examSession.pickedOrigIdx) {
           cls += ' wrong';
-          mark = `<span class="choice-mark">×</span>`;
+          mark = `<span class="choice-mark">${SVG_CROSS}</span>`;
         } else {
           cls += ' dim';
         }
       }
-      return `<button class="${cls}" data-orig-idx="${origIdx}" ${examSession.answered ? 'disabled' : ''}><span>${txt}</span>${mark}</button>`;
+      return `<button class="${cls}" data-orig-idx="${origIdx}" ${examSession.answered ? 'disabled' : ''}><span class="choice-ord">${ORD_ZH[dispIdx] || (dispIdx + 1)}</span><span>${txt}</span>${mark}</button>`;
     }).join('');
 
     if (!examSession.answered) {
@@ -2884,7 +3063,7 @@
         let mark = '';
         if (revealed) {
           if (origIdx === q.answer_idx) { cls += ' ans'; mark = `<span class="choice-mark">${SVG_CHECK}</span>`; }
-          else if (origIdx === examSession.pickedOrigIdx) { cls += ' miss'; mark = `<span class="choice-mark">×</span>`; }
+          else if (origIdx === examSession.pickedOrigIdx) { cls += ' miss'; mark = `<span class="choice-mark">${SVG_CROSS}</span>`; }
           else { cls += ' dim'; }
         } else if (voicePhase === 'speaking_q' && voiceReadingDispIdx === dispIdx) {
           cls += ' reading';
@@ -2982,7 +3161,7 @@
     acquireWakeLock();
     updateVoiceExamMediaSession();
 
-    // v4.4 crisp: no spoken tutorial, straight into the question.
+    // v4.5 crisp: no spoken tutorial, straight into the question.
     runVoiceQuestionStep(runTok);
   }
 
@@ -3109,7 +3288,7 @@
         readyAt = Date.now();
         clearTimeout(readyFallbackTimer);
         voiceMicLive = true;
-        setVoiceWhisper('请说 1–4 或红字词', 'ok');
+        setVoiceWhisper('请说 1–4 或关键词', 'ok');
         renderVoiceExamUI();
         // Android Chrome already plays its native OS mic chime; skip double-beeping on Android!
         if (!isAndroid) playZenBell('listen');
@@ -3541,6 +3720,11 @@
     } catch {}
     if (wasPlaying) v.play().catch(() => {});
   }
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement && fsVideo && $('gtFsOverlay').classList.contains('open')) {
+      closeGtFullscreen();
+    }
+  });
   $('btnGtFsClose').addEventListener('click', (e) => { e.stopPropagation(); closeGtFullscreen(); });
   $('btnGtFsPlay').addEventListener('click', (e) => {
     e.stopPropagation();
@@ -3693,6 +3877,7 @@
       filmVideo.poster = c.film.poster;
       filmVideo.src = c.film.video;
     }
+    if ($('filmPoster') && c.film && c.film.poster) $('filmPoster').src = c.film.poster;
     const fdur = c.film.duration_sec || 55;
     $('filmKicker').textContent = `${c.name} · 艺术与建筑短片`;
     $('filmTitle').textContent = c.film.title;
@@ -3897,7 +4082,7 @@
     if (filmVideo.paused) filmVideo.play().catch(() => {});
   });
 
-  /* ==================== STAGE 2: 行中 (STREET POCKET · UNBOXED PLAY + SINGLE CHECK RING) ==================== */
+  /* ==================== STAGE 2: 行中 (STREET POCKET · UNBOXED PLAY + HOLLOW ENSŌ RING) ==================== */
   function renderPocketList() {
     const c = currentCity();
     if (!c) return;
@@ -3915,7 +4100,7 @@
           </div>
           <div class="zen-row-actions">
             <button class="circle-btn play-quiet${playing ? ' playing' : ''}" data-play-spot="${s.id}" aria-label="听现场讲解">${playing ? SVG_PAUSE : SVG_PLAY}</button>
-            <button class="circle-btn${done ? ' done' : ''}" data-visit-spot="${s.id}" aria-label="标记已到此地">${SVG_CHECK}</button>
+            <button class="circle-btn${done ? ' done' : ''}" data-visit-spot="${s.id}" aria-label="${done ? '取消已到此地' : '标记已到此地'}">${done ? SVG_CHECK : ''}</button>
           </div>
         </div>`;
     }).join('');
@@ -4032,13 +4217,13 @@
       } else if (e._kind === 'exam') {
         right = e.passed
           ? `<button class="circle-btn done" data-jump-ex="${e.lessonIdx}" aria-label="查看通关成绩">${SVG_CHECK}</button>`
-          : `<button class="circle-btn play-quiet" data-jump-ex="${e.lessonIdx}" aria-label="重修考场">${SVG_PLAY}</button>`;
+          : `<button class="circle-btn play-quiet" data-jump-ex="${e.lessonIdx}" aria-label="重修考场">${SVG_CHEVRON_RIGHT}</button>`;
       }
       return `
         <div class="zen-row">
           ${thumb}
           <div class="zen-row-left">
-            <div class="zen-row-title">${e.cityName} · ${stamp}</div>
+            <div class="zen-row-title"><span>${e.cityName}</span><span class="row-stamp">${stamp}</span></div>
             <div class="zen-row-sub">${e.text}</div>
           </div>
           <div class="zen-row-actions">${right}</div>
@@ -4181,7 +4366,7 @@
     ];
     if (reelItems.length === 0) {
       reelItems = [
-        { city: '第一课 · 东亚镜子', text: '1867 巴黎世博会浮世绘包装纸炸翻莫奈与现代留白美学', img: './img/c02_07.jpg', memoId: null },
+        { city: '第一课 · 东亚镜子', text: '1867 巴黎世博会，浮世绘包装纸炸翻莫奈与现代留白美学', img: './img/c02_07.jpg', memoId: null },
         { city: '第一课 · 权谋剧场', text: '凡尔赛镜厅与起床礼：用礼仪与红底鞋驯服天下武夫', img: './img/fr_versailles.jpg', memoId: null },
         { city: '第一课 · 砍出新世界', text: '下馆子、公共博物馆、左右派与用命测出的一米一公斤', img: './img/fr_pantheon.jpg', memoId: null },
         { city: '第二课 · 卢瓦尔与里昂', text: '达芬奇晚年城堡、丝绸工人暗道与硬核内脏老小馆', img: './img/fr_closluce.jpg', memoId: null },
@@ -4252,11 +4437,16 @@
         const mins = Math.round((l.duration_sec || 600) / 60);
         let statusTxt = `${mins} 分钟 · ${l.quiz.length} 题`;
         let tagCls = 'city-opt-tag';
-        let indicator = `<span class="pigment-dot ${active ? l.accent : ''}" style="opacity:${active ? 1 : 0.22}"></span>`;
+        let indicator = active
+          ? `<span class="pigment-dot ${l.accent}"></span>`
+          : `<span class="pigment-dot muted"></span>`;
         if (res && res.passed) {
           statusTxt = `已通关 ${res.grade}（${res.bestScore}/${res.total}）· ${mins} 分钟`;
           tagCls = 'city-opt-tag moss';
-          indicator = `<span class="sheet-check-mark">${SVG_CHECK}</span>`;
+          indicator = `<span class="sheet-ind-group">${active ? `<span class="pigment-dot moss"></span>` : ''}<span class="hasui-rakkan sm" aria-hidden="true">通</span></span>`;
+        } else if (res && !res.passed) {
+          statusTxt = `待重修（${res.bestScore}/${res.total}）· ${mins} 分钟`;
+          tagCls = 'city-opt-tag ochre';
         } else if (!prevPassed) {
           statusTxt = `建议先过上一课考试 · 也可旁听（${mins} 分钟）`;
         } else if (state.heardLessons[l.id]) {
@@ -4284,9 +4474,9 @@
                 <span class="city-num">${u.code}</span>
                 <span class="city-opt-name">${u.short}</span>
               </span>
-              <span class="city-opt-tag">待深做 · 先听路线速览</span>
+              <span class="city-opt-tag">路线速览 · 先听导览</span>
             </span>
-            <span class="pigment-dot ${active ? u.accent : ''}" style="opacity:${active ? 1 : 0.18}"></span>
+            <span class="pigment-dot ${active ? u.accent : 'muted'}"></span>
           </button>`;
       }).join('');
 
@@ -4319,8 +4509,8 @@
         const active = i === state.cityIdx;
         const heard = !!state.heard[c.id];
         const indicator = heard
-          ? `<span class="sheet-check-mark">${SVG_CHECK}</span>`
-          : `<span class="pigment-dot ${active ? c.accent : ''}" style="opacity:${active ? 1 : 0.18}"></span>`;
+          ? `<span class="sheet-ind-group">${active ? `<span class="pigment-dot moss"></span>` : ''}<span class="sheet-check-mark">${SVG_CHECK}</span></span>`
+          : `<span class="pigment-dot ${active ? c.accent : 'muted'}"></span>`;
         return `
           <button class="city-option" data-pick-city="${i}">
             <span class="city-opt-col">
@@ -4457,7 +4647,7 @@
   // Expose pure voice-answer parser & visual QA helpers for automated self-testing
   window.__GRAND_TOUR_TEST__ = {
     parseVoiceAnswer, assembleChineseAlts, tokenizeToPy, finalizeExamSession, setVoiceWhisper, renderVoiceExamUI,
-    openGtFullscreen, closeGtFullscreen,
+    openGtFullscreen, closeGtFullscreen, applyHasuiLight,
     getTour: () => TOUR,
     currentQuestion: () => currentQuestion(),
     clearExamResults: () => { state.examResults = {}; state.memos = []; state.visited = {}; renderJournal(); updateHorizon(); },
