@@ -1352,6 +1352,16 @@
   const PREV_STORE_KEY = 'grand_tour_state_v3';
   const IDB_NAME = 'grand_tour_blobs_v1';
   const RATES = [1.0, 1.15, 1.25, 0.9];
+  // v4.4 (2026-11-29): all travel audio re-cut VOICE ONLY (no 锵锵 intro / ad bumper / outro music).
+  // Old offline copies hold the music versions, so they are invalidated; resume points move back 15 s
+  // (the removed ~13 s intro) so nothing is skipped.
+  const MEDIA_VER = 4;
+  const MEDIA_CACHE_NAME = 'grand-tour-media-v4';
+  function shiftPos(map) {
+    const out = {};
+    Object.keys(map || {}).forEach((k) => { out[k] = Math.max(0, Math.floor((map[k] || 0) - 15)); });
+    return out;
+  }
 
   const SVG_PLAY = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
   const SVG_PAUSE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
@@ -1365,6 +1375,7 @@
 
   let TOUR = null;
   let state = loadState();
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
   let activeTab = 'course';
   let courseSubMode = 'lecture'; // lecture | exam | film
   let examMode = 'written'; // written | voice
@@ -1426,9 +1437,10 @@
   function loadState() {
     try {
       const raw = JSON.parse(localStorage.getItem(STORE_KEY) || localStorage.getItem(PREV_STORE_KEY) || '{}');
+      const fresh = raw.mediaVer === MEDIA_VER;
       return {
         lessonIdx: Number.isInteger(raw.lessonIdx) ? raw.lessonIdx : 0,
-        lessonPos: raw.lessonPos || {},
+        lessonPos: fresh ? (raw.lessonPos || {}) : shiftPos(raw.lessonPos),
         heardLessons: raw.heardLessons || {},
         watchedFilm: !!raw.watchedFilm,
         examResults: raw.examResults || {}, // { lessonId: { bestScore, total, passed, grade, wrongIds: [] } }
@@ -1438,12 +1450,13 @@
         heard: raw.heard || {},
         watched: raw.watched || {},
         visited: raw.visited || {},
-        radioPos: raw.radioPos || {},
+        radioPos: fresh ? (raw.radioPos || {}) : shiftPos(raw.radioPos),
         memos: Array.isArray(raw.memos) ? raw.memos : [],
-        offlineItems: raw.offlineItems || {},
+        offlineItems: fresh ? (raw.offlineItems || {}) : {},
+        mediaVer: MEDIA_VER,
       };
     } catch {
-      return { lessonIdx: 0, lessonPos: {}, heardLessons: {}, watchedFilm: false, examResults: {}, cityIdx: 1, carMode: false, rateIdx: 0, heard: {}, watched: {}, visited: {}, radioPos: {}, memos: [], offlineItems: {} };
+      return { lessonIdx: 0, lessonPos: {}, heardLessons: {}, watchedFilm: false, examResults: {}, cityIdx: 1, carMode: false, rateIdx: 0, heard: {}, watched: {}, visited: {}, radioPos: {}, memos: [], offlineItems: {}, mediaVer: MEDIA_VER };
     }
   }
   function saveState() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {} }
@@ -4297,7 +4310,7 @@
   $('sheetOfflineBtn').addEventListener('click', async () => {
     if (!('caches' in window)) { toast('当前浏览器不支持离线保存'); return; }
     try {
-      const cache = await caches.open('grand-tour-media-v3');
+      const cache = await caches.open(MEDIA_CACHE_NAME);
       if (sheetKind === 'course') {
         const l = currentLesson();
         if (!l) return;
