@@ -446,9 +446,10 @@
     color: var(--ink-3); opacity: 0.55; margin: 0 3px;
   }
   .voice-opt-row.reading {
-    background: var(--soft-bg);
+    background: var(--ochre-soft);
   }
-  .voice-opt-row.reading .voice-opt-num { color: var(--sumi); font-weight: 500; opacity: 1; }
+  .voice-opt-row.reading .voice-opt-num { color: var(--ochre); font-weight: 600; opacity: 1; }
+  #examSummaryWrap .helper-strip { justify-content: center; gap: 36px; }
   .voice-opt-row.ans {
     background: var(--moss-soft);
   }
@@ -968,7 +969,7 @@
             <div class="exam-debrief" id="examDebrief" style="display:none;">
               <div class="debrief-head">
                 <span id="debriefStatus">老师点评</span>
-                <button class="ghost-btn" id="btnReplayExp" style="min-height:24px;padding:0;font-size:12px;">重听</button>
+                <button class="ghost-btn" id="btnReplayExp" style="min-height:24px;padding:0;font-size:12px;">细讲</button>
               </div>
               <p class="debrief-note" id="debriefNote"></p>
               <p class="debrief-cue" id="debriefCue"></p>
@@ -976,8 +977,8 @@
           </div>
           <div class="exam-foot" id="examWrittenFoot">
             <div class="helper-strip" id="examPreRow">
-              <button class="ghost-btn" id="btnListenQ">听老师读题</button>
-              <button class="ghost-btn" id="btnUnsure">不确定 · 直接听讲</button>
+              <button class="ghost-btn" id="btnListenQ">听题</button>
+              <button class="ghost-btn" id="btnUnsure">不确定</button>
             </div>
             <div class="primary-dock" id="examPostRow" style="display:none;">
               <button class="sumi-btn" id="btnNextQ">下一题</button>
@@ -1019,7 +1020,7 @@
           </div>
           <div class="voice-altar">
             <button class="voice-orb active-idle" id="btnVoiceOrb" aria-label="开始或暂停车载语音口试"></button>
-            <div class="voice-whisper" id="voiceStatus">轻点开考 · 听完说序号或关键词</div>
+            <div class="voice-whisper" id="voiceStatus">轻点开考</div>
           </div>
           <div class="exam-foot">
             <div class="helper-strip">
@@ -1352,11 +1353,9 @@
   const PREV_STORE_KEY = 'grand_tour_state_v3';
   const IDB_NAME = 'grand_tour_blobs_v1';
   const RATES = [1.0, 1.15, 1.25, 0.9];
-  // v4.4 (2026-11-29): all travel audio re-cut VOICE ONLY (no 锵锵 intro / ad bumper / outro music).
-  // Old offline copies hold the music versions, so they are invalidated; resume points move back 15 s
-  // (the removed ~13 s intro) so nothing is skipped.
-  const MEDIA_VER = 4;
-  const MEDIA_CACHE_NAME = 'grand-tour-media-v4';
+  // v4.4->v4.5: voice-only episodes (v4) + crisp quiz audio (v5); bump cache & shift pre-v4 resume points once.
+  const MEDIA_VER = 5;
+  const MEDIA_CACHE_NAME = 'grand-tour-media-v5';
   function shiftPos(map) {
     const out = {};
     Object.keys(map || {}).forEach((k) => { out[k] = Math.max(0, Math.floor((map[k] || 0) - 15)); });
@@ -1378,7 +1377,7 @@
   try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
   let activeTab = 'course';
   let courseSubMode = 'lecture'; // lecture | exam | film
-  let examMode = 'written'; // written | voice
+  let examMode = state.examMode || 'written'; // written | voice
   let prepMode = 'radio';
   let sheetKind = 'course';
   let pocketFilter = 'all';
@@ -1415,13 +1414,14 @@
   let voiceTok = 0;
   let voiceRunning = false;
   let voicePhase = 'idle'; // idle | speaking_q | listening | speaking_exp | done | paused
-  let voiceHandsFreeNoMic = false;
+  let voiceHandsFreeNoMic = !!state.voiceHandsFreeNoMic;
   let voiceReadingDispIdx = -1;
   let voiceUnclearTried = false;
   let voiceMicLive = false;
   let voiceSilentStreak = 0;
   let voiceTimer = null;
   let activeRecog = null;
+  let activeVoiceSubmitNow = null;
   let wakeLockSentinel = null;
   let audioCtx = null;
 
@@ -1437,26 +1437,30 @@
   function loadState() {
     try {
       const raw = JSON.parse(localStorage.getItem(STORE_KEY) || localStorage.getItem(PREV_STORE_KEY) || '{}');
-      const fresh = raw.mediaVer === MEDIA_VER;
+      const prevVer = Number(raw.mediaVer || 0);
+      const posMigrated = prevVer >= 4;
+      const cacheFresh = prevVer === MEDIA_VER;
       return {
         lessonIdx: Number.isInteger(raw.lessonIdx) ? raw.lessonIdx : 0,
-        lessonPos: fresh ? (raw.lessonPos || {}) : shiftPos(raw.lessonPos),
+        lessonPos: posMigrated ? (raw.lessonPos || {}) : shiftPos(raw.lessonPos),
         heardLessons: raw.heardLessons || {},
         watchedFilm: !!raw.watchedFilm,
         examResults: raw.examResults || {}, // { lessonId: { bestScore, total, passed, grade, wrongIds: [] } }
+        examMode: raw.examMode === 'voice' ? 'voice' : 'written',
+        voiceHandsFreeNoMic: !!raw.voiceHandsFreeNoMic,
         cityIdx: Number.isInteger(raw.cityIdx) ? raw.cityIdx : 1,
         carMode: !!raw.carMode,
         rateIdx: Number.isInteger(raw.rateIdx) ? raw.rateIdx : 0,
         heard: raw.heard || {},
         watched: raw.watched || {},
         visited: raw.visited || {},
-        radioPos: fresh ? (raw.radioPos || {}) : shiftPos(raw.radioPos),
+        radioPos: posMigrated ? (raw.radioPos || {}) : shiftPos(raw.radioPos),
         memos: Array.isArray(raw.memos) ? raw.memos : [],
-        offlineItems: fresh ? (raw.offlineItems || {}) : {},
+        offlineItems: cacheFresh ? (raw.offlineItems || {}) : {},
         mediaVer: MEDIA_VER,
       };
     } catch {
-      return { lessonIdx: 0, lessonPos: {}, heardLessons: {}, watchedFilm: false, examResults: {}, cityIdx: 1, carMode: false, rateIdx: 0, heard: {}, watched: {}, visited: {}, radioPos: {}, memos: [], offlineItems: {}, mediaVer: MEDIA_VER };
+      return { lessonIdx: 0, lessonPos: {}, heardLessons: {}, watchedFilm: false, examResults: {}, examMode: 'written', voiceHandsFreeNoMic: false, cityIdx: 1, carMode: false, rateIdx: 0, heard: {}, watched: {}, visited: {}, radioPos: {}, memos: [], offlineItems: {}, mediaVer: MEDIA_VER };
     }
   }
   function saveState() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {} }
@@ -1554,6 +1558,7 @@
     voiceTok += 1;
     clearTimeout(voiceTimer);
     voiceTimer = null;
+    activeVoiceSubmitNow = null;
     if (activeRecog) {
       try { activeRecog.onaudiostart = null; activeRecog.onresult = null; activeRecog.onend = null; activeRecog.onerror = null; activeRecog.abort(); } catch {}
       activeRecog = null;
@@ -2130,7 +2135,7 @@
     quizAudio.onended = () => { quizAudio.onended = null; if (onDone) onDone(); };
     quizAudio.onerror = () => { quizAudio.onerror = null; if (onDone) onDone(); };
     quizAudio.src = url;
-    quizAudio.playbackRate = 1.0;
+    quizAudio.playbackRate = 1.10;
     quizAudio.play().catch(() => { if (onDone) onDone(); });
   }
 
@@ -2167,10 +2172,10 @@
       const hasNext = nextIdx < TOUR.lessons.length;
       if (g.passed) {
         $('summaryDesc').textContent = hasNext
-          ? `本课脉络已刻进脑子，现在可以带着这副眼镜进入${TOUR.lessons[nextIdx].code}：${TOUR.lessons[nextIdx].short}。`
-          : '已修满《法国通识课》全部三门学分，等你落地戴高乐机场，整座法国都会对你开口说话。';
+          ? `本课已过关，可以进入${TOUR.lessons[nextIdx].code}：${TOUR.lessons[nextIdx].short}。`
+          : '三课全部修满，落地巴黎见。';
       } else {
-        $('summaryDesc').textContent = '好课考一遍才记得牢，错题已自动收进回炉本，再刷一遍就能稳稳过关。';
+        $('summaryDesc').textContent = '错题已收进回炉本，再刷一遍就能过关。';
       }
       const pBtn = $('btnSummaryPrimary');
       if (g.passed && hasNext) {
@@ -2244,7 +2249,7 @@
     if (examSession.answered) {
       const isOk = examSession.pickedOrigIdx === q.answer_idx;
       debrief.style.display = 'flex';
-      $('debriefStatus').textContent = isOk ? '答对了 · 老师点评' : (examSession.pickedOrigIdx < 0 ? '直接听老师讲' : '排雷记住 · 老师点评');
+      $('debriefStatus').textContent = isOk ? '答对了' : (examSession.pickedOrigIdx < 0 ? '看答案' : '记住这题');
       $('debriefNote').textContent = q.blackboard_note;
       $('debriefCue').textContent = `现场毒眼：${q.field_cue}`;
       $('examPreRow').style.display = 'none';
@@ -2304,7 +2309,7 @@
     recordQuestionResult(q, isOk);
     playZenBell(isOk ? 'ok' : 'miss');
     renderExamState();
-    if (q.e_audio) playQuizClip(q.e_audio, null);
+    if (!isOk && (q.b_audio || q.e_audio)) playQuizClip(q.b_audio || q.e_audio, null);
   }
 
   function advanceExamQuestion() {
@@ -2352,6 +2357,8 @@
   $('btnRetryAll').addEventListener('click', () => startExamSession(currentLesson(), false));
   $('btnSummaryToVoice').addEventListener('click', () => {
     examMode = 'voice';
+    state.examMode = 'voice';
+    saveState();
     startExamSession(currentLesson(), examSession.wrongIds.length > 0);
     startCarVoiceExam();
   });
@@ -2360,6 +2367,8 @@
     if (examMode === 'written') {
       if (!quizAudio.paused) quizAudio.pause();
       examMode = 'voice';
+      state.examMode = 'voice';
+      saveState();
       if (examSession.finished) {
         startExamSession(currentLesson(), false);
       } else if (examSession.answered) {
@@ -2376,6 +2385,8 @@
     } else {
       stopVoiceExamEngine(true);
       examMode = 'written';
+      state.examMode = 'written';
+      saveState();
       renderExamState();
     }
   });
@@ -2563,7 +2574,7 @@
       if (/重听|再念|再读|再说|没听清|重复|再播|再来一遍/.test(c) || /\b(?:zong tin|cong tin|zai nian|zai du|cong fu)\b/.test(fz)) {
         return { kind: 'cmd', cmd: 'repeat', heard: primaryHeard, confidence: 'high' };
       }
-      if (/不知道|不会|忘了|跳过|听答案|不清楚|不记得|直接揭晓|揭晓/.test(c) || /\b(?:bu zi dao|tiao guo|jie xiao)\b/.test(fz)) {
+      if (/不知道|不会|忘了|跳过|听答案|不清楚|不记得|直接揭晓|揭晓|下一题|下一个|^过$/.test(c) || /\b(?:bu zi dao|tiao guo|jie xiao|xia yi ti)\b/.test(fz)) {
         return { kind: 'skip', heard: primaryHeard, confidence: 'high' };
       }
     }
@@ -2851,11 +2862,11 @@
     }
 
     if (!voiceRunning) {
-      setVoiceWhisper(voicePhase === 'paused' ? '已暂停 · 轻点圆环继续' : '轻点开考 · 听完说序号或红字关键词');
+      setVoiceWhisper(voicePhase === 'paused' ? '已暂停 · 轻点继续' : '轻点开考');
     }
     $('btnVoiceHandsFreeToggle').classList.toggle('on', voiceHandsFreeNoMic);
     $('btnVoiceHandsFreeToggle').textContent = voiceHandsFreeNoMic ? '免麦自测 开' : '免麦自测';
-    $('btnVoiceReveal').textContent = examSession.answered ? '重听点评' : '揭晓';
+    $('btnVoiceReveal').textContent = examSession.answered ? '细讲' : '揭晓';
 
     if (q) {
       const total = examSession.queue.length || 1;
@@ -2900,7 +2911,8 @@
         });
       }
       const cueEl = $('voiceCueWhisper');
-      if (revealed && q.field_cue) {
+      const showCue = revealed && examSession.pickedOrigIdx !== q.answer_idx && q.field_cue;
+      if (showCue) {
         cueEl.textContent = `现场毒眼：${q.field_cue}`;
         cueEl.style.display = 'block';
       } else {
@@ -2925,7 +2937,7 @@
         playVoiceAudioSteps(rest, runTok, onDone);
       };
       quizAudio.src = head.url;
-      quizAudio.playbackRate = 1.0;
+      quizAudio.playbackRate = 1.10;
       quizAudio.play().catch(() => {
         if (voiceTok === runTok && voiceRunning) playVoiceAudioSteps(rest, runTok, onDone);
       });
@@ -2970,18 +2982,8 @@
     acquireWakeLock();
     updateVoiceExamMediaSession();
 
-    const cues = (TOUR && TOUR.voice_cues) || {};
-    if (examSession.idx === 0 && !examSession.answered && cues.intro) {
-      voicePhase = 'speaking_q';
-      voiceReadingDispIdx = -1;
-      setVoiceWhisper(voiceHandsFreeNoMic ? '开场说明 · 免麦留五秒自动揭晓' : '开场说明 · 说序号或红字关键词', 'active');
-      renderVoiceExamUI();
-      playVoiceAudioSeq([cues.intro], runTok, () => {
-        if (voiceTok === runTok && voiceRunning) runVoiceQuestionStep(runTok);
-      });
-    } else {
-      runVoiceQuestionStep(runTok);
-    }
+    // v4.4 crisp: no spoken tutorial, straight into the question.
+    runVoiceQuestionStep(runTok);
   }
 
   function runVoiceQuestionStep(runTok) {
@@ -2994,7 +2996,7 @@
     voiceUnclearTried = false;
     voiceMicLive = false;
     voicePhase = 'speaking_q';
-    setVoiceWhisper('考官读题中', 'active');
+    setVoiceWhisper('读题 · 轻点抢答', 'active');
     renderVoiceExamUI();
     updateVoiceExamMediaSession();
 
@@ -3017,7 +3019,7 @@
           waitMs: 0,
           onStart: () => {
             voiceReadingDispIdx = -1;
-            setVoiceWhisper('考官读题中', 'active');
+            setVoiceWhisper('读题 · 轻点抢答', 'active');
             renderVoiceExamUI();
           },
         },
@@ -3026,14 +3028,14 @@
         const kw = (q.choice_keywords && q.choice_keywords[origIdx]) || `选项 ${dispIdx + 1}`;
         steps.push({
           url: nums[dispIdx],
-          waitMs: dispIdx === 0 ? 320 : 260,
+          waitMs: dispIdx === 0 ? 300 : 200,
           onStart: () => {
             voiceReadingDispIdx = dispIdx;
             setVoiceWhisper(`0${dispIdx + 1} · ${kw}`, 'active');
             renderVoiceExamUI();
           },
         });
-        steps.push({ url: q.q_parts.opts[origIdx], waitMs: 40 });
+        steps.push({ url: q.q_parts.opts[origIdx], waitMs: 0 });
       });
       playVoiceAudioSteps(steps, runTok, afterRead);
     } else {
@@ -3070,8 +3072,8 @@
     voiceReadingDispIdx = -1;
     const dispMap = hasModularVoiceAudio(q) ? voiceChoiceOrder(q) : [0, 1, 2, 3];
     const isAndroid = /Android/i.test(navigator.userAgent || '');
-    // v4.3: open mic FIRST, ring subtle chime & pulse green ONLY once hardware mic is live (onaudiostart), so short "选项3" is never clipped!
-    setVoiceWhisper('准备收音…', 'active');
+    // v4.5: mic-first (no double-beep on Android, max 1 rearm to kill beep storms, 240ms BT handoff breath)
+    setVoiceWhisper('准备听…', 'active');
     renderVoiceExamUI();
 
     voiceTimer = setTimeout(() => {
@@ -3082,11 +3084,13 @@
       let alts = [];
       let carriedPrefix = '';
       let rearmCount = 0;
+      const maxRearms = isAndroid ? 1 : 2;
       let silenceTimer = null;
       let maxCapTimer = null;
       let readyFallbackTimer = null;
 
       const cleanupRec = () => {
+        activeVoiceSubmitNow = null;
         if (activeRecog) {
           try {
             activeRecog.onaudiostart = null;
@@ -3105,11 +3109,12 @@
         readyAt = Date.now();
         clearTimeout(readyFallbackTimer);
         voiceMicLive = true;
-        setVoiceWhisper('请说「选项一～四」或红字词', 'ok');
+        setVoiceWhisper('请说 1–4 或红字词', 'ok');
         renderVoiceExamUI();
-        playZenBell('listen');
+        // Android Chrome already plays its native OS mic chime; skip double-beeping on Android!
+        if (!isAndroid) playZenBell('listen');
         clearTimeout(maxCapTimer);
-        maxCapTimer = setTimeout(finishListen, 10000);
+        maxCapTimer = setTimeout(finishListen, 9000);
       };
 
       const finishListen = () => {
@@ -3131,37 +3136,29 @@
         if (parsed.kind === 'cmd' && parsed.cmd === 'repeat') {
           voiceSilentStreak = 0;
           setVoiceWhisper('重读本题', 'active');
-          runVoiceQuestionStep(runTok);
+          voiceTimer = setTimeout(() => runVoiceQuestionStep(runTok), 220);
           return;
         }
         if (parsed.kind === 'pick') {
           voiceSilentStreak = 0;
           const pickedKw = (q.choice_keywords && q.choice_keywords[parsed.idx]) || '';
-          voiceRevealAndContinue(parsed.idx, parsed.heard || pickedKw, runTok);
+          voiceRevealAndContinue(parsed.idx, parsed.heard || pickedKw, runTok, true);
           return;
         }
         if (parsed.kind === 'skip') {
           voiceSilentStreak = 0;
-          voiceRevealAndContinue(-1, parsed.heard || '跳过', runTok);
+          voiceRevealAndContinue(-1, parsed.heard || '跳过', runTok, true);
           return;
         }
         if (parsed.kind === 'empty') {
-          if (!voiceUnclearTried) {
-            voiceUnclearTried = true;
-            voicePhase = 'speaking_q';
-            setVoiceWhisper('没听到声音 · 请说「第三个」或红字词', 'active');
-            renderVoiceExamUI();
-            voiceTimer = setTimeout(() => startVoiceRecognitionListen(q, runTok), 360);
-            return;
-          }
           voiceSilentStreak += 1;
           if (voiceSilentStreak >= 2) {
             voiceSilentStreak = 0;
             stopVoiceExamEngine(false);
-            setVoiceWhisper('连续两题无声音 · 已自动暂停', 'active');
+            setVoiceWhisper('两题无声 · 已暂停', 'active');
             return;
           }
-          voiceRevealAndContinue(-1, '', runTok);
+          voiceRevealAndContinue(-1, '', runTok, true);
           return;
         }
         voiceSilentStreak = 0;
@@ -3169,19 +3166,31 @@
           voiceUnclearTried = true;
           voicePhase = 'speaking_q';
           const shortH = String(parsed.heard || '').slice(0, 10);
-          setVoiceWhisper(shortH ? `听成「${shortH}」· 可说「第几」或红字词` : '没听清 · 请说「第几」或红字词', 'ng');
+          setVoiceWhisper(shortH ? `听成「${shortH}」· 再说一遍` : '没听清 · 再说一遍', 'ng');
           renderVoiceExamUI();
           const cues = (TOUR && TOUR.voice_cues) || {};
-          if (cues.unclear) {
-            playVoiceAudioSeq([cues.unclear], runTok, () => {
-              if (voiceTok === runTok && voiceRunning) startVoiceRecognitionListen(q, runTok);
-            });
-          } else {
-            voiceTimer = setTimeout(() => startVoiceRecognitionListen(q, runTok), 650);
-          }
+          // 240ms BT HFP->A2DP handoff breath so "没听清" is never clipped
+          voiceTimer = setTimeout(() => {
+            if (voiceTok !== runTok || !voiceRunning) return;
+            if (cues.unclear) {
+              playVoiceAudioSeq([cues.unclear], runTok, () => {
+                if (voiceTok === runTok && voiceRunning) startVoiceRecognitionListen(q, runTok);
+              });
+            } else {
+              startVoiceRecognitionListen(q, runTok);
+            }
+          }, 240);
           return;
         }
-        voiceRevealAndContinue(-1, parsed.heard || '', runTok);
+        voiceRevealAndContinue(-1, parsed.heard || '', runTok, true);
+      };
+
+      activeVoiceSubmitNow = () => {
+        if (alts.length || carriedPrefix) {
+          finishListen();
+          return true;
+        }
+        return false;
       };
 
       const scheduleSilentRearm = () => {
@@ -3189,7 +3198,7 @@
         cleanupRec();
         voiceTimer = setTimeout(() => {
           if (!settled && voiceTok === runTok && voiceRunning) openRecInstance();
-        }, 130);
+        }, 140);
       };
 
       const openRecInstance = () => {
@@ -3197,7 +3206,6 @@
           const rec = new SR();
           activeRecog = rec;
           rec.lang = 'zh-CN';
-          // Android Chrome single-utterance mode gives much sharper short-word capture & full maxAlternatives without duplicate-segment drops!
           rec.continuous = !isAndroid;
           rec.interimResults = true;
           rec.maxAlternatives = 10;
@@ -3232,18 +3240,18 @@
               const kw = (q.choice_keywords && q.choice_keywords[probe.idx]) || collected[0];
               setVoiceWhisper(`锁定 0${slotNum} · ${kw}`, 'ok');
             } else if (probe.kind === 'prefix') {
-              setVoiceWhisper(`听到「${collected[0]}」· 继续说序号或词`, 'active');
+              setVoiceWhisper(`听到「${collected[0]}」…`, 'active');
             } else {
               setVoiceWhisper(`听到「${collected[0]}」`, 'active');
             }
             clearTimeout(silenceTimer);
-            let waitMs = 1150;
+            let waitMs = 920;
             if (probe.kind === 'cmd' || probe.kind === 'skip') {
-              waitMs = hasFinal ? 180 : 420;
+              waitMs = hasFinal ? 140 : 340;
             } else if (probe.kind === 'pick') {
-              waitMs = (hasFinal || probe.confidence === 'high') ? 240 : 720;
+              waitMs = hasFinal ? 120 : (probe.confidence === 'high' ? 220 : 580);
             } else if (probe.kind === 'prefix') {
-              waitMs = 1850;
+              waitMs = 1650;
             }
             silenceTimer = setTimeout(finishListen, waitMs);
           };
@@ -3257,15 +3265,17 @@
               clearTimeout(silenceTimer);
               clearTimeout(maxCapTimer);
               clearTimeout(readyFallbackTimer);
-              activeRecog = null;
+              cleanupRec();
               voiceHandsFreeNoMic = true;
+              state.voiceHandsFreeNoMic = true;
+              saveState();
               toast('麦克风未授权，已切免麦自测');
               startHandsFreeCountdown(runTok);
               return;
             }
             if (alts.length) {
               const pr = parseVoiceAnswer(alts, q, dispMap);
-              if (pr.kind === 'prefix' && rearmCount < 3 && (Date.now() - readyAt < 8000)) {
+              if (pr.kind === 'prefix' && rearmCount < maxRearms && (Date.now() - readyAt < 6500)) {
                 carriedPrefix = alts[0];
                 alts = [];
                 scheduleSilentRearm();
@@ -3274,7 +3284,7 @@
               finishListen();
               return;
             }
-            if ((code === 'no-speech' || code === 'aborted') && rearmCount < 3 && (Date.now() - readyAt < 7800)) {
+            if ((code === 'no-speech' || code === 'aborted') && rearmCount < maxRearms && (Date.now() - readyAt < 2600)) {
               scheduleSilentRearm();
               return;
             }
@@ -3285,7 +3295,7 @@
             if (settled || voiceTok !== runTok || !voiceRunning) return;
             if (alts.length) {
               const pr = parseVoiceAnswer(alts, q, dispMap);
-              if (pr.kind === 'prefix' && rearmCount < 3 && (Date.now() - readyAt < 8000)) {
+              if (pr.kind === 'prefix' && rearmCount < maxRearms && (Date.now() - readyAt < 6500)) {
                 carriedPrefix = alts[0];
                 alts = [];
                 scheduleSilentRearm();
@@ -3294,7 +3304,7 @@
               finishListen();
               return;
             }
-            if (rearmCount < 3 && (Date.now() - readyAt < 7800)) {
+            if (rearmCount < maxRearms && (Date.now() - readyAt < 2600)) {
               scheduleSilentRearm();
               return;
             }
@@ -3308,25 +3318,30 @@
           clearTimeout(silenceTimer);
           clearTimeout(maxCapTimer);
           clearTimeout(readyFallbackTimer);
+          cleanupRec();
           voiceHandsFreeNoMic = true;
           startHandsFreeCountdown(runTok);
         }
       };
 
-      readyFallbackTimer = setTimeout(fireMicReady, 1100);
+      readyFallbackTimer = setTimeout(fireMicReady, 900);
       openRecInstance();
-      maxCapTimer = setTimeout(finishListen, 11200);
+      maxCapTimer = setTimeout(finishListen, 9800);
     }, 90);
   }
 
-  function voiceRevealAndContinue(pickedIdx, heardTxt, runTok) {
+  function voiceRevealAndContinue(pickedIdx, heardTxt, runTok, fromMic = false) {
     if (voiceTok !== runTok || !voiceRunning) return;
     clearTimeout(voiceTimer);
     voiceMicLive = false;
+    activeVoiceSubmitNow = null;
     if (activeRecog) {
       try { activeRecog.onaudiostart = null; activeRecog.onresult = null; activeRecog.onend = null; activeRecog.onerror = null; activeRecog.abort(); } catch {}
       activeRecog = null;
     }
+    quizAudio.onended = null;
+    quizAudio.onerror = null;
+    if (!quizAudio.paused) quizAudio.pause();
     const q = currentQuestion();
     if (!q) { finishVoiceExam(runTok); return; }
     const isOk = pickedIdx === q.answer_idx;
@@ -3341,7 +3356,7 @@
     voicePhase = 'speaking_exp';
     if (isOk) {
       playZenBell('ok');
-      setVoiceWhisper(`✓ 答对了 · ${ansKw}`, 'ok');
+      setVoiceWhisper(`✓ ${ansKw}`, 'ok');
     } else {
       playZenBell('miss');
       const shortHeard = (pickedIdx < 0 && heardTxt && heardTxt !== '跳过') ? String(heardTxt).slice(0, 8) : '';
@@ -3349,28 +3364,37 @@
     }
     renderVoiceExamUI();
 
-    const cues = (TOUR && TOUR.voice_cues) || {};
-    const okPool = [cues.ok_1, cues.ok_2, cues.ok_3].filter(Boolean);
-    const missPool = [cues.miss_1, cues.miss_2].filter(Boolean);
-    const reaction = isOk
-      ? okPool[examSession.idx % okPool.length]
-      : (pickedIdx < 0 ? (cues.blank || missPool[0]) : missPool[examSession.idx % missPool.length]);
-
-    playVoiceAudioSeq([reaction, q.e_audio], runTok, () => {
+    // v4.4 crisp: right = bell only, straight on. Wrong or skipped = one breath (「是X。」+ one line).
+    // The full lecture stays behind 「细讲」.
+    if (isOk) {
+      voiceTimer = setTimeout(() => voiceAdvanceToNext(runTok), 850);
+      return;
+    }
+    const startBrief = () => {
       if (voiceTok !== runTok || !voiceRunning) return;
-      voiceTimer = setTimeout(() => {
+      playVoiceAudioSeq([q.b_audio || q.e_audio], runTok, () => {
         if (voiceTok !== runTok || !voiceRunning) return;
-        if (examSession.idx + 1 >= examSession.queue.length) {
-          finishVoiceExam(runTok);
-        } else {
-          examSession.idx += 1;
-          examSession.answered = false;
-          examSession.pickedOrigIdx = -1;
-          examSession.shuffledMap = shuffleIndices(4);
-          runVoiceQuestionStep(runTok);
-        }
-      }, 1150);
-    });
+        voiceTimer = setTimeout(() => voiceAdvanceToNext(runTok), 600);
+      });
+    };
+    if (fromMic) {
+      voiceTimer = setTimeout(startBrief, 240);
+    } else {
+      startBrief();
+    }
+  }
+
+  function voiceAdvanceToNext(runTok) {
+    if (voiceTok !== runTok || !voiceRunning) return;
+    if (examSession.idx + 1 >= examSession.queue.length) {
+      finishVoiceExam(runTok);
+    } else {
+      examSession.idx += 1;
+      examSession.answered = false;
+      examSession.pickedOrigIdx = -1;
+      examSession.shuffledMap = shuffleIndices(4);
+      runVoiceQuestionStep(runTok);
+    }
   }
 
   function finishVoiceExam(runTok) {
@@ -3390,20 +3414,30 @@
   $('btnVoiceOrb').addEventListener('click', () => {
     if (!voiceRunning) {
       startCarVoiceExam();
+    } else if (voicePhase === 'speaking_q') {
+      // Barge-in: user already knows the answer -> stop reading & open mic/countdown immediately!
+      clearTimeout(voiceTimer);
+      quizAudio.onended = null;
+      quizAudio.onerror = null;
+      if (!quizAudio.paused) quizAudio.pause();
+      voiceReadingDispIdx = -1;
+      const q = currentQuestion();
+      if (!q) return;
+      if (voiceHandsFreeNoMic || !speechRecognitionCtor()) {
+        startHandsFreeCountdown(voiceTok);
+      } else {
+        startVoiceRecognitionListen(q, voiceTok);
+      }
     } else if (voicePhase === 'listening') {
-      voiceRevealAndContinue(-1, '', voiceTok);
+      // Never auto-fail on tapping the mic! If speech was already captured, submit now; otherwise pause cleanly.
+      if (typeof activeVoiceSubmitNow === 'function' && activeVoiceSubmitNow()) return;
+      stopVoiceExamEngine(false);
     } else if (examSession.answered) {
       clearTimeout(voiceTimer);
+      quizAudio.onended = null;
+      quizAudio.onerror = null;
       if (!quizAudio.paused) quizAudio.pause();
-      if (examSession.idx + 1 >= examSession.queue.length) {
-        finishVoiceExam(voiceTok);
-      } else {
-        examSession.idx += 1;
-        examSession.answered = false;
-        examSession.pickedOrigIdx = -1;
-        examSession.shuffledMap = shuffleIndices(4);
-        runVoiceQuestionStep(voiceTok);
-      }
+      voiceAdvanceToNext(voiceTok);
     } else {
       stopVoiceExamEngine(false);
     }
@@ -3426,14 +3460,35 @@
       const q = currentQuestion();
       if (q && q.e_audio) {
         clearTimeout(voiceTimer);
-        playQuizClip(q.e_audio, null);
+        const tok = voiceTok;
+        playVoiceAudioSeq([q.e_audio], tok, () => {
+          if (voiceTok !== tok || !voiceRunning) return;
+          voiceTimer = setTimeout(() => voiceAdvanceToNext(tok), 650);
+        });
       }
     }
   });
   $('btnVoiceHandsFreeToggle').addEventListener('click', () => {
     voiceHandsFreeNoMic = !voiceHandsFreeNoMic;
-    renderVoiceExamUI();
-    toast(voiceHandsFreeNoMic ? '已切免麦自测：留五秒自动揭晓' : '已开语音识别：说选一～四或红字关键词');
+    state.voiceHandsFreeNoMic = voiceHandsFreeNoMic;
+    saveState();
+    if (voiceRunning && voicePhase === 'listening') {
+      clearTimeout(voiceTimer);
+      activeVoiceSubmitNow = null;
+      if (activeRecog) {
+        try { activeRecog.onaudiostart = null; activeRecog.onresult = null; activeRecog.onend = null; activeRecog.onerror = null; activeRecog.abort(); } catch {}
+        activeRecog = null;
+      }
+      voiceMicLive = false;
+      const q = currentQuestion();
+      if (q) {
+        if (voiceHandsFreeNoMic || !speechRecognitionCtor()) startHandsFreeCountdown(voiceTok);
+        else startVoiceRecognitionListen(q, voiceTok);
+      }
+    } else {
+      renderVoiceExamUI();
+    }
+    toast(voiceHandsFreeNoMic ? '免麦自测 开（5 秒自动揭晓）' : '语音作答 开');
   });
 
   /* ==================== TRUE 90-DEG LANDSCAPE FULLSCREEN THEATER ==================== */
@@ -4317,7 +4372,7 @@
         toast(`正在缓存${l.code}音频与全部考题…`);
         const urls = [
           l.audio, l.cover, ...(l.act_covers || []),
-          ...l.quiz.flatMap((q) => [q.q_audio, q.e_audio, q.q_parts && q.q_parts.stem, ...((q.q_parts && q.q_parts.opts) || [])]),
+          ...l.quiz.flatMap((q) => [q.q_audio, q.b_audio, q.q_parts && q.q_parts.stem, ...((q.q_parts && q.q_parts.opts) || [])].filter(Boolean)),
           ...(TOUR.voice_nums || []),
         ];
         if (TOUR.voice_cues) urls.push(...Object.values(TOUR.voice_cues));
@@ -4404,6 +4459,7 @@
     parseVoiceAnswer, assembleChineseAlts, tokenizeToPy, finalizeExamSession, setVoiceWhisper, renderVoiceExamUI,
     openGtFullscreen, closeGtFullscreen,
     getTour: () => TOUR,
+    currentQuestion: () => currentQuestion(),
     clearExamResults: () => { state.examResults = {}; state.memos = []; state.visited = {}; renderJournal(); updateHorizon(); },
   };
 

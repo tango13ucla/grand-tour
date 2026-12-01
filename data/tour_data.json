@@ -13,13 +13,6 @@
     "num_2": "./audio/quiz/cue_num_2.mp3",
     "num_3": "./audio/quiz/cue_num_3.mp3",
     "num_4": "./audio/quiz/cue_num_4.mp3",
-    "intro": "./audio/quiz/cue_intro.mp3",
-    "ok_1": "./audio/quiz/cue_ok_1.mp3",
-    "ok_2": "./audio/quiz/cue_ok_2.mp3",
-    "ok_3": "./audio/quiz/cue_ok_3.mp3",
-    "miss_1": "./audio/quiz/cue_miss_1.mp3",
-    "miss_2": "./audio/quiz/cue_miss_2.mp3",
-    "blank": "./audio/quiz/cue_blank.mp3",
     "unclear": "./audio/quiz/cue_unclear.mp3",
     "done_pass": "./audio/quiz/cue_done_pass.mp3",
     "done_retry": "./audio/quiz/cue_done_retry.mp3"
@@ -781,17 +774,18 @@
           ],
           "blackboard_note": "1867 世博会浮世绘包装纸点燃日本主义，借东方留白与色块劈开西方现代艺术之门。",
           "field_cue": "在巴黎橘园椭圆厅看《睡莲》，注意画面完全去掉地平线与厚重阴影，正是江户浮世绘的隔空回响。",
-          "q_audio": "./audio/quiz/fr_why_q01_q.mp3",
+          "q_audio": "./audio/quiz/fr_why_q01_stem.mp3",
           "q_parts": {
             "stem": "./audio/quiz/fr_why_q01_stem.mp3",
             "opts": [
-              "./audio/quiz/fr_why_q01_o0.mp3",
-              "./audio/quiz/fr_why_q01_o1.mp3",
-              "./audio/quiz/fr_why_q01_o2.mp3",
-              "./audio/quiz/fr_why_q01_o3.mp3"
+              "./audio/quiz/fr_why_q01_k0.mp3",
+              "./audio/quiz/fr_why_q01_k1.mp3",
+              "./audio/quiz/fr_why_q01_k2.mp3",
+              "./audio/quiz/fr_why_q01_k3.mp3"
             ]
           },
-          "e_audio": "./audio/quiz/fr_why_q01_e.mp3"
+          "e_audio": "./audio/quiz/fr_why_q01_e.mp3",
+          "b_audio": "./audio/quiz/fr_why_q01_b.mp3"
         },
         {
           "id": "fr_why_q02",
@@ -852,17 +846,18 @@
           ],
           "blackboard_note": "法国启蒙思想先震荡明治日本，再借汉字译词回流中文世界，形成跨欧亚的思想回声。",
           "field_cue": "走进巴黎先贤祠看到卢梭与伏尔泰的陵墓时，记住我们每天用的「自由」「权利」就发源于这两位老头。",
-          "q_audio": "./audio/quiz/fr_why_q02_q.mp3",
+          "q_audio": "./audio/quiz/fr_why_q02_stem.mp3",
           "q_parts": {
             "stem": "./audio/quiz/fr_why_q02_stem.mp3",
             "opts": [
-              "./audio/quiz/fr_why_q02_o0.mp3",
-              "./audio/quiz/fr_why_q02_o1.mp3",
-              "./audio/quiz/fr_why_q02_o2.mp3",
-              "./audio/quiz/fr_why_q02_o3.mp3"
+              "./audio/quiz/fr_why_q02_k0.mp3",
+              "./audio/quiz/fr_why_q02_k1.mp3",
+              "./audio/quiz/fr_why_q02_k2.mp3",
+              "./audio/quiz/fr_why_q02_k3.mp3"
             ]
           },
-          "e_audio": "./audio/quiz/fr_why_q02_e.mp3"
+          "e_audio": "./audio/quiz/fr_why_q02_e.mp3",
+          "b_audio": "./audio/quiz/fr_why_q02_b.mp3"
         },
         {
           "id": "fr_why_q03",
@@ -922,17 +917,18 @@
           ],
           "blackboard_note": "1661 沃子爵城堡鸿门宴：富凯越界炫富被抄家，顶级造园建筑团队被整班收编锻造凡尔赛宫。",
           "field_cue": "看到凡尔赛宫一望无际的几何轴线花园，别忘了它的原型是那位惨死监狱的财政大臣自家后院。",
-          "q_audio": "./audio/quiz/fr_why_q03_q.mp3",
+          "q_audio": "./audio/quiz/fr_why_q03_stem.mp3",
           "q_parts": {
             "stem": "./audio/quiz/fr_why_q03_stem.mp3",
             "opts": [
-              "./audio/quiz/fr_why_q03_o0.mp3",
-              "./audio/quiz/fr_why_q03_o1.mp3",
-              "./audio/quiz/fr_why_q03_o2.mp3",
-              "./audio/quiz/fr_why_q03_o3.mp3"
+              "./audio/quiz/fr_why_q03_k0.mp3",
+              "./audio/quiz/fr_why_q03_k1.mp3",
+              "./audio/quiz/fr_why_q03_k2.mp3",
+              "./audio/quiz/fr_why_q03_k3.mp3"
             ]
           },
-          "e_audio": "./audio/quiz/fr_why_q03_e.mp3"
+          "e_audio": "./audio/quiz/fr_why_q03_e.mp3",
+          "b_audio": "./audio/quiz/fr_why_q03_b.mp3"
         },
         {
           "id": "fr_why_q04",
@@ -993,17 +989,18 @@
           ],
           "blackboard_note": "凡尔赛宫是镀金权力驯化所：用起床礼、高定穿搭与芭蕾消耗大贵族精力财力，终结封建割据。",
           "field_cue": "在凡尔赛宫看到国王大床和围栏，脑补三千名公爵早晨六点在门外挤着抢递衬衫的宫廷 KPI 现场。",
-          "q_audio": "./audio/quiz/fr_why_q04_q.mp3",
+          "q_audio": "./audio/quiz/fr_why_q04_stem.mp3",
           "q_parts": {
             "stem": "./audio/quiz/fr_why_q04_stem.mp3",
             "opts": [
-              "./audio/quiz/fr_why_q04_o0.mp3",
-              "./audio/quiz/fr_why_q04_o1.mp3",
-              "./audio/quiz/fr_why_q04_o2.mp3",
-              "./audio/quiz/fr_why_q04_o3.mp3"
+              "./audio/quiz/fr_why_q04_k0.mp3",
+              "./audio/quiz/fr_why_q04_k1.mp3",
+              "./audio/quiz/fr_why_q04_k2.mp3",
+              "./audio/quiz/fr_why_q04_k3.mp3"
             ]
           },
-          "e_audio": "./audio/quiz/fr_why_q04_e.mp3"
+          "e_audio": "./audio/quiz/fr_why_q04_e.mp3",
+          "b_audio": "./audio/quiz/fr_why_q04_b.mp3"
         },
         {
           "id": "fr_why_q05",
@@ -1065,17 +1062,18 @@
           ],
           "blackboard_note": "红底高跟鞋原是太阳王路易十四带火的贵族特权男鞋，时尚从一开始就是法国的政治符号。",
           "field_cue": "在卢浮宫看到那幅著名的《路易十四加冕肖像》时，第一眼直接看他撩起蓝绒披风故意露出的丝袜与红底高跟鞋。",
-          "q_audio": "./audio/quiz/fr_why_q05_q.mp3",
+          "q_audio": "./audio/quiz/fr_why_q05_stem.mp3",
           "q_parts": {
             "stem": "./audio/quiz/fr_why_q05_stem.mp3",
             "opts": [
-              "./audio/quiz/fr_why_q05_o0.mp3",
-              "./audio/quiz/fr_why_q05_o1.mp3",
-              "./audio/quiz/fr_why_q05_o2.mp3",
-              "./audio/quiz/fr_why_q05_o3.mp3"
+              "./audio/quiz/fr_why_q05_k0.mp3",
+              "./audio/quiz/fr_why_q05_k1.mp3",
+              "./audio/quiz/fr_why_q05_k2.mp3",
+              "./audio/quiz/fr_why_q05_k3.mp3"
             ]
           },
-          "e_audio": "./audio/quiz/fr_why_q05_e.mp3"
+          "e_audio": "./audio/quiz/fr_why_q05_e.mp3",
+          "b_audio": "./audio/quiz/fr_why_q05_b.mp3"
         },
         {
           "id": "fr_why_q06",
@@ -1135,17 +1133,18 @@
           ],
           "blackboard_note": "1789 贵族垮台 -> 数千御厨失业街边开店 -> 现代公共餐厅（Restaurant）在巴黎诞生。",
           "field_cue": "在巴黎百年老酒馆拿着手写菜单点菜时，想想桌边这道菜两百多年前只有公爵爵位才配吃。",
-          "q_audio": "./audio/quiz/fr_why_q06_q.mp3",
+          "q_audio": "./audio/quiz/fr_why_q06_stem.mp3",
           "q_parts": {
             "stem": "./audio/quiz/fr_why_q06_stem.mp3",
             "opts": [
-              "./audio/quiz/fr_why_q06_o0.mp3",
-              "./audio/quiz/fr_why_q06_o1.mp3",
-              "./audio/quiz/fr_why_q06_o2.mp3",
-              "./audio/quiz/fr_why_q06_o3.mp3"
+              "./audio/quiz/fr_why_q06_k0.mp3",
+              "./audio/quiz/fr_why_q06_k1.mp3",
+              "./audio/quiz/fr_why_q06_k2.mp3",
+              "./audio/quiz/fr_why_q06_k3.mp3"
             ]
           },
-          "e_audio": "./audio/quiz/fr_why_q06_e.mp3"
+          "e_audio": "./audio/quiz/fr_why_q06_e.mp3",
+          "b_audio": "./audio/quiz/fr_why_q06_b.mp3"
         },
         {
           "id": "fr_why_q07",
@@ -1206,17 +1205,18 @@
           ],
           "blackboard_note": "「左派 / 右派」源自 1789 法国国民议会物理座位：议长右侧保皇温和，左侧激进革新。",
           "field_cue": "走在巴黎塞纳河桥上，左边是大学与知识分子拉丁区，右边是卢浮宫与交易所，连城市地理都像极了左右翼。",
-          "q_audio": "./audio/quiz/fr_why_q07_q.mp3",
+          "q_audio": "./audio/quiz/fr_why_q07_stem.mp3",
           "q_parts": {
             "stem": "./audio/quiz/fr_why_q07_stem.mp3",
             "opts": [
-              "./audio/quiz/fr_why_q07_o0.mp3",
-              "./audio/quiz/fr_why_q07_o1.mp3",
-              "./audio/quiz/fr_why_q07_o2.mp3",
-              "./audio/quiz/fr_why_q07_o3.mp3"
+              "./audio/quiz/fr_why_q07_k0.mp3",
+              "./audio/quiz/fr_why_q07_k1.mp3",
+              "./audio/quiz/fr_why_q07_k2.mp3",
+              "./audio/quiz/fr_why_q07_k3.mp3"
             ]
           },
-          "e_audio": "./audio/quiz/fr_why_q07_e.mp3"
+          "e_audio": "./audio/quiz/fr_why_q07_e.mp3",
+          "b_audio": "./audio/quiz/fr_why_q07_b.mp3"
         },
         {
           "id": "fr_why_q08",
@@ -1276,17 +1276,18 @@
           ],
           "blackboard_note": "「米」与「公斤」是法国大革命理科理想主义的结晶：不以王权定尺，用地球与纯水为全人类定标准。",
           "field_cue": "在巴黎卢森堡公园附近街墙上至今留着几块 1796 年大理石「标准一米尺」，是当年给市民校准尺子的活化石。",
-          "q_audio": "./audio/quiz/fr_why_q08_q.mp3",
+          "q_audio": "./audio/quiz/fr_why_q08_stem.mp3",
           "q_parts": {
             "stem": "./audio/quiz/fr_why_q08_stem.mp3",
             "opts": [
-              "./audio/quiz/fr_why_q08_o0.mp3",
-              "./audio/quiz/fr_why_q08_o1.mp3",
-              "./audio/quiz/fr_why_q08_o2.mp3",
-              "./audio/quiz/fr_why_q08_o3.mp3"
+              "./audio/quiz/fr_why_q08_k0.mp3",
+              "./audio/quiz/fr_why_q08_k1.mp3",
+              "./audio/quiz/fr_why_q08_k2.mp3",
+              "./audio/quiz/fr_why_q08_k3.mp3"
             ]
           },
-          "e_audio": "./audio/quiz/fr_why_q08_e.mp3"
+          "e_audio": "./audio/quiz/fr_why_q08_e.mp3",
+          "b_audio": "./audio/quiz/fr_why_q08_b.mp3"
         },
         {
           "id": "fr_why_q09",
@@ -1348,17 +1349,18 @@
           ],
           "blackboard_note": "打破浪漫滤镜：法国是菲尔兹奖、70% 低碳核电、空客航天与欧洲头部 AI 的硬核工程强国。",
           "field_cue": "坐上时速 320 公里的法国 TGV 高铁穿过冬日田野，你脚下正是法国工程师体系的日常杰作。",
-          "q_audio": "./audio/quiz/fr_why_q09_q.mp3",
+          "q_audio": "./audio/quiz/fr_why_q09_stem.mp3",
           "q_parts": {
             "stem": "./audio/quiz/fr_why_q09_stem.mp3",
             "opts": [
-              "./audio/quiz/fr_why_q09_o0.mp3",
-              "./audio/quiz/fr_why_q09_o1.mp3",
-              "./audio/quiz/fr_why_q09_o2.mp3",
-              "./audio/quiz/fr_why_q09_o3.mp3"
+              "./audio/quiz/fr_why_q09_k0.mp3",
+              "./audio/quiz/fr_why_q09_k1.mp3",
+              "./audio/quiz/fr_why_q09_k2.mp3",
+              "./audio/quiz/fr_why_q09_k3.mp3"
             ]
           },
-          "e_audio": "./audio/quiz/fr_why_q09_e.mp3"
+          "e_audio": "./audio/quiz/fr_why_q09_e.mp3",
+          "b_audio": "./audio/quiz/fr_why_q09_b.mp3"
         },
         {
           "id": "fr_why_q10",
@@ -1417,17 +1419,18 @@
           ],
           "blackboard_note": "1968 五月风暴：由宿舍门禁与警察入校引爆，留下「做现实主义者，要求不可能的事」的公民精神坐标。",
           "field_cue": "走到巴黎左岸索邦大学正门广场，低头看脚下的花岗岩小方砖，当年学生就是拿它们垒起街垒。",
-          "q_audio": "./audio/quiz/fr_why_q10_q.mp3",
+          "q_audio": "./audio/quiz/fr_why_q10_stem.mp3",
           "q_parts": {
             "stem": "./audio/quiz/fr_why_q10_stem.mp3",
             "opts": [
-              "./audio/quiz/fr_why_q10_o0.mp3",
-              "./audio/quiz/fr_why_q10_o1.mp3",
-              "./audio/quiz/fr_why_q10_o2.mp3",
-              "./audio/quiz/fr_why_q10_o3.mp3"
+              "./audio/quiz/fr_why_q10_k0.mp3",
+              "./audio/quiz/fr_why_q10_k1.mp3",
+              "./audio/quiz/fr_why_q10_k2.mp3",
+              "./audio/quiz/fr_why_q10_k3.mp3"
             ]
           },
-          "e_audio": "./audio/quiz/fr_why_q10_e.mp3"
+          "e_audio": "./audio/quiz/fr_why_q10_e.mp3",
+          "b_audio": "./audio/quiz/fr_why_q10_b.mp3"
         },
         {
           "id": "fr_why_q11",
@@ -1487,17 +1490,18 @@
           ],
           "blackboard_note": "法国 Laïcité 只认抽象公民、公立校禁一切显眼宗教标志，与美国多元身份政治截然相反。",
           "field_cue": "走进法国市政厅或学校门口，抬头看石刻「自由、平等、博爱」六个字，感受高贵公理与现实族群张力的正面碰撞。",
-          "q_audio": "./audio/quiz/fr_why_q11_q.mp3",
+          "q_audio": "./audio/quiz/fr_why_q11_stem.mp3",
           "q_parts": {
             "stem": "./audio/quiz/fr_why_q11_stem.mp3",
             "opts": [
-              "./audio/quiz/fr_why_q11_o0.mp3",
-              "./audio/quiz/fr_why_q11_o1.mp3",
-              "./audio/quiz/fr_why_q11_o2.mp3",
-              "./audio/quiz/fr_why_q11_o3.mp3"
+              "./audio/quiz/fr_why_q11_k0.mp3",
+              "./audio/quiz/fr_why_q11_k1.mp3",
+              "./audio/quiz/fr_why_q11_k2.mp3",
+              "./audio/quiz/fr_why_q11_k3.mp3"
             ]
           },
-          "e_audio": "./audio/quiz/fr_why_q11_e.mp3"
+          "e_audio": "./audio/quiz/fr_why_q11_e.mp3",
+          "b_audio": "./audio/quiz/fr_why_q11_b.mp3"
         },
         {
           "id": "fr_why_q12",
@@ -1557,17 +1561,18 @@
           ],
           "blackboard_note": "法国是中美日之外的第四种活法：以公共辩论、街头否决权与生活尊严对抗纯效率机器。",
           "field_cue": "在法国餐馆遇到服务员不紧不慢、邻桌老人为一条政治新闻争得面红耳赤时，微笑吧，你正亲眼见证第四种活法。",
-          "q_audio": "./audio/quiz/fr_why_q12_q.mp3",
+          "q_audio": "./audio/quiz/fr_why_q12_stem.mp3",
           "q_parts": {
             "stem": "./audio/quiz/fr_why_q12_stem.mp3",
             "opts": [
-              "./audio/quiz/fr_why_q12_o0.mp3",
-              "./audio/quiz/fr_why_q12_o1.mp3",
-              "./audio/quiz/fr_why_q12_o2.mp3",
-              "./audio/quiz/fr_why_q12_o3.mp3"
+              "./audio/quiz/fr_why_q12_k0.mp3",
+              "./audio/quiz/fr_why_q12_k1.mp3",
+              "./audio/quiz/fr_why_q12_k2.mp3",
+              "./audio/quiz/fr_why_q12_k3.mp3"
             ]
           },
-          "e_audio": "./audio/quiz/fr_why_q12_e.mp3"
+          "e_audio": "./audio/quiz/fr_why_q12_e.mp3",
+          "b_audio": "./audio/quiz/fr_why_q12_b.mp3"
         }
       ]
     },
@@ -1942,17 +1947,18 @@
           ],
           "blackboard_note": "法兰西公学院（Collège de France）：五百年免费向公众开放的大师讲堂，巴黎左岸的精神名片。",
           "field_cue": "距索邦广场步行 3 分钟，直接推门看当日讲堂表，挑一间安静坐十分钟感受法兰西知识分子公心。",
-          "q_audio": "./audio/quiz/fr_what_q01_q.mp3",
+          "q_audio": "./audio/quiz/fr_what_q01_stem.mp3",
           "q_parts": {
             "stem": "./audio/quiz/fr_what_q01_stem.mp3",
             "opts": [
-              "./audio/quiz/fr_what_q01_o0.mp3",
-              "./audio/quiz/fr_what_q01_o1.mp3",
-              "./audio/quiz/fr_what_q01_o2.mp3",
-              "./audio/quiz/fr_what_q01_o3.mp3"
+              "./audio/quiz/fr_what_q01_k0.mp3",
+              "./audio/quiz/fr_what_q01_k1.mp3",
+              "./audio/quiz/fr_what_q01_k2.mp3",
+              "./audio/quiz/fr_what_q01_k3.mp3"
             ]
           },
-          "e_audio": "./audio/quiz/fr_what_q01_e.mp3"
+          "e_audio": "./audio/quiz/fr_what_q01_e.mp3",
+          "b_audio": "./audio/quiz/fr_what_q01_b.mp3"
         },
         {
           "id": "fr_what_q02",
@@ -2010,17 +2016,18 @@
           ],
           "blackboard_note": "巴黎经典黄金组合：卢浮宫 2 小时思想史精看 + 橘园《睡莲》静坐 + 圣礼拜堂冬夜室内乐。",
           "field_cue": "这三处全在塞纳河核心步行圈内，冬天把圣礼拜堂音乐会订在天黑后的五点半或七点场，彩窗配弦乐一绝。",
-          "q_audio": "./audio/quiz/fr_what_q02_q.mp3",
+          "q_audio": "./audio/quiz/fr_what_q02_stem.mp3",
           "q_parts": {
             "stem": "./audio/quiz/fr_what_q02_stem.mp3",
             "opts": [
-              "./audio/quiz/fr_what_q02_o0.mp3",
-              "./audio/quiz/fr_what_q02_o1.mp3",
-              "./audio/quiz/fr_what_q02_o2.mp3",
-              "./audio/quiz/fr_what_q02_o3.mp3"
+              "./audio/quiz/fr_what_q02_k0.mp3",
+              "./audio/quiz/fr_what_q02_k1.mp3",
+              "./audio/quiz/fr_what_q02_k2.mp3",
+              "./audio/quiz/fr_what_q02_k3.mp3"
             ]
           },
-          "e_audio": "./audio/quiz/fr_what_q02_e.mp3"
+          "e_audio": "./audio/quiz/fr_what_q02_e.mp3",
+          "b_audio": "./audio/quiz/fr_what_q02_b.mp3"
         },
         {
           "id": "fr_what_q03",
@@ -2081,17 +2088,18 @@
           ],
           "blackboard_note": "《蒙娜丽莎》并非战利品，而是 64 岁达芬奇受法王高薪礼聘携画移居卢瓦尔克洛吕斯城堡的遗赠。",
           "field_cue": "在克洛吕斯城堡达芬奇卧房窗前望出去，想象他晚年每天看着《蒙娜丽莎》修改最后几笔。",
-          "q_audio": "./audio/quiz/fr_what_q03_q.mp3",
+          "q_audio": "./audio/quiz/fr_what_q03_stem.mp3",
           "q_parts": {
             "stem": "./audio/quiz/fr_what_q03_stem.mp3",
             "opts": [
-              "./audio/quiz/fr_what_q03_o0.mp3",
-              "./audio/quiz/fr_what_q03_o1.mp3",
-              "./audio/quiz/fr_what_q03_o2.mp3",
-              "./audio/quiz/fr_what_q03_o3.mp3"
+              "./audio/quiz/fr_what_q03_k0.mp3",
+              "./audio/quiz/fr_what_q03_k1.mp3",
+              "./audio/quiz/fr_what_q03_k2.mp3",
+              "./audio/quiz/fr_what_q03_k3.mp3"
             ]
           },
-          "e_audio": "./audio/quiz/fr_what_q03_e.mp3"
+          "e_audio": "./audio/quiz/fr_what_q03_e.mp3",
+          "b_audio": "./audio/quiz/fr_what_q03_b.mp3"
         },
         {
           "id": "fr_what_q04",
@@ -2147,17 +2155,18 @@
           ],
           "blackboard_note": "香波堡双螺旋楼梯：两股螺旋互不交错，堪称法国文艺复兴空间几何与宫廷礼仪的绝妙结合。",
           "field_cue": "到了香波堡一定和同行家人一人走一条螺旋梯同时往上爬，亲手验证到底能不能半路碰上。",
-          "q_audio": "./audio/quiz/fr_what_q04_q.mp3",
+          "q_audio": "./audio/quiz/fr_what_q04_stem.mp3",
           "q_parts": {
             "stem": "./audio/quiz/fr_what_q04_stem.mp3",
             "opts": [
-              "./audio/quiz/fr_what_q04_o0.mp3",
-              "./audio/quiz/fr_what_q04_o1.mp3",
-              "./audio/quiz/fr_what_q04_o2.mp3",
-              "./audio/quiz/fr_what_q04_o3.mp3"
+              "./audio/quiz/fr_what_q04_k0.mp3",
+              "./audio/quiz/fr_what_q04_k1.mp3",
+              "./audio/quiz/fr_what_q04_k2.mp3",
+              "./audio/quiz/fr_what_q04_k3.mp3"
             ]
           },
-          "e_audio": "./audio/quiz/fr_what_q04_e.mp3"
+          "e_audio": "./audio/quiz/fr_what_q04_e.mp3",
+          "b_audio": "./audio/quiz/fr_what_q04_b.mp3"
         },
         {
           "id": "fr_what_q05",
@@ -2217,17 +2226,18 @@
           ],
           "blackboard_note": "里昂穿楼暗道（Traboules）：丝绸防雨捷径 -> 1831 工人起义阵地 -> 二战地下抵抗迷宫。",
           "field_cue": "认准里昂老城墙上的小铜盾徽，轻轻推开那扇像普通民宅一样的木门，穿进去就是五百年暗道。",
-          "q_audio": "./audio/quiz/fr_what_q05_q.mp3",
+          "q_audio": "./audio/quiz/fr_what_q05_stem.mp3",
           "q_parts": {
             "stem": "./audio/quiz/fr_what_q05_stem.mp3",
             "opts": [
-              "./audio/quiz/fr_what_q05_o0.mp3",
-              "./audio/quiz/fr_what_q05_o1.mp3",
-              "./audio/quiz/fr_what_q05_o2.mp3",
-              "./audio/quiz/fr_what_q05_o3.mp3"
+              "./audio/quiz/fr_what_q05_k0.mp3",
+              "./audio/quiz/fr_what_q05_k1.mp3",
+              "./audio/quiz/fr_what_q05_k2.mp3",
+              "./audio/quiz/fr_what_q05_k3.mp3"
             ]
           },
-          "e_audio": "./audio/quiz/fr_what_q05_e.mp3"
+          "e_audio": "./audio/quiz/fr_what_q05_e.mp3",
+          "b_audio": "./audio/quiz/fr_what_q05_b.mp3"
         },
         {
           "id": "fr_what_q06",
@@ -2284,17 +2294,18 @@
           ],
           "blackboard_note": "里昂双绝：卢米埃尔电影诞生地 + 全法平民硬菜内脏小馆（Bouchon）之都。",
           "field_cue": "找门外挂着「Les Bouchons Lyonnais」认证铜牌的老小馆，点招牌酥炸牛肚或大肠香肠准不踩雷。",
-          "q_audio": "./audio/quiz/fr_what_q06_q.mp3",
+          "q_audio": "./audio/quiz/fr_what_q06_stem.mp3",
           "q_parts": {
             "stem": "./audio/quiz/fr_what_q06_stem.mp3",
             "opts": [
-              "./audio/quiz/fr_what_q06_o0.mp3",
-              "./audio/quiz/fr_what_q06_o1.mp3",
-              "./audio/quiz/fr_what_q06_o2.mp3",
-              "./audio/quiz/fr_what_q06_o3.mp3"
+              "./audio/quiz/fr_what_q06_k0.mp3",
+              "./audio/quiz/fr_what_q06_k1.mp3",
+              "./audio/quiz/fr_what_q06_k2.mp3",
+              "./audio/quiz/fr_what_q06_k3.mp3"
             ]
           },
-          "e_audio": "./audio/quiz/fr_what_q06_e.mp3"
+          "e_audio": "./audio/quiz/fr_what_q06_e.mp3",
+          "b_audio": "./audio/quiz/fr_what_q06_b.mp3"
         },
         {
           "id": "fr_what_q07",
@@ -2351,17 +2362,18 @@
           ],
           "blackboard_note": "马赛：因义勇军高唱战歌进巴黎成就《马赛曲》，今日借 MuCEM 文明馆直面真实地中海与今日法国。",
           "field_cue": "走上 MuCEM 连接老古堡的细长空中人行桥，一边是中世纪石头要塞，一边是当代黑灰蕾丝光影，一眼千年。",
-          "q_audio": "./audio/quiz/fr_what_q07_q.mp3",
+          "q_audio": "./audio/quiz/fr_what_q07_stem.mp3",
           "q_parts": {
             "stem": "./audio/quiz/fr_what_q07_stem.mp3",
             "opts": [
-              "./audio/quiz/fr_what_q07_o0.mp3",
-              "./audio/quiz/fr_what_q07_o1.mp3",
-              "./audio/quiz/fr_what_q07_o2.mp3",
-              "./audio/quiz/fr_what_q07_o3.mp3"
+              "./audio/quiz/fr_what_q07_k0.mp3",
+              "./audio/quiz/fr_what_q07_k1.mp3",
+              "./audio/quiz/fr_what_q07_k2.mp3",
+              "./audio/quiz/fr_what_q07_k3.mp3"
             ]
           },
-          "e_audio": "./audio/quiz/fr_what_q07_e.mp3"
+          "e_audio": "./audio/quiz/fr_what_q07_e.mp3",
+          "b_audio": "./audio/quiz/fr_what_q07_b.mp3"
         },
         {
           "id": "fr_what_q08",
@@ -2422,17 +2434,18 @@
           ],
           "blackboard_note": "旺斯马蒂斯礼拜堂：素白瓷砖 + 蓝黄绿纯净光斑，与第一课浮世绘东方留白形成完美闭环。",
           "field_cue": "尽量挑晴天上午十一点或下午两三点进去，阳光把蓝黄绿三色光斑斜铺满素白瓷砖地面，坐十分钟别急着举手机。",
-          "q_audio": "./audio/quiz/fr_what_q08_q.mp3",
+          "q_audio": "./audio/quiz/fr_what_q08_stem.mp3",
           "q_parts": {
             "stem": "./audio/quiz/fr_what_q08_stem.mp3",
             "opts": [
-              "./audio/quiz/fr_what_q08_o0.mp3",
-              "./audio/quiz/fr_what_q08_o1.mp3",
-              "./audio/quiz/fr_what_q08_o2.mp3",
-              "./audio/quiz/fr_what_q08_o3.mp3"
+              "./audio/quiz/fr_what_q08_k0.mp3",
+              "./audio/quiz/fr_what_q08_k1.mp3",
+              "./audio/quiz/fr_what_q08_k2.mp3",
+              "./audio/quiz/fr_what_q08_k3.mp3"
             ]
           },
-          "e_audio": "./audio/quiz/fr_what_q08_e.mp3"
+          "e_audio": "./audio/quiz/fr_what_q08_e.mp3",
+          "b_audio": "./audio/quiz/fr_what_q08_b.mp3"
         }
       ]
     },
@@ -2730,17 +2743,18 @@
           ],
           "blackboard_note": "由北向南纵贯轴：巴黎 -> 卢瓦尔 -> 里昂 -> 地中海，零折返、零内飞、冬日越走越暖。",
           "field_cue": "脑子里牢记这根由北向南的箭头，订酒店和火车票时绝不会把自己绕进回头路。",
-          "q_audio": "./audio/quiz/fr_how_q01_q.mp3",
+          "q_audio": "./audio/quiz/fr_how_q01_stem.mp3",
           "q_parts": {
             "stem": "./audio/quiz/fr_how_q01_stem.mp3",
             "opts": [
-              "./audio/quiz/fr_how_q01_o0.mp3",
-              "./audio/quiz/fr_how_q01_o1.mp3",
-              "./audio/quiz/fr_how_q01_o2.mp3",
-              "./audio/quiz/fr_how_q01_o3.mp3"
+              "./audio/quiz/fr_how_q01_k0.mp3",
+              "./audio/quiz/fr_how_q01_k1.mp3",
+              "./audio/quiz/fr_how_q01_k2.mp3",
+              "./audio/quiz/fr_how_q01_k3.mp3"
             ]
           },
-          "e_audio": "./audio/quiz/fr_how_q01_e.mp3"
+          "e_audio": "./audio/quiz/fr_how_q01_e.mp3",
+          "b_audio": "./audio/quiz/fr_how_q01_b.mp3"
         },
         {
           "id": "fr_how_q02",
@@ -2794,17 +2808,18 @@
           ],
           "blackboard_note": "黄金交通法：城际 TGV 高铁 + 图尔站原地租还 2 天轻自驾（大城不开车，乡下不苦等公交）。",
           "field_cue": "巴黎去图尔在蒙帕纳斯（Montparnasse）车站发车，提前订好四连座带小桌的一等座。",
-          "q_audio": "./audio/quiz/fr_how_q02_q.mp3",
+          "q_audio": "./audio/quiz/fr_how_q02_stem.mp3",
           "q_parts": {
             "stem": "./audio/quiz/fr_how_q02_stem.mp3",
             "opts": [
-              "./audio/quiz/fr_how_q02_o0.mp3",
-              "./audio/quiz/fr_how_q02_o1.mp3",
-              "./audio/quiz/fr_how_q02_o2.mp3",
-              "./audio/quiz/fr_how_q02_o3.mp3"
+              "./audio/quiz/fr_how_q02_k0.mp3",
+              "./audio/quiz/fr_how_q02_k1.mp3",
+              "./audio/quiz/fr_how_q02_k2.mp3",
+              "./audio/quiz/fr_how_q02_k3.mp3"
             ]
           },
-          "e_audio": "./audio/quiz/fr_how_q02_e.mp3"
+          "e_audio": "./audio/quiz/fr_how_q02_e.mp3",
+          "b_audio": "./audio/quiz/fr_how_q02_b.mp3"
         },
         {
           "id": "fr_how_q03",
@@ -2860,17 +2875,18 @@
           ],
           "blackboard_note": "5 + 2 + 2 + 2~3 晚四据点只搬 3 次酒店；大城住电梯精品酒店，卢瓦尔乡下住庄园家宴。",
           "field_cue": "把巴黎酒店选在地铁直达卢浮宫与左岸的安静街区，走累了随时回房歇半小时再出门听音乐会。",
-          "q_audio": "./audio/quiz/fr_how_q03_q.mp3",
+          "q_audio": "./audio/quiz/fr_how_q03_stem.mp3",
           "q_parts": {
             "stem": "./audio/quiz/fr_how_q03_stem.mp3",
             "opts": [
-              "./audio/quiz/fr_how_q03_o0.mp3",
-              "./audio/quiz/fr_how_q03_o1.mp3",
-              "./audio/quiz/fr_how_q03_o2.mp3",
-              "./audio/quiz/fr_how_q03_o3.mp3"
+              "./audio/quiz/fr_how_q03_k0.mp3",
+              "./audio/quiz/fr_how_q03_k1.mp3",
+              "./audio/quiz/fr_how_q03_k2.mp3",
+              "./audio/quiz/fr_how_q03_k3.mp3"
             ]
           },
-          "e_audio": "./audio/quiz/fr_how_q03_e.mp3"
+          "e_audio": "./audio/quiz/fr_how_q03_e.mp3",
+          "b_audio": "./audio/quiz/fr_how_q03_b.mp3"
         },
         {
           "id": "fr_how_q04",
@@ -2925,17 +2941,18 @@
           ],
           "blackboard_note": "城市住安静精品酒店保体力，卢瓦尔乡下住 Chambres d'Hôtes 庄园家庭旅馆享家宴。",
           "field_cue": "订卢瓦尔庄园时专门勾选提供 Table d'Hôtes（庄主同桌家宴）的百年老宅，提前发邮件说好四人用餐。",
-          "q_audio": "./audio/quiz/fr_how_q04_q.mp3",
+          "q_audio": "./audio/quiz/fr_how_q04_stem.mp3",
           "q_parts": {
             "stem": "./audio/quiz/fr_how_q04_stem.mp3",
             "opts": [
-              "./audio/quiz/fr_how_q04_o0.mp3",
-              "./audio/quiz/fr_how_q04_o1.mp3",
-              "./audio/quiz/fr_how_q04_o2.mp3",
-              "./audio/quiz/fr_how_q04_o3.mp3"
+              "./audio/quiz/fr_how_q04_k0.mp3",
+              "./audio/quiz/fr_how_q04_k1.mp3",
+              "./audio/quiz/fr_how_q04_k2.mp3",
+              "./audio/quiz/fr_how_q04_k3.mp3"
             ]
           },
-          "e_audio": "./audio/quiz/fr_how_q04_e.mp3"
+          "e_audio": "./audio/quiz/fr_how_q04_e.mp3",
+          "b_audio": "./audio/quiz/fr_how_q04_b.mp3"
         },
         {
           "id": "fr_how_q05",
@@ -2992,17 +3009,18 @@
           ],
           "blackboard_note": "申根法签双锚：法国首入 + 法国停留夜数全场最长 -> 回程可从第二国直飞回家（开口机票）。",
           "field_cue": "把巴黎进、里斯本或马德里出的联程开口机票存好行程单，过巴黎边检时清清楚楚一眼过关。",
-          "q_audio": "./audio/quiz/fr_how_q05_q.mp3",
+          "q_audio": "./audio/quiz/fr_how_q05_stem.mp3",
           "q_parts": {
             "stem": "./audio/quiz/fr_how_q05_stem.mp3",
             "opts": [
-              "./audio/quiz/fr_how_q05_o0.mp3",
-              "./audio/quiz/fr_how_q05_o1.mp3",
-              "./audio/quiz/fr_how_q05_o2.mp3",
-              "./audio/quiz/fr_how_q05_o3.mp3"
+              "./audio/quiz/fr_how_q05_k0.mp3",
+              "./audio/quiz/fr_how_q05_k1.mp3",
+              "./audio/quiz/fr_how_q05_k2.mp3",
+              "./audio/quiz/fr_how_q05_k3.mp3"
             ]
           },
-          "e_audio": "./audio/quiz/fr_how_q05_e.mp3"
+          "e_audio": "./audio/quiz/fr_how_q05_e.mp3",
+          "b_audio": "./audio/quiz/fr_how_q05_b.mp3"
         },
         {
           "id": "fr_how_q06",
@@ -3059,17 +3077,18 @@
           ],
           "blackboard_note": "南法收口接口：马赛 / 尼斯机场 1.5–2h 直飞西、葡、意核心城市，底座零推倒重来。",
           "field_cue": "法国段一旦敲定，马赛或尼斯飞里斯本/塞维利亚的早午直飞班次往往仅需几十欧元，提前两周锁定即可。",
-          "q_audio": "./audio/quiz/fr_how_q06_q.mp3",
+          "q_audio": "./audio/quiz/fr_how_q06_stem.mp3",
           "q_parts": {
             "stem": "./audio/quiz/fr_how_q06_stem.mp3",
             "opts": [
-              "./audio/quiz/fr_how_q06_o0.mp3",
-              "./audio/quiz/fr_how_q06_o1.mp3",
-              "./audio/quiz/fr_how_q06_o2.mp3",
-              "./audio/quiz/fr_how_q06_o3.mp3"
+              "./audio/quiz/fr_how_q06_k0.mp3",
+              "./audio/quiz/fr_how_q06_k1.mp3",
+              "./audio/quiz/fr_how_q06_k2.mp3",
+              "./audio/quiz/fr_how_q06_k3.mp3"
             ]
           },
-          "e_audio": "./audio/quiz/fr_how_q06_e.mp3"
+          "e_audio": "./audio/quiz/fr_how_q06_e.mp3",
+          "b_audio": "./audio/quiz/fr_how_q06_b.mp3"
         }
       ]
     }
