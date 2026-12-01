@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'grand-tour-shell-v13';
-const MEDIA_CACHE = 'grand-tour-media-v5';
+const SHELL_CACHE = 'grand-tour-shell-v14';
+const MEDIA_CACHE = 'grand-tour-media-v6';
 const SHELL_URLS = [
   './',
   './index.html',
