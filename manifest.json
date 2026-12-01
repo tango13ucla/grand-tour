@@ -2,7 +2,7 @@
   "id": "./",
   "name": "行途 · 欧洲通识声画课",
   "short_name": "行途",
-  "description": "大学通识课式欧洲声画旅伴：锵锵三人行立体声长课、笔试与车载语音口试、高清艺术短片与实地锦囊",
+  "description": "大学通识课式欧洲声画旅伴：法西葡每日立体声深课、笔试与车载语音口试、高清艺术短片与实地锦囊",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -21,31 +21,31 @@
   ],
   "shortcuts": [
     {
-      "name": "法国通识课",
+      "name": "继续听课",
       "short_name": "修课",
-      "description": "继续听立体声大学长课",
+      "description": "打开法西葡每日通识深课",
       "url": "./index.html?tab=course",
       "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "车载语音考",
       "short_name": "语音考",
-      "description": "免看屏车载语音口试",
-      "url": "./index.html?tab=course&sub=exam&mode=voice",
+      "description": "免看屏语音口试与刷题",
+      "url": "./index.html?tab=exam&mode=voice",
       "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "name": "六城电台",
-      "short_name": "行前",
-      "description": "锵锵三人行六城文化电台",
-      "url": "./index.html?tab=prep",
-      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
-    },
-    {
-      "name": "实地锦囊",
-      "short_name": "行中",
-      "description": "街头抬头语音讲解与定位",
+      "name": "三国现场",
+      "short_name": "现场",
+      "description": "法西葡精选景点讲解与当地用语",
       "url": "./index.html?tab=during",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "旅途足迹",
+      "short_name": "足迹",
+      "description": "成绩单、随记与声画放映",
+      "url": "./index.html?tab=after",
       "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]

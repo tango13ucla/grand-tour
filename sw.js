@@ -1,10 +1,6 @@
-const SHELL_CACHE = 'grand-tour-shell-v14';
-<<<<<<< Updated upstream
-const MEDIA_CACHE = 'grand-tour-media-v6';
-=======
+const SHELL_CACHE = 'grand-tour-shell-v15';
 const IMMUTABLE_CACHE = 'grand-tour-immutable-v1';
-const MEDIA_CACHE = 'grand-tour-media-v5';
->>>>>>> Stashed changes
+const MEDIA_CACHE = 'grand-tour-media-v6';
 const SHELL_URLS = [
   './',
   './index.html',
@@ -16,20 +12,27 @@ const SHELL_URLS = [
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(SHELL_CACHE)
-      .then((c) => Promise.all(
-        SHELL_URLS.map((u) => fetch(u, { cache: 'no-store' }).then((r) => (r && r.ok ? c.put(u, r) : null)).catch(() => {}))
-      ))
-      .then(() => self.skipWaiting())
+    caches.open(SHELL_CACHE).then((c) =>
+      Promise.all(
+        SHELL_URLS.map((u) =>
+          fetch(u, { cache: 'no-store' })
+            .then((res) => (res && res.ok ? c.put(u, res) : null))
+            .catch(() => {})
+        )
+      )
+    ).then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', (e) => {
-  const keep = new Set([SHELL_CACHE, IMMUTABLE_CACHE, MEDIA_CACHE]);
   e.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => !keep.has(k)).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys
+          .filter((k) => k !== SHELL_CACHE && k !== IMMUTABLE_CACHE && k !== MEDIA_CACHE)
+          .map((k) => caches.delete(k))
+      )
+    ).then(() => self.clients.claim())
   );
 });
 
@@ -42,7 +45,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  // Permanent Cache-First for Google Fonts (survives every shell update -> 0ms offline typography!)
+  // Permanent Cache-First for Google Fonts (survives app updates -> 0ms offline typography)
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
     e.respondWith(
       caches.open(IMMUTABLE_CACHE).then((c) =>
@@ -57,7 +60,7 @@ self.addEventListener('fetch', (e) => {
 
   if (url.origin !== self.location.origin) return;
 
-  if (/\.(mp3|mp4|vtt|jpg|jpeg|png|webp)$/i.test(url.pathname)) {
+  if (/\.(mp3|mp4|vtt|jpg|png|webp)$/i.test(url.pathname)) {
     if (req.headers.has('range')) {
       e.respondWith(
         caches.open(MEDIA_CACHE).then((c) => c.match(url.pathname)).then((hit) => {
@@ -82,30 +85,33 @@ self.addEventListener('fetch', (e) => {
       );
       return;
     }
-    const isStaticAsset = /\.(jpg|jpeg|png|webp|vtt)$/i.test(url.pathname);
+    const isStaticAsset = /\.(jpg|png|webp|vtt)$/i.test(url.pathname);
+    const cacheName = isStaticAsset ? IMMUTABLE_CACHE : MEDIA_CACHE;
     e.respondWith(
-      caches.match(req).then((hit) => hit || fetch(req).then((res) => {
-        if (res && res.ok && isStaticAsset) {
-          caches.open(IMMUTABLE_CACHE).then((c) => c.put(req, res.clone())).catch(() => {});
-        }
-        return res;
-      }))
+      caches.open(cacheName).then((c) =>
+        c.match(req).then((hit) => {
+          if (hit) return hit;
+          return caches.open(MEDIA_CACHE).then((mc) =>
+            mc.match(req).then((mHit) => mHit || fetch(req).then((res) => {
+              if (res.ok && isStaticAsset) c.put(req, res.clone()).catch(() => {});
+              return res;
+            }))
+          );
+        })
+      )
     );
     return;
   }
 
-  // 0ms Instant Launch Stale-While-Revalidate for HTML shell & tour_data.json + background ETag refresh
+  // 0ms Instant Launch (Stale-While-Revalidate) for HTML shell, manifest & tour_data.json
   const isDocNav = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
-  const isTourData = url.pathname.endsWith('/data/tour_data.json');
   e.respondWith(
-    caches.open(SHELL_CACHE).then(async (cache) => {
-      const matchKey = isDocNav ? './index.html' : (isTourData ? './data/tour_data.json' : req);
-      const cached = await cache.match(matchKey, { ignoreSearch: isDocNav || isTourData });
+    caches.open(SHELL_CACHE).then(async (c) => {
+      const matchKey = isDocNav ? './index.html' : req;
+      const cached = await c.match(matchKey, { ignoreSearch: isDocNav });
       const netFetch = fetch(isDocNav ? './index.html' : req, { cache: 'no-cache' })
         .then((res) => {
-          if (res && res.status === 200) {
-            cache.put(matchKey, res.clone()).catch(() => {});
-          }
+          if (res && res.status === 200) c.put(matchKey, res.clone()).catch(() => {});
           return res;
         })
         .catch(() => null);
@@ -115,7 +121,7 @@ self.addEventListener('fetch', (e) => {
       }
       const fresh = await netFetch;
       if (fresh) return fresh;
-      return cache.match('./index.html');
+      return c.match('./index.html');
     })
   );
 });

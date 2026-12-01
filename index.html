@@ -251,26 +251,25 @@
   }
   .plate-wrap {
     width: 100%; aspect-ratio: 16 / 9; padding: 5px; border-radius: 3px; overflow: visible;
-    background: var(--sheet-top); position: relative; flex-shrink: 0;
+    background: var(--sheet-top); position: relative; flex-shrink: 0; isolation: isolate;
     border: 1px solid var(--hairline-strong);
     box-shadow: inset 0 1px 0 var(--card-rim), var(--print-shadow);
-    isolation: isolate;
   }
   .plate-wrap::before {
     content: ""; position: absolute; inset: -3px; border-radius: 5px; pointer-events: none; z-index: -1;
-    box-shadow: 0 0 0 1px rgba(228, 164, 82, 0.36), 0 14px 36px var(--lantern-glow);
-    opacity: 0; transform: scale(0.99);
+    box-shadow: 0 0 0 1px rgba(228, 164, 82, 0.36), 0 14px 38px var(--lantern-glow);
+    opacity: 0; transform: scale(0.994);
     transition: opacity 0.45s var(--ease-baren);
-  }
-  .plate-wrap.playing::before {
-    opacity: 0.72;
-    will-change: opacity, transform;
-    animation: hasuiLanternBreath 4.2s ease-in-out infinite;
   }
   .plate-wrap::after {
     content: ""; position: absolute; inset: 5px; border-radius: 1.5px; pointer-events: none;
     border: 1px solid rgba(21, 33, 48, 0.14);
     background: linear-gradient(180deg, rgba(15, 24, 38, 0.04) 0%, transparent 24%, transparent 74%, rgba(11, 18, 28, 0.22) 100%);
+  }
+  .plate-wrap.playing::before,
+  .plate-wrap.is-playing::before {
+    will-change: transform, opacity;
+    animation: hasuiLanternBreath 4.2s ease-in-out infinite;
   }
   .plate-wrap.plate-sheet { margin-bottom: 14px; }
   .plate-clip {
@@ -278,10 +277,12 @@
   }
   .plate-img {
     width: 100%; height: 100%; border-radius: 1.5px; object-fit: cover; display: block;
-    transform: scale(1.0); transition: transform 16s ease-in-out, opacity 0.28s var(--ease-baren);
+    transform: scale(1.0); transition: transform 16s ease-in-out, opacity 0.26s var(--ease-baren);
+    will-change: transform;
   }
-  .plate-img.is-swapping { opacity: 0.18; }
-  .plate-wrap.playing .plate-img { will-change: transform; transform: scale(1.048); }
+  .plate-img.is-swapping { opacity: 0.14; }
+  .plate-wrap.playing .plate-img,
+  .plate-wrap.is-playing .plate-img { transform: scale(1.048); }
 
   .radio-editorial {
     margin-top: 15px; display: flex; flex-direction: column; gap: 6px;
@@ -337,37 +338,43 @@
   .radio-bottom {
     display: flex; flex-direction: column; gap: 10px; margin-top: auto; padding-top: 8px;
   }
-  .scrub-wrap { display: flex; flex-direction: column; gap: 4px; position: relative; }
+  .scrub-wrap { position: relative; display: flex; flex-direction: column; gap: 2px; }
   .scrub-bubble {
-    position: absolute; left: var(--bx, 50%); bottom: calc(100% + 2px);
-    transform: translate3d(-50%, 5px, 0) scale(0.95);
-    opacity: 0; pointer-events: none; z-index: 20;
+    position: absolute; bottom: calc(100% + 4px); left: 0; z-index: 12; pointer-events: none;
+    transform: translate3d(-50%, 6px, 0) scale(0.92); opacity: 0;
     padding: 4px 10px; border-radius: 6px;
+    font-size: 11.5px; font-variant-numeric: tabular-nums; letter-spacing: 0.04em;
+    white-space: nowrap; max-width: calc(100% - 12px); overflow: hidden; text-overflow: ellipsis;
     background: var(--cta-bg); color: var(--cta-fg); border: 1px solid var(--cta-border);
     box-shadow: inset 0 1px 0 var(--cta-rim), var(--cta-shadow);
-    font-size: 11.5px; font-variant-numeric: tabular-nums; letter-spacing: 0.04em;
-    white-space: nowrap; max-width: 88%; overflow: hidden; text-overflow: ellipsis;
-    transition: opacity 0.14s var(--ease-baren), transform 0.16s var(--ease-baren);
+    transition: opacity 0.16s var(--ease-baren), transform 0.18s var(--ease-baren);
+    will-change: transform, opacity;
   }
-  .scrub-bubble.show {
-    opacity: 0.96; transform: translate3d(-50%, 0, 0) scale(1);
-  }
+  .scrub-bubble.show { opacity: 0.96; transform: translate3d(-50%, 0, 0) scale(1); }
   .scrub-range {
     -webkit-appearance: none; appearance: none; width: 100%; height: 28px;
-    background-color: transparent;
-    background-image: linear-gradient(var(--track), var(--track));
-    background-size: 100% 2.5px; background-position: center; background-repeat: no-repeat;
-    margin: -3px 0 -3px; cursor: pointer; touch-action: pan-x; outline: none;
+    background-color: transparent; background-repeat: no-repeat; background-position: center;
+    background-size: 100% 2.5px;
+    background-image: linear-gradient(90deg, var(--sumi) 0%, var(--sumi) 0%, var(--track) 0%, var(--track) 100%);
+    margin: 0; cursor: pointer; touch-action: pan-x;
   }
   .scrub-range::-webkit-slider-runnable-track { height: 2.5px; border-radius: 1.5px; background: transparent; }
+  .scrub-range::-moz-range-track { height: 2.5px; border-radius: 1.5px; background: transparent; border: none; }
   .scrub-range::-webkit-slider-thumb {
-    -webkit-appearance: none; appearance: none; width: 13px; height: 13px;
-    border-radius: 50%; background: var(--sumi); margin-top: -5.25px;
+    -webkit-appearance: none; appearance: none; width: 12px; height: 12px;
+    border-radius: 50%; background: var(--sumi); margin-top: -4.75px;
+    border: 2px solid var(--washi); box-shadow: 0 0 0 1px var(--hairline-strong);
+    transition: transform 0.14s var(--ease-baren);
+  }
+  .scrub-range::-moz-range-thumb {
+    width: 12px; height: 12px; border-radius: 50%; background: var(--sumi);
     border: 2px solid var(--washi); box-shadow: 0 0 0 1px var(--hairline-strong);
     transition: transform 0.14s var(--ease-baren);
   }
   .scrub-range:active::-webkit-slider-thumb,
   .scrub-range.is-scrubbing::-webkit-slider-thumb { transform: scale(1.28); }
+  .scrub-range:active::-moz-range-thumb,
+  .scrub-range.is-scrubbing::-moz-range-thumb { transform: scale(1.28); }
   .scrub-times {
     display: flex; justify-content: space-between; font-size: 11.5px;
     color: var(--ink-3); font-variant-numeric: tabular-nums; letter-spacing: 0.05em;
@@ -423,17 +430,24 @@
   .exam-eyebrow .eyebrow-sep { opacity: 0.4; }
   .exam-eyebrow .eyebrow-tag { color: var(--ochre); font-weight: 500; letter-spacing: 0.05em; }
 
+  @keyframes exFadeIn {
+    from { opacity: 0; transform: translate3d(-14px, 0, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes debriefReveal {
+    from { opacity: 0; transform: translate3d(0, 8px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
   .exam-scroll {
     flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch; scrollbar-width: none;
     padding: 16px 0 8px; display: flex; flex-direction: column;
-    touch-action: pan-y;
+    touch-action: pan-y; will-change: transform, opacity;
   }
-  .exam-scroll.ex-dragging { transition: none !important; will-change: transform; }
-  .exam-scroll.ex-settling { transition: transform 0.28s cubic-bezier(0.34, 1.38, 0.64, 1), opacity 0.2s ease; }
-  .exam-scroll.ex-fly-right { transform: translate3d(108%, 6px, 0) rotate(4.5deg) !important; opacity: 0 !important; transition: transform 0.19s var(--ease-baren), opacity 0.17s ease !important; }
-  .exam-scroll.ex-enter { animation: exFadeIn 0.2s var(--ease-baren); }
-  @keyframes exFadeIn { from { opacity: 0.42; transform: translate3d(0, 5px, 0) scale(0.992); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
+  .exam-scroll.ex-dragging { transition: none !important; }
+  .exam-scroll.ex-settling { transition: transform 0.28s cubic-bezier(0.34, 1.38, 0.64, 1), opacity 0.22s ease; }
+  .exam-scroll.ex-fly-right { transition: transform 0.19s var(--ease-baren), opacity 0.18s ease; transform: translate3d(118px, 0, 0); opacity: 0; }
+  .exam-scroll.ex-enter { animation: exFadeIn 0.20s var(--ease-baren) both; }
   .exam-scroll::-webkit-scrollbar { display: none; }
   .exam-q-block {
     margin: auto 0; padding: 8px 0 18px;
@@ -481,9 +495,8 @@
   .exam-debrief {
     margin-top: 14px; padding-top: 12px; position: relative;
     display: flex; flex-direction: column; gap: 7px;
-    animation: debriefReveal 0.22s var(--ease-baren);
+    animation: debriefReveal 0.22s var(--ease-baren) both;
   }
-  @keyframes debriefReveal { from { opacity: 0; transform: translate3d(0, 6px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
   .exam-debrief::before {
     content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
     background: linear-gradient(90deg, var(--hairline-strong) 0%, var(--hairline) 75%, transparent 100%);
@@ -586,10 +599,10 @@
     margin: 2px 0 0; font-size: 12.5px; line-height: 1.56; color: var(--ochre); text-wrap: pretty; word-break: auto-phrase;
   }
 
-  /* 0-Repaint GPU Compositor Voice Orb Halos (transform + opacity only!) */
+  /* 0-repaint GPU composited moonlight halo (transform + opacity only) */
   @keyframes zenOrbHalo {
-    0% { transform: scale(1); opacity: 0.62; }
-    100% { transform: scale(1.42); opacity: 0; }
+    0%, 100% { transform: scale(0.94); opacity: 0.42; }
+    50% { transform: scale(1.24); opacity: 0.92; }
   }
   .voice-altar {
     flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 11px;
@@ -597,31 +610,35 @@
   }
   /* Hasui Moon at Magome Voice Orb (馬込の月 · subtle concentric moonlight rim) */
   .voice-orb {
-    width: 72px; height: 72px; border-radius: 50%;
+    width: 72px; height: 72px; border-radius: 50%; isolation: isolate;
     border: 1px solid var(--hairline-strong);
     background: var(--sheet); color: var(--sumi);
     box-shadow: inset 0 1px 0 var(--card-rim), 0 0 0 6px var(--soft-bg);
     display: inline-flex; align-items: center; justify-content: center;
-    position: relative; isolation: isolate;
-    transition: background 0.26s var(--ease-baren), border-color 0.26s var(--ease-baren), color 0.26s var(--ease-baren), transform 0.14s ease;
+    position: relative; transition: background 0.26s var(--ease-baren), border-color 0.26s var(--ease-baren), color 0.26s var(--ease-baren), transform 0.14s ease;
   }
   .voice-orb::before {
-    content: ""; position: absolute; inset: -3px; border-radius: 50%; pointer-events: none; z-index: -1;
-    border: 2px solid currentColor; opacity: 0; transform: scale(1);
+    content: ""; position: absolute; inset: -7px; border-radius: 50%; pointer-events: none; z-index: -1;
+    opacity: 0; border: 1.5px solid transparent; transform: scale(0.94);
+    transition: opacity 0.24s var(--ease-baren);
   }
   .voice-orb.listening {
     background: var(--moss-soft); border-color: var(--moss); color: var(--moss);
   }
   .voice-orb.listening::before {
+    background: radial-gradient(circle, rgba(38, 93, 83, 0.24) 0%, rgba(38, 93, 83, 0.05) 66%, transparent 100%);
+    border-color: rgba(38, 93, 83, 0.36);
     will-change: transform, opacity;
-    animation: zenOrbHalo 1.85s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    animation: zenOrbHalo 2.1s ease-in-out infinite;
   }
   .voice-orb.speaking {
     background: var(--ochre-soft); border-color: var(--ochre); color: var(--ochre);
   }
   .voice-orb.speaking::before {
+    background: radial-gradient(circle, rgba(214, 142, 64, 0.24) 0%, rgba(214, 142, 64, 0.05) 66%, transparent 100%);
+    border-color: rgba(214, 142, 64, 0.36);
     will-change: transform, opacity;
-    animation: zenOrbHalo 2.3s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    animation: zenOrbHalo 2.5s ease-in-out infinite;
   }
   .voice-orb.exhaled {
     background: var(--moss-soft); border-color: var(--moss-border); color: var(--moss);
@@ -693,10 +710,14 @@
   /* True 90-deg Landscape Fullscreen Video Theater (Zero Flex Squash · Full 100dvh x 100vw) */
   .gt-fs-overlay {
     position: fixed; inset: 0; z-index: 160; background: #060B12; color: #F1ECE2;
-    display: none; align-items: center; justify-content: center; overflow: hidden;
-    opacity: 0; transition: opacity 0.22s var(--ease-baren);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity 0.22s var(--ease-baren), visibility 0s linear 0.22s;
   }
-  .gt-fs-overlay.open { display: flex; opacity: 1; }
+  .gt-fs-overlay.open {
+    opacity: 1; visibility: visible; pointer-events: auto;
+    transition: opacity 0.22s var(--ease-baren), visibility 0s linear 0s;
+  }
   .gt-fs-viewport {
     position: relative; width: 100vw; height: 100dvh; flex-shrink: 0; background: #060B12;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -711,11 +732,13 @@
   .gt-fs-stage { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; }
   .gt-fs-stage video { width: 100%; height: 100%; object-fit: contain; background: #060B12; }
   .gt-fs-seek-toast {
-    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.92);
-    padding: 8px 16px; border-radius: 6px; z-index: 12; pointer-events: none;
-    background: rgba(20, 41, 69, 0.84); border: 1px solid rgba(241, 236, 226, 0.28);
-    color: #F5F1E8; font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: 0.06em;
-    opacity: 0; transition: opacity 0.16s var(--ease-baren), transform 0.16s var(--ease-baren);
+    position: absolute; left: 50%; top: 50%; z-index: 10; pointer-events: none;
+    transform: translate(-50%, -50%) scale(0.92); opacity: 0;
+    padding: 8px 18px; border-radius: 6px;
+    background: rgba(14, 26, 44, 0.84); color: #F5F1E8;
+    border: 1px solid rgba(241, 236, 226, 0.28);
+    font-size: 13.5px; font-variant-numeric: tabular-nums; letter-spacing: 0.08em;
+    transition: opacity 0.16s var(--ease-baren), transform 0.18s var(--ease-baren);
   }
   .gt-fs-seek-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
   .gt-fs-sub {
@@ -738,6 +761,12 @@
   .gt-fs-btn {
     font-size: 13px; color: #F1ECE2; padding: 6px 13px; border-radius: 6px; letter-spacing: 0.05em;
     background: rgba(20, 41, 69, 0.72); border: 1px solid rgba(241, 236, 226, 0.24);
+  }
+  .gt-fs-overlay .scrub-range::-webkit-slider-thumb {
+    background: #F1ECE2; border-color: #0D1726; box-shadow: 0 0 0 1px rgba(241, 236, 226, 0.45);
+  }
+  .gt-fs-overlay .scrub-range::-moz-range-thumb {
+    background: #F1ECE2; border-color: #0D1726; box-shadow: 0 0 0 1px rgba(241, 236, 226, 0.45);
   }
 
   /* 行中 & 行后 (Uniform 上看下点 Ergonomics + Soft Bokashi Bottom Dissolve) */
@@ -873,7 +902,7 @@
   }
   .zen-toast.show { opacity: 0.96; transform: translate(-50%, 0); }
 
-  /* 120Hz Native Woodblock Folio Bottom Sheets (Real Touch Drag-to-Dismiss + Keyboard Lift) */
+  /* 120Hz Native Woodblock Folio Bottom Sheets */
   .modal-mask {
     position: fixed; inset: 0; background: rgba(13, 23, 38, 0.38);
     backdrop-filter: blur(2.5px); -webkit-backdrop-filter: blur(2.5px);
@@ -889,7 +918,6 @@
     opacity: 1; visibility: visible; pointer-events: auto;
     transition: opacity 0.24s var(--ease-baren), visibility 0s linear 0s;
   }
-  .modal-mask.sheet-dragging { transition: none !important; }
   .modal-card {
     width: 100%; max-width: 448px; max-height: 84dvh; overflow-y: auto;
     overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none;
@@ -1008,11 +1036,11 @@
     display: flex; flex-direction: column; justify-content: space-between;
     padding: calc(20px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
     opacity: 0; visibility: hidden; pointer-events: none;
-    transition: opacity 0.26s var(--ease-baren), visibility 0s linear 0.26s;
+    transition: opacity 0.24s var(--ease-baren), visibility 0s linear 0.24s;
   }
   .reel-mask.open {
     opacity: 1; visibility: visible; pointer-events: auto;
-    transition: opacity 0.26s var(--ease-baren), visibility 0s linear 0s;
+    transition: opacity 0.24s var(--ease-baren), visibility 0s linear 0s;
   }
   .reel-top { display: flex; justify-content: space-between; align-items: center; }
   .reel-step-wrap { display: inline-flex; align-items: center; gap: 10px; }
@@ -1022,17 +1050,17 @@
   .reel-stage {
     flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 20px; max-width: 520px; width: 100%; margin: 0 auto; text-align: center;
-    touch-action: none;
-    transition: transform 0.28s cubic-bezier(0.34, 1.38, 0.64, 1), opacity 0.22s var(--ease-baren);
+    touch-action: none; will-change: transform, opacity;
+    transition: transform 0.26s cubic-bezier(0.34, 1.32, 0.64, 1), opacity 0.22s var(--ease-baren);
   }
-  .reel-stage.is-dragging { transition: none !important; will-change: transform; }
-  .reel-stage.is-swapping { opacity: 0.22; transform: scale(0.985); }
+  .reel-stage.is-dragging { transition: none !important; }
+  .reel-stage.is-swapping { opacity: 0.12; transform: translate3d(0, 6px, 0); }
   .reel-plate {
     width: 100%; aspect-ratio: 16 / 9; padding: 5px; border-radius: 3px;
     background: #18273B; border: 1px solid rgba(188, 208, 234, 0.24);
     box-shadow: 0 18px 42px rgba(3, 8, 16, 0.60);
   }
-  .reel-img { width: 100%; height: 100%; border-radius: 1.5px; object-fit: cover; display: block; opacity: 0.96; transition: opacity 0.26s var(--ease-baren); }
+  .reel-img { width: 100%; height: 100%; border-radius: 1.5px; object-fit: cover; display: block; opacity: 0.96; }
   .reel-city { font-size: 12.5px; letter-spacing: 0.16em; color: #E6A856; }
   .reel-text {
     font-family: var(--serif); font-size: 18.5px; font-weight: 300; line-height: 1.76;
@@ -1055,6 +1083,7 @@
     .focal-sub { font-size: 12px; line-height: 1.44; }
     .act-strip, .cue-strip { padding: 7px 0 2px; }
     .film-caption { padding: 6px 0 0; font-size: 12.5px; line-height: 1.44; }
+    .scrub-range { height: 22px; }
     .radio-bottom, .after-dock { gap: 6px; padding-top: 4px; }
     .sumi-btn, .outline-btn { height: 42px; font-size: 14px; }
     .round-ctl { width: 38px; height: 38px; }
@@ -1097,7 +1126,9 @@
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
     }
+    .plate-wrap.playing .plate-img { transform: none !important; }
   }
 </style>
 </head>
@@ -1143,7 +1174,7 @@
       <div class="sub-pane active" id="course-lecture">
         <div>
           <div class="plate-wrap" id="coursePlateWrap">
-            <span class="plate-clip"><img class="plate-img" id="courseCover" decoding="async" alt="" /></span>
+            <span class="plate-clip"><img class="plate-img" id="courseCover" alt="" decoding="async" /></span>
           </div>
           <div class="radio-editorial">
             <div class="radio-kicker">
@@ -1189,7 +1220,7 @@
             <div class="cinema-inner">
               <video class="cinema-video" id="courseFilmVideo" playsinline preload="metadata"></video>
               <div class="cinema-veil" id="courseFilmVeil" aria-label="播放短片">
-                <img class="cinema-poster" id="courseFilmPoster" decoding="async" alt="" />
+                <img class="cinema-poster" id="courseFilmPoster" alt="" decoding="async" />
                 <div class="cinema-play-orb">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><path d="M8 5v14l11-7z"/></svg>
                 </div>
@@ -1238,7 +1269,6 @@
         <span class="sheet-sub" id="examRightHint">12 题</span>
       </div>
 
-<<<<<<< Updated upstream
       <!-- Written Exam Body -->
       <div id="examWrittenWrap" style="display:flex;flex-direction:column;flex:1;min-height:0;">
         <div class="exam-scroll" id="examScrollArea">
@@ -1247,21 +1277,6 @@
               <span id="examProgress">1 / 12</span>
               <span class="eyebrow-sep">·</span>
               <span class="eyebrow-tag" id="examTag">核心考点</span>
-=======
-      <div class="sub-pane active" id="prep-radio">
-        <div>
-          <div class="plate-wrap" id="radioPlateWrap">
-            <span class="plate-clip"><img class="plate-img" id="radioCover" decoding="async" alt="" /></span>
-          </div>
-          <div class="radio-editorial">
-            <div class="radio-kicker">
-              <span id="radioSubCity"></span>
-              <span class="host-trio">
-                <span class="host-name" id="spk-W">文涛</span><span class="host-dot">·</span>
-                <span class="host-name" id="spk-D">文道</span><span class="host-dot">·</span>
-                <span class="host-name" id="spk-X">子东</span>
-              </span>
->>>>>>> Stashed changes
             </div>
             <p class="exam-q-text" id="examPrompt"></p>
           </div>
@@ -1275,22 +1290,10 @@
             <p class="debrief-cue" id="debriefCue"></p>
           </div>
         </div>
-<<<<<<< Updated upstream
         <div class="exam-foot" id="examWrittenFoot">
           <div class="helper-strip" id="examPreRow">
             <button class="ghost-btn" id="btnListenQ">听题</button>
             <button class="ghost-btn" id="btnUnsure">不确定</button>
-=======
-
-        <div class="radio-bottom">
-          <div class="scrub-wrap">
-            <span class="scrub-bubble" id="radioScrubBubble" aria-hidden="true">00:00</span>
-            <input type="range" class="scrub-range" id="radioScrub" min="0" max="100" value="0" step="0.1" aria-label="播放进度" />
-            <div class="scrub-times">
-              <span id="radioCur">00:00</span>
-              <span id="radioDur">00:00</span>
-            </div>
->>>>>>> Stashed changes
           </div>
           <div class="primary-dock" id="examPostRow" style="display:none;">
             <button class="sumi-btn" id="btnNextQ">下一题</button>
@@ -1298,7 +1301,6 @@
         </div>
       </div>
 
-<<<<<<< Updated upstream
       <!-- Exam Result Transcript -->
       <div id="examSummaryWrap" style="display:none;flex-direction:column;flex:1;min-height:0;">
         <div class="exam-summary-box">
@@ -1306,38 +1308,11 @@
           <div class="grade-row">
             <div class="grade-glyph" id="summaryGrade">A+</div>
             <span class="hasui-rakkan" id="summaryRakkan" style="display:none;" aria-hidden="true">通</span>
-=======
-      <div class="sub-pane" id="prep-film">
-        <div>
-          <div class="cinema-box">
-            <div class="cinema-inner">
-              <video class="cinema-video" id="filmVideo" playsinline preload="metadata"></video>
-              <div class="cinema-veil" id="filmVeil" aria-label="播放短片">
-                <img class="cinema-poster" id="filmPoster" decoding="async" alt="" />
-                <div class="cinema-play-orb">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><path d="M8 5v14l11-7z"/></svg>
-                </div>
-              </div>
-            </div>
->>>>>>> Stashed changes
           </div>
           <div class="grade-score" id="summaryScore">12 / 12 · 100%</div>
           <p class="grade-desc" id="summaryDesc"></p>
         </div>
-<<<<<<< Updated upstream
         <div class="exam-foot">
-=======
-
-        <div class="radio-bottom">
-          <div class="scrub-wrap">
-            <span class="scrub-bubble" id="filmScrubBubble" aria-hidden="true">00:00</span>
-            <input type="range" class="scrub-range" id="filmScrub" min="0" max="55" value="0" step="0.1" aria-label="短片进度" />
-            <div class="scrub-times">
-              <span id="filmCur">00:00</span>
-              <span id="filmDur">00:54</span>
-            </div>
-          </div>
->>>>>>> Stashed changes
           <div class="primary-dock">
             <button class="sumi-btn" id="btnSummaryPrimary">进入下一课</button>
           </div>
@@ -1427,12 +1402,8 @@
     </div>
     <div class="folio-scroll-body" id="cityList"></div>
     <div class="sheet-footer">
-<<<<<<< Updated upstream
       <button class="ghost-btn" id="sheetCarToggle">车载连播</button>
-=======
-      <button class="ghost-btn" id="sheetCarToggle">切换六城电台</button>
       <button class="ghost-btn" id="sheetInstallBtn" style="display:none;">装到主屏</button>
->>>>>>> Stashed changes
       <button class="ghost-btn" id="sheetOfflineBtn">存本课离线用</button>
     </div>
   </div>
@@ -1456,7 +1427,7 @@
 <div class="modal-mask" id="spotSheetMask" aria-hidden="true">
   <div class="modal-card" id="spotSheetCard">
     <div class="plate-wrap plate-sheet">
-      <span class="plate-clip"><img class="plate-img" id="spotImg" decoding="async" alt="" /></span>
+      <span class="plate-clip"><img class="plate-img" id="spotImg" alt="" decoding="async" /></span>
     </div>
     <div class="sheet-head"><h3 class="sheet-title" id="spotTitle"></h3></div>
     <p class="focal-sub" id="spotLocal" style="font-size:12px;color:var(--ink-3);margin-bottom:6px;"></p>
@@ -1488,7 +1459,7 @@
       <span class="sheet-sub" id="memoSheetCity"></span>
     </div>
     <div class="plate-wrap plate-sheet" id="memoPreviewWrap" style="display:none;">
-      <span class="plate-clip"><img class="plate-img" id="memoPreviewImg" decoding="async" alt="" /></span>
+      <span class="plate-clip"><img class="plate-img" id="memoPreviewImg" alt="" decoding="async" /></span>
     </div>
     <textarea id="memoTextInput" class="memo-textarea" rows="3" placeholder="记一句课堂顿悟、眼前光影，或家人刚才的一句笑谈"></textarea>
     <div class="sheet-cta-row">
@@ -1509,7 +1480,7 @@
   </div>
   <div class="reel-stage" id="reelStage">
     <div class="reel-plate">
-      <img class="reel-img" id="reelImg" decoding="async" alt="" />
+      <img class="reel-img" id="reelImg" alt="" decoding="async" />
     </div>
     <div class="reel-city" id="reelCity"></div>
     <p class="reel-text" id="reelText"></p>
@@ -1875,176 +1846,182 @@
     });
   }
 
-  const TAB_ORDER = ['course', 'prep', 'during', 'after'];
-  const CMODE_ORDER = ['lecture', 'exam', 'film'];
-  const PREP_ORDER = ['radio', 'film'];
+  const TAB_ORDER = ['course', 'exam', 'during', 'after'];
+  const CMODE_ORDER = ['lecture', 'film'];
   let THUMB_BAR_CACHE = null;
+  function invalidateThumbBarCache() { THUMB_BAR_CACHE = null; }
 
-  function updateThumbBar(immediate) {
+  function updateThumbBar(immediate = false) {
     const bar = $('thumbBar');
-    const wrap = $('thumbTabs');
-    if (!bar || !wrap) return;
-    const apply = () => {
-      if (!THUMB_BAR_CACHE) {
-        const btns = wrap.querySelectorAll('.thumb-tab');
-        const map = {};
-        btns.forEach((b) => {
-          if (b.dataset && b.dataset.tab && b.offsetWidth) {
-            const w = 14;
-            map[b.dataset.tab] = { w, left: b.offsetLeft + (b.offsetWidth - w) / 2 };
-          }
-        });
-        if (Object.keys(map).length) THUMB_BAR_CACHE = map;
-      }
-      const met = THUMB_BAR_CACHE && THUMB_BAR_CACHE[activeTab];
-      if (!met) return;
-      if (immediate) bar.style.transition = 'none';
-      bar.style.transform = `translate3d(${met.left}px, 0, 0)`;
-      bar.style.width = `${met.w}px`;
-      if (immediate) requestAnimationFrame(() => { bar.style.transition = ''; });
-    };
-    if (immediate || THUMB_BAR_CACHE) apply();
-    else requestAnimationFrame(apply);
+    const activeEl = document.querySelector('#thumbTabs .thumb-tab.active');
+    if (!bar || !activeEl) return;
+    if (!THUMB_BAR_CACHE) {
+      THUMB_BAR_CACHE = Object.create(null);
+      document.querySelectorAll('#thumbTabs .thumb-tab').forEach((b) => {
+        if (b.offsetWidth > 0) THUMB_BAR_CACHE[b.dataset.tab] = { left: b.offsetLeft, width: b.offsetWidth };
+      });
+    }
+    const m = THUMB_BAR_CACHE[activeEl.dataset.tab] || { left: activeEl.offsetLeft, width: activeEl.offsetWidth };
+    if (!m || !m.width) return;
+    const w = 14;
+    if (immediate) bar.style.transition = 'none';
+    bar.style.transform = `translate3d(${m.left + (m.width - w) / 2}px, 0, 0)`;
+    bar.style.width = `${w}px`;
+    if (immediate) { void bar.offsetWidth; bar.style.transition = ''; }
   }
 
-  function paintScrubFill(rangeEl, val, maxVal) {
-    if (!rangeEl) return 0;
-    const d = Math.max(0.001, Number(maxVal || rangeEl.max) || 1);
-    const pct = Math.max(0, Math.min(100, (Math.max(0, Number(val) || 0) / d) * 100));
-    const isFs = rangeEl.id === 'gtFsScrub';
-    const fill = isFs ? 'rgba(244,240,232,0.88)' : 'var(--moss)';
-    const track = isFs ? 'rgba(255,255,255,0.22)' : 'var(--track)';
-    rangeEl.style.backgroundImage = `linear-gradient(to right, ${fill} 0%, ${fill} ${pct.toFixed(1)}%, ${track} ${pct.toFixed(1)}%, ${track} 100%)`;
-    return pct;
+  function paintScrubFill(inputEl, cur, dur, darkCinema = false) {
+    if (!inputEl) return;
+    const d = Math.max(0.01, Number(dur) || Number(inputEl.max) || 1);
+    const pct = Math.max(0, Math.min(100, (Math.max(0, Number(cur) || 0) / d) * 100));
+    inputEl.style.backgroundImage = darkCinema
+      ? `linear-gradient(90deg, #F1ECE2 0%, #F1ECE2 ${pct}%, rgba(241, 236, 226, 0.28) ${pct}%, rgba(241, 236, 226, 0.28) 100%)`
+      : `linear-gradient(90deg, var(--sumi) 0%, var(--sumi) ${pct}%, var(--track) ${pct}%, var(--track) 100%)`;
   }
 
   const SCRUB_ACTIVE = Object.create(null);
-  function bindFluidScrubber(rangeId, cfg) {
-    const el = $(rangeId);
+  function bindFluidScrubber(inputId, opts) {
+    const el = $(inputId);
     if (!el) return;
-    const bubbleEl = cfg.bubbleId ? $(cfg.bubbleId) : null;
+    const bubble = opts.bubbleId ? $(opts.bubbleId) : null;
+    let pointerDown = false;
     let rafId = 0;
-    let latestVal = 0;
-    const paintPreview = () => {
-      rafId = 0;
-      const d = Math.max(0.001, cfg.getDuration() || Number(el.max) || 1);
-      const pct = paintScrubFill(el, latestVal, d);
-      if (cfg.curElId && $(cfg.curElId)) $(cfg.curElId).textContent = fmtTime(latestVal);
-      if (typeof cfg.onPreview === 'function') cfg.onPreview(latestVal, d);
-      if (bubbleEl) {
-        const clampedPct = Math.max(10, Math.min(90, pct));
-        bubbleEl.style.setProperty('--bx', `${clampedPct.toFixed(1)}%`);
-        const lbl = typeof cfg.getLabel === 'function' ? cfg.getLabel(latestVal) : '';
-        bubbleEl.textContent = lbl ? `${fmtTime(latestVal)} · ${lbl}` : fmtTime(latestVal);
-        bubbleEl.classList.add('show');
+    let lastVal = 0;
+
+    const showAt = (val) => {
+      const maxV = Math.max(0.01, parseFloat(el.max) || 1);
+      const pct = Math.max(0, Math.min(100, (val / maxV) * 100));
+      paintScrubFill(el, val, maxV, !!opts.darkCinema);
+      if (bubble) {
+        bubble.textContent = opts.getLabel ? opts.getLabel(val) : fmtTime(val);
+        bubble.style.left = `${Math.max(14, Math.min(86, pct))}%`;
+        bubble.classList.add('show');
       }
+      if (opts.onPreview) opts.onPreview(val);
     };
-    const endScrub = (commitVal) => {
-      if (!SCRUB_ACTIVE[rangeId]) return;
-      SCRUB_ACTIVE[rangeId] = false;
+
+    const finish = (shouldCommit) => {
+      if (!pointerDown && !SCRUB_ACTIVE[inputId]) return;
+      pointerDown = false;
+      SCRUB_ACTIVE[inputId] = false;
       el.classList.remove('is-scrubbing');
-      if (bubbleEl) bubbleEl.classList.remove('show');
+      if (bubble) bubble.classList.remove('show');
       if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-      const v = Number.isFinite(commitVal) ? commitVal : parseFloat(el.value || '0');
-      const d = Math.max(0.001, cfg.getDuration() || Number(el.max) || 1);
-      paintScrubFill(el, v, d);
-      if (cfg.curElId && $(cfg.curElId)) $(cfg.curElId).textContent = fmtTime(v);
-      cfg.onCommit(v);
+      window.removeEventListener('pointerup', onWinUp);
+      window.removeEventListener('pointercancel', onWinUp);
+      if (shouldCommit && opts.onCommit) opts.onCommit(parseFloat(el.value || '0'));
     };
-    el.addEventListener('pointerdown', () => {
-      SCRUB_ACTIVE[rangeId] = true;
+    const onWinUp = () => finish(true);
+
+    el.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      pointerDown = true;
+      SCRUB_ACTIVE[inputId] = true;
       el.classList.add('is-scrubbing');
-    }, { passive: true });
+      lastVal = parseFloat(el.value || '0');
+      showAt(lastVal);
+      window.addEventListener('pointerup', onWinUp);
+      window.addEventListener('pointercancel', onWinUp);
+    });
     el.addEventListener('input', (e) => {
       e.stopPropagation();
-      SCRUB_ACTIVE[rangeId] = true;
-      el.classList.add('is-scrubbing');
-      latestVal = parseFloat(e.target.value || '0');
-      if (!rafId) rafId = requestAnimationFrame(paintPreview);
+      lastVal = parseFloat(el.value || '0');
+      if (pointerDown) {
+        if (!rafId) {
+          rafId = requestAnimationFrame(() => {
+            rafId = 0;
+            showAt(lastVal);
+          });
+        }
+      } else {
+        const maxV = Math.max(0.01, parseFloat(el.max) || 1);
+        paintScrubFill(el, lastVal, maxV, !!opts.darkCinema);
+        if (opts.onPreview) opts.onPreview(lastVal);
+        if (opts.onCommit) opts.onCommit(lastVal);
+      }
     });
     el.addEventListener('change', (e) => {
       e.stopPropagation();
-      endScrub(parseFloat(e.target.value || '0'));
+      if (SCRUB_ACTIVE[inputId] || pointerDown) finish(true);
+      else if (opts.onCommit) {
+        const v = parseFloat(el.value || '0');
+        paintScrubFill(el, v, parseFloat(el.max) || 1, !!opts.darkCinema);
+        opts.onCommit(v);
+      }
     });
-    el.addEventListener('pointerup', () => endScrub(parseFloat(el.value || '0')), { passive: true });
-    el.addEventListener('pointercancel', () => endScrub(parseFloat(el.value || '0')), { passive: true });
+    el.addEventListener('blur', () => finish(false));
   }
 
-  function setPlateSrcSmooth(imgEl, url, altTxt) {
-    if (!imgEl || !url) return;
-    if (altTxt !== undefined) imgEl.alt = altTxt;
-    if (imgEl.dataset.curSrc === url) return;
-    const hadPrev = !!imgEl.dataset.curSrc;
-    imgEl.dataset.curSrc = url;
-    if (!hadPrev) {
-      imgEl.src = url;
+  function setPlateSrcSmooth(imgEl, wanted) {
+    if (!imgEl || !wanted || imgEl.dataset.curSrc === wanted) return;
+    imgEl.dataset.wantSrc = wanted;
+    if (!imgEl.dataset.curSrc) {
+      imgEl.dataset.curSrc = wanted;
+      imgEl.src = wanted;
       return;
     }
-    const pre = new Image();
-    pre.src = url;
+    const loader = new Image();
+    loader.decoding = 'async';
+    loader.src = wanted;
     const swap = () => {
-      if (imgEl.dataset.curSrc !== url) return;
+      if (imgEl.dataset.wantSrc !== wanted) return;
       imgEl.classList.add('is-swapping');
       requestAnimationFrame(() => {
-        imgEl.src = url;
+        if (imgEl.dataset.wantSrc !== wanted) return;
+        imgEl.dataset.curSrc = wanted;
+        imgEl.src = wanted;
         requestAnimationFrame(() => imgEl.classList.remove('is-swapping'));
       });
     };
-    if (typeof pre.decode === 'function') pre.decode().then(swap).catch(swap);
-    else { pre.onload = swap; pre.onerror = swap; }
+    if (typeof loader.decode === 'function') loader.decode().then(swap, swap);
+    else { loader.onload = swap; loader.onerror = swap; }
+  }
+
+  let lastPosSyncAt = 0;
+  function syncMediaPosState(audioEl, force = false) {
+    if (!('mediaSession' in navigator) || typeof navigator.mediaSession.setPositionState !== 'function') return;
+    if (!audioEl) return;
+    const now = Date.now();
+    if (!force && now - lastPosSyncAt < 900) return;
+    const d = Number(audioEl.duration);
+    if (!Number.isFinite(d) || d <= 0) return;
+    lastPosSyncAt = now;
+    try {
+      navigator.mediaSession.setPositionState({
+        duration: d,
+        playbackRate: audioEl.playbackRate || 1.0,
+        position: Math.max(0, Math.min(d, Number(audioEl.currentTime) || 0)),
+      });
+    } catch {}
+  }
+
+  function animatePaneDir(el, dirClass) {
+    if (!el || !dirClass) return;
+    el.classList.remove('nav-from-right', 'nav-from-left');
+    void el.offsetWidth;
+    el.classList.add(dirClass);
+    const clean = () => { el.classList.remove('nav-from-right', 'nav-from-left'); el.removeEventListener('animationend', clean); };
+    el.addEventListener('animationend', clean);
   }
 
   function switchTab(tab) {
+    const prevTab = activeTab;
+    const prevIdx = TAB_ORDER.indexOf(prevTab);
+    const nextIdx = TAB_ORDER.indexOf(tab);
+    const dirClass = (prevTab !== tab && prevIdx >= 0 && nextIdx >= 0)
+      ? (nextIdx > prevIdx ? 'nav-from-right' : 'nav-from-left')
+      : '';
     if (tab !== 'exam' && voiceRunning) stopVoiceExamEngine(false);
     if (tab !== 'exam' && !quizAudio.paused) quizAudio.pause();
     clearTimeout(toastTimer);
     $('zenToast').classList.remove('show');
-    const prevTab = activeTab;
-    const dirCls = (prevTab !== tab)
-      ? (TAB_ORDER.indexOf(tab) > TAB_ORDER.indexOf(prevTab) ? 'nav-from-right' : 'nav-from-left')
-      : '';
     activeTab = tab;
     document.querySelectorAll('.view-pane').forEach((p) => {
-      p.classList.remove('nav-from-right', 'nav-from-left');
       const on = p.id === `view-${tab}`;
       p.classList.toggle('active', on);
-      if (on && dirCls) p.classList.add(dirCls);
+      if (on && dirClass) animatePaneDir(p, dirClass);
     });
     document.querySelectorAll('[data-tab]').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
-<<<<<<< Updated upstream
-=======
-    updateHorizon();
-    updateThumbBar(false);
-    updateMiniBar();
-    if (tab === 'during') renderPocketList();
-    if (tab === 'after') renderJournal();
-  }
-
-  function switchCourseSubMode(mode) {
-    const up = currentPreview();
-    if (up && mode !== 'lecture') {
-      toast(`${up.short}完整课与考题待制作，先回法国课体验`);
-      return;
-    }
-    if (mode !== 'exam' && voiceRunning) stopVoiceExamEngine(false);
-    if (mode !== 'exam' && !quizAudio.paused) quizAudio.pause();
-    clearTimeout(toastTimer);
-    $('zenToast').classList.remove('show');
-    const prevMode = courseSubMode;
-    const dirCls = (prevMode !== mode)
-      ? (CMODE_ORDER.indexOf(mode) > CMODE_ORDER.indexOf(prevMode) ? 'nav-from-right' : 'nav-from-left')
-      : '';
-    courseSubMode = mode;
-    document.querySelectorAll('[data-cmode]').forEach((b) => b.classList.toggle('active', b.dataset.cmode === mode));
-    ['lecture', 'exam', 'film'].forEach((k) => {
-      const el = $(`course-${k}`);
-      if (!el) return;
-      el.classList.remove('nav-from-right', 'nav-from-left');
-      const on = mode === k;
-      el.classList.toggle('active', on);
-      if (on && dirCls) el.classList.add(dirCls);
-    });
->>>>>>> Stashed changes
 
     const l = currentLesson();
     if (tab === 'exam' && l) {
@@ -2053,15 +2030,13 @@
       } else {
         renderExamState();
       }
-      const q0 = currentQuestion();
-      const q1 = examSession.queue[examSession.idx + 1];
-      if (q0) warmQuizAudio(q0);
-      if (q1) warmQuizAudio(q1);
+      if (examSession.queue[examSession.idx]) warmQuizAudio(examSession.queue[examSession.idx]);
+      if (examSession.queue[examSession.idx + 1]) warmQuizAudio(examSession.queue[examSession.idx + 1]);
     }
     if (tab === 'during') renderPocketList();
     if (tab === 'after') renderJournal();
     updateHorizon();
-    requestAnimationFrame(updateThumbBar);
+    updateThumbBar();
     updateMiniBar();
   }
 
@@ -2070,10 +2045,15 @@
     $('zenToast').classList.remove('show');
     const l = currentLesson();
     if (mode === 'film' && (!l || !l.film)) mode = 'lecture';
+    const prevMode = courseSubMode;
+    const dirClass = prevMode !== mode
+      ? (CMODE_ORDER.indexOf(mode) > CMODE_ORDER.indexOf(prevMode) ? 'nav-from-right' : 'nav-from-left')
+      : '';
     courseSubMode = mode;
     document.querySelectorAll('[data-cmode]').forEach((b) => b.classList.toggle('active', b.dataset.cmode === mode));
     $('course-lecture').classList.toggle('active', mode === 'lecture');
     $('course-film').classList.toggle('active', mode === 'film');
+    if (dirClass) animatePaneDir(mode === 'film' ? $('course-film') : $('course-lecture'), dirClass);
     updateCourseRightHint();
     updateMiniBar();
   }
@@ -2089,35 +2069,9 @@
       const sec = Math.floor(l.film.duration_sec || 55);
       hintEl.textContent = sec >= 90 ? `${Math.round(sec / 60)} 分钟` : `${sec} 秒`;
     }
-<<<<<<< Updated upstream
     const exHint = $('examRightHint');
     if (exHint) {
       exHint.textContent = examSession.finished ? '成绩单' : `${l.code} · ${(l.quiz || []).length} 题`;
-=======
-  }
-
-  function switchPrepMode(mode) {
-    const prevMode = prepMode;
-    const dirCls = (prevMode !== mode)
-      ? (PREP_ORDER.indexOf(mode) > PREP_ORDER.indexOf(prevMode) ? 'nav-from-right' : 'nav-from-left')
-      : '';
-    prepMode = mode;
-    document.querySelectorAll('[data-prep]').forEach((b) => b.classList.toggle('active', b.dataset.prep === mode));
-    ['radio', 'film'].forEach((k) => {
-      const el = $(`prep-${k}`);
-      if (!el) return;
-      el.classList.remove('nav-from-right', 'nav-from-left');
-      const on = mode === k;
-      el.classList.toggle('active', on);
-      if (on && dirCls) el.classList.add(dirCls);
-    });
-    const c = currentCity();
-    if (mode === 'radio') {
-      $('prepRightHint').textContent = `${Math.round((c ? c.episode.duration_sec : 420) / 60)} 分钟`;
-    } else {
-      const sec = Math.floor((c && c.film ? c.film.duration_sec : 55));
-      $('prepRightHint').textContent = sec >= 90 ? `${Math.round(sec / 60)} 分钟` : `${sec} 秒`;
->>>>>>> Stashed changes
     }
   }
 
@@ -2132,27 +2086,29 @@
   }
 
   /* ==================== COURSE LECTURE ENGINE ==================== */
-<<<<<<< Updated upstream
-  function highlightCourseAct(sec) {
-=======
   let lastCourseActIdx = -1;
-  function highlightCourseAct(sec, smoothScroll = true) {
-    if (activePreviewId) return;
->>>>>>> Stashed changes
-    const l = currentLesson();
-    if (!l || !l.acts || !l.acts.length) return;
+  function getCourseActForSec(l, sec) {
+    if (!l || !l.acts || !l.acts.length) return { idx: 0, act: null };
     let activeIdx = 0;
     l.acts.forEach((a, i) => { if (sec >= a.start - 0.5) activeIdx = i; });
+    return { idx: activeIdx, act: l.acts[activeIdx] || null };
+  }
+
+  function highlightCourseAct(sec, smoothScroll = true) {
+    const l = currentLesson();
+    if (!l || !l.acts || !l.acts.length) return;
+    const { idx: activeIdx, act } = getCourseActForSec(l, sec);
     const btns = document.querySelectorAll('#courseActStrip .act-btn');
     btns.forEach((b, i) => b.classList.toggle('active', i === activeIdx));
     if (activeIdx !== lastCourseActIdx) {
       lastCourseActIdx = activeIdx;
+      const strip = $('courseActStrip');
       const activeBtn = btns[activeIdx];
-      if (smoothScroll && activeBtn && typeof activeBtn.scrollIntoView === 'function' && activeTab === 'course' && courseSubMode === 'lecture') {
-        try { activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch {}
+      if (strip && activeBtn && strip.scrollWidth > strip.clientWidth + 4) {
+        try { activeBtn.scrollIntoView({ behavior: smoothScroll ? 'smooth' : 'auto', block: 'nearest', inline: 'center' }); } catch {}
       }
     }
-    const wanted = (l.acts[activeIdx] && l.acts[activeIdx].cover) || l.cover;
+    const wanted = (act && act.cover) || l.cover;
     if (wanted) setPlateSrcSmooth($('courseCover'), wanted);
   }
 
@@ -2161,13 +2117,13 @@
     state.lessonIdx = (idx + TOUR.lessons.length) % TOUR.lessons.length;
     saveState();
     const l = currentLesson();
+    lastCourseActIdx = -1;
 
     const hasFilm = !!l.film;
     $('btnCourseFilmTab').style.display = hasFilm ? '' : 'none';
     if (!hasFilm && courseSubMode === 'film') switchCourseSubMode('lecture');
 
-    $('courseCover').dataset.curSrc = l.cover;
-    $('courseCover').src = l.cover;
+    setPlateSrcSmooth($('courseCover'), l.cover);
     $('courseCover').alt = l.short;
     $('courseKicker').textContent = `${l.country_label || '法 · 西 · 葡'} · ${l.stage || 'WHY + WHAT'}`;
     $('courseTitle').textContent = l.title;
@@ -2187,8 +2143,13 @@
         const s = parseFloat(b.dataset.lstart || '0');
         pauseAllExcept('course');
         courseAudio.currentTime = s;
+        const d = courseAudio.duration || l.duration_sec || 1;
+        $('courseScrub').value = s;
+        $('courseCur').textContent = fmtTime(s);
+        paintScrubFill($('courseScrub'), s, d);
+        syncMediaPosState(courseAudio, true);
         courseAudio.play().catch(() => {});
-        highlightCourseAct(s);
+        highlightCourseAct(s, true);
       });
     });
     refreshStripFade(strip);
@@ -2199,22 +2160,30 @@
       courseAudio.src = l.audio;
       courseAudio.playbackRate = RATES[state.rateIdx] || 1.0;
       const savedPos = state.lessonPos[l.id] || 0;
-      paintScrubFill($('courseScrub'), savedPos, l.duration_sec || 1);
+      const estDur = l.duration_sec || 1;
+      $('courseScrub').max = estDur;
+      const initPos = (savedPos > 3 && savedPos < estDur - 10) ? savedPos : 0;
+      $('courseScrub').value = initPos;
+      $('courseCur').textContent = fmtTime(initPos);
+      paintScrubFill($('courseScrub'), initPos, estDur);
       courseAudio.onloadedmetadata = () => {
-        const d = courseAudio.duration || l.duration_sec || 1;
+        const d = courseAudio.duration || l.duration_sec;
         $('courseScrub').max = d;
         $('courseDur').textContent = fmtTime(d);
-        if (savedPos > 3 && savedPos < d - 10) {
-          courseAudio.currentTime = savedPos;
-          $('courseScrub').value = savedPos;
-          $('courseCur').textContent = fmtTime(savedPos);
-          paintScrubFill($('courseScrub'), savedPos, d);
-          highlightCourseAct(savedPos, false);
-        } else {
-          $('courseScrub').value = 0;
-          $('courseCur').textContent = '00:00';
-          paintScrubFill($('courseScrub'), 0, d);
+        if (!SCRUB_ACTIVE.courseScrub) {
+          if (savedPos > 3 && savedPos < d - 10) {
+            courseAudio.currentTime = savedPos;
+            $('courseScrub').value = savedPos;
+            $('courseCur').textContent = fmtTime(savedPos);
+            paintScrubFill($('courseScrub'), savedPos, d);
+            highlightCourseAct(savedPos, false);
+          } else {
+            $('courseScrub').value = 0;
+            $('courseCur').textContent = '00:00';
+            paintScrubFill($('courseScrub'), 0, d);
+          }
         }
+        syncMediaPosState(courseAudio, true);
         if (autoPlay) { pauseAllExcept('course'); courseAudio.play().catch(() => {}); }
       };
       if (autoPlay) { pauseAllExcept('course'); courseAudio.play().catch(() => {}); }
@@ -2243,7 +2212,11 @@
       $('courseFilmCueStrip').querySelectorAll('.cue-link').forEach((btn) => {
         btn.addEventListener('click', () => {
           pauseAllExcept('courseFilm');
-          courseFilmVideo.currentTime = parseFloat(btn.dataset.csec || '0');
+          const sec = parseFloat(btn.dataset.csec || '0');
+          courseFilmVideo.currentTime = sec;
+          $('courseFilmScrub').value = sec;
+          $('courseFilmCur').textContent = fmtTime(sec);
+          paintScrubFill($('courseFilmScrub'), sec, courseFilmVideo.duration || dur);
           courseFilmVideo.play().catch(() => {});
         });
       });
@@ -2268,48 +2241,6 @@
     updateCourseMediaSession();
   }
 
-<<<<<<< Updated upstream
-=======
-  function loadUpcomingPreview(uid) {
-    const up = (TOUR.upcoming || []).find((x) => x.id === uid);
-    if (!up) return;
-    if (voiceRunning) stopVoiceExamEngine(true);
-    activePreviewId = uid;
-    switchCourseSubMode('lecture');
-    $('btnExamSubTab').style.display = 'none';
-    $('btnCourseFilmTab').style.display = 'none';
-    $('btnOpenBlackboard').style.display = 'none';
-
-    setPlateSrcSmooth($('courseCover'), up.cover, up.short);
-    $('courseKicker').textContent = `${up.code} · 路线速览`;
-    $('courseTitle').textContent = String(up.title || '').replace(/（待深做）/g, '');
-    $('courseSub').textContent = up.sub;
-    $('courseDur').textContent = fmtTime(up.duration_sec);
-    $('courseActStrip').innerHTML = `
-      <span style="font-size:12px;color:var(--ink-3);">路线速览导听 · 完整三课筹备中</span>
-      <button class="act-btn" id="btnBackToFranceCourse" style="color:var(--sumi);margin-left:auto;">回法国通识课 ›</button>
-    `;
-    $('btnBackToFranceCourse').addEventListener('click', () => loadLesson(state.lessonIdx, false));
-
-    courseAudio.pause();
-    courseAudio.dataset.lid = up.id;
-    courseAudio.src = up.audio;
-    courseAudio.playbackRate = RATES[state.rateIdx] || 1.0;
-    paintScrubFill($('courseScrub'), 0, up.duration_sec || 1);
-    courseAudio.onloadedmetadata = () => {
-      const d = courseAudio.duration || up.duration_sec || 1;
-      $('courseScrub').max = d;
-      $('courseDur').textContent = fmtTime(d);
-      $('courseScrub').value = 0;
-      $('courseCur').textContent = '00:00';
-      paintScrubFill($('courseScrub'), 0, d);
-    };
-    syncCourseButtons();
-    updateCourseRightHint();
-    updateHorizon();
-  }
-
->>>>>>> Stashed changes
   function syncCourseButtons() {
     const l = currentLesson();
     const playing = !courseAudio.paused;
@@ -2337,21 +2268,6 @@
     updateMiniBar();
   }
 
-  let lastCoursePosSyncMs = 0;
-  function syncMediaPosState(audioEl, fallbackDur, force) {
-    if (!('mediaSession' in navigator) || !navigator.mediaSession.setPositionState) return;
-    const now = Date.now();
-    if (!force && now - lastCoursePosSyncMs < 4000) return;
-    try {
-      const d = (audioEl.duration && isFinite(audioEl.duration) && audioEl.duration > 0) ? audioEl.duration : (fallbackDur || 0);
-      if (d <= 0) return;
-      const pos = Math.max(0, Math.min(d, audioEl.currentTime || 0));
-      const rate = (audioEl.playbackRate && isFinite(audioEl.playbackRate) && audioEl.playbackRate > 0) ? audioEl.playbackRate : 1;
-      navigator.mediaSession.setPositionState({ duration: d, playbackRate: rate, position: pos });
-      lastCoursePosSyncMs = now;
-    } catch {}
-  }
-
   function updateCourseMediaSession() {
     if (!('mediaSession' in navigator)) return;
     const l = currentLesson();
@@ -2365,54 +2281,46 @@
       });
       navigator.mediaSession.setActionHandler('play', () => { pauseAllExcept('course'); courseAudio.play().catch(() => {}); });
       navigator.mediaSession.setActionHandler('pause', () => courseAudio.pause());
-<<<<<<< Updated upstream
-      navigator.mediaSession.setActionHandler('seekbackward', () => { courseAudio.currentTime = Math.max(0, courseAudio.currentTime - 15); });
-      navigator.mediaSession.setActionHandler('seekforward', () => { courseAudio.currentTime = Math.min(courseAudio.duration || 9999, courseAudio.currentTime + 30); });
+      navigator.mediaSession.setActionHandler('seekbackward', () => {
+        courseAudio.currentTime = Math.max(0, courseAudio.currentTime - 15);
+        syncMediaPosState(courseAudio, true);
+      });
+      navigator.mediaSession.setActionHandler('seekforward', () => {
+        courseAudio.currentTime = Math.min(courseAudio.duration || 9999, courseAudio.currentTime + 30);
+        syncMediaPosState(courseAudio, true);
+      });
+      navigator.mediaSession.setActionHandler('seekto', (details) => {
+        if (details && typeof details.seekTime === 'number') {
+          courseAudio.currentTime = Math.max(0, Math.min(courseAudio.duration || 9999, details.seekTime));
+          paintScrubFill($('courseScrub'), courseAudio.currentTime, courseAudio.duration || l.duration_sec || 1);
+          syncMediaPosState(courseAudio, true);
+        }
+      });
       navigator.mediaSession.setActionHandler('previoustrack', () => loadLesson(state.lessonIdx - 1, true));
       navigator.mediaSession.setActionHandler('nexttrack', () => loadLesson(state.lessonIdx + 1, true));
-=======
-      navigator.mediaSession.setActionHandler('seekbackward', () => { courseAudio.currentTime = Math.max(0, courseAudio.currentTime - 15); syncMediaPosState(courseAudio, item.duration_sec, true); });
-      navigator.mediaSession.setActionHandler('seekforward', () => { courseAudio.currentTime = Math.min(courseAudio.duration || 9999, courseAudio.currentTime + 30); syncMediaPosState(courseAudio, item.duration_sec, true); });
-      navigator.mediaSession.setActionHandler('seekto', (details) => {
-        if (!details || typeof details.seekTime !== 'number' || !isFinite(details.seekTime)) return;
-        courseAudio.currentTime = Math.max(0, Math.min(courseAudio.duration || item.duration_sec || 9999, details.seekTime));
-        syncMediaPosState(courseAudio, item.duration_sec, true);
-      });
-      syncMediaPosState(courseAudio, item.duration_sec, true);
->>>>>>> Stashed changes
+      syncMediaPosState(courseAudio, true);
     } catch {}
   }
 
   courseAudio.addEventListener('play', () => { syncCourseButtons(); updateCourseMediaSession(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing'; });
-  courseAudio.addEventListener('pause', () => { syncCourseButtons(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused'; });
+  courseAudio.addEventListener('pause', () => { syncCourseButtons(); syncMediaPosState(courseAudio, true); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused'; });
   courseAudio.addEventListener('timeupdate', () => {
     const l = currentLesson();
     if (!l) return;
     const t = courseAudio.currentTime || 0;
-<<<<<<< Updated upstream
     const d = courseAudio.duration || l.duration_sec || 1;
-    $('courseScrub').max = d;
-    $('courseScrub').value = t;
-    $('courseCur').textContent = fmtTime(t);
-=======
-    const d = courseAudio.duration || item.duration_sec || 1;
     if (!SCRUB_ACTIVE.courseScrub) {
       $('courseScrub').max = d;
       $('courseScrub').value = t;
       $('courseCur').textContent = fmtTime(t);
       paintScrubFill($('courseScrub'), t, d);
+      highlightCourseAct(t, true);
     }
->>>>>>> Stashed changes
-    highlightCourseAct(t);
+    syncMediaPosState(courseAudio, false);
     let spk = '';
     for (const seg of (l.timeline || [])) { if (t >= seg.s && t <= seg.e + 0.15) { spk = seg.spk; break; } }
     ['W', 'D', 'X'].forEach((k) => { const el = $(`cspk-${k}`); if (el) el.classList.toggle('speaking', spk === k); });
-<<<<<<< Updated upstream
     if (Math.floor(t) % 4 === 0) {
-=======
-    syncMediaPosState(courseAudio, d, false);
-    if (!up && Math.floor(t) % 4 === 0) {
->>>>>>> Stashed changes
       state.lessonPos[l.id] = Math.floor(t);
       if (t / d >= 0.85 && !state.heardLessons[l.id]) {
         state.heardLessons[l.id] = Date.now();
@@ -2450,34 +2358,42 @@
     else courseAudio.pause();
   });
   $('btnCourseBack').addEventListener('click', () => {
-    const t = Math.max(0, (courseAudio.currentTime || 0) - 15);
-    courseAudio.currentTime = t;
-    paintScrubFill($('courseScrub'), t, courseAudio.duration || 1);
-    syncMediaPosState(courseAudio, courseAudio.duration || 0, true);
+    const l = currentLesson();
+    const nv = Math.max(0, (courseAudio.currentTime || 0) - 15);
+    courseAudio.currentTime = nv;
+    $('courseScrub').value = nv;
+    $('courseCur').textContent = fmtTime(nv);
+    paintScrubFill($('courseScrub'), nv, courseAudio.duration || (l && l.duration_sec) || 1);
+    highlightCourseAct(nv, true);
+    syncMediaPosState(courseAudio, true);
   });
   $('btnCourseFwd').addEventListener('click', () => {
-    const d = courseAudio.duration || 9999;
-    const t = Math.min(d, (courseAudio.currentTime || 0) + 30);
-    courseAudio.currentTime = t;
-    paintScrubFill($('courseScrub'), t, d);
-    syncMediaPosState(courseAudio, d, true);
+    const l = currentLesson();
+    const d = courseAudio.duration || (l && l.duration_sec) || 9999;
+    const nv = Math.min(d, (courseAudio.currentTime || 0) + 30);
+    courseAudio.currentTime = nv;
+    $('courseScrub').value = nv;
+    $('courseCur').textContent = fmtTime(nv);
+    paintScrubFill($('courseScrub'), nv, d);
+    highlightCourseAct(nv, true);
+    syncMediaPosState(courseAudio, true);
   });
   bindFluidScrubber('courseScrub', {
     bubbleId: 'courseScrubBubble',
-    curElId: 'courseCur',
-    getDuration: () => courseAudio.duration || (currentPreview() || currentLesson() || {}).duration_sec || 1,
     getLabel: (v) => {
-      const l = !activePreviewId && currentLesson();
-      if (!l || !l.acts) return '';
-      let lbl = '';
-      l.acts.forEach((a) => { if (v >= a.start - 0.5) lbl = a.short || ''; });
-      return lbl;
+      const l = currentLesson();
+      const { act } = getCourseActForSec(l, v);
+      return act ? `${fmtTime(v)} · ${act.short}` : fmtTime(v);
     },
-    onPreview: (v) => highlightCourseAct(v, false),
+    onPreview: (v) => {
+      $('courseCur').textContent = fmtTime(v);
+      highlightCourseAct(v, false);
+    },
     onCommit: (v) => {
       courseAudio.currentTime = v;
+      $('courseCur').textContent = fmtTime(v);
       highlightCourseAct(v, true);
-      syncMediaPosState(courseAudio, courseAudio.duration || 0, true);
+      syncMediaPosState(courseAudio, true);
     },
   });
   $('btnCourseRate').addEventListener('click', () => {
@@ -2485,11 +2401,7 @@
     courseAudio.playbackRate = RATES[state.rateIdx];
     saveState();
     syncCourseButtons();
-<<<<<<< Updated upstream
-=======
-    syncRadioButtons();
-    syncMediaPosState(courseAudio, courseAudio.duration || 0, true);
->>>>>>> Stashed changes
+    syncMediaPosState(courseAudio, true);
   });
   $('btnCourseBookmark').addEventListener('click', () => {
     const l = currentLesson();
@@ -2741,7 +2653,23 @@
       $('examPreRow').style.display = 'flex';
       $('examPostRow').style.display = 'none';
     }
-    $('examScrollArea').scrollTop = 0;
+    const scArea = $('examScrollArea');
+    scArea.scrollTop = 0;
+    scArea.style.transform = '';
+    scArea.style.opacity = '';
+    scArea.classList.remove('ex-dragging', 'ex-settling', 'ex-fly-right');
+    if (examSession.queue[examSession.idx + 1]) warmQuizAudio(examSession.queue[examSession.idx + 1]);
+  }
+
+  function warmQuizAudio(q) {
+    if (!q) return;
+    if (!warmQuizAudio._seen) warmQuizAudio._seen = new Set();
+    const urls = [q.q_audio, q.b_audio, q.e_audio, q.q_parts && q.q_parts.stem, ...((q.q_parts && q.q_parts.opts) || [])].filter(Boolean);
+    urls.forEach((u) => {
+      if (warmQuizAudio._seen.has(u)) return;
+      warmQuizAudio._seen.add(u);
+      try { fetch(u, { mode: 'same-origin' }).catch(() => {}); } catch {}
+    });
   }
 
   function recordQuestionResult(q, isCorrect) {
@@ -2780,17 +2708,6 @@
     renderExamState();
   }
 
-  const WARMED_AUDIO_URLS = new Set();
-  function warmQuizAudio(q) {
-    if (!q || location.protocol === 'file:') return;
-    const urls = [q.q_audio, q.b_audio, q.e_audio, q.q_parts && q.q_parts.stem, ...((q.q_parts && q.q_parts.opts) || [])].filter(Boolean);
-    urls.forEach((u) => {
-      if (WARMED_AUDIO_URLS.has(u)) return;
-      WARMED_AUDIO_URLS.add(u);
-      try { fetch(u, { priority: 'low' }).catch(() => {}); } catch {}
-    });
-  }
-
   function submitWrittenAnswer(origIdx) {
     if (examSession.answered) return;
     const q = currentQuestion();
@@ -2802,19 +2719,10 @@
     playZenBell(isOk ? 'ok' : 'miss');
     renderExamState();
     if (!isOk && (q.b_audio || q.e_audio)) playQuizClip(q.b_audio || q.e_audio, null);
-    const nextQ = examSession.queue[examSession.idx + 1];
-    if (nextQ) warmQuizAudio(nextQ);
   }
 
-  let examAdvanceLocked = false;
   function advanceExamQuestion() {
     if (!quizAudio.paused) quizAudio.pause();
-    const area = $('examScrollArea');
-    if (area) {
-      area.classList.remove('ex-dragging', 'ex-settling', 'ex-fly-right', 'ex-enter');
-      area.style.transform = '';
-      area.style.opacity = '';
-    }
     if (examSession.idx + 1 >= examSession.queue.length) {
       finalizeExamSession();
       return;
@@ -2824,84 +2732,85 @@
     examSession.pickedOrigIdx = -1;
     examSession.shuffledMap = shuffleIndices(4);
     renderExamState();
-    const curQ = currentQuestion();
-    if (curQ) warmQuizAudio(curQ);
-    if (area) {
-      void area.offsetWidth;
-      area.classList.add('ex-enter');
+    const sc = $('examScrollArea');
+    if (sc && examMode === 'written') {
+      sc.classList.remove('ex-enter');
+      void sc.offsetWidth;
+      sc.classList.add('ex-enter');
+      const clean = () => { sc.classList.remove('ex-enter'); sc.removeEventListener('animationend', clean); };
+      sc.addEventListener('animationend', clean);
     }
   }
 
-  // 120Hz Right-Swipe-to-Next & Desktop Wheel-Down-to-Next on Answered Written Exam
+  // 120Hz right-swipe-to-next & desktop wheel-down-to-next on answered written exam cards
   (() => {
-    const area = $('examScrollArea');
-    if (!area) return;
-    let sx = 0, sy = 0, st = 0, dx = 0, mode = '', active = false;
-    area.addEventListener('touchstart', (e) => {
-      if (examMode !== 'written' || !examSession.answered || examSession.finished || examAdvanceLocked || e.touches.length !== 1) return;
+    const sc = $('examScrollArea');
+    if (!sc) return;
+    let sx = 0, sy = 0, st = 0, locked = '', curDx = 0, busyFly = false;
+    sc.addEventListener('touchstart', (e) => {
+      if (busyFly || examMode !== 'written' || !examSession.answered || examSession.finished) return;
+      if (e.touches.length !== 1) return;
       sx = e.touches[0].clientX;
       sy = e.touches[0].clientY;
-      st = performance.now();
-      dx = 0; mode = ''; active = true;
+      st = Date.now();
+      locked = '';
+      curDx = 0;
     }, { passive: true });
-    area.addEventListener('touchmove', (e) => {
-      if (!active || e.touches.length !== 1) return;
-      const mx = e.touches[0].clientX - sx;
-      const my = e.touches[0].clientY - sy;
-      if (!mode) {
-        if (Math.abs(mx) < 10 && Math.abs(my) < 10) return;
-        if (mx > 0 && Math.abs(mx) > Math.abs(my) * 1.15) {
-          mode = 'h';
-          area.classList.remove('ex-settling', 'ex-enter');
-          area.classList.add('ex-dragging');
-        } else {
-          mode = 'v';
-          active = false;
-          return;
-        }
+    sc.addEventListener('touchmove', (e) => {
+      if (busyFly || !st || examMode !== 'written' || !examSession.answered || examSession.finished) return;
+      const dx = e.touches[0].clientX - sx;
+      const dy = e.touches[0].clientY - sy;
+      if (!locked) {
+        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+        locked = (dx > 10 && Math.abs(dx) > Math.abs(dy) * 1.25) ? 'x' : 'y';
       }
-      if (mode === 'h') {
-        if (e.cancelable) e.preventDefault();
-        dx = Math.max(0, mx);
-        const rot = Math.min(5, dx * 0.025);
-        const op = Math.max(0.45, 1 - dx / 420);
-        area.style.transform = `translate3d(${dx.toFixed(1)}px, ${(dx * 0.03).toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)`;
-        area.style.opacity = op.toFixed(3);
-      }
-    }, { passive: false });
+      if (locked !== 'x') return;
+      curDx = Math.max(0, Math.min(180, dx));
+      sc.classList.add('ex-dragging');
+      sc.classList.remove('ex-settling', 'ex-fly-right', 'ex-enter');
+      sc.style.transform = `translate3d(${curDx}px, 0, 0)`;
+      sc.style.opacity = String(Math.max(0.28, 1 - curDx / 220));
+    }, { passive: true });
     const endSwipe = () => {
-      if (!active || mode !== 'h') { active = false; mode = ''; return; }
-      active = false; mode = '';
-      const dt = Math.max(16, performance.now() - st);
-      const vel = dx / dt;
-      area.classList.remove('ex-dragging');
-      if (dx >= 78 || (dx >= 38 && vel > 0.42)) {
-        examAdvanceLocked = true;
-        area.classList.add('ex-fly-right');
+      if (!st) return;
+      const dt = Math.max(1, Date.now() - st);
+      const wasX = locked === 'x';
+      const dx = curDx;
+      st = 0; locked = ''; curDx = 0;
+      if (!wasX) return;
+      sc.classList.remove('ex-dragging');
+      if (dx > 76 || (dx > 42 && dx / dt > 0.42)) {
+        busyFly = true;
+        sc.style.transform = '';
+        sc.style.opacity = '';
+        sc.classList.add('ex-fly-right');
         setTimeout(() => {
-          examAdvanceLocked = false;
+          busyFly = false;
+          sc.classList.remove('ex-fly-right');
           advanceExamQuestion();
         }, 185);
       } else {
-        area.classList.add('ex-settling');
-        area.style.transform = '';
-        area.style.opacity = '';
-        setTimeout(() => area.classList.remove('ex-settling'), 300);
+        sc.classList.add('ex-settling');
+        sc.style.transform = 'translate3d(0, 0, 0)';
+        sc.style.opacity = '1';
+        setTimeout(() => {
+          sc.classList.remove('ex-settling');
+          sc.style.transform = '';
+          sc.style.opacity = '';
+        }, 290);
       }
     };
-    area.addEventListener('touchend', endSwipe, { passive: true });
-    area.addEventListener('touchcancel', endSwipe, { passive: true });
+    sc.addEventListener('touchend', endSwipe, { passive: true });
+    sc.addEventListener('touchcancel', endSwipe, { passive: true });
 
-    let wheelCd = 0;
-    area.addEventListener('wheel', (e) => {
-      if (examMode !== 'written' || !examSession.answered || examSession.finished || examAdvanceLocked) return;
-      if (e.deltaY <= 38) return;
-      const atBottom = area.scrollHeight - area.clientHeight - area.scrollTop <= 4;
-      if (!atBottom) return;
-      const now = Date.now();
-      if (now - wheelCd < 420) return;
-      wheelCd = now;
-      advanceExamQuestion();
+    let lastWheelNextAt = 0;
+    sc.addEventListener('wheel', (e) => {
+      if (examMode !== 'written' || !examSession.answered || examSession.finished) return;
+      const atBottom = sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 4;
+      if (atBottom && e.deltaY > 44 && Date.now() - lastWheelNextAt > 440) {
+        lastWheelNextAt = Date.now();
+        advanceExamQuestion();
+      }
     }, { passive: true });
   })();
 
@@ -4057,52 +3966,49 @@
   let fsRafId = 0;
   let fsSeekToastTimer = null;
 
-  function showFsSeekToast(label) {
-    const el = $('gtFsSeekToast');
-    if (!el) return;
-    el.textContent = label;
-    el.classList.add('show');
-    clearTimeout(fsSeekToastTimer);
-    fsSeekToastTimer = setTimeout(() => el.classList.remove('show'), 680);
-  }
-  function getFsSubs() {
-    if (fsVideo === courseFilmVideo) {
-      const l = currentLesson();
-      return (l && l.film && l.film.subtitles) || [];
-    }
-    const c = currentCity();
-    return (c && c.film && c.film.subtitles) || [];
-  }
-  function syncFsFrame() {
-    if (!fsVideo) { fsRafId = 0; return; }
-    const t = fsVideo.currentTime || 0;
-    const d = (fsVideo.duration && isFinite(fsVideo.duration) && fsVideo.duration > 0) ? fsVideo.duration : 55;
-    if (!SCRUB_ACTIVE.gtFsScrub) {
-      $('gtFsScrub').max = d;
-      $('gtFsScrub').value = t;
-      paintScrubFill($('gtFsScrub'), t, d);
-      $('gtFsTime').textContent = `${fmtTime(t)} / ${fmtTime(d)}`;
-    }
-    if (showSubtitles) {
-      const hit = getFsSubs().find((s) => t >= s.s - 0.15 && t <= s.e + 0.35);
-      const txt = hit ? hit.text : '';
-      if ($('gtFsSub').textContent !== txt) $('gtFsSub').textContent = txt;
-    }
-    fsRafId = requestAnimationFrame(syncFsFrame);
-  }
-  function startGtFsRaf() {
-    if (!fsRafId && fsVideo) fsRafId = requestAnimationFrame(syncFsFrame);
-  }
-  function stopGtFsRaf() {
-    if (fsRafId) { cancelAnimationFrame(fsRafId); fsRafId = 0; }
-  }
-
   function showFsHud() {
     $('gtFsHud').classList.remove('hidden-hud');
     clearTimeout(fsHudTimer);
     if (fsVideo && !fsVideo.paused) {
       fsHudTimer = setTimeout(() => $('gtFsHud').classList.add('hidden-hud'), 3000);
     }
+  }
+  function flashFsSeekToast(label) {
+    const el = $('gtFsSeekToast');
+    if (!el) return;
+    el.textContent = label;
+    el.classList.add('show');
+    clearTimeout(fsSeekToastTimer);
+    fsSeekToastTimer = setTimeout(() => el.classList.remove('show'), 720);
+  }
+  function syncFsFrame() {
+    if (!fsVideo) return;
+    const l = currentLesson();
+    const t = fsVideo.currentTime || 0;
+    const d = fsVideo.duration || (l && l.film && l.film.duration_sec) || 55;
+    if (!SCRUB_ACTIVE.gtFsScrub) {
+      $('gtFsScrub').max = d;
+      $('gtFsScrub').value = t;
+      paintScrubFill($('gtFsScrub'), t, d, true);
+      $('gtFsTime').textContent = `${fmtTime(t)} / ${fmtTime(d)}`;
+    }
+    if (showSubtitles && l && l.film) {
+      const hit = (l.film.subtitles || []).find((s) => t >= s.s - 0.15 && t <= s.e + 0.35);
+      $('gtFsSub').textContent = hit ? hit.text : '';
+    }
+  }
+  function stopGtFsRaf() {
+    if (fsRafId) { cancelAnimationFrame(fsRafId); fsRafId = 0; }
+  }
+  function startGtFsRaf() {
+    stopGtFsRaf();
+    const tick = () => {
+      if (!fsVideo || !$('gtFsOverlay').classList.contains('open')) { fsRafId = 0; return; }
+      syncFsFrame();
+      if (!fsVideo.paused) fsRafId = requestAnimationFrame(tick);
+      else fsRafId = 0;
+    };
+    fsRafId = requestAnimationFrame(tick);
   }
   function openGtFullscreen(videoEl, title) {
     if (!videoEl || fsVideo) return;
@@ -4116,20 +4022,17 @@
     ov.classList.add('open', 'force-rot');
     ov.setAttribute('aria-hidden', 'false');
     $('btnGtFsPlay').textContent = wasPlaying ? '暂停' : '播放';
-    const d = (videoEl.duration && isFinite(videoEl.duration)) ? videoEl.duration : 55;
-    const t = videoEl.currentTime || 0;
-    $('gtFsScrub').max = d;
-    $('gtFsScrub').value = t;
-    paintScrubFill($('gtFsScrub'), t, d);
-    $('gtFsTime').textContent = `${fmtTime(t)} / ${fmtTime(d)}`;
+    syncFsFrame();
     showFsHud();
-    startGtFsRaf();
     pushNavLayer('gtfs');
     try {
       if (ov.requestFullscreen) ov.requestFullscreen().catch(() => {});
       if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {});
     } catch {}
-    if (wasPlaying) videoEl.play().catch(() => {});
+    if (wasPlaying) {
+      videoEl.play().catch(() => {});
+      startGtFsRaf();
+    }
   }
   function closeGtFullscreen(fromPop = false) {
     if (!fsVideo) return;
@@ -4154,73 +4057,89 @@
   }
   document.addEventListener('fullscreenchange', () => {
     if (!document.fullscreenElement && fsVideo && $('gtFsOverlay').classList.contains('open')) {
-      closeGtFullscreen();
+      closeGtFullscreen(false);
     }
   });
-  $('btnGtFsClose').addEventListener('click', (e) => { e.stopPropagation(); closeGtFullscreen(); });
+  $('btnGtFsClose').addEventListener('click', (e) => { e.stopPropagation(); closeGtFullscreen(false); });
   $('btnGtFsPlay').addEventListener('click', (e) => {
     e.stopPropagation();
     if (!fsVideo) return;
-    if (fsVideo.paused) fsVideo.play().catch(() => {});
-    else fsVideo.pause();
+    if (fsVideo.paused) { fsVideo.play().catch(() => {}); startGtFsRaf(); }
+    else { fsVideo.pause(); stopGtFsRaf(); }
     $('btnGtFsPlay').textContent = fsVideo.paused ? '播放' : '暂停';
     showFsHud();
   });
   bindFluidScrubber('gtFsScrub', {
-    getDuration: () => (fsVideo && fsVideo.duration && isFinite(fsVideo.duration)) ? fsVideo.duration : 55,
-    onPreview: (v, d) => {
+    darkCinema: true,
+    onPreview: (v) => {
+      if (!fsVideo) return;
+      const d = fsVideo.duration || parseFloat($('gtFsScrub').max) || 55;
       $('gtFsTime').textContent = `${fmtTime(v)} / ${fmtTime(d)}`;
       showFsHud();
     },
     onCommit: (v) => {
       if (!fsVideo) return;
       fsVideo.currentTime = v;
+      syncFsFrame();
       showFsHud();
     },
   });
+  // Fullscreen single-tap HUD toggle, double-tap left/right ±10s seek, and swipe-down-to-exit
   (() => {
     const vp = $('gtFsViewport');
-    let lastTapMs = 0, singleTapTimer = null;
+    if (!vp) return;
+    let lastTapAt = 0, lastTapZone = '', singleTapTimer = null;
+    let tsx = 0, tsy = 0, swipingOut = false;
+
+    vp.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1 || e.target.closest('.gt-fs-top, .gt-fs-bot')) { tsx = 0; tsy = 0; return; }
+      tsx = e.touches[0].clientX;
+      tsy = e.touches[0].clientY;
+      swipingOut = false;
+    }, { passive: true });
+    vp.addEventListener('touchend', (e) => {
+      if (!tsx && !tsy) return;
+      const ch = e.changedTouches && e.changedTouches[0];
+      if (!ch) return;
+      const dx = ch.clientX - tsx;
+      const dy = ch.clientY - tsy;
+      tsx = 0; tsy = 0;
+      const ov = $('gtFsOverlay');
+      const isPortRot = ov.classList.contains('force-rot') && window.innerHeight > window.innerWidth;
+      if ((!isPortRot && dy > 78 && Math.abs(dy) > Math.abs(dx) * 1.3) ||
+          (isPortRot && ((dx < -78 && Math.abs(dx) > Math.abs(dy) * 1.3) || (dy > 96 && Math.abs(dy) > Math.abs(dx) * 1.4)))) {
+        swipingOut = true;
+        closeGtFullscreen(false);
+      }
+    }, { passive: true });
+
     vp.addEventListener('click', (e) => {
+      if (swipingOut) { swipingOut = false; return; }
       if (e.target.closest('.gt-fs-top, .gt-fs-bot')) return;
+      if (!fsVideo) return;
+      const ov = $('gtFsOverlay');
+      const isPortRot = ov.classList.contains('force-rot') && window.innerHeight > window.innerWidth;
+      const ratio = isPortRot ? (e.clientY / Math.max(1, window.innerHeight)) : (e.clientX / Math.max(1, window.innerWidth));
+      const zone = ratio < 0.38 ? 'left' : (ratio > 0.62 ? 'right' : 'mid');
       const now = Date.now();
-      const isRot = window.innerHeight > window.innerWidth && $('gtFsOverlay').classList.contains('force-rot');
-      const ratio = isRot ? (e.clientY / Math.max(1, window.innerHeight)) : (e.clientX / Math.max(1, window.innerWidth));
-      if (now - lastTapMs < 290 && fsVideo && (ratio < 0.44 || ratio > 0.56)) {
+      if (zone !== 'mid' && zone === lastTapZone && now - lastTapAt < 280) {
         clearTimeout(singleTapTimer);
-        lastTapMs = 0;
-        const delta = ratio < 0.44 ? -10 : 10;
-        const d = (fsVideo.duration && isFinite(fsVideo.duration)) ? fsVideo.duration : 55;
+        lastTapAt = 0;
+        const delta = zone === 'left' ? -10 : 10;
+        const d = fsVideo.duration || parseFloat($('gtFsScrub').max) || 55;
         fsVideo.currentTime = Math.max(0, Math.min(d, (fsVideo.currentTime || 0) + delta));
-        showFsSeekToast(delta < 0 ? '-10 秒' : '+10 秒');
-        showFsHud();
+        syncFsFrame();
+        flashFsSeekToast(delta < 0 ? '-10 秒' : '+10 秒');
         return;
       }
-      lastTapMs = now;
+      lastTapAt = now;
+      lastTapZone = zone;
       clearTimeout(singleTapTimer);
       singleTapTimer = setTimeout(() => {
         if ($('gtFsHud').classList.contains('hidden-hud')) showFsHud();
         else { clearTimeout(fsHudTimer); $('gtFsHud').classList.add('hidden-hud'); }
       }, 220);
     });
-    let sx = 0, sy = 0, swiping = false;
-    vp.addEventListener('touchstart', (e) => {
-      if (e.touches.length !== 1 || e.target.closest('.gt-fs-top, .gt-fs-bot')) return;
-      sx = e.touches[0].clientX;
-      sy = e.touches[0].clientY;
-      swiping = true;
-    }, { passive: true });
-    vp.addEventListener('touchend', (e) => {
-      if (!swiping || !e.changedTouches.length) return;
-      swiping = false;
-      const dx = e.changedTouches[0].clientX - sx;
-      const dy = e.changedTouches[0].clientY - sy;
-      const isRot = window.innerHeight > window.innerWidth && $('gtFsOverlay').classList.contains('force-rot');
-      const dismissed = isRot
-        ? (dx < -88 && Math.abs(dx) > Math.abs(dy) * 1.25)
-        : (dy > 88 && Math.abs(dy) > Math.abs(dx) * 1.25);
-      if (dismissed) closeGtFullscreen();
-    }, { passive: true });
   })();
 
   /* ==================== COURSE 720P FILM ==================== */
@@ -4228,7 +4147,11 @@
     const playing = !courseFilmVideo.paused;
     const btn = $('btnCourseFilmPlay');
     $('courseFilmVeil').classList.toggle('hidden', playing);
-    if (fsVideo === courseFilmVideo) $('btnGtFsPlay').textContent = playing ? '暂停' : '播放';
+    if (fsVideo === courseFilmVideo) {
+      $('btnGtFsPlay').textContent = playing ? '暂停' : '播放';
+      if (playing) startGtFsRaf();
+      else stopGtFsRaf();
+    }
     if (playing) { btn.classList.remove('exhaled'); btn.innerHTML = `${SVG_PAUSE} <span>暂停短片</span>`; }
     else if (state.watchedFilm) { btn.classList.add('exhaled'); btn.innerHTML = `${SVG_CHECK} <span>已看完 · 重看</span>`; }
     else { btn.classList.remove('exhaled'); btn.innerHTML = `${SVG_PLAY} <span>播放短片</span>`; }
@@ -4243,14 +4166,21 @@
     if (!SCRUB_ACTIVE.courseFilmScrub) {
       $('courseFilmScrub').max = d;
       $('courseFilmScrub').value = t;
-      $('courseFilmCur').textContent = fmtTime(t);
-      $('courseFilmDur').textContent = fmtTime(d);
       paintScrubFill($('courseFilmScrub'), t, d);
+      $('courseFilmCur').textContent = fmtTime(t);
+    }
+    $('courseFilmDur').textContent = fmtTime(d);
+    if (fsVideo === courseFilmVideo && !SCRUB_ACTIVE.gtFsScrub) {
+      $('gtFsScrub').max = d;
+      $('gtFsScrub').value = t;
+      paintScrubFill($('gtFsScrub'), t, d, true);
+      $('gtFsTime').textContent = `${fmtTime(t)} / ${fmtTime(d)}`;
     }
     if (showSubtitles) {
       const hit = (l.film.subtitles || []).find((s) => t >= s.s - 0.15 && t <= s.e + 0.35);
       const txt = hit ? hit.text : '';
-      if (txt && $('courseFilmCaption').textContent !== txt) $('courseFilmCaption').textContent = txt;
+      if (txt) $('courseFilmCaption').textContent = txt;
+      if (fsVideo === courseFilmVideo) $('gtFsSub').textContent = txt;
     }
     if (t / d >= 0.85 && !state.watchedFilm) { state.watchedFilm = true; saveState(); }
   });
@@ -4265,9 +4195,13 @@
   courseFilmVideo.addEventListener('click', toggleCourseFilm);
   bindFluidScrubber('courseFilmScrub', {
     bubbleId: 'courseFilmScrubBubble',
-    curElId: 'courseFilmCur',
-    getDuration: () => courseFilmVideo.duration || (currentLesson() && currentLesson().film && currentLesson().film.duration_sec) || 55,
-    onCommit: (v) => { courseFilmVideo.currentTime = v; },
+    onPreview: (v) => {
+      $('courseFilmCur').textContent = fmtTime(v);
+    },
+    onCommit: (v) => {
+      courseFilmVideo.currentTime = v;
+      $('courseFilmCur').textContent = fmtTime(v);
+    },
   });
   $('btnCourseSubToggle').addEventListener('click', () => {
     showSubtitles = !showSubtitles;
@@ -4283,7 +4217,6 @@
     if (courseFilmVideo.paused) courseFilmVideo.play().catch(() => {});
   });
 
-<<<<<<< Updated upstream
   /* ==================== TAB 3: 现场 (FRANCE · SPAIN · PORTUGAL FIELD POCKET) ==================== */
   function loadPlace(idx) {
     const arr = (TOUR && TOUR.places) || [];
@@ -4291,331 +4224,9 @@
     state.placeIdx = (idx + arr.length) % arr.length;
     saveState();
     updateHorizon();
-=======
-  /* ==================== STAGE 1/2: CITIES (行前 · 行中) ==================== */
-  let lastCityActIdx = -1;
-  function loadCity(idx, autoPlayRadio = false) {
-    if (!TOUR) return;
-    state.cityIdx = (idx + TOUR.cities.length) % TOUR.cities.length;
-    saveState();
-    const c = currentCity();
-    lastCityActIdx = -1;
-
-    updateHorizon();
-    setPlateSrcSmooth($('radioCover'), c.cover, c.name);
-    $('radioSubCity').textContent = c.sub_name;
-    $('radioTitle').textContent = c.episode.title;
-    $('radioSub').textContent = c.episode.sub;
-    $('radioDur').textContent = fmtTime(c.episode.duration_sec);
-    const fSec = Math.floor((c.film && c.film.duration_sec) || 55);
-    $('prepRightHint').textContent = prepMode === 'radio'
-      ? `${Math.round(c.episode.duration_sec / 60)} 分钟`
-      : (fSec >= 90 ? `${Math.round(fSec / 60)} 分钟` : `${fSec} 秒`);
-
-    const actStrip = $('actStrip');
-    actStrip.innerHTML = c.episode.acts.map((a, i) =>
-      `<button class="act-btn${i === 0 ? ' active' : ''}" data-start="${a.start}">${a.short}</button>`
-    ).join('');
-    actStrip.querySelectorAll('.act-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const s = parseFloat(btn.dataset.start || '0');
-        pauseAllExcept('radio');
-        radioAudio.currentTime = s;
-        radioAudio.play().catch(() => {});
-        highlightAct(s, true);
-      });
-    });
-    refreshStripFade(actStrip);
-
-    if (radioAudio.dataset.cid !== c.id) {
-      radioAudio.pause();
-      radioAudio.dataset.cid = c.id;
-      radioAudio.src = c.episode.audio;
-      radioAudio.playbackRate = RATES[state.rateIdx] || 1.0;
-      const savedPos = state.radioPos[c.id] || 0;
-      paintScrubFill($('radioScrub'), savedPos, c.episode.duration_sec || 1);
-      radioAudio.onloadedmetadata = () => {
-        const d = radioAudio.duration || c.episode.duration_sec || 1;
-        $('radioScrub').max = d;
-        $('radioDur').textContent = fmtTime(d);
-        if (savedPos > 3 && savedPos < d - 10) {
-          radioAudio.currentTime = savedPos;
-          $('radioScrub').value = savedPos;
-          $('radioCur').textContent = fmtTime(savedPos);
-          paintScrubFill($('radioScrub'), savedPos, d);
-          highlightAct(savedPos, false);
-        } else {
-          $('radioScrub').value = 0;
-          $('radioCur').textContent = '00:00';
-          paintScrubFill($('radioScrub'), 0, d);
-        }
-        if (autoPlayRadio) { pauseAllExcept('radio'); radioAudio.play().catch(() => {}); }
-      };
-      if (autoPlayRadio) { pauseAllExcept('radio'); radioAudio.play().catch(() => {}); }
-    } else if (autoPlayRadio) {
-      pauseAllExcept('radio');
-      radioAudio.play().catch(() => {});
-    }
-
-    syncRadioButtons();
-    if (activeTab !== 'course') updateCityMediaSession(c);
-
-    if (filmVideo.dataset.cid !== c.id) {
-      filmVideo.pause();
-      filmVideo.dataset.cid = c.id;
-      filmVideo.poster = c.film.poster;
-      filmVideo.src = c.film.video;
-    }
-    if ($('filmPoster') && c.film && c.film.poster) $('filmPoster').src = c.film.poster;
-    const fdur = c.film.duration_sec || 55;
-    $('filmKicker').textContent = `${c.name} · 艺术与建筑短片`;
-    $('filmTitle').textContent = c.film.title;
-    $('filmSub').textContent = c.film.sub;
-    $('filmScrub').max = fdur;
-    $('filmScrub').value = 0;
-    paintScrubFill($('filmScrub'), 0, fdur);
-    $('filmCur').textContent = '00:00';
-    $('filmDur').textContent = fmtTime(fdur);
-    $('filmCaption').textContent = '';
-    $('filmVeil').classList.remove('hidden');
-
-    const cueStrip = $('filmCueStrip');
-    cueStrip.innerHTML = c.film.cues.map((q) =>
-      `<button class="cue-link" data-sec="${q.sec}">${q.label} <span>${fmtTime(q.sec)}</span></button>`
-    ).join('');
-    cueStrip.querySelectorAll('.cue-link').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        pauseAllExcept('film');
-        filmVideo.currentTime = parseFloat(btn.dataset.sec || '0');
-        filmVideo.play().catch(() => {});
-      });
-    });
-    syncFilmButton();
->>>>>>> Stashed changes
     renderPocketList();
   }
 
-<<<<<<< Updated upstream
-=======
-  function syncRadioButtons() {
-    const c = currentCity();
-    if (!c) return;
-    const playing = !radioAudio.paused;
-    const isHeard = !!state.heard[c.id];
-    const btn = $('btnRadioPlay');
-    $('radioPlateWrap').classList.toggle('playing', playing);
-    if (playing) { btn.classList.remove('exhaled'); btn.innerHTML = `${SVG_PAUSE} <span>暂停</span>`; }
-    else if (isHeard) { btn.classList.add('exhaled'); btn.innerHTML = `${SVG_CHECK} <span>已听完 · 重听</span>`; }
-    else { btn.classList.remove('exhaled'); btn.innerHTML = `${SVG_PLAY} <span>播放本期</span>`; }
-    $('btnRate').textContent = `${(RATES[state.rateIdx] || 1.0).toFixed(2).replace(/\.00$/, '.0')}x`;
-    $('btnCarMode').classList.toggle('on', state.carMode);
-    $('btnCarMode').textContent = state.carMode ? '车载连播 开' : '车载连播';
-    updateMiniBar();
-  }
-
-  function highlightAct(sec, smoothScroll = true) {
-    const c = currentCity();
-    if (!c) return;
-    let activeIdx = 0;
-    c.episode.acts.forEach((a, i) => { if (sec >= a.start - 0.5) activeIdx = i; });
-    const btns = document.querySelectorAll('#actStrip .act-btn');
-    btns.forEach((b, i) => b.classList.toggle('active', i === activeIdx));
-    if (activeIdx !== lastCityActIdx) {
-      lastCityActIdx = activeIdx;
-      const activeBtn = btns[activeIdx];
-      if (smoothScroll && activeBtn && typeof activeBtn.scrollIntoView === 'function' && activeTab === 'prep' && prepMode === 'radio') {
-        try { activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch {}
-      }
-    }
-  }
-
-  function updateCityMediaSession(c) {
-    if (!('mediaSession' in navigator) || !c) return;
-    try {
-      navigator.mediaSession.metadata = new MediaMetadata({
-        title: `${c.name} · ${c.episode.title}`,
-        artist: '锵锵三人行 · 文涛 文道 子东',
-        album: '行途 · 欧洲冬行',
-        artwork: [{ src: new URL(c.cover, location.href).href, sizes: '960x540', type: 'image/jpeg' }],
-      });
-      navigator.mediaSession.setActionHandler('play', () => { pauseAllExcept('radio'); radioAudio.play().catch(() => {}); });
-      navigator.mediaSession.setActionHandler('pause', () => radioAudio.pause());
-      navigator.mediaSession.setActionHandler('seekbackward', () => { radioAudio.currentTime = Math.max(0, radioAudio.currentTime - 15); syncMediaPosState(radioAudio, c.episode.duration_sec, true); });
-      navigator.mediaSession.setActionHandler('seekforward', () => { radioAudio.currentTime = Math.min(radioAudio.duration || 9999, radioAudio.currentTime + 30); syncMediaPosState(radioAudio, c.episode.duration_sec, true); });
-      navigator.mediaSession.setActionHandler('seekto', (details) => {
-        if (!details || typeof details.seekTime !== 'number' || !isFinite(details.seekTime)) return;
-        radioAudio.currentTime = Math.max(0, Math.min(radioAudio.duration || c.episode.duration_sec || 9999, details.seekTime));
-        syncMediaPosState(radioAudio, c.episode.duration_sec, true);
-      });
-      navigator.mediaSession.setActionHandler('previoustrack', () => loadCity(state.cityIdx - 1, true));
-      navigator.mediaSession.setActionHandler('nexttrack', () => loadCity(state.cityIdx + 1, true));
-      syncMediaPosState(radioAudio, c.episode.duration_sec, true);
-    } catch {}
-  }
-
-  radioAudio.addEventListener('play', () => { syncRadioButtons(); updateCityMediaSession(currentCity()); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing'; });
-  radioAudio.addEventListener('pause', () => { syncRadioButtons(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused'; });
-  radioAudio.addEventListener('timeupdate', () => {
-    const c = currentCity();
-    if (!c) return;
-    const t = radioAudio.currentTime || 0;
-    const d = radioAudio.duration || c.episode.duration_sec || 1;
-    if (!SCRUB_ACTIVE.radioScrub) {
-      $('radioScrub').max = d;
-      $('radioScrub').value = t;
-      $('radioCur').textContent = fmtTime(t);
-      paintScrubFill($('radioScrub'), t, d);
-    }
-    highlightAct(t);
-    let spk = '';
-    for (const seg of (c.episode.timeline || [])) { if (t >= seg.s && t <= seg.e + 0.15) { spk = seg.spk; break; } }
-    ['W', 'D', 'X'].forEach((k) => { const el = $(`spk-${k}`); if (el) el.classList.toggle('speaking', spk === k); });
-    syncMediaPosState(radioAudio, d, false);
-    if (Math.floor(t) % 4 === 0) {
-      state.radioPos[c.id] = Math.floor(t);
-      if (t / d >= 0.85 && !state.heard[c.id]) { state.heard[c.id] = Date.now(); updateHorizon(); syncRadioButtons(); }
-      saveState();
-    }
-  });
-  radioAudio.addEventListener('ended', () => {
-    const c = currentCity();
-    if (c) { state.heard[c.id] = Date.now(); state.radioPos[c.id] = 0; saveState(); updateHorizon(); }
-    syncRadioButtons();
-    if (state.carMode && state.cityIdx < TOUR.cities.length - 1) {
-      toast(`下一城：${TOUR.cities[state.cityIdx + 1].name}`);
-      setTimeout(() => loadCity(state.cityIdx + 1, true), 900);
-    }
-  });
-  $('btnRadioPlay').addEventListener('click', () => {
-    if (radioAudio.paused) { pauseAllExcept('radio'); radioAudio.play().catch(() => toast('轻点重试播放')); }
-    else radioAudio.pause();
-  });
-  $('btnBack15').addEventListener('click', () => {
-    const t = Math.max(0, (radioAudio.currentTime || 0) - 15);
-    radioAudio.currentTime = t;
-    paintScrubFill($('radioScrub'), t, radioAudio.duration || 1);
-    syncMediaPosState(radioAudio, radioAudio.duration || 0, true);
-  });
-  $('btnFwd30').addEventListener('click', () => {
-    const d = radioAudio.duration || 9999;
-    const t = Math.min(d, (radioAudio.currentTime || 0) + 30);
-    radioAudio.currentTime = t;
-    paintScrubFill($('radioScrub'), t, d);
-    syncMediaPosState(radioAudio, d, true);
-  });
-  bindFluidScrubber('radioScrub', {
-    bubbleId: 'radioScrubBubble',
-    curElId: 'radioCur',
-    getDuration: () => radioAudio.duration || (currentCity() && currentCity().episode.duration_sec) || 1,
-    getLabel: (v) => {
-      const c = currentCity();
-      if (!c || !c.episode || !c.episode.acts) return '';
-      let lbl = '';
-      c.episode.acts.forEach((a) => { if (v >= a.start - 0.5) lbl = a.short || ''; });
-      return lbl;
-    },
-    onPreview: (v) => highlightAct(v, false),
-    onCommit: (v) => {
-      radioAudio.currentTime = v;
-      highlightAct(v, true);
-      syncMediaPosState(radioAudio, radioAudio.duration || 0, true);
-    },
-  });
-  $('btnRate').addEventListener('click', () => {
-    state.rateIdx = (state.rateIdx + 1) % RATES.length;
-    radioAudio.playbackRate = RATES[state.rateIdx];
-    courseAudio.playbackRate = RATES[state.rateIdx];
-    saveState();
-    syncRadioButtons();
-    syncCourseButtons();
-    syncMediaPosState(radioAudio, radioAudio.duration || 0, true);
-  });
-  $('btnCarMode').addEventListener('click', () => {
-    state.carMode = !state.carMode;
-    saveState();
-    syncRadioButtons();
-    toast(state.carMode ? '已开车载连播，六城顺次播完' : '已切回单城播放');
-  });
-  $('btnBookmark').addEventListener('click', () => {
-    const c = currentCity();
-    if (!c) return;
-    const t = Math.floor(radioAudio.currentTime || 0);
-    let actTitle = c.episode.acts[0].title;
-    c.episode.acts.forEach((a) => { if (t >= a.start) actTitle = a.title; });
-    state.memos.unshift({
-      id: `bm_${Date.now()}`, type: 'bookmark', cityId: c.id, cityName: c.name, cityIdx: state.cityIdx,
-      sec: t, text: `${actTitle}（${fmtTime(t)}）`, img: c.cover, ts: Date.now(),
-    });
-    saveState();
-    toast('已收入行后，随时可回听这一段');
-  });
-
-  function syncFilmButton() {
-    const c = currentCity();
-    if (!c) return;
-    const playing = !filmVideo.paused;
-    const watched = !!state.watched[c.id];
-    const btn = $('btnFilmPlay');
-    $('filmVeil').classList.toggle('hidden', playing);
-    if (fsVideo === filmVideo) $('btnGtFsPlay').textContent = playing ? '暂停' : '播放';
-    if (playing) { btn.classList.remove('exhaled'); btn.innerHTML = `${SVG_PAUSE} <span>暂停短片</span>`; }
-    else if (watched) { btn.classList.add('exhaled'); btn.innerHTML = `${SVG_CHECK} <span>已看完 · 重看</span>`; }
-    else { btn.classList.remove('exhaled'); btn.innerHTML = `${SVG_PLAY} <span>播放短片</span>`; }
-  }
-  filmVideo.addEventListener('play', syncFilmButton);
-  filmVideo.addEventListener('pause', syncFilmButton);
-  filmVideo.addEventListener('timeupdate', () => {
-    const c = currentCity();
-    if (!c) return;
-    const t = filmVideo.currentTime || 0;
-    const d = filmVideo.duration || c.film.duration_sec || 60;
-    if (!SCRUB_ACTIVE.filmScrub) {
-      $('filmScrub').max = d;
-      $('filmScrub').value = t;
-      $('filmCur').textContent = fmtTime(t);
-      $('filmDur').textContent = fmtTime(d);
-      paintScrubFill($('filmScrub'), t, d);
-    }
-    if (showSubtitles) {
-      const hit = (c.film.subtitles || []).find((s) => t >= s.s - 0.15 && t <= s.e + 0.35);
-      const txt = hit ? hit.text : '';
-      if (txt && $('filmCaption').textContent !== txt) $('filmCaption').textContent = txt;
-    }
-    if (t / d >= 0.85 && !state.watched[c.id]) { state.watched[c.id] = Date.now(); saveState(); }
-  });
-  filmVideo.addEventListener('ended', () => { const c = currentCity(); if (c) { state.watched[c.id] = Date.now(); saveState(); } syncFilmButton(); });
-  const toggleFilm = () => {
-    if (fsVideo === filmVideo) return;
-    if (filmVideo.paused) { pauseAllExcept('film'); filmVideo.play().catch(() => toast('轻点重试播放')); }
-    else filmVideo.pause();
-  };
-  $('btnFilmPlay').addEventListener('click', toggleFilm);
-  $('filmVeil').addEventListener('click', toggleFilm);
-  filmVideo.addEventListener('click', toggleFilm);
-  bindFluidScrubber('filmScrub', {
-    bubbleId: 'filmScrubBubble',
-    curElId: 'filmCur',
-    getDuration: () => filmVideo.duration || (currentCity() && currentCity().film && currentCity().film.duration_sec) || 60,
-    onCommit: (v) => { filmVideo.currentTime = v; },
-  });
-  $('btnSubToggle').addEventListener('click', () => {
-    showSubtitles = !showSubtitles;
-    $('btnSubToggle').classList.toggle('on', showSubtitles);
-    $('btnSubToggle').textContent = showSubtitles ? '字幕 开' : '字幕 关';
-    $('btnCourseSubToggle').classList.toggle('on', showSubtitles);
-    $('btnCourseSubToggle').textContent = showSubtitles ? '字幕 开' : '字幕 关';
-    if (!showSubtitles) { $('filmCaption').textContent = ''; $('courseFilmCaption').textContent = ''; $('gtFsSub').textContent = ''; }
-  });
-  $('btnFilmNextCity').addEventListener('click', () => { loadCity(state.cityIdx + 1, false); toast(`已切到 ${currentCity().name}`); });
-  $('btnFilmFull').addEventListener('click', () => {
-    const c = currentCity();
-    pauseAllExcept('film');
-    openGtFullscreen(filmVideo, c ? `${c.name} · ${c.film.title}` : '艺术短片');
-    if (filmVideo.paused) filmVideo.play().catch(() => {});
-  });
-
-  /* ==================== STAGE 2: 行中 (STREET POCKET · UNBOXED PLAY + HOLLOW ENSŌ RING) ==================== */
->>>>>>> Stashed changes
   function renderPocketList() {
     const p = currentPlace();
     if (!p) return;
@@ -4742,7 +4353,7 @@
     list.innerHTML = entries.map((e) => {
       const dt = new Date(e.ts || Date.now());
       const stamp = `${dt.getMonth() + 1}/${dt.getDate()} ${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
-      const thumb = e.img ? `<span class="memo-thumb-frame"><img class="memo-thumb" src="${e.img}" decoding="async" loading="lazy" alt="" /></span>` : '';
+      const thumb = e.img ? `<span class="memo-thumb-frame"><img class="memo-thumb" src="${e.img}" alt="" decoding="async" loading="lazy" /></span>` : '';
       let right = '';
       if (e._kind === 'voice') {
         const playing = playingMemoId === e.id && !memoAudio.paused;
@@ -4881,7 +4492,7 @@
       text: txt || '路上的一帧光影', img: pendingPhotoDataUrl || ((activeTab === 'course' || activeTab === 'exam') && l ? l.cover : (p ? p.cover : './img/c02_07.jpg')), ts: Date.now(),
     });
     saveState();
-    closeAllModals();
+    closeAllModals(false);
     renderJournal();
     toast('已存入足迹');
   });
@@ -4903,7 +4514,7 @@
     }
     reelIdx = 0;
     const stage = $('reelStage');
-    if (stage) { stage.classList.remove('is-dragging', 'is-swapping'); stage.style.transform = ''; stage.style.opacity = ''; }
+    if (stage) { stage.style.transform = ''; stage.style.opacity = ''; stage.classList.remove('is-dragging', 'is-swapping'); }
     $('reelMask').classList.add('open');
     $('reelMask').setAttribute('aria-hidden', 'false');
     pushNavLayer('reel');
@@ -4912,26 +4523,26 @@
   async function showReelSlide(i, animate = true) {
     clearTimeout(reelAutoTimer);
     if (!memoAudio.paused) memoAudio.pause();
-    if (!reelItems.length) return;
     reelIdx = (i + reelItems.length) % reelItems.length;
     const it = reelItems[reelIdx];
     const stage = $('reelStage');
-    const apply = () => {
+    const applyContent = () => {
       $('reelStep').textContent = `${reelIdx + 1} / ${reelItems.length}`;
       $('reelImg').src = it.img;
       $('reelCity').textContent = it.city;
       $('reelText').textContent = it.text;
-      if (stage) {
-        stage.style.transform = '';
-        stage.style.opacity = '';
-        requestAnimationFrame(() => stage.classList.remove('is-swapping'));
-      }
     };
     if (animate && stage) {
       stage.classList.add('is-swapping');
-      setTimeout(apply, 110);
+      await new Promise((r) => setTimeout(r, 110));
+      if (!$('reelMask').classList.contains('open')) return;
+      applyContent();
+      stage.style.transform = '';
+      stage.style.opacity = '';
+      requestAnimationFrame(() => stage.classList.remove('is-swapping'));
     } else {
-      apply();
+      applyContent();
+      if (stage) { stage.style.transform = ''; stage.style.opacity = ''; stage.classList.remove('is-swapping'); }
     }
     if (it.memoId) {
       const blob = await getBlob(it.memoId).catch(() => null);
@@ -4943,70 +4554,71 @@
     if (!$('reelMask').classList.contains('open')) return;
     clearTimeout(reelAutoTimer);
     if (!memoAudio.paused) memoAudio.pause();
-    const stage = $('reelStage');
-    if (stage) { stage.classList.remove('is-dragging', 'is-swapping'); stage.style.transform = ''; stage.style.opacity = ''; }
     $('reelMask').classList.remove('open');
     $('reelMask').setAttribute('aria-hidden', 'true');
+    const stage = $('reelStage');
+    if (stage) { stage.style.transform = ''; stage.style.opacity = ''; stage.classList.remove('is-dragging', 'is-swapping'); }
     popNavLayer('reel', fromPop);
   }
-  $('btnPlayReel').addEventListener('click', openMemoryReel);
-  $('btnCloseReel').addEventListener('click', () => closeReel(false));
-  $('btnReelPrev').addEventListener('click', () => showReelSlide(reelIdx - 1, true));
-  $('btnReelNext').addEventListener('click', () => showReelSlide(reelIdx + 1, true));
-
-  // 120Hz Touch Swipe Left/Right & Swipe-Down Dismiss for Memory Reel
+  // 120Hz touch swipe left/right (change slide) & swipe down (dismiss) in Memory Reel
   (() => {
     const stage = $('reelStage');
     if (!stage) return;
-    let sx = 0, sy = 0, st = 0, dx = 0, dy = 0, axis = '', active = false;
+    let sx = 0, sy = 0, st = 0, axis = '', dx = 0, dy = 0;
     stage.addEventListener('touchstart', (e) => {
       if (e.touches.length !== 1 || !$('reelMask').classList.contains('open')) return;
       sx = e.touches[0].clientX;
       sy = e.touches[0].clientY;
-      st = performance.now();
-      dx = 0; dy = 0; axis = ''; active = true;
+      st = Date.now();
+      axis = ''; dx = 0; dy = 0;
       clearTimeout(reelAutoTimer);
     }, { passive: true });
     stage.addEventListener('touchmove', (e) => {
-      if (!active || e.touches.length !== 1) return;
-      const mx = e.touches[0].clientX - sx;
-      const my = e.touches[0].clientY - sy;
+      if (!st) return;
+      dx = e.touches[0].clientX - sx;
+      dy = e.touches[0].clientY - sy;
       if (!axis) {
-        if (Math.abs(mx) < 8 && Math.abs(my) < 8) return;
-        axis = Math.abs(mx) >= Math.abs(my) ? 'h' : (my > 0 ? 'd' : 'none');
-        if (axis === 'none') { active = false; return; }
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : (dy > 0 ? 'y' : 'none');
+      }
+      if (axis === 'x') {
         stage.classList.add('is-dragging');
+        stage.style.transform = `translate3d(${dx * 0.72}px, 0, 0)`;
+        stage.style.opacity = String(Math.max(0.35, 1 - Math.abs(dx) / 360));
+      } else if (axis === 'y') {
+        const cdy = Math.max(0, dy);
+        stage.classList.add('is-dragging');
+        stage.style.transform = `translate3d(0, ${cdy * 0.8}px, 0)`;
+        stage.style.opacity = String(Math.max(0.32, 1 - cdy / 340));
       }
-      if (e.cancelable) e.preventDefault();
-      if (axis === 'h') {
-        dx = mx;
-        stage.style.transform = `translate3d(${(dx * 0.85).toFixed(1)}px, 0, 0)`;
-        stage.style.opacity = Math.max(0.45, 1 - Math.abs(dx) / 420).toFixed(3);
-      } else if (axis === 'd') {
-        dy = Math.max(0, my);
-        const sc = Math.max(0.88, 1 - dy / 900);
-        stage.style.transform = `translate3d(0, ${(dy * 0.82).toFixed(1)}px, 0) scale(${sc.toFixed(3)})`;
-        stage.style.opacity = Math.max(0.35, 1 - dy / 360).toFixed(3);
-      }
-    }, { passive: false });
-    const endDrag = () => {
-      if (!active) return;
-      active = false;
+    }, { passive: true });
+    const endReelDrag = () => {
+      if (!st) return;
+      const dt = Math.max(1, Date.now() - st);
+      const ax = axis, fdx = dx, fdy = dy;
+      st = 0; axis = ''; dx = 0; dy = 0;
       stage.classList.remove('is-dragging');
-      const dt = Math.max(16, performance.now() - st);
-      if (axis === 'h' && (Math.abs(dx) >= 64 || (Math.abs(dx) >= 28 && Math.abs(dx) / dt > 0.36))) {
-        showReelSlide(dx < 0 ? reelIdx + 1 : reelIdx - 1, true);
-      } else if (axis === 'd' && (dy >= 92 || (dy >= 42 && dy / dt > 0.42))) {
+      if (ax === 'x' && (Math.abs(fdx) > 54 || Math.abs(fdx) / dt > 0.38)) {
+        showReelSlide(reelIdx + (fdx < 0 ? 1 : -1), true);
+        return;
+      }
+      if (ax === 'y' && (fdy > 86 || (fdy > 44 && fdy / dt > 0.42))) {
         closeReel(false);
-      } else {
-        stage.style.transform = '';
-        stage.style.opacity = '';
+        return;
+      }
+      stage.style.transform = '';
+      stage.style.opacity = '';
+      if ($('reelMask').classList.contains('open')) {
         reelAutoTimer = setTimeout(() => { if ($('reelMask').classList.contains('open')) showReelSlide(reelIdx + 1, true); }, 5500);
       }
     };
-    stage.addEventListener('touchend', endDrag, { passive: true });
-    stage.addEventListener('touchcancel', endDrag, { passive: true });
+    stage.addEventListener('touchend', endReelDrag, { passive: true });
+    stage.addEventListener('touchcancel', endReelDrag, { passive: true });
   })();
+  $('btnPlayReel').addEventListener('click', openMemoryReel);
+  $('btnCloseReel').addEventListener('click', () => closeReel(false));
+  $('btnReelPrev').addEventListener('click', () => showReelSlide(reelIdx - 1, true));
+  $('btnReelNext').addEventListener('click', () => showReelSlide(reelIdx + 1, true));
 
   $('btnExportPack').addEventListener('click', () => {
     const lines = ['# 行途 · 法西葡通识课成绩与旅途足迹', ''];
@@ -5086,7 +4698,7 @@
       list.innerHTML = lessonsHtml + schedHtml;
       list.querySelectorAll('[data-pick-lesson]').forEach((b) => {
         b.addEventListener('click', () => {
-          closeAllModals();
+          closeAllModals(false);
           loadLesson(parseInt(b.dataset.pickLesson, 10), false);
           if (activeTab !== 'course' && activeTab !== 'exam') switchTab('course');
           else if (activeTab === 'exam') renderExamState();
@@ -5124,7 +4736,7 @@
       }).join('');
       list.querySelectorAll('[data-pick-place]').forEach((b) => {
         b.addEventListener('click', () => {
-          closeAllModals();
+          closeAllModals(false);
           loadPlace(parseInt(b.dataset.pickPlace, 10));
           switchTab('during');
         });
@@ -5177,113 +4789,124 @@
     } catch { toast('离线缓存未完成，请稍后重试'); }
   });
 
-  /* ==================== MODALS, 120HZ SHEET DRAG, CLEAN BACK STACK & GLOBAL CHROME ==================== */
+  /* ==================== MODALS, 120HZ SHEET DRAG & BACK-STACK ==================== */
   const NAV_LAYER_STACK = [];
-  let ignorePopCount = 0;
-  function pushNavLayer(id) {
-    if (NAV_LAYER_STACK[NAV_LAYER_STACK.length - 1] === id) return;
-    NAV_LAYER_STACK.push(id);
-    try { history.pushState({ gtLayer: id }, ''); } catch {}
-  }
-  function popNavLayer(id, fromPop) {
-    const idx = NAV_LAYER_STACK.lastIndexOf(id);
-    if (idx < 0) return;
-    NAV_LAYER_STACK.splice(idx, 1);
-    if (!fromPop) {
-      ignorePopCount += 1;
-      try { history.back(); } catch { ignorePopCount = Math.max(0, ignorePopCount - 1); }
-    }
-  }
 
-  function hasScrolledInnerContainer(target, boundary) {
-    let el = target;
-    while (el && el !== boundary) {
-      if (el.scrollHeight > el.clientHeight + 2 && el.scrollTop > 2) return true;
-      el = el.parentElement;
+  function pushNavLayer(tag) {
+    if (!NAV_LAYER_STACK.includes(tag)) NAV_LAYER_STACK.push(tag);
+    try {
+      if (!(history.state && history.state.gtOverlay)) {
+        history.pushState({ gtOverlay: true }, '');
+      }
+    } catch {}
+  }
+  function popNavLayer(tag, fromPop = false) {
+    const idx = NAV_LAYER_STACK.lastIndexOf(tag);
+    if (idx >= 0) NAV_LAYER_STACK.splice(idx, 1);
+    if (fromPop && NAV_LAYER_STACK.length > 0) {
+      try {
+        if (!(history.state && history.state.gtOverlay)) {
+          history.pushState({ gtOverlay: true }, '');
+        }
+      } catch {}
     }
-    return boundary && boundary.scrollHeight > boundary.clientHeight + 2 && boundary.scrollTop > 2;
   }
 
   function openModal(maskId) {
     const mask = $(maskId);
     if (!mask) return;
+    if (mask.classList.contains('open')) return;
     const card = mask.querySelector('.modal-card');
-    if (card) { card.classList.remove('sheet-dragging'); card.style.transform = ''; }
-    mask.style.background = '';
+    if (card) { card.style.transform = ''; card.style.opacity = ''; card.classList.remove('sheet-dragging'); }
+    mask.style.backgroundColor = '';
     mask.classList.add('open');
     mask.setAttribute('aria-hidden', 'false');
     pushNavLayer(maskId);
   }
   function closeAllModals(fromPop = false) {
     const openMasks = Array.from(document.querySelectorAll('.modal-mask.open'));
+    if (!openMasks.length) return;
     openMasks.forEach((m) => {
-      const card = m.querySelector('.modal-card');
-      if (card) { card.classList.remove('sheet-dragging'); card.style.transform = ''; }
-      m.style.background = '';
       m.classList.remove('open');
       m.setAttribute('aria-hidden', 'true');
+      m.style.backgroundColor = '';
+      const card = m.querySelector('.modal-card');
+      if (card) { card.style.transform = ''; card.style.opacity = ''; card.classList.remove('sheet-dragging'); }
       popNavLayer(m.id, fromPop);
     });
   }
   document.querySelectorAll('.modal-mask').forEach((mask) => {
     mask.addEventListener('click', (e) => { if (e.target === mask) closeAllModals(false); });
-    const card = mask.querySelector('.modal-card');
-    if (!card) return;
-    let sy = 0, sx = 0, st = 0, dy = 0, dragging = false;
-    card.addEventListener('touchstart', (e) => {
-      if (window.innerWidth >= 860 || e.touches.length !== 1 || !mask.classList.contains('open')) return;
-      if (hasScrolledInnerContainer(e.target, card)) return;
-      sy = e.touches[0].clientY;
-      sx = e.touches[0].clientX;
-      st = performance.now();
-      dy = 0; dragging = false;
-    }, { passive: true });
-    card.addEventListener('touchmove', (e) => {
-      if (window.innerWidth >= 860 || !st || e.touches.length !== 1) return;
-      const my = e.touches[0].clientY - sy;
-      const mx = e.touches[0].clientX - sx;
-      if (!dragging) {
-        if (Math.abs(my) < 8 && Math.abs(mx) < 8) return;
-        if (my > 0 && my > Math.abs(mx) * 1.15 && !hasScrolledInnerContainer(e.target, card)) {
-          dragging = true;
-          card.classList.add('sheet-dragging');
-        } else {
-          st = 0;
-          return;
-        }
-      }
-      if (dragging) {
-        if (e.cancelable) e.preventDefault();
-        dy = Math.max(0, my);
-        card.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0)`;
-        const fade = Math.max(0.06, 0.38 * (1 - Math.min(1, dy / 340)));
-        mask.style.background = `rgba(12, 22, 36, ${fade.toFixed(3)})`;
-      }
-    }, { passive: false });
-    const endSheetDrag = () => {
-      if (!dragging) { st = 0; return; }
-      const dt = Math.max(16, performance.now() - st);
-      const vel = dy / dt;
-      dragging = false; st = 0;
-      card.classList.remove('sheet-dragging');
-      if (dy >= 88 || (dy >= 40 && vel > 0.45)) {
-        closeAllModals(false);
-      } else {
-        card.style.transform = '';
-        mask.style.background = '';
-      }
-    };
-    card.addEventListener('touchend', endSheetDrag, { passive: true });
-    card.addEventListener('touchcancel', endSheetDrag, { passive: true });
   });
-
   window.addEventListener('popstate', () => {
-    if (ignorePopCount > 0) { ignorePopCount -= 1; return; }
     if ($('gtFsOverlay').classList.contains('open')) { closeGtFullscreen(true); return; }
     if ($('reelMask').classList.contains('open')) { closeReel(true); return; }
     if (document.querySelector('.modal-mask.open')) { closeAllModals(true); return; }
   });
 
+  // Nested-scroll-safe 120Hz swipe-down-to-dismiss on all bottom folio sheets
+  function hasScrolledInnerContainer(startTarget, card) {
+    let cur = startTarget;
+    while (cur && cur !== card && cur !== document.body) {
+      if (cur.scrollTop > 1) return true;
+      cur = cur.parentElement;
+    }
+    return card.scrollTop > 1;
+  }
+  document.querySelectorAll('.modal-mask').forEach((mask) => {
+    const card = mask.querySelector('.modal-card');
+    if (!card) return;
+    let sy = 0, sx = 0, st = 0, dragging = false, curDy = 0, locked = '';
+    card.addEventListener('touchstart', (e) => {
+      if (window.innerWidth >= 860 || e.touches.length !== 1) return;
+      if (e.target.closest('textarea, input')) return;
+      if (hasScrolledInnerContainer(e.target, card)) return;
+      sy = e.touches[0].clientY;
+      sx = e.touches[0].clientX;
+      st = Date.now();
+      dragging = false;
+      curDy = 0;
+      locked = '';
+    }, { passive: true });
+    card.addEventListener('touchmove', (e) => {
+      if (!st) return;
+      const dy = e.touches[0].clientY - sy;
+      const dx = e.touches[0].clientX - sx;
+      if (!locked) {
+        if (Math.abs(dy) < 8 && Math.abs(dx) < 8) return;
+        if (dy > 8 && Math.abs(dy) > Math.abs(dx) * 1.15 && !hasScrolledInnerContainer(e.target, card)) {
+          locked = 'down';
+          dragging = true;
+          card.classList.add('sheet-dragging');
+        } else {
+          locked = 'scroll';
+          return;
+        }
+      }
+      if (!dragging) return;
+      curDy = Math.max(0, dy);
+      card.style.transform = `translate3d(0, ${curDy}px, 0)`;
+      if (e.cancelable) e.preventDefault();
+    }, { passive: false });
+    const endSheet = () => {
+      if (!st) return;
+      const dt = Math.max(1, Date.now() - st);
+      const wasDrag = dragging;
+      const dy = curDy;
+      st = 0; dragging = false; curDy = 0; locked = '';
+      if (!wasDrag) return;
+      card.classList.remove('sheet-dragging');
+      if (dy > 88 || (dy > 38 && dy / dt > 0.42)) {
+        closeAllModals(false);
+      } else {
+        card.style.transform = '';
+      }
+    };
+    card.addEventListener('touchend', endSheet, { passive: true });
+    card.addEventListener('touchcancel', endSheet, { passive: true });
+  });
+
+  // Keep memo sheet cleanly lifted above Android/iOS soft keyboard
   if (window.visualViewport) {
     const syncKbPad = () => {
       const kb = Math.max(0, Math.round(window.innerHeight - window.visualViewport.height - window.visualViewport.offsetTop));
@@ -5298,30 +4921,39 @@
     openModal('citySheetMask');
   });
 
-  // 0ms pointerdown tab switching on mobile bottom bar + tap-active-tab scrolls list to top
-  let lastThumbPtrMs = 0;
-  function handleTabActivate(tab) {
-    if (tab === activeTab) {
-      const pane = $(`view-${tab}`);
-      const scroller = pane && pane.querySelector('.scroll-list, .exam-scroll');
-      if (scroller && scroller.scrollTop > 2) scroller.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
+  function scrollActiveTabToTop(tab) {
+    const map = {
+      exam: examMode === 'voice' ? $('voiceCardPreview') : $('examScrollArea'),
+      during: $('pocketList'),
+      after: $('journalList'),
+    };
+    const el = map[tab];
+    if (el && el.scrollTop > 4) {
+      try { el.scrollTo({ top: 0, behavior: 'smooth' }); } catch { el.scrollTop = 0; }
     }
-    switchTab(tab);
   }
+  let lastThumbTabPtrAt = 0;
   document.querySelectorAll('#thumbTabs .thumb-tab').forEach((b) => {
     b.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0 && e.pointerType === 'mouse') return;
-      lastThumbPtrMs = Date.now();
-      handleTabActivate(b.dataset.tab);
+      if (e.button && e.button !== 0) return;
+      lastThumbTabPtrAt = Date.now();
+      const target = b.dataset.tab;
+      if (target === activeTab) scrollActiveTabToTop(target);
+      else switchTab(target);
     });
     b.addEventListener('click', () => {
-      if (Date.now() - lastThumbPtrMs < 420) return;
-      handleTabActivate(b.dataset.tab);
+      if (Date.now() - lastThumbTabPtrAt < 420) return;
+      const target = b.dataset.tab;
+      if (target === activeTab) scrollActiveTabToTop(target);
+      else switchTab(target);
     });
   });
   document.querySelectorAll('.desktop-tab[data-tab]').forEach((b) => {
-    b.addEventListener('click', () => handleTabActivate(b.dataset.tab));
+    b.addEventListener('click', () => {
+      const target = b.dataset.tab;
+      if (target === activeTab) scrollActiveTabToTop(target);
+      else switchTab(target);
+    });
   });
   document.querySelectorAll('[data-cmode]').forEach((b) => b.addEventListener('click', () => switchCourseSubMode(b.dataset.cmode)));
 
@@ -5334,30 +4966,38 @@
     updateMiniBar();
   });
 
-  // Global press feedback with 10px scroll-cancel guard
-  let pressX = 0, pressY = 0, pressActive = false;
+  // Crisp tactile press feedback with 10px drift cancel guard so scroll never leaves stuck presses
+  let pressX = 0, pressY = 0, hasPressedEl = false;
+  const clearPress = () => {
+    if (!hasPressedEl) return;
+    hasPressedEl = false;
+    document.querySelectorAll('.is-pressed').forEach((el) => el.classList.remove('is-pressed'));
+  };
   document.addEventListener('pointerdown', (e) => {
     const btn = e.target.closest('button, a.sumi-btn');
     if (btn && !btn.disabled) {
       btn.classList.add('is-pressed');
-      pressX = e.clientX; pressY = e.clientY; pressActive = true;
+      pressX = e.clientX;
+      pressY = e.clientY;
+      hasPressedEl = true;
     }
   });
-  const clearPress = () => {
-    pressActive = false;
-    document.querySelectorAll('.is-pressed').forEach((el) => el.classList.remove('is-pressed'));
-  };
   document.addEventListener('pointermove', (e) => {
-    if (!pressActive) return;
+    if (!hasPressedEl) return;
     if (Math.hypot(e.clientX - pressX, e.clientY - pressY) > 10) clearPress();
   }, { passive: true });
   document.addEventListener('pointerup', clearPress);
   document.addEventListener('pointercancel', clearPress);
+  window.addEventListener('resize', () => {
+    invalidateThumbBarCache();
+    requestAnimationFrame(() => updateThumbBar(true));
+    refreshStripFade($('courseActStrip'));
+  });
 
-  // Desktop & External Keyboard Shortcuts
+  // Desktop keyboard shortcuts (Escape, Space, Arrows, Exam 1-4 / 0 / Enter)
   document.addEventListener('keydown', (e) => {
     const tag = (e.target && e.target.tagName) || '';
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable)) return;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
 
     if (e.key === 'Escape') {
@@ -5366,58 +5006,51 @@
       if (document.querySelector('.modal-mask.open')) { e.preventDefault(); closeAllModals(false); return; }
       return;
     }
-    if (document.querySelector('.modal-mask.open')) return;
-
-    if ($('gtFsOverlay').classList.contains('open') && fsVideo) {
-      if (e.code === 'Space') { e.preventDefault(); $('btnGtFsPlay').click(); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); fsVideo.currentTime = Math.max(0, (fsVideo.currentTime || 0) - 10); showFsSeekToast('-10 秒'); showFsHud(); }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); fsVideo.currentTime = Math.min(fsVideo.duration || 55, (fsVideo.currentTime || 0) + 10); showFsSeekToast('+10 秒'); showFsHud(); }
-      return;
-    }
     if ($('reelMask').classList.contains('open')) {
       if (e.key === 'ArrowLeft') { e.preventDefault(); showReelSlide(reelIdx - 1, true); }
-      else if (e.key === 'ArrowRight' || e.code === 'Space') { e.preventDefault(); showReelSlide(reelIdx + 1, true); }
+      else if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); showReelSlide(reelIdx + 1, true); }
       return;
     }
+    if ($('gtFsOverlay').classList.contains('open') && fsVideo) {
+      if (e.key === ' ') { e.preventDefault(); $('btnGtFsPlay').click(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); fsVideo.currentTime = Math.max(0, (fsVideo.currentTime || 0) - 10); syncFsFrame(); flashFsSeekToast('-10 秒'); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); fsVideo.currentTime = Math.min(fsVideo.duration || 9999, (fsVideo.currentTime || 0) + 10); syncFsFrame(); flashFsSeekToast('+10 秒'); }
+      return;
+    }
+    if (document.querySelector('.modal-mask.open')) return;
 
-    if (activeTab === 'course' && courseSubMode === 'exam' && examMode === 'written' && !examSession.finished) {
-      if (e.key >= '1' && e.key <= '4' && !examSession.answered) {
-        const idx = parseInt(e.key, 10) - 1;
-        const orig = examSession.shuffledMap[idx];
-        if (typeof orig === 'number') { e.preventDefault(); submitWrittenAnswer(orig); }
-      } else if (e.key === '0' && !examSession.answered) {
-        e.preventDefault(); submitWrittenAnswer(-1);
-      } else if ((e.key === 'Enter' || e.key === 'ArrowRight') && examSession.answered) {
-        e.preventDefault(); advanceExamQuestion();
-      } else if (e.code === 'Space') {
-        e.preventDefault();
-        if (examSession.answered) $('btnReplayExp').click();
-        else $('btnListenQ').click();
+    if (activeTab === 'course') {
+      if (courseSubMode === 'lecture') {
+        if (e.key === ' ') { e.preventDefault(); $('btnCoursePlay').click(); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); $('btnCourseBack').click(); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); $('btnCourseFwd').click(); }
+      } else if (courseSubMode === 'film') {
+        if (e.key === ' ') { e.preventDefault(); $('btnCourseFilmPlay').click(); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); courseFilmVideo.currentTime = Math.max(0, (courseFilmVideo.currentTime || 0) - 5); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); courseFilmVideo.currentTime = Math.min(courseFilmVideo.duration || 9999, (courseFilmVideo.currentTime || 0) + 5); }
       }
-      return;
-    }
-
-    if (e.code === 'Space') {
-      e.preventDefault();
-      if (activeTab === 'course' && courseSubMode === 'lecture') $('btnCoursePlay').click();
-      else if (activeTab === 'course' && courseSubMode === 'film') $('btnCourseFilmPlay').click();
-      else if (activeTab === 'prep' && prepMode === 'radio') $('btnRadioPlay').click();
-      else if (activeTab === 'prep' && prepMode === 'film') $('btnFilmPlay').click();
-    } else if (e.key === 'ArrowLeft') {
-      if (activeTab === 'course' && courseSubMode === 'lecture') { e.preventDefault(); $('btnCourseBack').click(); }
-      else if (activeTab === 'prep' && prepMode === 'radio') { e.preventDefault(); $('btnBack15').click(); }
-    } else if (e.key === 'ArrowRight') {
-      if (activeTab === 'course' && courseSubMode === 'lecture') { e.preventDefault(); $('btnCourseFwd').click(); }
-      else if (activeTab === 'prep' && prepMode === 'radio') { e.preventDefault(); $('btnFwd30').click(); }
+    } else if (activeTab === 'exam' && examMode === 'written' && !examSession.finished) {
+      if (!examSession.answered) {
+        if (e.key >= '1' && e.key <= '4') {
+          const disp = parseInt(e.key, 10) - 1;
+          const orig = examSession.shuffledMap[disp];
+          if (typeof orig === 'number') { e.preventDefault(); submitWrittenAnswer(orig); }
+        } else if (e.key === '0') {
+          e.preventDefault(); submitWrittenAnswer(-1);
+        }
+      } else if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') {
+        e.preventDefault(); advanceExamQuestion();
+      }
     }
   });
 
-  // Quiet Home-Screen Install Hook (surfaced softly inside syllabus sheet footer when installable)
+  // Quiet install button in syllabus sheet footer + persistent offline storage protection
   let deferredInstallPrompt = null;
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredInstallPrompt = e;
-    if ($('sheetInstallBtn')) $('sheetInstallBtn').style.display = '';
+    const btn = $('sheetInstallBtn');
+    if (btn) btn.style.display = '';
   });
   if ($('sheetInstallBtn')) {
     $('sheetInstallBtn').addEventListener('click', async () => {
@@ -5434,17 +5067,9 @@
     deferredInstallPrompt = null;
     if ($('sheetInstallBtn')) $('sheetInstallBtn').style.display = 'none';
   });
-  try {
-    if (window.matchMedia('(display-mode: standalone)').matches && navigator.storage && navigator.storage.persist) {
-      navigator.storage.persist().catch(() => {});
-    }
-  } catch {}
-
-  window.addEventListener('resize', () => {
-    THUMB_BAR_CACHE = null;
-    requestAnimationFrame(() => updateThumbBar(true));
-    refreshStripFade($('courseActStrip'));
-  });
+  if (navigator.storage && navigator.storage.persist) {
+    navigator.storage.persist().catch(() => {});
+  }
 
   if ('serviceWorker' in navigator && !['127.0.0.1', 'localhost'].includes(location.hostname)) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -5453,12 +5078,7 @@
   /* ==================== BOOT ==================== */
   window.__GRAND_TOUR_TEST__ = {
     parseVoiceAnswer, assembleChineseAlts, tokenizeToPy, finalizeExamSession, setVoiceWhisper, renderVoiceExamUI,
-<<<<<<< Updated upstream
     openGtFullscreen, closeGtFullscreen, applyHasuiLight, setExamMode, switchTab, loadLesson, loadPlace,
-=======
-    openGtFullscreen, closeGtFullscreen, applyHasuiLight, openModal, closeAllModals, openMemoryReel, closeReel,
-    getNavStack: () => NAV_LAYER_STACK.slice(),
->>>>>>> Stashed changes
     getTour: () => TOUR,
     currentQuestion: () => currentQuestion(),
     passCurrentExamDemo: () => { examSession.score = examSession.queue.length; examSession.wrongIds = []; finalizeExamSession(); },
@@ -5470,7 +5090,7 @@
     .then((data) => {
       TOUR = data;
       (TOUR.lessons || []).forEach((l) => {
-        (l.act_covers || [l.cover]).forEach((src) => { const im = new Image(); im.src = src; });
+        (l.act_covers || [l.cover]).forEach((src) => { const im = new Image(); im.decoding = 'async'; im.src = src; });
       });
       // One-time v6 smart landing: if user already heard/passed Day 1 France WHY (or was on retired lesson), land on fresh Lesson 2 Spain!
       if (!state.v6Landed && TOUR.lessons.length >= 2) {
@@ -5480,35 +5100,37 @@
         saveState();
       }
       loadLesson(state.lessonIdx, false);
-<<<<<<< Updated upstream
       renderPocketList();
-      switchTab('course');
-=======
-      loadCity(state.cityIdx, false);
-      const params = new URLSearchParams(location.search);
-      const urlTab = params.get('tab');
-      const urlSub = params.get('sub');
-      const urlMode = params.get('mode');
-      const initTab = TAB_ORDER.includes(urlTab) ? urlTab : 'course';
-      switchTab(initTab);
-      if (initTab === 'course' && urlSub && CMODE_ORDER.includes(urlSub)) {
-        if (urlSub === 'exam' && urlMode === 'voice') {
-          examMode = 'voice';
-          state.examMode = 'voice';
-        }
-        switchCourseSubMode(urlSub);
-      } else if (initTab === 'prep' && urlSub && PREP_ORDER.includes(urlSub)) {
-        switchPrepMode(urlSub);
+
+      // URL shortcut landing (?tab=course|exam|during|after, &sub=film, &mode=voice)
+      let initTab = 'course';
+      let initSub = '';
+      let initMode = '';
+      try {
+        const sp = new URLSearchParams(location.search);
+        const qt = sp.get('tab');
+        if (qt && TAB_ORDER.includes(qt)) initTab = qt;
+        initSub = sp.get('sub') || '';
+        initMode = sp.get('mode') || '';
+      } catch {}
+      if (initTab === 'exam' && (initMode === 'voice' || initMode === 'written')) {
+        examMode = initMode;
+        state.examMode = initMode;
       }
-      // Lazily warm city covers during idle frames so switching to 行前 feels 0ms
-      const warmCities = () => {
-        (TOUR.cities || []).forEach((c) => {
-          if (c.cover) { const im = new Image(); im.src = c.cover; }
+      switchTab(initTab);
+      if (initTab === 'course' && initSub === 'film') switchCourseSubMode('film');
+      requestAnimationFrame(() => updateThumbBar(true));
+
+      // Quiet idle warmup for field place covers so 现场 spot sheets open with zero image pop-in
+      const warmPlaces = () => {
+        (TOUR.places || []).forEach((p) => {
+          (p.spots || []).slice(0, 3).forEach((s) => {
+            if (s.img) { const im = new Image(); im.decoding = 'async'; im.src = s.img; }
+          });
         });
       };
-      if (typeof requestIdleCallback === 'function') requestIdleCallback(warmCities, { timeout: 3000 });
-      else setTimeout(warmCities, 1400);
->>>>>>> Stashed changes
+      if (typeof requestIdleCallback === 'function') requestIdleCallback(warmPlaces, { timeout: 2500 });
+      else setTimeout(warmPlaces, 1200);
     })
     .catch(() => toast('数据加载失败，请轻点刷新'));
 })();
