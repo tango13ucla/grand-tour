@@ -138,6 +138,7 @@
   /* Echizen Hosho Laid Mulberry Paper & Baren Fiber (越前奉書簀目和紙) */
   body::after {
     content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 115;
+    contain: strict;
     opacity: var(--grain-op); mix-blend-mode: var(--grain-blend);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.14 0.72' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23w)'/%3E%3C/svg%3E");
     background-size: 220px 220px;
@@ -206,14 +207,18 @@
     width: 14px; height: 2.5px; background: var(--seal); border-radius: 1.5px;
   }
 
-  /* Main Stage */
+  /* Main Stage with 120Hz GPU Directional Transitions */
   .stage {
     flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column;
   }
   .view-pane {
-    display: none; flex: 1; min-height: 0; flex-direction: column;
+    display: none; flex: 1; min-height: 0; flex-direction: column; contain: layout style;
   }
   .view-pane.active { display: flex; }
+  .view-pane.nav-from-right, .sub-pane.nav-from-right { animation: gtSlideR 0.19s var(--ease-baren); }
+  .view-pane.nav-from-left, .sub-pane.nav-from-left { animation: gtSlideL 0.19s var(--ease-baren); }
+  @keyframes gtSlideR { from { opacity: 0.48; transform: translate3d(12px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+  @keyframes gtSlideL { from { opacity: 0.48; transform: translate3d(-12px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
 
   /* Shared Audio-Editorial Canvas */
   .editorial-pane {
@@ -236,36 +241,47 @@
     content: ""; position: absolute; left: 50%; transform: translateX(-50%); bottom: -4px;
     width: 14px; height: 1.5px; background: var(--sumi); border-radius: 1px;
   }
-  .sub-pane { display: none; flex: 1; min-height: 0; flex-direction: column; justify-content: space-between; }
+  .sub-pane { display: none; flex: 1; min-height: 0; flex-direction: column; justify-content: space-between; contain: layout style; }
   .sub-pane.active { display: flex; }
 
-  /* Museum Harikomi Woodblock Plate Framing (版画貼り込み装裱 · 5px Echizen mat + 1px sumi inner keyblock + Andon glow) */
-  @keyframes hasuiLanternGlow {
-    0%, 100% { box-shadow: 0 0 0 1px rgba(228, 164, 82, 0.24), 0 12px 32px var(--lantern-glow), var(--print-shadow); }
-    50% { box-shadow: 0 0 0 1px rgba(228, 164, 82, 0.44), 0 14px 40px var(--lantern-glow), var(--print-shadow); }
+  /* Museum Harikomi Woodblock Plate Framing (版画貼り込み装裱 · 0-repaint GPU composited Andon lantern halo) */
+  @keyframes hasuiLanternBreath {
+    0%, 100% { opacity: 0.48; transform: scale(0.994); }
+    50% { opacity: 0.92; transform: scale(1.012); }
   }
   .plate-wrap {
-    width: 100%; aspect-ratio: 16 / 9; padding: 5px; border-radius: 3px; overflow: hidden;
+    width: 100%; aspect-ratio: 16 / 9; padding: 5px; border-radius: 3px; overflow: visible;
     background: var(--sheet-top); position: relative; flex-shrink: 0;
     border: 1px solid var(--hairline-strong);
     box-shadow: inset 0 1px 0 var(--card-rim), var(--print-shadow);
-    transition: box-shadow 0.55s var(--ease-baren);
+    isolation: isolate;
+  }
+  .plate-wrap::before {
+    content: ""; position: absolute; inset: -3px; border-radius: 5px; pointer-events: none; z-index: -1;
+    box-shadow: 0 0 0 1px rgba(228, 164, 82, 0.36), 0 14px 36px var(--lantern-glow);
+    opacity: 0; transform: scale(0.99);
+    transition: opacity 0.45s var(--ease-baren);
+  }
+  .plate-wrap.playing::before {
+    opacity: 0.72;
+    will-change: opacity, transform;
+    animation: hasuiLanternBreath 4.2s ease-in-out infinite;
   }
   .plate-wrap::after {
     content: ""; position: absolute; inset: 5px; border-radius: 1.5px; pointer-events: none;
     border: 1px solid rgba(21, 33, 48, 0.14);
     background: linear-gradient(180deg, rgba(15, 24, 38, 0.04) 0%, transparent 24%, transparent 74%, rgba(11, 18, 28, 0.22) 100%);
   }
-  .plate-wrap.playing {
-    animation: hasuiLanternGlow 4.2s ease-in-out infinite;
-  }
   .plate-wrap.plate-sheet { margin-bottom: 14px; }
+  .plate-clip {
+    display: block; width: 100%; height: 100%; border-radius: 1.5px; overflow: hidden;
+  }
   .plate-img {
     width: 100%; height: 100%; border-radius: 1.5px; object-fit: cover; display: block;
-    transform: scale(1.0); transition: transform 16s ease-in-out, opacity 0.35s var(--ease-baren);
-    will-change: transform;
+    transform: scale(1.0); transition: transform 16s ease-in-out, opacity 0.28s var(--ease-baren);
   }
-  .plate-wrap.playing .plate-img { transform: scale(1.055); }
+  .plate-img.is-swapping { opacity: 0.18; }
+  .plate-wrap.playing .plate-img { will-change: transform; transform: scale(1.048); }
 
   .radio-editorial {
     margin-top: 15px; display: flex; flex-direction: column; gap: 6px;
@@ -321,17 +337,37 @@
   .radio-bottom {
     display: flex; flex-direction: column; gap: 10px; margin-top: auto; padding-top: 8px;
   }
-  .scrub-wrap { display: flex; flex-direction: column; gap: 4px; }
+  .scrub-wrap { display: flex; flex-direction: column; gap: 4px; position: relative; }
+  .scrub-bubble {
+    position: absolute; left: var(--bx, 50%); bottom: calc(100% + 2px);
+    transform: translate3d(-50%, 5px, 0) scale(0.95);
+    opacity: 0; pointer-events: none; z-index: 20;
+    padding: 4px 10px; border-radius: 6px;
+    background: var(--cta-bg); color: var(--cta-fg); border: 1px solid var(--cta-border);
+    box-shadow: inset 0 1px 0 var(--cta-rim), var(--cta-shadow);
+    font-size: 11.5px; font-variant-numeric: tabular-nums; letter-spacing: 0.04em;
+    white-space: nowrap; max-width: 88%; overflow: hidden; text-overflow: ellipsis;
+    transition: opacity 0.14s var(--ease-baren), transform 0.16s var(--ease-baren);
+  }
+  .scrub-bubble.show {
+    opacity: 0.96; transform: translate3d(-50%, 0, 0) scale(1);
+  }
   .scrub-range {
-    -webkit-appearance: none; appearance: none; width: 100%; height: 22px;
-    background: transparent; margin: 0; cursor: pointer;
+    -webkit-appearance: none; appearance: none; width: 100%; height: 28px;
+    background-color: transparent;
+    background-image: linear-gradient(var(--track), var(--track));
+    background-size: 100% 2.5px; background-position: center; background-repeat: no-repeat;
+    margin: -3px 0 -3px; cursor: pointer; touch-action: pan-x; outline: none;
   }
-  .scrub-range::-webkit-slider-runnable-track { height: 1.75px; border-radius: 1px; background: var(--track); }
+  .scrub-range::-webkit-slider-runnable-track { height: 2.5px; border-radius: 1.5px; background: transparent; }
   .scrub-range::-webkit-slider-thumb {
-    -webkit-appearance: none; appearance: none; width: 10px; height: 10px;
-    border-radius: 50%; background: var(--sumi); margin-top: -4.1px;
+    -webkit-appearance: none; appearance: none; width: 13px; height: 13px;
+    border-radius: 50%; background: var(--sumi); margin-top: -5.25px;
     border: 2px solid var(--washi); box-shadow: 0 0 0 1px var(--hairline-strong);
+    transition: transform 0.14s var(--ease-baren);
   }
+  .scrub-range:active::-webkit-slider-thumb,
+  .scrub-range.is-scrubbing::-webkit-slider-thumb { transform: scale(1.28); }
   .scrub-times {
     display: flex; justify-content: space-between; font-size: 11.5px;
     color: var(--ink-3); font-variant-numeric: tabular-nums; letter-spacing: 0.05em;
@@ -391,7 +427,13 @@
     flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch; scrollbar-width: none;
     padding: 16px 0 8px; display: flex; flex-direction: column;
+    touch-action: pan-y;
   }
+  .exam-scroll.ex-dragging { transition: none !important; will-change: transform; }
+  .exam-scroll.ex-settling { transition: transform 0.28s cubic-bezier(0.34, 1.38, 0.64, 1), opacity 0.2s ease; }
+  .exam-scroll.ex-fly-right { transform: translate3d(108%, 6px, 0) rotate(4.5deg) !important; opacity: 0 !important; transition: transform 0.19s var(--ease-baren), opacity 0.17s ease !important; }
+  .exam-scroll.ex-enter { animation: exFadeIn 0.2s var(--ease-baren); }
+  @keyframes exFadeIn { from { opacity: 0.42; transform: translate3d(0, 5px, 0) scale(0.992); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
   .exam-scroll::-webkit-scrollbar { display: none; }
   .exam-q-block {
     margin: auto 0; padding: 8px 0 18px;
@@ -439,7 +481,9 @@
   .exam-debrief {
     margin-top: 14px; padding-top: 12px; position: relative;
     display: flex; flex-direction: column; gap: 7px;
+    animation: debriefReveal 0.22s var(--ease-baren);
   }
+  @keyframes debriefReveal { from { opacity: 0; transform: translate3d(0, 6px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
   .exam-debrief::before {
     content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
     background: linear-gradient(90deg, var(--hairline-strong) 0%, var(--hairline) 75%, transparent 100%);
@@ -542,13 +586,10 @@
     margin: 2px 0 0; font-size: 12.5px; line-height: 1.56; color: var(--ochre); text-wrap: pretty; word-break: auto-phrase;
   }
 
-  @keyframes zenOrbSpeak {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(214, 142, 64, 0.24), 0 0 0 6px rgba(214, 142, 64, 0.06); }
-    50% { box-shadow: 0 0 0 11px rgba(214, 142, 64, 0.07), 0 0 0 20px rgba(214, 142, 64, 0.02); }
-  }
-  @keyframes zenOrbListen {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(38, 93, 83, 0.26), 0 0 0 6px rgba(38, 93, 83, 0.07); }
-    50% { box-shadow: 0 0 0 12px rgba(38, 93, 83, 0.08), 0 0 0 22px rgba(38, 93, 83, 0.02); }
+  /* 0-Repaint GPU Compositor Voice Orb Halos (transform + opacity only!) */
+  @keyframes zenOrbHalo {
+    0% { transform: scale(1); opacity: 0.62; }
+    100% { transform: scale(1.42); opacity: 0; }
   }
   .voice-altar {
     flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 11px;
@@ -561,15 +602,26 @@
     background: var(--sheet); color: var(--sumi);
     box-shadow: inset 0 1px 0 var(--card-rim), 0 0 0 6px var(--soft-bg);
     display: inline-flex; align-items: center; justify-content: center;
-    position: relative; transition: background 0.26s var(--ease-baren), border-color 0.26s var(--ease-baren), color 0.26s var(--ease-baren), transform 0.14s ease;
+    position: relative; isolation: isolate;
+    transition: background 0.26s var(--ease-baren), border-color 0.26s var(--ease-baren), color 0.26s var(--ease-baren), transform 0.14s ease;
+  }
+  .voice-orb::before {
+    content: ""; position: absolute; inset: -3px; border-radius: 50%; pointer-events: none; z-index: -1;
+    border: 2px solid currentColor; opacity: 0; transform: scale(1);
   }
   .voice-orb.listening {
     background: var(--moss-soft); border-color: var(--moss); color: var(--moss);
-    animation: zenOrbListen 2.1s ease-in-out infinite;
+  }
+  .voice-orb.listening::before {
+    will-change: transform, opacity;
+    animation: zenOrbHalo 1.85s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   }
   .voice-orb.speaking {
     background: var(--ochre-soft); border-color: var(--ochre); color: var(--ochre);
-    animation: zenOrbSpeak 2.5s ease-in-out infinite;
+  }
+  .voice-orb.speaking::before {
+    will-change: transform, opacity;
+    animation: zenOrbHalo 2.3s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   }
   .voice-orb.exhaled {
     background: var(--moss-soft); border-color: var(--moss-border); color: var(--moss);
@@ -642,8 +694,9 @@
   .gt-fs-overlay {
     position: fixed; inset: 0; z-index: 160; background: #060B12; color: #F1ECE2;
     display: none; align-items: center; justify-content: center; overflow: hidden;
+    opacity: 0; transition: opacity 0.22s var(--ease-baren);
   }
-  .gt-fs-overlay.open { display: flex; }
+  .gt-fs-overlay.open { display: flex; opacity: 1; }
   .gt-fs-viewport {
     position: relative; width: 100vw; height: 100dvh; flex-shrink: 0; background: #060B12;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -657,6 +710,14 @@
   }
   .gt-fs-stage { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; }
   .gt-fs-stage video { width: 100%; height: 100%; object-fit: contain; background: #060B12; }
+  .gt-fs-seek-toast {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.92);
+    padding: 8px 16px; border-radius: 6px; z-index: 12; pointer-events: none;
+    background: rgba(20, 41, 69, 0.84); border: 1px solid rgba(241, 236, 226, 0.28);
+    color: #F5F1E8; font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: 0.06em;
+    opacity: 0; transition: opacity 0.16s var(--ease-baren), transform 0.16s var(--ease-baren);
+  }
+  .gt-fs-seek-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
   .gt-fs-sub {
     position: absolute; left: 9%; right: 9%; bottom: 72px; text-align: center;
     font-family: var(--serif); font-size: 15.5px; line-height: 1.54; color: #F5F1E8;
@@ -812,12 +873,12 @@
   }
   .zen-toast.show { opacity: 0.96; transform: translate(-50%, 0); }
 
-  /* 120Hz Native Woodblock Folio Bottom Sheets */
+  /* 120Hz Native Woodblock Folio Bottom Sheets (Real Touch Drag-to-Dismiss + Keyboard Lift) */
   .modal-mask {
     position: fixed; inset: 0; background: rgba(13, 23, 38, 0.38);
     backdrop-filter: blur(2.5px); -webkit-backdrop-filter: blur(2.5px);
     display: flex; align-items: flex-end; justify-content: center;
-    padding: 16px 14px calc(18px + env(safe-area-inset-bottom));
+    padding: 16px 14px calc(18px + env(safe-area-inset-bottom) + var(--kb-pad, 0px));
     z-index: 100; opacity: 0; visibility: hidden; pointer-events: none;
     transition: opacity 0.24s var(--ease-baren), visibility 0s linear 0.24s;
   }
@@ -828,6 +889,7 @@
     opacity: 1; visibility: visible; pointer-events: auto;
     transition: opacity 0.24s var(--ease-baren), visibility 0s linear 0s;
   }
+  .modal-mask.sheet-dragging { transition: none !important; }
   .modal-card {
     width: 100%; max-width: 448px; max-height: 84dvh; overflow-y: auto;
     overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none;
@@ -837,6 +899,7 @@
     will-change: transform, opacity; transform: translate3d(0, 100%, 0);
     transition: transform 0.28s var(--ease-baren), opacity 0.22s ease;
   }
+  .modal-card.sheet-dragging { transition: none !important; }
   .modal-card::before {
     content: ""; position: absolute; top: 9px; left: 50%; transform: translateX(-50%);
     width: 32px; height: 3px; border-radius: 2px; background: var(--hairline-strong);
@@ -942,10 +1005,15 @@
       radial-gradient(60% 38% at 86% 94%, rgba(236, 158, 68, 0.17) 0%, transparent 68%),
       linear-gradient(180deg, #142945 0%, #0D1726 38%, #090F19 100%);
     color: #F1ECE2;
-    display: none; flex-direction: column; justify-content: space-between;
+    display: flex; flex-direction: column; justify-content: space-between;
     padding: calc(20px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity 0.26s var(--ease-baren), visibility 0s linear 0.26s;
   }
-  .reel-mask.open { display: flex; }
+  .reel-mask.open {
+    opacity: 1; visibility: visible; pointer-events: auto;
+    transition: opacity 0.26s var(--ease-baren), visibility 0s linear 0s;
+  }
   .reel-top { display: flex; justify-content: space-between; align-items: center; }
   .reel-step-wrap { display: inline-flex; align-items: center; gap: 10px; }
   /* WCAG AA compliant luminous silver-indigo on #142945 darkroom sky */
@@ -954,13 +1022,17 @@
   .reel-stage {
     flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 20px; max-width: 520px; width: 100%; margin: 0 auto; text-align: center;
+    touch-action: none;
+    transition: transform 0.28s cubic-bezier(0.34, 1.38, 0.64, 1), opacity 0.22s var(--ease-baren);
   }
+  .reel-stage.is-dragging { transition: none !important; will-change: transform; }
+  .reel-stage.is-swapping { opacity: 0.22; transform: scale(0.985); }
   .reel-plate {
     width: 100%; aspect-ratio: 16 / 9; padding: 5px; border-radius: 3px;
     background: #18273B; border: 1px solid rgba(188, 208, 234, 0.24);
     box-shadow: 0 18px 42px rgba(3, 8, 16, 0.60);
   }
-  .reel-img { width: 100%; height: 100%; border-radius: 1.5px; object-fit: cover; display: block; opacity: 0.96; }
+  .reel-img { width: 100%; height: 100%; border-radius: 1.5px; object-fit: cover; display: block; opacity: 0.96; transition: opacity 0.26s var(--ease-baren); }
   .reel-city { font-size: 12.5px; letter-spacing: 0.16em; color: #E6A856; }
   .reel-text {
     font-family: var(--serif); font-size: 18.5px; font-weight: 300; line-height: 1.76;
@@ -1019,6 +1091,14 @@
     .modal-card::before { display: none; }
     .modal-mask.open .modal-card { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 </style>
 </head>
 <body>
@@ -1063,7 +1143,7 @@
       <div class="sub-pane active" id="course-lecture">
         <div>
           <div class="plate-wrap" id="coursePlateWrap">
-            <img class="plate-img" id="courseCover" alt="" />
+            <span class="plate-clip"><img class="plate-img" id="courseCover" decoding="async" alt="" /></span>
           </div>
           <div class="radio-editorial">
             <div class="radio-kicker">
@@ -1082,6 +1162,7 @@
 
         <div class="radio-bottom">
           <div class="scrub-wrap">
+            <span class="scrub-bubble" id="courseScrubBubble" aria-hidden="true">00:00</span>
             <input type="range" class="scrub-range" id="courseScrub" min="0" max="100" value="0" step="0.1" aria-label="课程进度" />
             <div class="scrub-times">
               <span id="courseCur">00:00</span>
@@ -1108,7 +1189,7 @@
             <div class="cinema-inner">
               <video class="cinema-video" id="courseFilmVideo" playsinline preload="metadata"></video>
               <div class="cinema-veil" id="courseFilmVeil" aria-label="播放短片">
-                <img class="cinema-poster" id="courseFilmPoster" alt="" />
+                <img class="cinema-poster" id="courseFilmPoster" decoding="async" alt="" />
                 <div class="cinema-play-orb">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><path d="M8 5v14l11-7z"/></svg>
                 </div>
@@ -1128,6 +1209,7 @@
 
         <div class="radio-bottom">
           <div class="scrub-wrap">
+            <span class="scrub-bubble" id="courseFilmScrubBubble" aria-hidden="true">00:00</span>
             <input type="range" class="scrub-range" id="courseFilmScrub" min="0" max="55" value="0" step="0.1" aria-label="短片进度" />
             <div class="scrub-times">
               <span id="courseFilmCur">00:00</span>
@@ -1156,6 +1238,7 @@
         <span class="sheet-sub" id="examRightHint">12 题</span>
       </div>
 
+<<<<<<< Updated upstream
       <!-- Written Exam Body -->
       <div id="examWrittenWrap" style="display:flex;flex-direction:column;flex:1;min-height:0;">
         <div class="exam-scroll" id="examScrollArea">
@@ -1164,6 +1247,21 @@
               <span id="examProgress">1 / 12</span>
               <span class="eyebrow-sep">·</span>
               <span class="eyebrow-tag" id="examTag">核心考点</span>
+=======
+      <div class="sub-pane active" id="prep-radio">
+        <div>
+          <div class="plate-wrap" id="radioPlateWrap">
+            <span class="plate-clip"><img class="plate-img" id="radioCover" decoding="async" alt="" /></span>
+          </div>
+          <div class="radio-editorial">
+            <div class="radio-kicker">
+              <span id="radioSubCity"></span>
+              <span class="host-trio">
+                <span class="host-name" id="spk-W">文涛</span><span class="host-dot">·</span>
+                <span class="host-name" id="spk-D">文道</span><span class="host-dot">·</span>
+                <span class="host-name" id="spk-X">子东</span>
+              </span>
+>>>>>>> Stashed changes
             </div>
             <p class="exam-q-text" id="examPrompt"></p>
           </div>
@@ -1177,10 +1275,22 @@
             <p class="debrief-cue" id="debriefCue"></p>
           </div>
         </div>
+<<<<<<< Updated upstream
         <div class="exam-foot" id="examWrittenFoot">
           <div class="helper-strip" id="examPreRow">
             <button class="ghost-btn" id="btnListenQ">听题</button>
             <button class="ghost-btn" id="btnUnsure">不确定</button>
+=======
+
+        <div class="radio-bottom">
+          <div class="scrub-wrap">
+            <span class="scrub-bubble" id="radioScrubBubble" aria-hidden="true">00:00</span>
+            <input type="range" class="scrub-range" id="radioScrub" min="0" max="100" value="0" step="0.1" aria-label="播放进度" />
+            <div class="scrub-times">
+              <span id="radioCur">00:00</span>
+              <span id="radioDur">00:00</span>
+            </div>
+>>>>>>> Stashed changes
           </div>
           <div class="primary-dock" id="examPostRow" style="display:none;">
             <button class="sumi-btn" id="btnNextQ">下一题</button>
@@ -1188,6 +1298,7 @@
         </div>
       </div>
 
+<<<<<<< Updated upstream
       <!-- Exam Result Transcript -->
       <div id="examSummaryWrap" style="display:none;flex-direction:column;flex:1;min-height:0;">
         <div class="exam-summary-box">
@@ -1195,11 +1306,38 @@
           <div class="grade-row">
             <div class="grade-glyph" id="summaryGrade">A+</div>
             <span class="hasui-rakkan" id="summaryRakkan" style="display:none;" aria-hidden="true">通</span>
+=======
+      <div class="sub-pane" id="prep-film">
+        <div>
+          <div class="cinema-box">
+            <div class="cinema-inner">
+              <video class="cinema-video" id="filmVideo" playsinline preload="metadata"></video>
+              <div class="cinema-veil" id="filmVeil" aria-label="播放短片">
+                <img class="cinema-poster" id="filmPoster" decoding="async" alt="" />
+                <div class="cinema-play-orb">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+              </div>
+            </div>
+>>>>>>> Stashed changes
           </div>
           <div class="grade-score" id="summaryScore">12 / 12 · 100%</div>
           <p class="grade-desc" id="summaryDesc"></p>
         </div>
+<<<<<<< Updated upstream
         <div class="exam-foot">
+=======
+
+        <div class="radio-bottom">
+          <div class="scrub-wrap">
+            <span class="scrub-bubble" id="filmScrubBubble" aria-hidden="true">00:00</span>
+            <input type="range" class="scrub-range" id="filmScrub" min="0" max="55" value="0" step="0.1" aria-label="短片进度" />
+            <div class="scrub-times">
+              <span id="filmCur">00:00</span>
+              <span id="filmDur">00:54</span>
+            </div>
+          </div>
+>>>>>>> Stashed changes
           <div class="primary-dock">
             <button class="sumi-btn" id="btnSummaryPrimary">进入下一课</button>
           </div>
@@ -1289,7 +1427,12 @@
     </div>
     <div class="folio-scroll-body" id="cityList"></div>
     <div class="sheet-footer">
+<<<<<<< Updated upstream
       <button class="ghost-btn" id="sheetCarToggle">车载连播</button>
+=======
+      <button class="ghost-btn" id="sheetCarToggle">切换六城电台</button>
+      <button class="ghost-btn" id="sheetInstallBtn" style="display:none;">装到主屏</button>
+>>>>>>> Stashed changes
       <button class="ghost-btn" id="sheetOfflineBtn">存本课离线用</button>
     </div>
   </div>
@@ -1313,7 +1456,7 @@
 <div class="modal-mask" id="spotSheetMask" aria-hidden="true">
   <div class="modal-card" id="spotSheetCard">
     <div class="plate-wrap plate-sheet">
-      <img class="plate-img" id="spotImg" alt="" />
+      <span class="plate-clip"><img class="plate-img" id="spotImg" decoding="async" alt="" /></span>
     </div>
     <div class="sheet-head"><h3 class="sheet-title" id="spotTitle"></h3></div>
     <p class="focal-sub" id="spotLocal" style="font-size:12px;color:var(--ink-3);margin-bottom:6px;"></p>
@@ -1345,7 +1488,7 @@
       <span class="sheet-sub" id="memoSheetCity"></span>
     </div>
     <div class="plate-wrap plate-sheet" id="memoPreviewWrap" style="display:none;">
-      <img class="plate-img" id="memoPreviewImg" alt="" />
+      <span class="plate-clip"><img class="plate-img" id="memoPreviewImg" decoding="async" alt="" /></span>
     </div>
     <textarea id="memoTextInput" class="memo-textarea" rows="3" placeholder="记一句课堂顿悟、眼前光影，或家人刚才的一句笑谈"></textarea>
     <div class="sheet-cta-row">
@@ -1364,9 +1507,9 @@
     </span>
     <button class="reel-close" id="btnCloseReel">结束放映</button>
   </div>
-  <div class="reel-stage">
+  <div class="reel-stage" id="reelStage">
     <div class="reel-plate">
-      <img class="reel-img" id="reelImg" alt="" />
+      <img class="reel-img" id="reelImg" decoding="async" alt="" />
     </div>
     <div class="reel-city" id="reelCity"></div>
     <p class="reel-text" id="reelText"></p>
@@ -1381,6 +1524,7 @@
 <div class="gt-fs-overlay" id="gtFsOverlay" aria-hidden="true">
   <div class="gt-fs-viewport" id="gtFsViewport">
     <div class="gt-fs-stage" id="gtFsStage"></div>
+    <div class="gt-fs-seek-toast" id="gtFsSeekToast" aria-hidden="true"></div>
     <div class="gt-fs-sub" id="gtFsSub"></div>
     <div class="gt-fs-hud" id="gtFsHud">
       <div class="gt-fs-top">
@@ -1731,13 +1875,123 @@
     });
   }
 
-  function updateThumbBar() {
+  const TAB_ORDER = ['course', 'prep', 'during', 'after'];
+  const CMODE_ORDER = ['lecture', 'exam', 'film'];
+  const PREP_ORDER = ['radio', 'film'];
+  let THUMB_BAR_CACHE = null;
+
+  function updateThumbBar(immediate) {
     const bar = $('thumbBar');
-    const activeEl = document.querySelector('#thumbTabs .thumb-tab.active');
-    if (!bar || !activeEl) return;
-    const w = 14;
-    bar.style.transform = `translate3d(${activeEl.offsetLeft + (activeEl.offsetWidth - w) / 2}px, 0, 0)`;
-    bar.style.width = `${w}px`;
+    const wrap = $('thumbTabs');
+    if (!bar || !wrap) return;
+    const apply = () => {
+      if (!THUMB_BAR_CACHE) {
+        const btns = wrap.querySelectorAll('.thumb-tab');
+        const map = {};
+        btns.forEach((b) => {
+          if (b.dataset && b.dataset.tab && b.offsetWidth) {
+            const w = 14;
+            map[b.dataset.tab] = { w, left: b.offsetLeft + (b.offsetWidth - w) / 2 };
+          }
+        });
+        if (Object.keys(map).length) THUMB_BAR_CACHE = map;
+      }
+      const met = THUMB_BAR_CACHE && THUMB_BAR_CACHE[activeTab];
+      if (!met) return;
+      if (immediate) bar.style.transition = 'none';
+      bar.style.transform = `translate3d(${met.left}px, 0, 0)`;
+      bar.style.width = `${met.w}px`;
+      if (immediate) requestAnimationFrame(() => { bar.style.transition = ''; });
+    };
+    if (immediate || THUMB_BAR_CACHE) apply();
+    else requestAnimationFrame(apply);
+  }
+
+  function paintScrubFill(rangeEl, val, maxVal) {
+    if (!rangeEl) return 0;
+    const d = Math.max(0.001, Number(maxVal || rangeEl.max) || 1);
+    const pct = Math.max(0, Math.min(100, (Math.max(0, Number(val) || 0) / d) * 100));
+    const isFs = rangeEl.id === 'gtFsScrub';
+    const fill = isFs ? 'rgba(244,240,232,0.88)' : 'var(--moss)';
+    const track = isFs ? 'rgba(255,255,255,0.22)' : 'var(--track)';
+    rangeEl.style.backgroundImage = `linear-gradient(to right, ${fill} 0%, ${fill} ${pct.toFixed(1)}%, ${track} ${pct.toFixed(1)}%, ${track} 100%)`;
+    return pct;
+  }
+
+  const SCRUB_ACTIVE = Object.create(null);
+  function bindFluidScrubber(rangeId, cfg) {
+    const el = $(rangeId);
+    if (!el) return;
+    const bubbleEl = cfg.bubbleId ? $(cfg.bubbleId) : null;
+    let rafId = 0;
+    let latestVal = 0;
+    const paintPreview = () => {
+      rafId = 0;
+      const d = Math.max(0.001, cfg.getDuration() || Number(el.max) || 1);
+      const pct = paintScrubFill(el, latestVal, d);
+      if (cfg.curElId && $(cfg.curElId)) $(cfg.curElId).textContent = fmtTime(latestVal);
+      if (typeof cfg.onPreview === 'function') cfg.onPreview(latestVal, d);
+      if (bubbleEl) {
+        const clampedPct = Math.max(10, Math.min(90, pct));
+        bubbleEl.style.setProperty('--bx', `${clampedPct.toFixed(1)}%`);
+        const lbl = typeof cfg.getLabel === 'function' ? cfg.getLabel(latestVal) : '';
+        bubbleEl.textContent = lbl ? `${fmtTime(latestVal)} · ${lbl}` : fmtTime(latestVal);
+        bubbleEl.classList.add('show');
+      }
+    };
+    const endScrub = (commitVal) => {
+      if (!SCRUB_ACTIVE[rangeId]) return;
+      SCRUB_ACTIVE[rangeId] = false;
+      el.classList.remove('is-scrubbing');
+      if (bubbleEl) bubbleEl.classList.remove('show');
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      const v = Number.isFinite(commitVal) ? commitVal : parseFloat(el.value || '0');
+      const d = Math.max(0.001, cfg.getDuration() || Number(el.max) || 1);
+      paintScrubFill(el, v, d);
+      if (cfg.curElId && $(cfg.curElId)) $(cfg.curElId).textContent = fmtTime(v);
+      cfg.onCommit(v);
+    };
+    el.addEventListener('pointerdown', () => {
+      SCRUB_ACTIVE[rangeId] = true;
+      el.classList.add('is-scrubbing');
+    }, { passive: true });
+    el.addEventListener('input', (e) => {
+      e.stopPropagation();
+      SCRUB_ACTIVE[rangeId] = true;
+      el.classList.add('is-scrubbing');
+      latestVal = parseFloat(e.target.value || '0');
+      if (!rafId) rafId = requestAnimationFrame(paintPreview);
+    });
+    el.addEventListener('change', (e) => {
+      e.stopPropagation();
+      endScrub(parseFloat(e.target.value || '0'));
+    });
+    el.addEventListener('pointerup', () => endScrub(parseFloat(el.value || '0')), { passive: true });
+    el.addEventListener('pointercancel', () => endScrub(parseFloat(el.value || '0')), { passive: true });
+  }
+
+  function setPlateSrcSmooth(imgEl, url, altTxt) {
+    if (!imgEl || !url) return;
+    if (altTxt !== undefined) imgEl.alt = altTxt;
+    if (imgEl.dataset.curSrc === url) return;
+    const hadPrev = !!imgEl.dataset.curSrc;
+    imgEl.dataset.curSrc = url;
+    if (!hadPrev) {
+      imgEl.src = url;
+      return;
+    }
+    const pre = new Image();
+    pre.src = url;
+    const swap = () => {
+      if (imgEl.dataset.curSrc !== url) return;
+      imgEl.classList.add('is-swapping');
+      requestAnimationFrame(() => {
+        imgEl.src = url;
+        requestAnimationFrame(() => imgEl.classList.remove('is-swapping'));
+      });
+    };
+    if (typeof pre.decode === 'function') pre.decode().then(swap).catch(swap);
+    else { pre.onload = swap; pre.onerror = swap; }
   }
 
   function switchTab(tab) {
@@ -1745,9 +1999,52 @@
     if (tab !== 'exam' && !quizAudio.paused) quizAudio.pause();
     clearTimeout(toastTimer);
     $('zenToast').classList.remove('show');
+    const prevTab = activeTab;
+    const dirCls = (prevTab !== tab)
+      ? (TAB_ORDER.indexOf(tab) > TAB_ORDER.indexOf(prevTab) ? 'nav-from-right' : 'nav-from-left')
+      : '';
     activeTab = tab;
-    document.querySelectorAll('.view-pane').forEach((p) => p.classList.toggle('active', p.id === `view-${tab}`));
+    document.querySelectorAll('.view-pane').forEach((p) => {
+      p.classList.remove('nav-from-right', 'nav-from-left');
+      const on = p.id === `view-${tab}`;
+      p.classList.toggle('active', on);
+      if (on && dirCls) p.classList.add(dirCls);
+    });
     document.querySelectorAll('[data-tab]').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+<<<<<<< Updated upstream
+=======
+    updateHorizon();
+    updateThumbBar(false);
+    updateMiniBar();
+    if (tab === 'during') renderPocketList();
+    if (tab === 'after') renderJournal();
+  }
+
+  function switchCourseSubMode(mode) {
+    const up = currentPreview();
+    if (up && mode !== 'lecture') {
+      toast(`${up.short}完整课与考题待制作，先回法国课体验`);
+      return;
+    }
+    if (mode !== 'exam' && voiceRunning) stopVoiceExamEngine(false);
+    if (mode !== 'exam' && !quizAudio.paused) quizAudio.pause();
+    clearTimeout(toastTimer);
+    $('zenToast').classList.remove('show');
+    const prevMode = courseSubMode;
+    const dirCls = (prevMode !== mode)
+      ? (CMODE_ORDER.indexOf(mode) > CMODE_ORDER.indexOf(prevMode) ? 'nav-from-right' : 'nav-from-left')
+      : '';
+    courseSubMode = mode;
+    document.querySelectorAll('[data-cmode]').forEach((b) => b.classList.toggle('active', b.dataset.cmode === mode));
+    ['lecture', 'exam', 'film'].forEach((k) => {
+      const el = $(`course-${k}`);
+      if (!el) return;
+      el.classList.remove('nav-from-right', 'nav-from-left');
+      const on = mode === k;
+      el.classList.toggle('active', on);
+      if (on && dirCls) el.classList.add(dirCls);
+    });
+>>>>>>> Stashed changes
 
     const l = currentLesson();
     if (tab === 'exam' && l) {
@@ -1756,6 +2053,10 @@
       } else {
         renderExamState();
       }
+      const q0 = currentQuestion();
+      const q1 = examSession.queue[examSession.idx + 1];
+      if (q0) warmQuizAudio(q0);
+      if (q1) warmQuizAudio(q1);
     }
     if (tab === 'during') renderPocketList();
     if (tab === 'after') renderJournal();
@@ -1788,9 +2089,35 @@
       const sec = Math.floor(l.film.duration_sec || 55);
       hintEl.textContent = sec >= 90 ? `${Math.round(sec / 60)} 分钟` : `${sec} 秒`;
     }
+<<<<<<< Updated upstream
     const exHint = $('examRightHint');
     if (exHint) {
       exHint.textContent = examSession.finished ? '成绩单' : `${l.code} · ${(l.quiz || []).length} 题`;
+=======
+  }
+
+  function switchPrepMode(mode) {
+    const prevMode = prepMode;
+    const dirCls = (prevMode !== mode)
+      ? (PREP_ORDER.indexOf(mode) > PREP_ORDER.indexOf(prevMode) ? 'nav-from-right' : 'nav-from-left')
+      : '';
+    prepMode = mode;
+    document.querySelectorAll('[data-prep]').forEach((b) => b.classList.toggle('active', b.dataset.prep === mode));
+    ['radio', 'film'].forEach((k) => {
+      const el = $(`prep-${k}`);
+      if (!el) return;
+      el.classList.remove('nav-from-right', 'nav-from-left');
+      const on = mode === k;
+      el.classList.toggle('active', on);
+      if (on && dirCls) el.classList.add(dirCls);
+    });
+    const c = currentCity();
+    if (mode === 'radio') {
+      $('prepRightHint').textContent = `${Math.round((c ? c.episode.duration_sec : 420) / 60)} 分钟`;
+    } else {
+      const sec = Math.floor((c && c.film ? c.film.duration_sec : 55));
+      $('prepRightHint').textContent = sec >= 90 ? `${Math.round(sec / 60)} 分钟` : `${sec} 秒`;
+>>>>>>> Stashed changes
     }
   }
 
@@ -1805,17 +2132,28 @@
   }
 
   /* ==================== COURSE LECTURE ENGINE ==================== */
+<<<<<<< Updated upstream
   function highlightCourseAct(sec) {
+=======
+  let lastCourseActIdx = -1;
+  function highlightCourseAct(sec, smoothScroll = true) {
+    if (activePreviewId) return;
+>>>>>>> Stashed changes
     const l = currentLesson();
     if (!l || !l.acts || !l.acts.length) return;
     let activeIdx = 0;
     l.acts.forEach((a, i) => { if (sec >= a.start - 0.5) activeIdx = i; });
-    document.querySelectorAll('#courseActStrip .act-btn').forEach((b, i) => b.classList.toggle('active', i === activeIdx));
-    const wanted = (l.acts[activeIdx] && l.acts[activeIdx].cover) || l.cover;
-    if (wanted && $('courseCover').dataset.curSrc !== wanted) {
-      $('courseCover').dataset.curSrc = wanted;
-      $('courseCover').src = wanted;
+    const btns = document.querySelectorAll('#courseActStrip .act-btn');
+    btns.forEach((b, i) => b.classList.toggle('active', i === activeIdx));
+    if (activeIdx !== lastCourseActIdx) {
+      lastCourseActIdx = activeIdx;
+      const activeBtn = btns[activeIdx];
+      if (smoothScroll && activeBtn && typeof activeBtn.scrollIntoView === 'function' && activeTab === 'course' && courseSubMode === 'lecture') {
+        try { activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch {}
+      }
     }
+    const wanted = (l.acts[activeIdx] && l.acts[activeIdx].cover) || l.cover;
+    if (wanted) setPlateSrcSmooth($('courseCover'), wanted);
   }
 
   function loadLesson(idx, autoPlay = false) {
@@ -1861,17 +2199,21 @@
       courseAudio.src = l.audio;
       courseAudio.playbackRate = RATES[state.rateIdx] || 1.0;
       const savedPos = state.lessonPos[l.id] || 0;
+      paintScrubFill($('courseScrub'), savedPos, l.duration_sec || 1);
       courseAudio.onloadedmetadata = () => {
-        $('courseScrub').max = courseAudio.duration || l.duration_sec;
-        $('courseDur').textContent = fmtTime(courseAudio.duration || l.duration_sec);
-        if (savedPos > 3 && savedPos < (courseAudio.duration || l.duration_sec) - 10) {
+        const d = courseAudio.duration || l.duration_sec || 1;
+        $('courseScrub').max = d;
+        $('courseDur').textContent = fmtTime(d);
+        if (savedPos > 3 && savedPos < d - 10) {
           courseAudio.currentTime = savedPos;
           $('courseScrub').value = savedPos;
           $('courseCur').textContent = fmtTime(savedPos);
-          highlightCourseAct(savedPos);
+          paintScrubFill($('courseScrub'), savedPos, d);
+          highlightCourseAct(savedPos, false);
         } else {
           $('courseScrub').value = 0;
           $('courseCur').textContent = '00:00';
+          paintScrubFill($('courseScrub'), 0, d);
         }
         if (autoPlay) { pauseAllExcept('course'); courseAudio.play().catch(() => {}); }
       };
@@ -1891,6 +2233,7 @@
       const dur = l.film.duration_sec || 55;
       $('courseFilmScrub').max = dur;
       $('courseFilmScrub').value = 0;
+      paintScrubFill($('courseFilmScrub'), 0, dur);
       $('courseFilmCur').textContent = '00:00';
       $('courseFilmDur').textContent = fmtTime(dur);
       $('courseFilmCaption').textContent = '';
@@ -1925,6 +2268,48 @@
     updateCourseMediaSession();
   }
 
+<<<<<<< Updated upstream
+=======
+  function loadUpcomingPreview(uid) {
+    const up = (TOUR.upcoming || []).find((x) => x.id === uid);
+    if (!up) return;
+    if (voiceRunning) stopVoiceExamEngine(true);
+    activePreviewId = uid;
+    switchCourseSubMode('lecture');
+    $('btnExamSubTab').style.display = 'none';
+    $('btnCourseFilmTab').style.display = 'none';
+    $('btnOpenBlackboard').style.display = 'none';
+
+    setPlateSrcSmooth($('courseCover'), up.cover, up.short);
+    $('courseKicker').textContent = `${up.code} · 路线速览`;
+    $('courseTitle').textContent = String(up.title || '').replace(/（待深做）/g, '');
+    $('courseSub').textContent = up.sub;
+    $('courseDur').textContent = fmtTime(up.duration_sec);
+    $('courseActStrip').innerHTML = `
+      <span style="font-size:12px;color:var(--ink-3);">路线速览导听 · 完整三课筹备中</span>
+      <button class="act-btn" id="btnBackToFranceCourse" style="color:var(--sumi);margin-left:auto;">回法国通识课 ›</button>
+    `;
+    $('btnBackToFranceCourse').addEventListener('click', () => loadLesson(state.lessonIdx, false));
+
+    courseAudio.pause();
+    courseAudio.dataset.lid = up.id;
+    courseAudio.src = up.audio;
+    courseAudio.playbackRate = RATES[state.rateIdx] || 1.0;
+    paintScrubFill($('courseScrub'), 0, up.duration_sec || 1);
+    courseAudio.onloadedmetadata = () => {
+      const d = courseAudio.duration || up.duration_sec || 1;
+      $('courseScrub').max = d;
+      $('courseDur').textContent = fmtTime(d);
+      $('courseScrub').value = 0;
+      $('courseCur').textContent = '00:00';
+      paintScrubFill($('courseScrub'), 0, d);
+    };
+    syncCourseButtons();
+    updateCourseRightHint();
+    updateHorizon();
+  }
+
+>>>>>>> Stashed changes
   function syncCourseButtons() {
     const l = currentLesson();
     const playing = !courseAudio.paused;
@@ -1952,6 +2337,21 @@
     updateMiniBar();
   }
 
+  let lastCoursePosSyncMs = 0;
+  function syncMediaPosState(audioEl, fallbackDur, force) {
+    if (!('mediaSession' in navigator) || !navigator.mediaSession.setPositionState) return;
+    const now = Date.now();
+    if (!force && now - lastCoursePosSyncMs < 4000) return;
+    try {
+      const d = (audioEl.duration && isFinite(audioEl.duration) && audioEl.duration > 0) ? audioEl.duration : (fallbackDur || 0);
+      if (d <= 0) return;
+      const pos = Math.max(0, Math.min(d, audioEl.currentTime || 0));
+      const rate = (audioEl.playbackRate && isFinite(audioEl.playbackRate) && audioEl.playbackRate > 0) ? audioEl.playbackRate : 1;
+      navigator.mediaSession.setPositionState({ duration: d, playbackRate: rate, position: pos });
+      lastCoursePosSyncMs = now;
+    } catch {}
+  }
+
   function updateCourseMediaSession() {
     if (!('mediaSession' in navigator)) return;
     const l = currentLesson();
@@ -1965,10 +2365,21 @@
       });
       navigator.mediaSession.setActionHandler('play', () => { pauseAllExcept('course'); courseAudio.play().catch(() => {}); });
       navigator.mediaSession.setActionHandler('pause', () => courseAudio.pause());
+<<<<<<< Updated upstream
       navigator.mediaSession.setActionHandler('seekbackward', () => { courseAudio.currentTime = Math.max(0, courseAudio.currentTime - 15); });
       navigator.mediaSession.setActionHandler('seekforward', () => { courseAudio.currentTime = Math.min(courseAudio.duration || 9999, courseAudio.currentTime + 30); });
       navigator.mediaSession.setActionHandler('previoustrack', () => loadLesson(state.lessonIdx - 1, true));
       navigator.mediaSession.setActionHandler('nexttrack', () => loadLesson(state.lessonIdx + 1, true));
+=======
+      navigator.mediaSession.setActionHandler('seekbackward', () => { courseAudio.currentTime = Math.max(0, courseAudio.currentTime - 15); syncMediaPosState(courseAudio, item.duration_sec, true); });
+      navigator.mediaSession.setActionHandler('seekforward', () => { courseAudio.currentTime = Math.min(courseAudio.duration || 9999, courseAudio.currentTime + 30); syncMediaPosState(courseAudio, item.duration_sec, true); });
+      navigator.mediaSession.setActionHandler('seekto', (details) => {
+        if (!details || typeof details.seekTime !== 'number' || !isFinite(details.seekTime)) return;
+        courseAudio.currentTime = Math.max(0, Math.min(courseAudio.duration || item.duration_sec || 9999, details.seekTime));
+        syncMediaPosState(courseAudio, item.duration_sec, true);
+      });
+      syncMediaPosState(courseAudio, item.duration_sec, true);
+>>>>>>> Stashed changes
     } catch {}
   }
 
@@ -1978,15 +2389,30 @@
     const l = currentLesson();
     if (!l) return;
     const t = courseAudio.currentTime || 0;
+<<<<<<< Updated upstream
     const d = courseAudio.duration || l.duration_sec || 1;
     $('courseScrub').max = d;
     $('courseScrub').value = t;
     $('courseCur').textContent = fmtTime(t);
+=======
+    const d = courseAudio.duration || item.duration_sec || 1;
+    if (!SCRUB_ACTIVE.courseScrub) {
+      $('courseScrub').max = d;
+      $('courseScrub').value = t;
+      $('courseCur').textContent = fmtTime(t);
+      paintScrubFill($('courseScrub'), t, d);
+    }
+>>>>>>> Stashed changes
     highlightCourseAct(t);
     let spk = '';
     for (const seg of (l.timeline || [])) { if (t >= seg.s && t <= seg.e + 0.15) { spk = seg.spk; break; } }
     ['W', 'D', 'X'].forEach((k) => { const el = $(`cspk-${k}`); if (el) el.classList.toggle('speaking', spk === k); });
+<<<<<<< Updated upstream
     if (Math.floor(t) % 4 === 0) {
+=======
+    syncMediaPosState(courseAudio, d, false);
+    if (!up && Math.floor(t) % 4 === 0) {
+>>>>>>> Stashed changes
       state.lessonPos[l.id] = Math.floor(t);
       if (t / d >= 0.85 && !state.heardLessons[l.id]) {
         state.heardLessons[l.id] = Date.now();
@@ -2023,19 +2449,47 @@
     if (courseAudio.paused) { pauseAllExcept('course'); courseAudio.play().catch(() => toast('轻点重试播放')); }
     else courseAudio.pause();
   });
-  $('btnCourseBack').addEventListener('click', () => { courseAudio.currentTime = Math.max(0, (courseAudio.currentTime || 0) - 15); });
-  $('btnCourseFwd').addEventListener('click', () => { courseAudio.currentTime = Math.min(courseAudio.duration || 9999, (courseAudio.currentTime || 0) + 30); });
-  $('courseScrub').addEventListener('input', (e) => {
-    const v = parseFloat(e.target.value || '0');
-    courseAudio.currentTime = v;
-    $('courseCur').textContent = fmtTime(v);
-    highlightCourseAct(v);
+  $('btnCourseBack').addEventListener('click', () => {
+    const t = Math.max(0, (courseAudio.currentTime || 0) - 15);
+    courseAudio.currentTime = t;
+    paintScrubFill($('courseScrub'), t, courseAudio.duration || 1);
+    syncMediaPosState(courseAudio, courseAudio.duration || 0, true);
+  });
+  $('btnCourseFwd').addEventListener('click', () => {
+    const d = courseAudio.duration || 9999;
+    const t = Math.min(d, (courseAudio.currentTime || 0) + 30);
+    courseAudio.currentTime = t;
+    paintScrubFill($('courseScrub'), t, d);
+    syncMediaPosState(courseAudio, d, true);
+  });
+  bindFluidScrubber('courseScrub', {
+    bubbleId: 'courseScrubBubble',
+    curElId: 'courseCur',
+    getDuration: () => courseAudio.duration || (currentPreview() || currentLesson() || {}).duration_sec || 1,
+    getLabel: (v) => {
+      const l = !activePreviewId && currentLesson();
+      if (!l || !l.acts) return '';
+      let lbl = '';
+      l.acts.forEach((a) => { if (v >= a.start - 0.5) lbl = a.short || ''; });
+      return lbl;
+    },
+    onPreview: (v) => highlightCourseAct(v, false),
+    onCommit: (v) => {
+      courseAudio.currentTime = v;
+      highlightCourseAct(v, true);
+      syncMediaPosState(courseAudio, courseAudio.duration || 0, true);
+    },
   });
   $('btnCourseRate').addEventListener('click', () => {
     state.rateIdx = (state.rateIdx + 1) % RATES.length;
     courseAudio.playbackRate = RATES[state.rateIdx];
     saveState();
     syncCourseButtons();
+<<<<<<< Updated upstream
+=======
+    syncRadioButtons();
+    syncMediaPosState(courseAudio, courseAudio.duration || 0, true);
+>>>>>>> Stashed changes
   });
   $('btnCourseBookmark').addEventListener('click', () => {
     const l = currentLesson();
@@ -2326,6 +2780,17 @@
     renderExamState();
   }
 
+  const WARMED_AUDIO_URLS = new Set();
+  function warmQuizAudio(q) {
+    if (!q || location.protocol === 'file:') return;
+    const urls = [q.q_audio, q.b_audio, q.e_audio, q.q_parts && q.q_parts.stem, ...((q.q_parts && q.q_parts.opts) || [])].filter(Boolean);
+    urls.forEach((u) => {
+      if (WARMED_AUDIO_URLS.has(u)) return;
+      WARMED_AUDIO_URLS.add(u);
+      try { fetch(u, { priority: 'low' }).catch(() => {}); } catch {}
+    });
+  }
+
   function submitWrittenAnswer(origIdx) {
     if (examSession.answered) return;
     const q = currentQuestion();
@@ -2337,10 +2802,19 @@
     playZenBell(isOk ? 'ok' : 'miss');
     renderExamState();
     if (!isOk && (q.b_audio || q.e_audio)) playQuizClip(q.b_audio || q.e_audio, null);
+    const nextQ = examSession.queue[examSession.idx + 1];
+    if (nextQ) warmQuizAudio(nextQ);
   }
 
+  let examAdvanceLocked = false;
   function advanceExamQuestion() {
     if (!quizAudio.paused) quizAudio.pause();
+    const area = $('examScrollArea');
+    if (area) {
+      area.classList.remove('ex-dragging', 'ex-settling', 'ex-fly-right', 'ex-enter');
+      area.style.transform = '';
+      area.style.opacity = '';
+    }
     if (examSession.idx + 1 >= examSession.queue.length) {
       finalizeExamSession();
       return;
@@ -2350,7 +2824,86 @@
     examSession.pickedOrigIdx = -1;
     examSession.shuffledMap = shuffleIndices(4);
     renderExamState();
+    const curQ = currentQuestion();
+    if (curQ) warmQuizAudio(curQ);
+    if (area) {
+      void area.offsetWidth;
+      area.classList.add('ex-enter');
+    }
   }
+
+  // 120Hz Right-Swipe-to-Next & Desktop Wheel-Down-to-Next on Answered Written Exam
+  (() => {
+    const area = $('examScrollArea');
+    if (!area) return;
+    let sx = 0, sy = 0, st = 0, dx = 0, mode = '', active = false;
+    area.addEventListener('touchstart', (e) => {
+      if (examMode !== 'written' || !examSession.answered || examSession.finished || examAdvanceLocked || e.touches.length !== 1) return;
+      sx = e.touches[0].clientX;
+      sy = e.touches[0].clientY;
+      st = performance.now();
+      dx = 0; mode = ''; active = true;
+    }, { passive: true });
+    area.addEventListener('touchmove', (e) => {
+      if (!active || e.touches.length !== 1) return;
+      const mx = e.touches[0].clientX - sx;
+      const my = e.touches[0].clientY - sy;
+      if (!mode) {
+        if (Math.abs(mx) < 10 && Math.abs(my) < 10) return;
+        if (mx > 0 && Math.abs(mx) > Math.abs(my) * 1.15) {
+          mode = 'h';
+          area.classList.remove('ex-settling', 'ex-enter');
+          area.classList.add('ex-dragging');
+        } else {
+          mode = 'v';
+          active = false;
+          return;
+        }
+      }
+      if (mode === 'h') {
+        if (e.cancelable) e.preventDefault();
+        dx = Math.max(0, mx);
+        const rot = Math.min(5, dx * 0.025);
+        const op = Math.max(0.45, 1 - dx / 420);
+        area.style.transform = `translate3d(${dx.toFixed(1)}px, ${(dx * 0.03).toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)`;
+        area.style.opacity = op.toFixed(3);
+      }
+    }, { passive: false });
+    const endSwipe = () => {
+      if (!active || mode !== 'h') { active = false; mode = ''; return; }
+      active = false; mode = '';
+      const dt = Math.max(16, performance.now() - st);
+      const vel = dx / dt;
+      area.classList.remove('ex-dragging');
+      if (dx >= 78 || (dx >= 38 && vel > 0.42)) {
+        examAdvanceLocked = true;
+        area.classList.add('ex-fly-right');
+        setTimeout(() => {
+          examAdvanceLocked = false;
+          advanceExamQuestion();
+        }, 185);
+      } else {
+        area.classList.add('ex-settling');
+        area.style.transform = '';
+        area.style.opacity = '';
+        setTimeout(() => area.classList.remove('ex-settling'), 300);
+      }
+    };
+    area.addEventListener('touchend', endSwipe, { passive: true });
+    area.addEventListener('touchcancel', endSwipe, { passive: true });
+
+    let wheelCd = 0;
+    area.addEventListener('wheel', (e) => {
+      if (examMode !== 'written' || !examSession.answered || examSession.finished || examAdvanceLocked) return;
+      if (e.deltaY <= 38) return;
+      const atBottom = area.scrollHeight - area.clientHeight - area.scrollTop <= 4;
+      if (!atBottom) return;
+      const now = Date.now();
+      if (now - wheelCd < 420) return;
+      wheelCd = now;
+      advanceExamQuestion();
+    }, { passive: true });
+  })();
 
   $('btnListenQ').addEventListener('click', () => {
     const q = currentQuestion();
@@ -3501,6 +4054,48 @@
   let fsHomeParent = null;
   let fsHomeBefore = null;
   let fsHudTimer = null;
+  let fsRafId = 0;
+  let fsSeekToastTimer = null;
+
+  function showFsSeekToast(label) {
+    const el = $('gtFsSeekToast');
+    if (!el) return;
+    el.textContent = label;
+    el.classList.add('show');
+    clearTimeout(fsSeekToastTimer);
+    fsSeekToastTimer = setTimeout(() => el.classList.remove('show'), 680);
+  }
+  function getFsSubs() {
+    if (fsVideo === courseFilmVideo) {
+      const l = currentLesson();
+      return (l && l.film && l.film.subtitles) || [];
+    }
+    const c = currentCity();
+    return (c && c.film && c.film.subtitles) || [];
+  }
+  function syncFsFrame() {
+    if (!fsVideo) { fsRafId = 0; return; }
+    const t = fsVideo.currentTime || 0;
+    const d = (fsVideo.duration && isFinite(fsVideo.duration) && fsVideo.duration > 0) ? fsVideo.duration : 55;
+    if (!SCRUB_ACTIVE.gtFsScrub) {
+      $('gtFsScrub').max = d;
+      $('gtFsScrub').value = t;
+      paintScrubFill($('gtFsScrub'), t, d);
+      $('gtFsTime').textContent = `${fmtTime(t)} / ${fmtTime(d)}`;
+    }
+    if (showSubtitles) {
+      const hit = getFsSubs().find((s) => t >= s.s - 0.15 && t <= s.e + 0.35);
+      const txt = hit ? hit.text : '';
+      if ($('gtFsSub').textContent !== txt) $('gtFsSub').textContent = txt;
+    }
+    fsRafId = requestAnimationFrame(syncFsFrame);
+  }
+  function startGtFsRaf() {
+    if (!fsRafId && fsVideo) fsRafId = requestAnimationFrame(syncFsFrame);
+  }
+  function stopGtFsRaf() {
+    if (fsRafId) { cancelAnimationFrame(fsRafId); fsRafId = 0; }
+  }
 
   function showFsHud() {
     $('gtFsHud').classList.remove('hidden-hud');
@@ -3521,25 +4116,36 @@
     ov.classList.add('open', 'force-rot');
     ov.setAttribute('aria-hidden', 'false');
     $('btnGtFsPlay').textContent = wasPlaying ? '暂停' : '播放';
+    const d = (videoEl.duration && isFinite(videoEl.duration)) ? videoEl.duration : 55;
+    const t = videoEl.currentTime || 0;
+    $('gtFsScrub').max = d;
+    $('gtFsScrub').value = t;
+    paintScrubFill($('gtFsScrub'), t, d);
+    $('gtFsTime').textContent = `${fmtTime(t)} / ${fmtTime(d)}`;
     showFsHud();
-    history.pushState({ modal: 'gtfs' }, '');
+    startGtFsRaf();
+    pushNavLayer('gtfs');
     try {
       if (ov.requestFullscreen) ov.requestFullscreen().catch(() => {});
       if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {});
     } catch {}
     if (wasPlaying) videoEl.play().catch(() => {});
   }
-  function closeGtFullscreen() {
+  function closeGtFullscreen(fromPop = false) {
     if (!fsVideo) return;
     const v = fsVideo;
     const wasPlaying = !v.paused;
     clearTimeout(fsHudTimer);
+    clearTimeout(fsSeekToastTimer);
+    stopGtFsRaf();
     if (fsHomeParent) fsHomeParent.insertBefore(v, fsHomeBefore);
     fsVideo = null; fsHomeParent = null; fsHomeBefore = null;
     const ov = $('gtFsOverlay');
     ov.classList.remove('open', 'force-rot');
     ov.setAttribute('aria-hidden', 'true');
     $('gtFsSub').textContent = '';
+    if ($('gtFsSeekToast')) $('gtFsSeekToast').classList.remove('show');
+    popNavLayer('gtfs', fromPop);
     try {
       if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
       if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
@@ -3560,16 +4166,62 @@
     $('btnGtFsPlay').textContent = fsVideo.paused ? '播放' : '暂停';
     showFsHud();
   });
-  $('gtFsScrub').addEventListener('input', (e) => {
-    e.stopPropagation();
-    if (!fsVideo) return;
-    fsVideo.currentTime = parseFloat(e.target.value || '0');
-    showFsHud();
+  bindFluidScrubber('gtFsScrub', {
+    getDuration: () => (fsVideo && fsVideo.duration && isFinite(fsVideo.duration)) ? fsVideo.duration : 55,
+    onPreview: (v, d) => {
+      $('gtFsTime').textContent = `${fmtTime(v)} / ${fmtTime(d)}`;
+      showFsHud();
+    },
+    onCommit: (v) => {
+      if (!fsVideo) return;
+      fsVideo.currentTime = v;
+      showFsHud();
+    },
   });
-  $('gtFsViewport').addEventListener('click', () => {
-    if ($('gtFsHud').classList.contains('hidden-hud')) showFsHud();
-    else { clearTimeout(fsHudTimer); $('gtFsHud').classList.add('hidden-hud'); }
-  });
+  (() => {
+    const vp = $('gtFsViewport');
+    let lastTapMs = 0, singleTapTimer = null;
+    vp.addEventListener('click', (e) => {
+      if (e.target.closest('.gt-fs-top, .gt-fs-bot')) return;
+      const now = Date.now();
+      const isRot = window.innerHeight > window.innerWidth && $('gtFsOverlay').classList.contains('force-rot');
+      const ratio = isRot ? (e.clientY / Math.max(1, window.innerHeight)) : (e.clientX / Math.max(1, window.innerWidth));
+      if (now - lastTapMs < 290 && fsVideo && (ratio < 0.44 || ratio > 0.56)) {
+        clearTimeout(singleTapTimer);
+        lastTapMs = 0;
+        const delta = ratio < 0.44 ? -10 : 10;
+        const d = (fsVideo.duration && isFinite(fsVideo.duration)) ? fsVideo.duration : 55;
+        fsVideo.currentTime = Math.max(0, Math.min(d, (fsVideo.currentTime || 0) + delta));
+        showFsSeekToast(delta < 0 ? '-10 秒' : '+10 秒');
+        showFsHud();
+        return;
+      }
+      lastTapMs = now;
+      clearTimeout(singleTapTimer);
+      singleTapTimer = setTimeout(() => {
+        if ($('gtFsHud').classList.contains('hidden-hud')) showFsHud();
+        else { clearTimeout(fsHudTimer); $('gtFsHud').classList.add('hidden-hud'); }
+      }, 220);
+    });
+    let sx = 0, sy = 0, swiping = false;
+    vp.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1 || e.target.closest('.gt-fs-top, .gt-fs-bot')) return;
+      sx = e.touches[0].clientX;
+      sy = e.touches[0].clientY;
+      swiping = true;
+    }, { passive: true });
+    vp.addEventListener('touchend', (e) => {
+      if (!swiping || !e.changedTouches.length) return;
+      swiping = false;
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
+      const isRot = window.innerHeight > window.innerWidth && $('gtFsOverlay').classList.contains('force-rot');
+      const dismissed = isRot
+        ? (dx < -88 && Math.abs(dx) > Math.abs(dy) * 1.25)
+        : (dy > 88 && Math.abs(dy) > Math.abs(dx) * 1.25);
+      if (dismissed) closeGtFullscreen();
+    }, { passive: true });
+  })();
 
   /* ==================== COURSE 720P FILM ==================== */
   function syncCourseFilmButton() {
@@ -3588,20 +4240,17 @@
     if (!l || !l.film) return;
     const t = courseFilmVideo.currentTime || 0;
     const d = courseFilmVideo.duration || l.film.duration_sec || 55;
-    $('courseFilmScrub').max = d;
-    $('courseFilmScrub').value = t;
-    $('courseFilmCur').textContent = fmtTime(t);
-    $('courseFilmDur').textContent = fmtTime(d);
-    if (fsVideo === courseFilmVideo) {
-      $('gtFsScrub').max = d;
-      $('gtFsScrub').value = t;
-      $('gtFsTime').textContent = `${fmtTime(t)} / ${fmtTime(d)}`;
+    if (!SCRUB_ACTIVE.courseFilmScrub) {
+      $('courseFilmScrub').max = d;
+      $('courseFilmScrub').value = t;
+      $('courseFilmCur').textContent = fmtTime(t);
+      $('courseFilmDur').textContent = fmtTime(d);
+      paintScrubFill($('courseFilmScrub'), t, d);
     }
     if (showSubtitles) {
       const hit = (l.film.subtitles || []).find((s) => t >= s.s - 0.15 && t <= s.e + 0.35);
       const txt = hit ? hit.text : '';
-      if (txt) $('courseFilmCaption').textContent = txt;
-      if (fsVideo === courseFilmVideo) $('gtFsSub').textContent = txt;
+      if (txt && $('courseFilmCaption').textContent !== txt) $('courseFilmCaption').textContent = txt;
     }
     if (t / d >= 0.85 && !state.watchedFilm) { state.watchedFilm = true; saveState(); }
   });
@@ -3614,10 +4263,11 @@
   $('btnCourseFilmPlay').addEventListener('click', toggleCourseFilm);
   $('courseFilmVeil').addEventListener('click', toggleCourseFilm);
   courseFilmVideo.addEventListener('click', toggleCourseFilm);
-  $('courseFilmScrub').addEventListener('input', (e) => {
-    const v = parseFloat(e.target.value || '0');
-    courseFilmVideo.currentTime = v;
-    $('courseFilmCur').textContent = fmtTime(v);
+  bindFluidScrubber('courseFilmScrub', {
+    bubbleId: 'courseFilmScrubBubble',
+    curElId: 'courseFilmCur',
+    getDuration: () => courseFilmVideo.duration || (currentLesson() && currentLesson().film && currentLesson().film.duration_sec) || 55,
+    onCommit: (v) => { courseFilmVideo.currentTime = v; },
   });
   $('btnCourseSubToggle').addEventListener('click', () => {
     showSubtitles = !showSubtitles;
@@ -3633,6 +4283,7 @@
     if (courseFilmVideo.paused) courseFilmVideo.play().catch(() => {});
   });
 
+<<<<<<< Updated upstream
   /* ==================== TAB 3: 现场 (FRANCE · SPAIN · PORTUGAL FIELD POCKET) ==================== */
   function loadPlace(idx) {
     const arr = (TOUR && TOUR.places) || [];
@@ -3640,9 +4291,331 @@
     state.placeIdx = (idx + arr.length) % arr.length;
     saveState();
     updateHorizon();
+=======
+  /* ==================== STAGE 1/2: CITIES (行前 · 行中) ==================== */
+  let lastCityActIdx = -1;
+  function loadCity(idx, autoPlayRadio = false) {
+    if (!TOUR) return;
+    state.cityIdx = (idx + TOUR.cities.length) % TOUR.cities.length;
+    saveState();
+    const c = currentCity();
+    lastCityActIdx = -1;
+
+    updateHorizon();
+    setPlateSrcSmooth($('radioCover'), c.cover, c.name);
+    $('radioSubCity').textContent = c.sub_name;
+    $('radioTitle').textContent = c.episode.title;
+    $('radioSub').textContent = c.episode.sub;
+    $('radioDur').textContent = fmtTime(c.episode.duration_sec);
+    const fSec = Math.floor((c.film && c.film.duration_sec) || 55);
+    $('prepRightHint').textContent = prepMode === 'radio'
+      ? `${Math.round(c.episode.duration_sec / 60)} 分钟`
+      : (fSec >= 90 ? `${Math.round(fSec / 60)} 分钟` : `${fSec} 秒`);
+
+    const actStrip = $('actStrip');
+    actStrip.innerHTML = c.episode.acts.map((a, i) =>
+      `<button class="act-btn${i === 0 ? ' active' : ''}" data-start="${a.start}">${a.short}</button>`
+    ).join('');
+    actStrip.querySelectorAll('.act-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const s = parseFloat(btn.dataset.start || '0');
+        pauseAllExcept('radio');
+        radioAudio.currentTime = s;
+        radioAudio.play().catch(() => {});
+        highlightAct(s, true);
+      });
+    });
+    refreshStripFade(actStrip);
+
+    if (radioAudio.dataset.cid !== c.id) {
+      radioAudio.pause();
+      radioAudio.dataset.cid = c.id;
+      radioAudio.src = c.episode.audio;
+      radioAudio.playbackRate = RATES[state.rateIdx] || 1.0;
+      const savedPos = state.radioPos[c.id] || 0;
+      paintScrubFill($('radioScrub'), savedPos, c.episode.duration_sec || 1);
+      radioAudio.onloadedmetadata = () => {
+        const d = radioAudio.duration || c.episode.duration_sec || 1;
+        $('radioScrub').max = d;
+        $('radioDur').textContent = fmtTime(d);
+        if (savedPos > 3 && savedPos < d - 10) {
+          radioAudio.currentTime = savedPos;
+          $('radioScrub').value = savedPos;
+          $('radioCur').textContent = fmtTime(savedPos);
+          paintScrubFill($('radioScrub'), savedPos, d);
+          highlightAct(savedPos, false);
+        } else {
+          $('radioScrub').value = 0;
+          $('radioCur').textContent = '00:00';
+          paintScrubFill($('radioScrub'), 0, d);
+        }
+        if (autoPlayRadio) { pauseAllExcept('radio'); radioAudio.play().catch(() => {}); }
+      };
+      if (autoPlayRadio) { pauseAllExcept('radio'); radioAudio.play().catch(() => {}); }
+    } else if (autoPlayRadio) {
+      pauseAllExcept('radio');
+      radioAudio.play().catch(() => {});
+    }
+
+    syncRadioButtons();
+    if (activeTab !== 'course') updateCityMediaSession(c);
+
+    if (filmVideo.dataset.cid !== c.id) {
+      filmVideo.pause();
+      filmVideo.dataset.cid = c.id;
+      filmVideo.poster = c.film.poster;
+      filmVideo.src = c.film.video;
+    }
+    if ($('filmPoster') && c.film && c.film.poster) $('filmPoster').src = c.film.poster;
+    const fdur = c.film.duration_sec || 55;
+    $('filmKicker').textContent = `${c.name} · 艺术与建筑短片`;
+    $('filmTitle').textContent = c.film.title;
+    $('filmSub').textContent = c.film.sub;
+    $('filmScrub').max = fdur;
+    $('filmScrub').value = 0;
+    paintScrubFill($('filmScrub'), 0, fdur);
+    $('filmCur').textContent = '00:00';
+    $('filmDur').textContent = fmtTime(fdur);
+    $('filmCaption').textContent = '';
+    $('filmVeil').classList.remove('hidden');
+
+    const cueStrip = $('filmCueStrip');
+    cueStrip.innerHTML = c.film.cues.map((q) =>
+      `<button class="cue-link" data-sec="${q.sec}">${q.label} <span>${fmtTime(q.sec)}</span></button>`
+    ).join('');
+    cueStrip.querySelectorAll('.cue-link').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        pauseAllExcept('film');
+        filmVideo.currentTime = parseFloat(btn.dataset.sec || '0');
+        filmVideo.play().catch(() => {});
+      });
+    });
+    syncFilmButton();
+>>>>>>> Stashed changes
     renderPocketList();
   }
 
+<<<<<<< Updated upstream
+=======
+  function syncRadioButtons() {
+    const c = currentCity();
+    if (!c) return;
+    const playing = !radioAudio.paused;
+    const isHeard = !!state.heard[c.id];
+    const btn = $('btnRadioPlay');
+    $('radioPlateWrap').classList.toggle('playing', playing);
+    if (playing) { btn.classList.remove('exhaled'); btn.innerHTML = `${SVG_PAUSE} <span>暂停</span>`; }
+    else if (isHeard) { btn.classList.add('exhaled'); btn.innerHTML = `${SVG_CHECK} <span>已听完 · 重听</span>`; }
+    else { btn.classList.remove('exhaled'); btn.innerHTML = `${SVG_PLAY} <span>播放本期</span>`; }
+    $('btnRate').textContent = `${(RATES[state.rateIdx] || 1.0).toFixed(2).replace(/\.00$/, '.0')}x`;
+    $('btnCarMode').classList.toggle('on', state.carMode);
+    $('btnCarMode').textContent = state.carMode ? '车载连播 开' : '车载连播';
+    updateMiniBar();
+  }
+
+  function highlightAct(sec, smoothScroll = true) {
+    const c = currentCity();
+    if (!c) return;
+    let activeIdx = 0;
+    c.episode.acts.forEach((a, i) => { if (sec >= a.start - 0.5) activeIdx = i; });
+    const btns = document.querySelectorAll('#actStrip .act-btn');
+    btns.forEach((b, i) => b.classList.toggle('active', i === activeIdx));
+    if (activeIdx !== lastCityActIdx) {
+      lastCityActIdx = activeIdx;
+      const activeBtn = btns[activeIdx];
+      if (smoothScroll && activeBtn && typeof activeBtn.scrollIntoView === 'function' && activeTab === 'prep' && prepMode === 'radio') {
+        try { activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch {}
+      }
+    }
+  }
+
+  function updateCityMediaSession(c) {
+    if (!('mediaSession' in navigator) || !c) return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: `${c.name} · ${c.episode.title}`,
+        artist: '锵锵三人行 · 文涛 文道 子东',
+        album: '行途 · 欧洲冬行',
+        artwork: [{ src: new URL(c.cover, location.href).href, sizes: '960x540', type: 'image/jpeg' }],
+      });
+      navigator.mediaSession.setActionHandler('play', () => { pauseAllExcept('radio'); radioAudio.play().catch(() => {}); });
+      navigator.mediaSession.setActionHandler('pause', () => radioAudio.pause());
+      navigator.mediaSession.setActionHandler('seekbackward', () => { radioAudio.currentTime = Math.max(0, radioAudio.currentTime - 15); syncMediaPosState(radioAudio, c.episode.duration_sec, true); });
+      navigator.mediaSession.setActionHandler('seekforward', () => { radioAudio.currentTime = Math.min(radioAudio.duration || 9999, radioAudio.currentTime + 30); syncMediaPosState(radioAudio, c.episode.duration_sec, true); });
+      navigator.mediaSession.setActionHandler('seekto', (details) => {
+        if (!details || typeof details.seekTime !== 'number' || !isFinite(details.seekTime)) return;
+        radioAudio.currentTime = Math.max(0, Math.min(radioAudio.duration || c.episode.duration_sec || 9999, details.seekTime));
+        syncMediaPosState(radioAudio, c.episode.duration_sec, true);
+      });
+      navigator.mediaSession.setActionHandler('previoustrack', () => loadCity(state.cityIdx - 1, true));
+      navigator.mediaSession.setActionHandler('nexttrack', () => loadCity(state.cityIdx + 1, true));
+      syncMediaPosState(radioAudio, c.episode.duration_sec, true);
+    } catch {}
+  }
+
+  radioAudio.addEventListener('play', () => { syncRadioButtons(); updateCityMediaSession(currentCity()); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing'; });
+  radioAudio.addEventListener('pause', () => { syncRadioButtons(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused'; });
+  radioAudio.addEventListener('timeupdate', () => {
+    const c = currentCity();
+    if (!c) return;
+    const t = radioAudio.currentTime || 0;
+    const d = radioAudio.duration || c.episode.duration_sec || 1;
+    if (!SCRUB_ACTIVE.radioScrub) {
+      $('radioScrub').max = d;
+      $('radioScrub').value = t;
+      $('radioCur').textContent = fmtTime(t);
+      paintScrubFill($('radioScrub'), t, d);
+    }
+    highlightAct(t);
+    let spk = '';
+    for (const seg of (c.episode.timeline || [])) { if (t >= seg.s && t <= seg.e + 0.15) { spk = seg.spk; break; } }
+    ['W', 'D', 'X'].forEach((k) => { const el = $(`spk-${k}`); if (el) el.classList.toggle('speaking', spk === k); });
+    syncMediaPosState(radioAudio, d, false);
+    if (Math.floor(t) % 4 === 0) {
+      state.radioPos[c.id] = Math.floor(t);
+      if (t / d >= 0.85 && !state.heard[c.id]) { state.heard[c.id] = Date.now(); updateHorizon(); syncRadioButtons(); }
+      saveState();
+    }
+  });
+  radioAudio.addEventListener('ended', () => {
+    const c = currentCity();
+    if (c) { state.heard[c.id] = Date.now(); state.radioPos[c.id] = 0; saveState(); updateHorizon(); }
+    syncRadioButtons();
+    if (state.carMode && state.cityIdx < TOUR.cities.length - 1) {
+      toast(`下一城：${TOUR.cities[state.cityIdx + 1].name}`);
+      setTimeout(() => loadCity(state.cityIdx + 1, true), 900);
+    }
+  });
+  $('btnRadioPlay').addEventListener('click', () => {
+    if (radioAudio.paused) { pauseAllExcept('radio'); radioAudio.play().catch(() => toast('轻点重试播放')); }
+    else radioAudio.pause();
+  });
+  $('btnBack15').addEventListener('click', () => {
+    const t = Math.max(0, (radioAudio.currentTime || 0) - 15);
+    radioAudio.currentTime = t;
+    paintScrubFill($('radioScrub'), t, radioAudio.duration || 1);
+    syncMediaPosState(radioAudio, radioAudio.duration || 0, true);
+  });
+  $('btnFwd30').addEventListener('click', () => {
+    const d = radioAudio.duration || 9999;
+    const t = Math.min(d, (radioAudio.currentTime || 0) + 30);
+    radioAudio.currentTime = t;
+    paintScrubFill($('radioScrub'), t, d);
+    syncMediaPosState(radioAudio, d, true);
+  });
+  bindFluidScrubber('radioScrub', {
+    bubbleId: 'radioScrubBubble',
+    curElId: 'radioCur',
+    getDuration: () => radioAudio.duration || (currentCity() && currentCity().episode.duration_sec) || 1,
+    getLabel: (v) => {
+      const c = currentCity();
+      if (!c || !c.episode || !c.episode.acts) return '';
+      let lbl = '';
+      c.episode.acts.forEach((a) => { if (v >= a.start - 0.5) lbl = a.short || ''; });
+      return lbl;
+    },
+    onPreview: (v) => highlightAct(v, false),
+    onCommit: (v) => {
+      radioAudio.currentTime = v;
+      highlightAct(v, true);
+      syncMediaPosState(radioAudio, radioAudio.duration || 0, true);
+    },
+  });
+  $('btnRate').addEventListener('click', () => {
+    state.rateIdx = (state.rateIdx + 1) % RATES.length;
+    radioAudio.playbackRate = RATES[state.rateIdx];
+    courseAudio.playbackRate = RATES[state.rateIdx];
+    saveState();
+    syncRadioButtons();
+    syncCourseButtons();
+    syncMediaPosState(radioAudio, radioAudio.duration || 0, true);
+  });
+  $('btnCarMode').addEventListener('click', () => {
+    state.carMode = !state.carMode;
+    saveState();
+    syncRadioButtons();
+    toast(state.carMode ? '已开车载连播，六城顺次播完' : '已切回单城播放');
+  });
+  $('btnBookmark').addEventListener('click', () => {
+    const c = currentCity();
+    if (!c) return;
+    const t = Math.floor(radioAudio.currentTime || 0);
+    let actTitle = c.episode.acts[0].title;
+    c.episode.acts.forEach((a) => { if (t >= a.start) actTitle = a.title; });
+    state.memos.unshift({
+      id: `bm_${Date.now()}`, type: 'bookmark', cityId: c.id, cityName: c.name, cityIdx: state.cityIdx,
+      sec: t, text: `${actTitle}（${fmtTime(t)}）`, img: c.cover, ts: Date.now(),
+    });
+    saveState();
+    toast('已收入行后，随时可回听这一段');
+  });
+
+  function syncFilmButton() {
+    const c = currentCity();
+    if (!c) return;
+    const playing = !filmVideo.paused;
+    const watched = !!state.watched[c.id];
+    const btn = $('btnFilmPlay');
+    $('filmVeil').classList.toggle('hidden', playing);
+    if (fsVideo === filmVideo) $('btnGtFsPlay').textContent = playing ? '暂停' : '播放';
+    if (playing) { btn.classList.remove('exhaled'); btn.innerHTML = `${SVG_PAUSE} <span>暂停短片</span>`; }
+    else if (watched) { btn.classList.add('exhaled'); btn.innerHTML = `${SVG_CHECK} <span>已看完 · 重看</span>`; }
+    else { btn.classList.remove('exhaled'); btn.innerHTML = `${SVG_PLAY} <span>播放短片</span>`; }
+  }
+  filmVideo.addEventListener('play', syncFilmButton);
+  filmVideo.addEventListener('pause', syncFilmButton);
+  filmVideo.addEventListener('timeupdate', () => {
+    const c = currentCity();
+    if (!c) return;
+    const t = filmVideo.currentTime || 0;
+    const d = filmVideo.duration || c.film.duration_sec || 60;
+    if (!SCRUB_ACTIVE.filmScrub) {
+      $('filmScrub').max = d;
+      $('filmScrub').value = t;
+      $('filmCur').textContent = fmtTime(t);
+      $('filmDur').textContent = fmtTime(d);
+      paintScrubFill($('filmScrub'), t, d);
+    }
+    if (showSubtitles) {
+      const hit = (c.film.subtitles || []).find((s) => t >= s.s - 0.15 && t <= s.e + 0.35);
+      const txt = hit ? hit.text : '';
+      if (txt && $('filmCaption').textContent !== txt) $('filmCaption').textContent = txt;
+    }
+    if (t / d >= 0.85 && !state.watched[c.id]) { state.watched[c.id] = Date.now(); saveState(); }
+  });
+  filmVideo.addEventListener('ended', () => { const c = currentCity(); if (c) { state.watched[c.id] = Date.now(); saveState(); } syncFilmButton(); });
+  const toggleFilm = () => {
+    if (fsVideo === filmVideo) return;
+    if (filmVideo.paused) { pauseAllExcept('film'); filmVideo.play().catch(() => toast('轻点重试播放')); }
+    else filmVideo.pause();
+  };
+  $('btnFilmPlay').addEventListener('click', toggleFilm);
+  $('filmVeil').addEventListener('click', toggleFilm);
+  filmVideo.addEventListener('click', toggleFilm);
+  bindFluidScrubber('filmScrub', {
+    bubbleId: 'filmScrubBubble',
+    curElId: 'filmCur',
+    getDuration: () => filmVideo.duration || (currentCity() && currentCity().film && currentCity().film.duration_sec) || 60,
+    onCommit: (v) => { filmVideo.currentTime = v; },
+  });
+  $('btnSubToggle').addEventListener('click', () => {
+    showSubtitles = !showSubtitles;
+    $('btnSubToggle').classList.toggle('on', showSubtitles);
+    $('btnSubToggle').textContent = showSubtitles ? '字幕 开' : '字幕 关';
+    $('btnCourseSubToggle').classList.toggle('on', showSubtitles);
+    $('btnCourseSubToggle').textContent = showSubtitles ? '字幕 开' : '字幕 关';
+    if (!showSubtitles) { $('filmCaption').textContent = ''; $('courseFilmCaption').textContent = ''; $('gtFsSub').textContent = ''; }
+  });
+  $('btnFilmNextCity').addEventListener('click', () => { loadCity(state.cityIdx + 1, false); toast(`已切到 ${currentCity().name}`); });
+  $('btnFilmFull').addEventListener('click', () => {
+    const c = currentCity();
+    pauseAllExcept('film');
+    openGtFullscreen(filmVideo, c ? `${c.name} · ${c.film.title}` : '艺术短片');
+    if (filmVideo.paused) filmVideo.play().catch(() => {});
+  });
+
+  /* ==================== STAGE 2: 行中 (STREET POCKET · UNBOXED PLAY + HOLLOW ENSŌ RING) ==================== */
+>>>>>>> Stashed changes
   function renderPocketList() {
     const p = currentPlace();
     if (!p) return;
@@ -3769,7 +4742,7 @@
     list.innerHTML = entries.map((e) => {
       const dt = new Date(e.ts || Date.now());
       const stamp = `${dt.getMonth() + 1}/${dt.getDate()} ${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
-      const thumb = e.img ? `<span class="memo-thumb-frame"><img class="memo-thumb" src="${e.img}" alt="" /></span>` : '';
+      const thumb = e.img ? `<span class="memo-thumb-frame"><img class="memo-thumb" src="${e.img}" decoding="async" loading="lazy" alt="" /></span>` : '';
       let right = '';
       if (e._kind === 'voice') {
         const playing = playingMemoId === e.id && !memoAudio.paused;
@@ -3929,36 +4902,111 @@
       ];
     }
     reelIdx = 0;
+    const stage = $('reelStage');
+    if (stage) { stage.classList.remove('is-dragging', 'is-swapping'); stage.style.transform = ''; stage.style.opacity = ''; }
     $('reelMask').classList.add('open');
     $('reelMask').setAttribute('aria-hidden', 'false');
-    history.pushState({ modal: 'reel' }, '');
-    showReelSlide(0);
+    pushNavLayer('reel');
+    showReelSlide(0, false);
   }
-  async function showReelSlide(i) {
+  async function showReelSlide(i, animate = true) {
     clearTimeout(reelAutoTimer);
     if (!memoAudio.paused) memoAudio.pause();
+    if (!reelItems.length) return;
     reelIdx = (i + reelItems.length) % reelItems.length;
     const it = reelItems[reelIdx];
-    $('reelStep').textContent = `${reelIdx + 1} / ${reelItems.length}`;
-    $('reelImg').src = it.img;
-    $('reelCity').textContent = it.city;
-    $('reelText').textContent = it.text;
+    const stage = $('reelStage');
+    const apply = () => {
+      $('reelStep').textContent = `${reelIdx + 1} / ${reelItems.length}`;
+      $('reelImg').src = it.img;
+      $('reelCity').textContent = it.city;
+      $('reelText').textContent = it.text;
+      if (stage) {
+        stage.style.transform = '';
+        stage.style.opacity = '';
+        requestAnimationFrame(() => stage.classList.remove('is-swapping'));
+      }
+    };
+    if (animate && stage) {
+      stage.classList.add('is-swapping');
+      setTimeout(apply, 110);
+    } else {
+      apply();
+    }
     if (it.memoId) {
       const blob = await getBlob(it.memoId).catch(() => null);
       if (blob) { memoAudio.src = URL.createObjectURL(blob); memoAudio.play().catch(() => {}); return; }
     }
-    reelAutoTimer = setTimeout(() => { if ($('reelMask').classList.contains('open')) showReelSlide(reelIdx + 1); }, 5500);
+    reelAutoTimer = setTimeout(() => { if ($('reelMask').classList.contains('open')) showReelSlide(reelIdx + 1, true); }, 5500);
   }
-  function closeReel() {
+  function closeReel(fromPop = false) {
+    if (!$('reelMask').classList.contains('open')) return;
     clearTimeout(reelAutoTimer);
     if (!memoAudio.paused) memoAudio.pause();
+    const stage = $('reelStage');
+    if (stage) { stage.classList.remove('is-dragging', 'is-swapping'); stage.style.transform = ''; stage.style.opacity = ''; }
     $('reelMask').classList.remove('open');
     $('reelMask').setAttribute('aria-hidden', 'true');
+    popNavLayer('reel', fromPop);
   }
   $('btnPlayReel').addEventListener('click', openMemoryReel);
-  $('btnCloseReel').addEventListener('click', closeReel);
-  $('btnReelPrev').addEventListener('click', () => showReelSlide(reelIdx - 1));
-  $('btnReelNext').addEventListener('click', () => showReelSlide(reelIdx + 1));
+  $('btnCloseReel').addEventListener('click', () => closeReel(false));
+  $('btnReelPrev').addEventListener('click', () => showReelSlide(reelIdx - 1, true));
+  $('btnReelNext').addEventListener('click', () => showReelSlide(reelIdx + 1, true));
+
+  // 120Hz Touch Swipe Left/Right & Swipe-Down Dismiss for Memory Reel
+  (() => {
+    const stage = $('reelStage');
+    if (!stage) return;
+    let sx = 0, sy = 0, st = 0, dx = 0, dy = 0, axis = '', active = false;
+    stage.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1 || !$('reelMask').classList.contains('open')) return;
+      sx = e.touches[0].clientX;
+      sy = e.touches[0].clientY;
+      st = performance.now();
+      dx = 0; dy = 0; axis = ''; active = true;
+      clearTimeout(reelAutoTimer);
+    }, { passive: true });
+    stage.addEventListener('touchmove', (e) => {
+      if (!active || e.touches.length !== 1) return;
+      const mx = e.touches[0].clientX - sx;
+      const my = e.touches[0].clientY - sy;
+      if (!axis) {
+        if (Math.abs(mx) < 8 && Math.abs(my) < 8) return;
+        axis = Math.abs(mx) >= Math.abs(my) ? 'h' : (my > 0 ? 'd' : 'none');
+        if (axis === 'none') { active = false; return; }
+        stage.classList.add('is-dragging');
+      }
+      if (e.cancelable) e.preventDefault();
+      if (axis === 'h') {
+        dx = mx;
+        stage.style.transform = `translate3d(${(dx * 0.85).toFixed(1)}px, 0, 0)`;
+        stage.style.opacity = Math.max(0.45, 1 - Math.abs(dx) / 420).toFixed(3);
+      } else if (axis === 'd') {
+        dy = Math.max(0, my);
+        const sc = Math.max(0.88, 1 - dy / 900);
+        stage.style.transform = `translate3d(0, ${(dy * 0.82).toFixed(1)}px, 0) scale(${sc.toFixed(3)})`;
+        stage.style.opacity = Math.max(0.35, 1 - dy / 360).toFixed(3);
+      }
+    }, { passive: false });
+    const endDrag = () => {
+      if (!active) return;
+      active = false;
+      stage.classList.remove('is-dragging');
+      const dt = Math.max(16, performance.now() - st);
+      if (axis === 'h' && (Math.abs(dx) >= 64 || (Math.abs(dx) >= 28 && Math.abs(dx) / dt > 0.36))) {
+        showReelSlide(dx < 0 ? reelIdx + 1 : reelIdx - 1, true);
+      } else if (axis === 'd' && (dy >= 92 || (dy >= 42 && dy / dt > 0.42))) {
+        closeReel(false);
+      } else {
+        stage.style.transform = '';
+        stage.style.opacity = '';
+        reelAutoTimer = setTimeout(() => { if ($('reelMask').classList.contains('open')) showReelSlide(reelIdx + 1, true); }, 5500);
+      }
+    };
+    stage.addEventListener('touchend', endDrag, { passive: true });
+    stage.addEventListener('touchcancel', endDrag, { passive: true });
+  })();
 
   $('btnExportPack').addEventListener('click', () => {
     const lines = ['# 行途 · 法西葡通识课成绩与旅途足迹', ''];
@@ -4129,34 +5177,152 @@
     } catch { toast('离线缓存未完成，请稍后重试'); }
   });
 
-  /* ==================== MODALS & GLOBAL CHROME ==================== */
+  /* ==================== MODALS, 120HZ SHEET DRAG, CLEAN BACK STACK & GLOBAL CHROME ==================== */
+  const NAV_LAYER_STACK = [];
+  let ignorePopCount = 0;
+  function pushNavLayer(id) {
+    if (NAV_LAYER_STACK[NAV_LAYER_STACK.length - 1] === id) return;
+    NAV_LAYER_STACK.push(id);
+    try { history.pushState({ gtLayer: id }, ''); } catch {}
+  }
+  function popNavLayer(id, fromPop) {
+    const idx = NAV_LAYER_STACK.lastIndexOf(id);
+    if (idx < 0) return;
+    NAV_LAYER_STACK.splice(idx, 1);
+    if (!fromPop) {
+      ignorePopCount += 1;
+      try { history.back(); } catch { ignorePopCount = Math.max(0, ignorePopCount - 1); }
+    }
+  }
+
+  function hasScrolledInnerContainer(target, boundary) {
+    let el = target;
+    while (el && el !== boundary) {
+      if (el.scrollHeight > el.clientHeight + 2 && el.scrollTop > 2) return true;
+      el = el.parentElement;
+    }
+    return boundary && boundary.scrollHeight > boundary.clientHeight + 2 && boundary.scrollTop > 2;
+  }
+
   function openModal(maskId) {
     const mask = $(maskId);
     if (!mask) return;
+    const card = mask.querySelector('.modal-card');
+    if (card) { card.classList.remove('sheet-dragging'); card.style.transform = ''; }
+    mask.style.background = '';
     mask.classList.add('open');
     mask.setAttribute('aria-hidden', 'false');
-    history.pushState({ modal: maskId }, '');
+    pushNavLayer(maskId);
   }
-  function closeAllModals() {
-    document.querySelectorAll('.modal-mask.open').forEach((m) => {
+  function closeAllModals(fromPop = false) {
+    const openMasks = Array.from(document.querySelectorAll('.modal-mask.open'));
+    openMasks.forEach((m) => {
+      const card = m.querySelector('.modal-card');
+      if (card) { card.classList.remove('sheet-dragging'); card.style.transform = ''; }
+      m.style.background = '';
       m.classList.remove('open');
       m.setAttribute('aria-hidden', 'true');
+      popNavLayer(m.id, fromPop);
     });
   }
   document.querySelectorAll('.modal-mask').forEach((mask) => {
-    mask.addEventListener('click', (e) => { if (e.target === mask) closeAllModals(); });
+    mask.addEventListener('click', (e) => { if (e.target === mask) closeAllModals(false); });
+    const card = mask.querySelector('.modal-card');
+    if (!card) return;
+    let sy = 0, sx = 0, st = 0, dy = 0, dragging = false;
+    card.addEventListener('touchstart', (e) => {
+      if (window.innerWidth >= 860 || e.touches.length !== 1 || !mask.classList.contains('open')) return;
+      if (hasScrolledInnerContainer(e.target, card)) return;
+      sy = e.touches[0].clientY;
+      sx = e.touches[0].clientX;
+      st = performance.now();
+      dy = 0; dragging = false;
+    }, { passive: true });
+    card.addEventListener('touchmove', (e) => {
+      if (window.innerWidth >= 860 || !st || e.touches.length !== 1) return;
+      const my = e.touches[0].clientY - sy;
+      const mx = e.touches[0].clientX - sx;
+      if (!dragging) {
+        if (Math.abs(my) < 8 && Math.abs(mx) < 8) return;
+        if (my > 0 && my > Math.abs(mx) * 1.15 && !hasScrolledInnerContainer(e.target, card)) {
+          dragging = true;
+          card.classList.add('sheet-dragging');
+        } else {
+          st = 0;
+          return;
+        }
+      }
+      if (dragging) {
+        if (e.cancelable) e.preventDefault();
+        dy = Math.max(0, my);
+        card.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0)`;
+        const fade = Math.max(0.06, 0.38 * (1 - Math.min(1, dy / 340)));
+        mask.style.background = `rgba(12, 22, 36, ${fade.toFixed(3)})`;
+      }
+    }, { passive: false });
+    const endSheetDrag = () => {
+      if (!dragging) { st = 0; return; }
+      const dt = Math.max(16, performance.now() - st);
+      const vel = dy / dt;
+      dragging = false; st = 0;
+      card.classList.remove('sheet-dragging');
+      if (dy >= 88 || (dy >= 40 && vel > 0.45)) {
+        closeAllModals(false);
+      } else {
+        card.style.transform = '';
+        mask.style.background = '';
+      }
+    };
+    card.addEventListener('touchend', endSheetDrag, { passive: true });
+    card.addEventListener('touchcancel', endSheetDrag, { passive: true });
   });
+
   window.addEventListener('popstate', () => {
-    if ($('gtFsOverlay').classList.contains('open')) { closeGtFullscreen(); return; }
-    if ($('reelMask').classList.contains('open')) { closeReel(); return; }
-    if (document.querySelector('.modal-mask.open')) { closeAllModals(); return; }
+    if (ignorePopCount > 0) { ignorePopCount -= 1; return; }
+    if ($('gtFsOverlay').classList.contains('open')) { closeGtFullscreen(true); return; }
+    if ($('reelMask').classList.contains('open')) { closeReel(true); return; }
+    if (document.querySelector('.modal-mask.open')) { closeAllModals(true); return; }
   });
+
+  if (window.visualViewport) {
+    const syncKbPad = () => {
+      const kb = Math.max(0, Math.round(window.innerHeight - window.visualViewport.height - window.visualViewport.offsetTop));
+      document.documentElement.style.setProperty('--kb-pad', kb > 80 ? `${kb}px` : '0px');
+    };
+    window.visualViewport.addEventListener('resize', syncKbPad);
+    window.visualViewport.addEventListener('scroll', syncKbPad);
+  }
 
   $('horizonTriggerBtn').addEventListener('click', () => {
     renderSwitcherSheet(activeTab === 'during' ? 'place' : 'course');
     openModal('citySheetMask');
   });
-  document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+  // 0ms pointerdown tab switching on mobile bottom bar + tap-active-tab scrolls list to top
+  let lastThumbPtrMs = 0;
+  function handleTabActivate(tab) {
+    if (tab === activeTab) {
+      const pane = $(`view-${tab}`);
+      const scroller = pane && pane.querySelector('.scroll-list, .exam-scroll');
+      if (scroller && scroller.scrollTop > 2) scroller.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    switchTab(tab);
+  }
+  document.querySelectorAll('#thumbTabs .thumb-tab').forEach((b) => {
+    b.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      lastThumbPtrMs = Date.now();
+      handleTabActivate(b.dataset.tab);
+    });
+    b.addEventListener('click', () => {
+      if (Date.now() - lastThumbPtrMs < 420) return;
+      handleTabActivate(b.dataset.tab);
+    });
+  });
+  document.querySelectorAll('.desktop-tab[data-tab]').forEach((b) => {
+    b.addEventListener('click', () => handleTabActivate(b.dataset.tab));
+  });
   document.querySelectorAll('[data-cmode]').forEach((b) => b.addEventListener('click', () => switchCourseSubMode(b.dataset.cmode)));
 
   $('miniCopy').addEventListener('click', () => {
@@ -4168,15 +5334,115 @@
     updateMiniBar();
   });
 
+  // Global press feedback with 10px scroll-cancel guard
+  let pressX = 0, pressY = 0, pressActive = false;
   document.addEventListener('pointerdown', (e) => {
     const btn = e.target.closest('button, a.sumi-btn');
-    if (btn && !btn.disabled) btn.classList.add('is-pressed');
+    if (btn && !btn.disabled) {
+      btn.classList.add('is-pressed');
+      pressX = e.clientX; pressY = e.clientY; pressActive = true;
+    }
   });
-  const clearPress = () => document.querySelectorAll('.is-pressed').forEach((el) => el.classList.remove('is-pressed'));
+  const clearPress = () => {
+    pressActive = false;
+    document.querySelectorAll('.is-pressed').forEach((el) => el.classList.remove('is-pressed'));
+  };
+  document.addEventListener('pointermove', (e) => {
+    if (!pressActive) return;
+    if (Math.hypot(e.clientX - pressX, e.clientY - pressY) > 10) clearPress();
+  }, { passive: true });
   document.addEventListener('pointerup', clearPress);
   document.addEventListener('pointercancel', clearPress);
+
+  // Desktop & External Keyboard Shortcuts
+  document.addEventListener('keydown', (e) => {
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable)) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+    if (e.key === 'Escape') {
+      if ($('gtFsOverlay').classList.contains('open')) { e.preventDefault(); closeGtFullscreen(false); return; }
+      if ($('reelMask').classList.contains('open')) { e.preventDefault(); closeReel(false); return; }
+      if (document.querySelector('.modal-mask.open')) { e.preventDefault(); closeAllModals(false); return; }
+      return;
+    }
+    if (document.querySelector('.modal-mask.open')) return;
+
+    if ($('gtFsOverlay').classList.contains('open') && fsVideo) {
+      if (e.code === 'Space') { e.preventDefault(); $('btnGtFsPlay').click(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); fsVideo.currentTime = Math.max(0, (fsVideo.currentTime || 0) - 10); showFsSeekToast('-10 秒'); showFsHud(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); fsVideo.currentTime = Math.min(fsVideo.duration || 55, (fsVideo.currentTime || 0) + 10); showFsSeekToast('+10 秒'); showFsHud(); }
+      return;
+    }
+    if ($('reelMask').classList.contains('open')) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); showReelSlide(reelIdx - 1, true); }
+      else if (e.key === 'ArrowRight' || e.code === 'Space') { e.preventDefault(); showReelSlide(reelIdx + 1, true); }
+      return;
+    }
+
+    if (activeTab === 'course' && courseSubMode === 'exam' && examMode === 'written' && !examSession.finished) {
+      if (e.key >= '1' && e.key <= '4' && !examSession.answered) {
+        const idx = parseInt(e.key, 10) - 1;
+        const orig = examSession.shuffledMap[idx];
+        if (typeof orig === 'number') { e.preventDefault(); submitWrittenAnswer(orig); }
+      } else if (e.key === '0' && !examSession.answered) {
+        e.preventDefault(); submitWrittenAnswer(-1);
+      } else if ((e.key === 'Enter' || e.key === 'ArrowRight') && examSession.answered) {
+        e.preventDefault(); advanceExamQuestion();
+      } else if (e.code === 'Space') {
+        e.preventDefault();
+        if (examSession.answered) $('btnReplayExp').click();
+        else $('btnListenQ').click();
+      }
+      return;
+    }
+
+    if (e.code === 'Space') {
+      e.preventDefault();
+      if (activeTab === 'course' && courseSubMode === 'lecture') $('btnCoursePlay').click();
+      else if (activeTab === 'course' && courseSubMode === 'film') $('btnCourseFilmPlay').click();
+      else if (activeTab === 'prep' && prepMode === 'radio') $('btnRadioPlay').click();
+      else if (activeTab === 'prep' && prepMode === 'film') $('btnFilmPlay').click();
+    } else if (e.key === 'ArrowLeft') {
+      if (activeTab === 'course' && courseSubMode === 'lecture') { e.preventDefault(); $('btnCourseBack').click(); }
+      else if (activeTab === 'prep' && prepMode === 'radio') { e.preventDefault(); $('btnBack15').click(); }
+    } else if (e.key === 'ArrowRight') {
+      if (activeTab === 'course' && courseSubMode === 'lecture') { e.preventDefault(); $('btnCourseFwd').click(); }
+      else if (activeTab === 'prep' && prepMode === 'radio') { e.preventDefault(); $('btnFwd30').click(); }
+    }
+  });
+
+  // Quiet Home-Screen Install Hook (surfaced softly inside syllabus sheet footer when installable)
+  let deferredInstallPrompt = null;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if ($('sheetInstallBtn')) $('sheetInstallBtn').style.display = '';
+  });
+  if ($('sheetInstallBtn')) {
+    $('sheetInstallBtn').addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      try {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+      } catch {}
+      deferredInstallPrompt = null;
+      $('sheetInstallBtn').style.display = 'none';
+    });
+  }
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    if ($('sheetInstallBtn')) $('sheetInstallBtn').style.display = 'none';
+  });
+  try {
+    if (window.matchMedia('(display-mode: standalone)').matches && navigator.storage && navigator.storage.persist) {
+      navigator.storage.persist().catch(() => {});
+    }
+  } catch {}
+
   window.addEventListener('resize', () => {
-    requestAnimationFrame(updateThumbBar);
+    THUMB_BAR_CACHE = null;
+    requestAnimationFrame(() => updateThumbBar(true));
     refreshStripFade($('courseActStrip'));
   });
 
@@ -4187,7 +5453,12 @@
   /* ==================== BOOT ==================== */
   window.__GRAND_TOUR_TEST__ = {
     parseVoiceAnswer, assembleChineseAlts, tokenizeToPy, finalizeExamSession, setVoiceWhisper, renderVoiceExamUI,
+<<<<<<< Updated upstream
     openGtFullscreen, closeGtFullscreen, applyHasuiLight, setExamMode, switchTab, loadLesson, loadPlace,
+=======
+    openGtFullscreen, closeGtFullscreen, applyHasuiLight, openModal, closeAllModals, openMemoryReel, closeReel,
+    getNavStack: () => NAV_LAYER_STACK.slice(),
+>>>>>>> Stashed changes
     getTour: () => TOUR,
     currentQuestion: () => currentQuestion(),
     passCurrentExamDemo: () => { examSession.score = examSession.queue.length; examSession.wrongIds = []; finalizeExamSession(); },
@@ -4209,8 +5480,35 @@
         saveState();
       }
       loadLesson(state.lessonIdx, false);
+<<<<<<< Updated upstream
       renderPocketList();
       switchTab('course');
+=======
+      loadCity(state.cityIdx, false);
+      const params = new URLSearchParams(location.search);
+      const urlTab = params.get('tab');
+      const urlSub = params.get('sub');
+      const urlMode = params.get('mode');
+      const initTab = TAB_ORDER.includes(urlTab) ? urlTab : 'course';
+      switchTab(initTab);
+      if (initTab === 'course' && urlSub && CMODE_ORDER.includes(urlSub)) {
+        if (urlSub === 'exam' && urlMode === 'voice') {
+          examMode = 'voice';
+          state.examMode = 'voice';
+        }
+        switchCourseSubMode(urlSub);
+      } else if (initTab === 'prep' && urlSub && PREP_ORDER.includes(urlSub)) {
+        switchPrepMode(urlSub);
+      }
+      // Lazily warm city covers during idle frames so switching to 行前 feels 0ms
+      const warmCities = () => {
+        (TOUR.cities || []).forEach((c) => {
+          if (c.cover) { const im = new Image(); im.src = c.cover; }
+        });
+      };
+      if (typeof requestIdleCallback === 'function') requestIdleCallback(warmCities, { timeout: 3000 });
+      else setTimeout(warmCities, 1400);
+>>>>>>> Stashed changes
     })
     .catch(() => toast('数据加载失败，请轻点刷新'));
 })();
