@@ -43,7 +43,7 @@ jobs:
             git config user.name "Grand Tour Daily Studio"
             git config user.email "actions@users.noreply.github.com"
             git add data/tour_data.json sw.js audio/
-            git commit -m "feat(daily): publish new 40m France-Spain-Portugal WHY+WHAT masterclass ($(TZ=America/Los_Angeles date +%F))"
+            git commit -m "feat(daily): publish new France-Spain-Portugal WHY+WHAT masterclass ($(TZ=America/Los_Angeles date +%F))"
             git pull --rebase origin main
             git push origin main
           else
