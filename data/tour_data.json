@@ -2,7 +2,7 @@
   "schema": "grand-tour/6.0",
   "title": "行途",
   "subtitle": "法 · 西 · 葡三国融通声画大学课",
-  "updated_at": "2026-12-01",
+  "updated_at": "2026-12-03",
   "course_meta": {
     "country": "法 · 西 · 葡",
     "semester_title": "法西葡通识课",
@@ -5670,22 +5670,921 @@
           "b_audio": "./audio/quiz/fr2_q12_b.mp3"
         }
       ]
+    },
+    {
+      "id": "tri_05_napoleon_oceans",
+      "day_num": 5,
+      "release_date": "2026-12-03",
+      "country_id": "trination",
+      "country_label": "法 · 西 · 葡融通",
+      "code": "第五课",
+      "stage": "WHY + WHAT",
+      "short": "拿破仑与大航海：画世界地图的三百年恩怨",
+      "title": "拿破仑、大航海与边界线：法西葡三百年爱恨怎么画出了今天的世界",
+      "sub": "从巴黎荣军院、马德里五月三日到里斯本贝伦塔，一条主线串起三国百年交锋",
+      "cover": "./img/fr_pantheon.jpg",
+      "act_covers": [
+        "./img/pt_belem.jpg",
+        "./img/es_prado.jpg",
+        "./img/pt_alfama.jpg",
+        "./img/fr_versailles.jpg",
+        "./img/es_madrid.jpg"
+      ],
+      "accent": "ochre",
+      "pass_ratio": 0.75,
+      "audio": "./audio/course_tri_05_napoleon_oceans.mp3",
+      "duration_sec": 2019.4,
+      "acts": [
+        {
+          "id": "tri_05_napoleon_oceans_a1",
+          "short": "一·大洋争夺战",
+          "title": "亚当的遗嘱：西葡平分地球与法兰西的迟到愤怒",
+          "cover": "./img/pt_belem.jpg",
+          "start": 0.5,
+          "blackboard": {
+            "thesis": "1494年的教皇子午线不仅是地理上的切割，更是人类历史上第一次试图用法律文书将全球公海变为内湖的疯狂尝试，直接诱发了随后三百年的欧陆海权大混战。",
+            "points": [
+              "Tordesillas 条约：西班牙与葡萄牙在教皇见证下，公然将尚未发现的世界一分为二。",
+              "法王弗朗索瓦一世的挑衅：要求查看亚当的遗嘱，质疑西葡独霸海洋的合法性。",
+              "物理见证：里斯本 Belém 塔的曼努埃尔式繁复与塞维利亚印度总档案馆的官僚档案，构成了大航海的两面。"
+            ],
+            "field_cue": "在里斯本 Belém 塔下，盯住那些石头雕刻的粗大缆绳和贝壳装饰，那是葡萄牙人试图用石块锁住海洋的心理投射。"
+          }
+        },
+        {
+          "id": "tri_05_napoleon_oceans_a2",
+          "short": "二·伊比利亚血火",
+          "title": "西班牙溃疡：拿破仑的傲慢与戈雅的黑暗灯笼",
+          "cover": "./img/es_prado.jpg",
+          "start": 322.7,
+          "blackboard": {
+            "thesis": "西班牙游击战的爆发标志着启蒙运动的暴力反讽：当文明以解放者姿态实施屠杀，民族主义便在血泊中完成了现代性的洗礼。",
+            "points": [
+              "借道伐葡的木马计：拿破仑如何将盟友变为占领区",
+              "Guerrilla的诞生：平民菜刀对阵精锐骑兵的非对称战争",
+              "普拉多美术馆的真相：戈雅如何用一盏灯笼定义现代创伤"
+            ],
+            "field_cue": "站在马德里普拉多美术馆第75号展厅，盯住《1808年5月3日》画面中心那盏方形地灯，那是照亮现代战争残酷本质的唯一光源。"
+          }
+        },
+        {
+          "id": "tri_05_napoleon_oceans_a3",
+          "short": "三·消失的舰队",
+          "title": "逃亡者的奇迹：当里斯本搬往里约，皇权如何在地平线外重生",
+          "cover": "./img/pt_alfama.jpg",
+          "start": 710.3,
+          "blackboard": {
+            "thesis": "葡萄牙通过放弃领土保留了帝国完整，而西班牙通过捍卫领土陷入了百年内耗与殖民地崩裂。",
+            "points": [
+              "1807年大撤退：人类史上唯一的跨大洋迁都及其地缘政治红利",
+              "巴西统一的秘密：因为国王在场，所以版图没有像西语美洲那样碎掉",
+              "海洋权力的灵活性：当土地不再是主权的唯一载体，逃避成为了最高级的反击"
+            ],
+            "field_cue": "站在里斯本 Praça do Comércio 的河岸台阶上，盯着那对伸向大西洋的石柱，想象1807年11月那个泥泞的清晨，整个国家的图书馆、国库和官僚系统是如何从这里消失在浓雾中的。"
+          }
+        },
+        {
+          "id": "tri_05_napoleon_oceans_a4",
+          "short": "四·波旁与法典",
+          "title": "荣军院的红石棺：拿破仑如何用民法典精神殖民了伊比利亚",
+          "cover": "./img/fr_versailles.jpg",
+          "start": 1193.4,
+          "blackboard": {
+            "thesis": "拿破仑在军事上失去了西班牙与葡萄牙，却在操作系统层面永久重构了南欧的社会底色",
+            "points": [
+              "荣军院红斑岩灵柩的建筑隐喻：让所有后世观摩者不得不俯身敬礼",
+              "Code Napoléon 的降维打击：用理性逻辑终结封建教会法权的混乱",
+              "公制单位与官僚体系：法国如何通过标准化实现了对半岛的隐形行政殖民"
+            ],
+            "field_cue": "站在巴黎荣军院 Les Invalides 圆顶大厅，不要只顾仰望金顶，必须走到环形扶手边向下俯视，看那具被十二尊胜利女神环绕的红斑岩石棺，感受那种让生者低头俯瞰却实际在行礼的权谋设计"
+          }
+        },
+        {
+          "id": "tri_05_napoleon_oceans_a5",
+          "short": "五·今日三国边界",
+          "title": "边界的消亡与永恒：从比利牛斯到大西洋的文明褶皱",
+          "cover": "./img/es_madrid.jpg",
+          "start": 1602.3,
+          "blackboard": {
+            "thesis": "地理上的国界虽已透明，但文化上的比利牛斯隔阂仍是欧洲最深层的断裂带。",
+            "points": [
+              "拿破仑的非洲起点论与伊比利亚的自尊心结",
+              "La Raya：世界上最古老且最沉默的西葡边境线",
+              "拉丁概念的政治发明与今日法西葡的错位认同"
+            ],
+            "field_cue": "在巴斯克地区的 Ile des Faisans 观察主权如何每半年像接力棒一样轮换，那是对边境最荒诞的戏仿。"
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "s": 0.45,
+          "e": 28.09,
+          "spk": "W"
+        },
+        {
+          "s": 28.34,
+          "e": 70.25,
+          "spk": "D"
+        },
+        {
+          "s": 70.5,
+          "e": 101.4,
+          "spk": "X"
+        },
+        {
+          "s": 101.65,
+          "e": 119.92,
+          "spk": "W"
+        },
+        {
+          "s": 120.17,
+          "e": 161.31,
+          "spk": "D"
+        },
+        {
+          "s": 161.56,
+          "e": 201.17,
+          "spk": "X"
+        },
+        {
+          "s": 201.42,
+          "e": 232.52,
+          "spk": "W"
+        },
+        {
+          "s": 232.77,
+          "e": 269.01,
+          "spk": "D"
+        },
+        {
+          "s": 269.26,
+          "e": 299.0,
+          "spk": "X"
+        },
+        {
+          "s": 299.25,
+          "e": 321.85,
+          "spk": "W"
+        },
+        {
+          "s": 322.65,
+          "e": 348.39,
+          "spk": "W"
+        },
+        {
+          "s": 348.64,
+          "e": 383.64,
+          "spk": "D"
+        },
+        {
+          "s": 383.89,
+          "e": 426.51,
+          "spk": "X"
+        },
+        {
+          "s": 426.76,
+          "e": 457.0,
+          "spk": "D"
+        },
+        {
+          "s": 457.25,
+          "e": 486.84,
+          "spk": "W"
+        },
+        {
+          "s": 487.09,
+          "e": 541.92,
+          "spk": "X"
+        },
+        {
+          "s": 542.17,
+          "e": 582.01,
+          "spk": "D"
+        },
+        {
+          "s": 582.26,
+          "e": 610.34,
+          "spk": "W"
+        },
+        {
+          "s": 610.59,
+          "e": 652.55,
+          "spk": "X"
+        },
+        {
+          "s": 652.8,
+          "e": 685.19,
+          "spk": "D"
+        },
+        {
+          "s": 685.44,
+          "e": 709.51,
+          "spk": "W"
+        },
+        {
+          "s": 710.31,
+          "e": 770.15,
+          "spk": "W"
+        },
+        {
+          "s": 770.4,
+          "e": 833.08,
+          "spk": "D"
+        },
+        {
+          "s": 833.33,
+          "e": 891.12,
+          "spk": "X"
+        },
+        {
+          "s": 891.37,
+          "e": 922.99,
+          "spk": "W"
+        },
+        {
+          "s": 923.24,
+          "e": 984.62,
+          "spk": "D"
+        },
+        {
+          "s": 984.87,
+          "e": 1041.38,
+          "spk": "X"
+        },
+        {
+          "s": 1041.63,
+          "e": 1068.43,
+          "spk": "W"
+        },
+        {
+          "s": 1068.68,
+          "e": 1108.78,
+          "spk": "X"
+        },
+        {
+          "s": 1109.03,
+          "e": 1159.08,
+          "spk": "D"
+        },
+        {
+          "s": 1159.33,
+          "e": 1192.64,
+          "spk": "W"
+        },
+        {
+          "s": 1193.44,
+          "e": 1232.13,
+          "spk": "W"
+        },
+        {
+          "s": 1232.38,
+          "e": 1272.11,
+          "spk": "D"
+        },
+        {
+          "s": 1272.36,
+          "e": 1308.09,
+          "spk": "X"
+        },
+        {
+          "s": 1308.34,
+          "e": 1327.06,
+          "spk": "W"
+        },
+        {
+          "s": 1327.31,
+          "e": 1365.28,
+          "spk": "D"
+        },
+        {
+          "s": 1365.53,
+          "e": 1397.75,
+          "spk": "X"
+        },
+        {
+          "s": 1398.0,
+          "e": 1419.22,
+          "spk": "W"
+        },
+        {
+          "s": 1419.47,
+          "e": 1458.84,
+          "spk": "D"
+        },
+        {
+          "s": 1459.09,
+          "e": 1490.6,
+          "spk": "X"
+        },
+        {
+          "s": 1490.85,
+          "e": 1520.28,
+          "spk": "W"
+        },
+        {
+          "s": 1520.53,
+          "e": 1546.66,
+          "spk": "D"
+        },
+        {
+          "s": 1546.91,
+          "e": 1574.82,
+          "spk": "X"
+        },
+        {
+          "s": 1575.07,
+          "e": 1601.52,
+          "spk": "W"
+        },
+        {
+          "s": 1602.32,
+          "e": 1634.2,
+          "spk": "W"
+        },
+        {
+          "s": 1634.45,
+          "e": 1670.98,
+          "spk": "D"
+        },
+        {
+          "s": 1671.23,
+          "e": 1709.07,
+          "spk": "X"
+        },
+        {
+          "s": 1709.32,
+          "e": 1730.43,
+          "spk": "W"
+        },
+        {
+          "s": 1730.68,
+          "e": 1774.74,
+          "spk": "D"
+        },
+        {
+          "s": 1774.99,
+          "e": 1812.92,
+          "spk": "X"
+        },
+        {
+          "s": 1813.17,
+          "e": 1831.88,
+          "spk": "W"
+        },
+        {
+          "s": 1832.13,
+          "e": 1876.37,
+          "spk": "D"
+        },
+        {
+          "s": 1876.52,
+          "e": 1914.6,
+          "spk": "X"
+        },
+        {
+          "s": 1914.75,
+          "e": 1942.95,
+          "spk": "W"
+        },
+        {
+          "s": 1943.1,
+          "e": 1967.53,
+          "spk": "D"
+        },
+        {
+          "s": 1967.68,
+          "e": 1995.5,
+          "spk": "X"
+        },
+        {
+          "s": 1995.65,
+          "e": 2017.66,
+          "spk": "W"
+        }
+      ],
+      "film": null,
+      "quiz": [
+        {
+          "id": "tri_05_napoleon_oceans_q01",
+          "act_idx": 0,
+          "tag": "条约狂想",
+          "prompt": "1494年西班牙与葡萄牙在教皇见证下签署条约，试图平分尚未发现的世界，这在本质上反映了什么？",
+          "choices": [
+            "单纯的地理测绘误差",
+            "建立全球性宗教联盟",
+            "试图将公海变为内湖",
+            "保护土著居民的利益"
+          ],
+          "choice_keywords": [
+            "地理性误判",
+            "宗教大联盟",
+            "私有化海洋",
+            "土著保护令"
+          ],
+          "choice_aliases": [
+            [
+              "地理误差",
+              "地图画错了",
+              "测绘失误",
+              "地理性误判"
+            ],
+            [
+              "宗教联盟",
+              "教会大团结",
+              "神权统一",
+              "宗教大联盟"
+            ],
+            [
+              "私有化海洋",
+              "把大海变内湖",
+              "公海变私产",
+              "垄断大洋",
+              "海洋私有化"
+            ],
+            [
+              "保护土著",
+              "土著利益",
+              "原住民保护",
+              "土著保护令"
+            ]
+          ],
+          "answer_idx": 2,
+          "voice_keywords": [
+            "私有化海洋",
+            "把大海变内湖",
+            "公海变私产",
+            "垄断大洋",
+            "海洋私有化"
+          ],
+          "blackboard_note": "教皇子午线：人类史上第一次对全球公海主权的法律切割尝试。",
+          "field_cue": "在塞维利亚印度总档案馆，那些枯燥的文书其实是人类私分地球的账本。",
+          "q_audio": "./audio/quiz/tri_05_napoleon_oceans_q01_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_05_napoleon_oceans_q01_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_05_napoleon_oceans_q01_k0.mp3",
+              "./audio/quiz/tri_05_napoleon_oceans_q01_k1.mp3",
+              "./audio/quiz/tri_05_napoleon_oceans_q01_k2.mp3",
+              "./audio/quiz/tri_05_napoleon_oceans_q01_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_05_napoleon_oceans_q01_e.mp3",
+          "b_audio": "./audio/quiz/tri_05_napoleon_oceans_q01_b.mp3"
+        },
+        {
+          "id": "tri_05_napoleon_oceans_q02",
+          "act_idx": 0,
+          "tag": "法王挑衅",
+          "prompt": "法王弗朗索瓦一世要求查看“亚当的遗嘱”，他这句话的核心意图是什么？",
+          "choices": [
+            "质疑西葡独霸的合法性",
+            "寻找圣经中的地理证据",
+            "表达对宗教权威的虔诚",
+            "要求重新划分欧洲领土"
+          ],
+          "choice_keywords": [
+            "质疑合法性",
+            "寻找圣经证",
+            "维护旧秩序",
+            "重划欧陆线"
+          ],
+          "choice_aliases": [
+            [
+              "质疑合法性",
+              "不服西葡独霸",
+              "挑战垄断权",
+              "凭什么给你们",
+              "质疑合法性"
+            ],
+            [
+              "找证据",
+              "翻圣经",
+              "寻遗嘱证据",
+              "寻找圣经证"
+            ],
+            [
+              "维护秩序",
+              "听教皇的话",
+              "顺从教会",
+              "维护旧秩序"
+            ],
+            [
+              "重划边界",
+              "欧陆地盘",
+              "重划欧陆线"
+            ]
+          ],
+          "answer_idx": 0,
+          "voice_keywords": [
+            "质疑合法性",
+            "不服西葡独霸",
+            "挑战垄断权",
+            "凭什么给你们"
+          ],
+          "blackboard_note": "亚当的遗嘱：对教皇仲裁权的公开嘲讽与海权竞争的宣言。",
+          "field_cue": "在巴黎的咖啡馆里聊这段，能感受到法国人那种骨子里的不服输。",
+          "q_audio": "./audio/quiz/tri_05_napoleon_oceans_q02_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_05_napoleon_oceans_q02_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_05_napoleon_oceans_q02_k0.mp3",
+              "./audio/quiz/tri_05_napoleon_oceans_q02_k1.mp3",
+              "./audio/quiz/tri_05_napoleon_oceans_q02_k2.mp3",
+              "./audio/quiz/tri_05_napoleon_oceans_q02_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_05_napoleon_oceans_q02_e.mp3",
+          "b_audio": "./audio/quiz/tri_05_napoleon_oceans_q02_b.mp3"
+        },
+        {
+          "id": "tri_05_napoleon_oceans_q03",
+          "act_idx": 1,
+          "tag": "游击战诞生",
+          "prompt": "拿破仑在西班牙陷入“溃疡”般的战争，其中诞生的哪种战争形式改变了历史？",
+          "choices": [
+            "大规模坦克集群战",
+            "平民发起的游击战",
+            "传统的阵地拉锯战",
+            "海军封锁包围战"
+          ],
+          "choice_keywords": [
+            "坦克集群战",
+            "平民游击战",
+            "阵地拉锯战",
+            "海军封锁战"
+          ],
+          "choice_aliases": [
+            [
+              "坦克战",
+              "装甲战争",
+              "坦克集群战"
+            ],
+            [
+              "游击战",
+              "平民打仗",
+              "非对称战争",
+              "平民游击战",
+              "菜刀对骑兵"
+            ],
+            [
+              "阵地战",
+              "拉锯战",
+              "阵地拉锯战"
+            ],
+            [
+              "海军封锁",
+              "海上包围",
+              "海军封锁战"
+            ]
+          ],
+          "answer_idx": 1,
+          "voice_keywords": [
+            "平民游击战",
+            "游击战",
+            "平民打仗",
+            "非对称战争",
+            "菜刀对骑兵"
+          ],
+          "blackboard_note": "Guerrilla：民族主义激发的非对称战争，现代战争的残酷变体。",
+          "field_cue": "在马德里太阳门广场，想象当年平民用剪刀对抗骑兵的惨烈。",
+          "q_audio": "./audio/quiz/tri_05_napoleon_oceans_q03_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_05_napoleon_oceans_q03_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_05_napoleon_oceans_q03_k0.mp3",
+              "./audio/quiz/tri_05_napoleon_oceans_q03_k1.mp3",
+              "./audio/quiz/tri_05_napoleon_oceans_q03_k2.mp3",
+              "./audio/quiz/tri_05_napoleon_oceans_q03_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_05_napoleon_oceans_q03_e.mp3",
+          "b_audio": "./audio/quiz/tri_05_napoleon_oceans_q03_b.mp3"
+        },
+        {
+          "id": "tri_05_napoleon_oceans_q04",
+          "act_idx": 1,
+          "tag": "戈雅的真相",
+          "prompt": "在戈雅的名画《1808年5月3日》中，那个关键的方形地灯暗示了什么？",
+          "choices": [
+            "马德里城市的繁华感",
+            "宗教救赎的神圣希望",
+            "法军士兵的英勇形象",
+            "战争残酷的唯一光源"
+          ],
+          "choice_keywords": [
+            "城市的繁华",
+            "神圣的希望",
+            "法军的英勇",
+            "战争的残酷"
+          ],
+          "choice_aliases": [
+            [
+              "城市繁华",
+              "马德里繁荣",
+              "城市的繁华"
+            ],
+            [
+              "神圣希望",
+              "宗教救赎",
+              "希望之光",
+              "神圣的希望"
+            ],
+            [
+              "法军英勇",
+              "士兵形象",
+              "法军的英勇"
+            ],
+            [
+              "战争的残酷",
+              "残酷的真相",
+              "血腥的光",
+              "战争的黑暗面",
+              "战争的残酷"
+            ]
+          ],
+          "answer_idx": 3,
+          "voice_keywords": [
+            "战争的残酷",
+            "残酷的真相",
+            "血腥的光",
+            "战争的黑暗面"
+          ],
+          "blackboard_note": "戈雅的灯笼：现代创伤视觉化的起点，否定了战争的浪漫化。",
+          "field_cue": "站在普拉多美术馆75号展厅，那盏灯的光芒会让你感到脊背发凉。",
+          "q_audio": "./audio/quiz/tri_05_napoleon_oceans_q04_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_05_napoleon_oceans_q04_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_05_napoleon_oceans_q04_k0.mp3",
+              "./audio/quiz/tri_05_napoleon_oceans_q04_k1.mp3",
+              "./audio/quiz/tri_05_napoleon_oceans_q04_k2.mp3",
+              "./audio/quiz/tri_05_napoleon_oceans_q04_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_05_napoleon_oceans_q04_e.mp3",
+          "b_audio": "./audio/quiz/tri_05_napoleon_oceans_q04_b.mp3"
+        },
+        {
+          "id": "tri_05_napoleon_oceans_q05",
+          "act_idx": 2,
+          "tag": "跨洋迁都",
+          "prompt": "1807年葡萄牙王室集体逃往巴西，这一举动对巴西版图产生了什么深远影响？",
+          "choices": [
+            "维持了国家的统一完整",
+            "导致了领土的迅速碎裂",
+            "使其成为法国的殖民地",
+            "彻底放弃了南美洲利益"
+          ],
+          "choice_keywords": [
+            "维持了统一",
+            "领土碎裂化",
+            "变成法殖民",
+            "放弃南美权"
+          ],
+          "choice_aliases": [
+            [
+              "维持了统一",
+              "保持了完整",
+              "没碎掉",
+              "版图统一",
+              "维持了统一"
+            ],
+            [
+              "领土碎裂",
+              "国家分裂",
+              "碎成一地",
+              "领土碎裂化"
+            ],
+            [
+              "法殖民地",
+              "法国占领",
+              "变成法殖民"
+            ],
+            [
+              "放弃利益",
+              "退出南美",
+              "放弃南美权"
+            ]
+          ],
+          "answer_idx": 0,
+          "voice_keywords": [
+            "维持了统一",
+            "保持了完整",
+            "没碎掉",
+            "版图统一"
+          ],
+          "blackboard_note": "皇权移位：用空间换取帝国延续的成功案例。",
+          "field_cue": "在里约热内卢的植物园，你能看到若昂六世亲手种下的欧洲骨架。",
+          "q_audio": "./audio/quiz/tri_05_napoleon_oceans_q05_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_05_napoleon_oceans_q05_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_05_napoleon_oceans_q05_k0.mp3",
+              "./audio/quiz/tri_05_napoleon_oceans_q05_k1.mp3",
+              "./audio/quiz/tri_05_napoleon_oceans_q05_k2.mp3",
+              "./audio/quiz/tri_05_napoleon_oceans_q05_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_05_napoleon_oceans_q05_e.mp3",
+          "b_audio": "./audio/quiz/tri_05_napoleon_oceans_q05_b.mp3"
+        },
+        {
+          "id": "tri_05_napoleon_oceans_q06",
+          "act_idx": 3,
+          "tag": "法典殖民",
+          "prompt": "拿破仑虽然在军事上失败了，但他通过什么方式实现了对南欧的“隐形殖民”？",
+          "choices": [
+            "强迫各国学习法语口语",
+            "建立统一的欧洲皇室",
+            "推广民法典与行政逻辑",
+            "垄断地中海的谷物贸易"
+          ],
+          "choice_keywords": [
+            "强推法语课",
+            "统一皇室权",
+            "推广民法典",
+            "垄断谷物贸易"
+          ],
+          "choice_aliases": [
+            [
+              "法语推广",
+              "学法语",
+              "强推法语课"
+            ],
+            [
+              "统一皇室",
+              "皇权统一",
+              "统一皇室权"
+            ],
+            [
+              "推广法典",
+              "拿破仑法典",
+              "行政标准化",
+              "民法逻辑",
+              "推广民法典"
+            ],
+            [
+              "谷物贸易",
+              "粮食垄断",
+              "垄断谷物贸易"
+            ]
+          ],
+          "answer_idx": 2,
+          "voice_keywords": [
+            "推广民法典",
+            "推广法典",
+            "拿破仑法典",
+            "行政标准化",
+            "民法逻辑"
+          ],
+          "blackboard_note": "Code Napoléon：超越驻军的行政殖民与现代化改造。",
+          "field_cue": "去荣军院俯视红石棺时，你其实是在向这套现代逻辑致敬。",
+          "q_audio": "./audio/quiz/tri_05_napoleon_oceans_q06_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_05_napoleon_oceans_q06_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_05_napoleon_oceans_q06_k0.mp3",
+              "./audio/quiz/tri_05_napoleon_oceans_q06_k1.mp3",
+              "./audio/quiz/tri_05_napoleon_oceans_q06_k2.mp3",
+              "./audio/quiz/tri_05_napoleon_oceans_q06_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_05_napoleon_oceans_q06_e.mp3",
+          "b_audio": "./audio/quiz/tri_05_napoleon_oceans_q06_b.mp3"
+        },
+        {
+          "id": "tri_05_napoleon_oceans_q07",
+          "act_idx": 4,
+          "tag": "边界反讽",
+          "prompt": "法西边境的“雉鸡岛”每半年轮换一次主权，这种荒诞的安排本质上说明了什么？",
+          "choices": [
+            "欧洲统一后的主权消亡",
+            "两国领土争议无法解决",
+            "为了吸引游客的旅游秀",
+            "对主权边界的反复确认"
+          ],
+          "choice_keywords": [
+            "主权已消亡",
+            "领土争端僵",
+            "旅游宣传秀",
+            "确认主权界"
+          ],
+          "choice_aliases": [
+            [
+              "主权消亡",
+              "边界没了",
+              "主权已消亡"
+            ],
+            [
+              "领土争议",
+              "没法解决",
+              "领土争端僵"
+            ],
+            [
+              "旅游秀",
+              "演戏给游客看",
+              "旅游宣传秀"
+            ],
+            [
+              "确认主权",
+              "反复确认边界",
+              "主权接力",
+              "确认主权界"
+            ]
+          ],
+          "answer_idx": 3,
+          "voice_keywords": [
+            "确认主权界",
+            "确认主权",
+            "反复确认边界",
+            "主权接力"
+          ],
+          "blackboard_note": "雉鸡岛：世界上最小的共管领土，主权仪式化的终极体现。",
+          "field_cue": "站在边境的小岛旁，你会发现历史的褶皱比导航上的红线深得多。",
+          "q_audio": "./audio/quiz/tri_05_napoleon_oceans_q07_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_05_napoleon_oceans_q07_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_05_napoleon_oceans_q07_k0.mp3",
+              "./audio/quiz/tri_05_napoleon_oceans_q07_k1.mp3",
+              "./audio/quiz/tri_05_napoleon_oceans_q07_k2.mp3",
+              "./audio/quiz/tri_05_napoleon_oceans_q07_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_05_napoleon_oceans_q07_e.mp3",
+          "b_audio": "./audio/quiz/tri_05_napoleon_oceans_q07_b.mp3"
+        },
+        {
+          "id": "tri_05_napoleon_oceans_q08",
+          "act_idx": 2,
+          "tag": "忧郁的韧性",
+          "prompt": "葡萄牙人如何在强大的西班牙和广阔的大西洋之间，守住那条最古老的边界线？",
+          "choices": [
+            "依靠庞大的陆军正规军",
+            "利用海洋带来的灵活性",
+            "完全依附于法国的保护",
+            "修建了环绕全国的长城"
+          ],
+          "choice_keywords": [
+            "强大陆军权",
+            "海洋灵活性",
+            "依附法兰西",
+            "修筑长城墙"
+          ],
+          "choice_aliases": [
+            [
+              "陆军强大",
+              "靠正规军",
+              "强大陆军权"
+            ],
+            [
+              "海洋灵活性",
+              "靠大海求生",
+              "灵活撤退",
+              "海洋逻辑",
+              "海洋灵活性"
+            ],
+            [
+              "依附法国",
+              "靠法国人",
+              "依附法兰西"
+            ],
+            [
+              "修长城",
+              "造围墙",
+              "修筑长城墙"
+            ]
+          ],
+          "answer_idx": 1,
+          "voice_keywords": [
+            "海洋灵活性",
+            "靠大海求生",
+            "灵活撤退",
+            "海洋逻辑"
+          ],
+          "blackboard_note": "La Raya：生存于挤压中的海洋民族智慧。",
+          "field_cue": "在里斯本的商业广场面朝大海，你会理解这种‘消失’才是最高级的反击。",
+          "q_audio": "./audio/quiz/tri_05_napoleon_oceans_q08_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_05_napoleon_oceans_q08_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_05_napoleon_oceans_q08_k0.mp3",
+              "./audio/quiz/tri_05_napoleon_oceans_q08_k1.mp3",
+              "./audio/quiz/tri_05_napoleon_oceans_q08_k2.mp3",
+              "./audio/quiz/tri_05_napoleon_oceans_q08_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_05_napoleon_oceans_q08_e.mp3",
+          "b_audio": "./audio/quiz/tri_05_napoleon_oceans_q08_b.mp3"
+        }
+      ]
     }
   ],
   "daily_schedule": [
     {
-      "day_num": 5,
-      "release_date": "2026-12-02",
-      "id": "tri_05_napoleon_oceans",
-      "code": "第五课",
-      "country_label": "法 · 西 · 葡融通",
-      "short": "拿破仑与大航海：画世界地图的三百年恩怨",
-      "title": "拿破仑、大航海与边界线：法西葡三百年爱恨怎么画出了今天的世界",
-      "accent": "ochre"
-    },
-    {
       "day_num": 6,
-      "release_date": "2026-12-03",
+      "release_date": "2026-12-04",
       "id": "tri_06_light_architecture",
       "code": "第六课",
       "country_label": "法 · 西 · 葡融通",
@@ -5695,7 +6594,7 @@
     },
     {
       "day_num": 7,
-      "release_date": "2026-12-04",
+      "release_date": "2026-12-05",
       "id": "tri_07_eight_masterpieces",
       "code": "第七课",
       "country_label": "法 · 西 · 葡融通",
@@ -5705,7 +6604,7 @@
     },
     {
       "day_num": 8,
-      "release_date": "2026-12-05",
+      "release_date": "2026-12-06",
       "id": "tri_08_streets_revolutions",
       "code": "第八课",
       "country_label": "法 · 西 · 葡融通",
@@ -5715,7 +6614,7 @@
     },
     {
       "day_num": 9,
-      "release_date": "2026-12-06",
+      "release_date": "2026-12-07",
       "id": "tri_09_peoples_table",
       "code": "第九课",
       "country_label": "法 · 西 · 葡融通",
@@ -5725,13 +6624,23 @@
     },
     {
       "day_num": 10,
-      "release_date": "2026-12-07",
+      "release_date": "2026-12-08",
       "id": "tri_10_east_asia_echoes",
       "code": "第十课",
       "country_label": "法 · 西 · 葡融通",
       "short": "跨海四百年：东亚、日本与法西葡的隐秘回声",
       "title": "跨海四百年：从种子岛铁炮、明朝白银到巴黎浮世绘，东亚与三国的隐秘血脉",
       "accent": "moss"
+    },
+    {
+      "day_num": 11,
+      "release_date": "2026-12-09",
+      "id": "tri_11_cinema_music_books",
+      "code": "第十一课",
+      "country_label": "法 · 西 · 葡融通",
+      "short": "银幕、琴声与孤岛诗人：三国电影、音乐与文学现场",
+      "title": "银幕、琴声与孤岛诗人：里昂电影、巴黎沙龙、阿莫多瓦与里斯本佩索阿",
+      "accent": "ochre"
     }
   ],
   "places": [
