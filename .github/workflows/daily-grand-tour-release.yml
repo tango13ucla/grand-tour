@@ -2,10 +2,11 @@ name: Daily Grand Tour Course Release (04:30 AM PT)
 
 on:
   schedule:
-    # Three morning slots (04:30, 05:15, 06:00 AM PT in PST) after antigravity-workspace authors the day's script
+    # 4 morning pickup slots (03:30, 04:30, 05:30, 07:15 AM PT in PST) after antigravity-workspace authors the day's script
+    - cron: '30 11 * * *'
     - cron: '30 12 * * *'
-    - cron: '15 13 * * *'
-    - cron: '0 14 * * *'
+    - cron: '30 13 * * *'
+    - cron: '15 15 * * *'
   workflow_dispatch:
 
 permissions:
