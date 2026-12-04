@@ -2,7 +2,7 @@
   "schema": "grand-tour/6.0",
   "title": "行途",
   "subtitle": "法 · 西 · 葡三国融通声画大学课",
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-04",
   "course_meta": {
     "country": "法 · 西 · 葡",
     "semester_title": "法西葡通识课",
@@ -6579,19 +6579,1050 @@
           "b_audio": "./audio/quiz/tri_05_napoleon_oceans_q08_b.mp3"
         }
       ]
+    },
+    {
+      "id": "tri_06_light_architecture",
+      "day_num": 6,
+      "release_date": "2026-12-04",
+      "country_id": "trination",
+      "country_label": "法 · 西 · 葡融通",
+      "code": "第六课",
+      "stage": "WHY + WHAT",
+      "short": "石头里的光与禅白：三国建筑空间美学通课",
+      "title": "石头里的光与禅白：圣礼拜堂、阿尔罕布拉、圣家堂与西扎海边茶室",
+      "sub": "一场献给极简与空间控的三国建筑巡礼，看懂光线如何雕刻一千年欧洲石头",
+      "cover": "./img/pt_siza.jpg",
+      "act_covers": [
+        "./img/c02_04.jpg",
+        "./img/es_alhambra.jpg",
+        "./img/es_sagrada.jpg",
+        "./img/es_basque.jpg",
+        "./img/pt_siza.jpg"
+      ],
+      "accent": "moss",
+      "pass_ratio": 0.75,
+      "audio": "./audio/course_tri_06_light_architecture.mp3",
+      "duration_sec": 1618.7,
+      "acts": [
+        {
+          "id": "tri_06_light_architecture_a1",
+          "short": "一·哥特拆墙革命",
+          "title": "哥特拆墙革命：从罗马式石堡到巴黎圣礼拜堂的光影权谋",
+          "cover": "./img/c02_04.jpg",
+          "start": 0.5,
+          "blackboard": {
+            "thesis": "哥特建筑的本质不是石头的堆叠，而是通过飞扶壁与肋架拱顶卸载墙体重量，将中世纪的封建堡垒重构为君权与神学交融的透光圣匣。",
+            "points": [
+              "建筑结构的力学转向：尖拱与飞扶壁如何释放墙体，让石头降格为受力骨架。",
+              "政治与资本的隐秘交易：路易九世以倾国之财购得荆棘冠，圣礼拜堂即为这座圣物的巨型珠宝盒。",
+              "神学与视觉的终极蜕变：伪狄奥尼修斯的“新光”学说，将黑暗恐惧转化为15米高的玻璃史诗。"
+            ],
+            "field_cue": "站立于巴黎圣礼拜堂上层教堂中心，不要仰头看顶部，抬眼看向离地两米处：寻找连接十五组彩窗之间仅有数厘米宽的纤细束柱，体会整座石窟如何奇迹般地悬挂于半空。"
+          }
+        },
+        {
+          "id": "tri_06_light_architecture_a2",
+          "short": "二·流水与几何禅",
+          "title": "水与几何的极权诗篇：阿尔罕布拉宫的偶像禁令与光影陷阱",
+          "cover": "./img/es_alhambra.jpg",
+          "start": 327.6,
+          "blackboard": {
+            "thesis": "当宗教禁令堵死造像之路，几何与流水便成了摩尔君主在安达卢西亚大地上缔造的永恒幻象。",
+            "points": [
+              "伊斯兰禁崇偶像促使算术与水力学升维为顶尖建筑语言",
+              "狮子庭院与桃金娘庭院的水体集降温、声学防窃听与权谋镜像于一体",
+              "Muqarnas 钟乳石穹顶将重型石料解构为漫天光影碎阵"
+            ],
+            "field_cue": "站在 Alhambra 的 Patio de los Arrayanes 桃金娘庭院端点，盯住水面倒影与大理石地面的无缝贴合处，在午后三点日光斜射时观察 Sala de los Abencerrajes 的 Muqarnas 钟乳石雕凿如何将太阳光碎化为漫天繁星。"
+          }
+        },
+        {
+          "id": "tri_06_light_architecture_a3",
+          "short": "三·重力自然生长",
+          "title": "重力自然生长：高迪的沙袋悬链线与采光天井",
+          "cover": "./img/es_sagrada.jpg",
+          "start": 659.4,
+          "blackboard": {
+            "thesis": "高迪绝非凭空幻觉的狂人，他是以严密的物理力学向自然律低头，将重力从建筑的宿敌转化为神圣空间的缔造者。",
+            "points": [
+              "倒吊沙袋悬链线：将重力拉力反转为无拐杖依靠的完美受压石拱",
+              "巴特罗之家蓝色采光天井：以瓷砖色调与窗洞尺寸的逆向渐变消除光的垂直衰减",
+              "圣家堂树状柱网：用双向旋转双曲面几何实现光在石林深处的分流与呼吸"
+            ],
+            "field_cue": "蹲在地下室展厅看倒吊绳索模型的底镜反射，再抬头看圣家堂东侧晨蓝与西侧黄昏橙红在树状柱顶的色彩交汇。"
+          }
+        },
+        {
+          "id": "tri_06_light_architecture_a4",
+          "short": "四·钛合金与黑蕾丝",
+          "title": "钛金鱼鳞与黑水泥蕾丝：废港复活的物理神话",
+          "cover": "./img/es_basque.jpg",
+          "start": 951.9,
+          "blackboard": {
+            "thesis": "现代建筑不再靠石块的重量证明神圣，而是用航空级钛合金与超高性能混凝土撕开重力，让工业衰退的废墟重获光的尊严。",
+            "points": [
+              "毕尔巴鄂 Guggenheim 将衰退工业区转化为三万三千片会呼吸的钛金鱼鳞，随天气变幻光影",
+              "马赛 MuCEM 用黑色超高性能混凝土（UHPC）编织镂空外壳，将地中海暴烈阳光过滤为几何蕾丝",
+              "当代欧洲建筑对轻盈与穿透的追逐，是哥特飞檐与阿拉伯雕花在 21 世纪材料学上的重聚"
+            ],
+            "field_cue": "站在 Bilbao 的 Nervión 河岸盯住钛金板在风中的微小鼓动，或在 Marseille 站在 MuCEM 天台连廊，看海风穿过黑色混凝土镂空墙在身上投下的图案。"
+          }
+        },
+        {
+          "id": "tri_06_light_architecture_a5",
+          "short": "五·大西洋与南法禅白",
+          "title": "大西洋的留白：当马蒂斯与西扎把石块削成一道光",
+          "cover": "./img/pt_siza.jpg",
+          "start": 1328.5,
+          "blackboard": {
+            "thesis": "极致的建筑与艺术不是堆砌神迹，而是在大西洋波涛与南法阳光前，将物质剥离至只剩光影与呼吸。",
+            "points": [
+              "八十岁马蒂斯的剪纸与白瓷砖：用黑线与纯色光影洗尽一生的繁复",
+              "西扎的黑潮茶室：在花岗岩缝隙中贴地建造，让大西洋的咆哮沉淀为禅意",
+              "东西方的留白共振：欧洲石质文明在大陆边缘对物质减法的终极探索"
+            ],
+            "field_cue": "坐在 Boa Nova 茶室木椅上盯住落地窗框与大西洋礁石重合的那道红木缝隙，或在 Vence 礼拜堂正午看黄绿蓝三色玻璃光印在白瓷砖黑线圣像上的流动。"
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "s": 0.45,
+          "e": 31.65,
+          "spk": "W"
+        },
+        {
+          "s": 31.9,
+          "e": 67.89,
+          "spk": "D"
+        },
+        {
+          "s": 68.14,
+          "e": 95.08,
+          "spk": "X"
+        },
+        {
+          "s": 95.33,
+          "e": 130.98,
+          "spk": "D"
+        },
+        {
+          "s": 131.23,
+          "e": 149.94,
+          "spk": "W"
+        },
+        {
+          "s": 150.19,
+          "e": 184.22,
+          "spk": "D"
+        },
+        {
+          "s": 184.47,
+          "e": 210.76,
+          "spk": "X"
+        },
+        {
+          "s": 211.01,
+          "e": 222.69,
+          "spk": "W"
+        },
+        {
+          "s": 222.94,
+          "e": 264.37,
+          "spk": "X"
+        },
+        {
+          "s": 264.62,
+          "e": 294.68,
+          "spk": "D"
+        },
+        {
+          "s": 294.93,
+          "e": 326.75,
+          "spk": "W"
+        },
+        {
+          "s": 327.55,
+          "e": 362.47,
+          "spk": "W"
+        },
+        {
+          "s": 362.72,
+          "e": 402.86,
+          "spk": "D"
+        },
+        {
+          "s": 403.11,
+          "e": 444.85,
+          "spk": "X"
+        },
+        {
+          "s": 445.1,
+          "e": 472.22,
+          "spk": "W"
+        },
+        {
+          "s": 472.47,
+          "e": 513.86,
+          "spk": "D"
+        },
+        {
+          "s": 514.11,
+          "e": 549.07,
+          "spk": "X"
+        },
+        {
+          "s": 549.32,
+          "e": 571.99,
+          "spk": "W"
+        },
+        {
+          "s": 572.24,
+          "e": 607.25,
+          "spk": "D"
+        },
+        {
+          "s": 607.5,
+          "e": 634.13,
+          "spk": "X"
+        },
+        {
+          "s": 634.38,
+          "e": 658.62,
+          "spk": "W"
+        },
+        {
+          "s": 659.42,
+          "e": 684.87,
+          "spk": "W"
+        },
+        {
+          "s": 685.12,
+          "e": 718.08,
+          "spk": "D"
+        },
+        {
+          "s": 718.33,
+          "e": 738.12,
+          "spk": "X"
+        },
+        {
+          "s": 738.37,
+          "e": 755.73,
+          "spk": "W"
+        },
+        {
+          "s": 755.98,
+          "e": 797.07,
+          "spk": "D"
+        },
+        {
+          "s": 797.32,
+          "e": 810.64,
+          "spk": "X"
+        },
+        {
+          "s": 810.89,
+          "e": 832.73,
+          "spk": "W"
+        },
+        {
+          "s": 832.98,
+          "e": 858.29,
+          "spk": "D"
+        },
+        {
+          "s": 858.54,
+          "e": 869.22,
+          "spk": "X"
+        },
+        {
+          "s": 869.47,
+          "e": 873.28,
+          "spk": "W"
+        },
+        {
+          "s": 873.53,
+          "e": 899.64,
+          "spk": "D"
+        },
+        {
+          "s": 899.89,
+          "e": 929.02,
+          "spk": "X"
+        },
+        {
+          "s": 929.27,
+          "e": 937.71,
+          "spk": "W"
+        },
+        {
+          "s": 937.96,
+          "e": 951.1,
+          "spk": "D"
+        },
+        {
+          "s": 951.9,
+          "e": 1009.97,
+          "spk": "W"
+        },
+        {
+          "s": 1010.22,
+          "e": 1070.87,
+          "spk": "D"
+        },
+        {
+          "s": 1071.12,
+          "e": 1122.89,
+          "spk": "X"
+        },
+        {
+          "s": 1123.14,
+          "e": 1176.83,
+          "spk": "W"
+        },
+        {
+          "s": 1177.08,
+          "e": 1232.48,
+          "spk": "D"
+        },
+        {
+          "s": 1232.73,
+          "e": 1284.02,
+          "spk": "X"
+        },
+        {
+          "s": 1284.27,
+          "e": 1327.66,
+          "spk": "W"
+        },
+        {
+          "s": 1328.46,
+          "e": 1356.55,
+          "spk": "W"
+        },
+        {
+          "s": 1356.8,
+          "e": 1387.8,
+          "spk": "D"
+        },
+        {
+          "s": 1388.05,
+          "e": 1417.76,
+          "spk": "X"
+        },
+        {
+          "s": 1418.01,
+          "e": 1440.72,
+          "spk": "W"
+        },
+        {
+          "s": 1440.97,
+          "e": 1476.41,
+          "spk": "D"
+        },
+        {
+          "s": 1476.56,
+          "e": 1510.05,
+          "spk": "X"
+        },
+        {
+          "s": 1510.2,
+          "e": 1536.07,
+          "spk": "W"
+        },
+        {
+          "s": 1536.22,
+          "e": 1572.61,
+          "spk": "D"
+        },
+        {
+          "s": 1572.76,
+          "e": 1597.16,
+          "spk": "X"
+        },
+        {
+          "s": 1597.31,
+          "e": 1616.93,
+          "spk": "W"
+        }
+      ],
+      "film": null,
+      "quiz": [
+        {
+          "id": "tri_06_light_architecture_q01",
+          "act_idx": 0,
+          "tag": "荆棘权谋",
+          "prompt": "法国国王路易九世耗费巨资购买荆棘冠并建造巴黎圣礼拜堂，其最核心的政治企图是什么？",
+          "choices": [
+            "为市民提供可容纳万人的大型宗教庇护所",
+            "向教皇展示法兰西精湛的石雕与玻璃制造工艺",
+            "将巴黎塑造为第二座耶路撒冷以巩固统治合法性",
+            "借由宗教建筑扩张对外贸易与商业税收"
+          ],
+          "choice_keywords": [
+            "建造市民庇护所",
+            "展示建筑工艺",
+            "第二耶路撒冷",
+            "扩张商业税收"
+          ],
+          "choice_aliases": [
+            [
+              "建造市民庇护所",
+              "市民庇护所",
+              "万人礼拜堂",
+              "容纳平民",
+              "平民教堂"
+            ],
+            [
+              "展示建筑工艺",
+              "炫耀工艺",
+              "展示玻璃制造",
+              "石雕工艺",
+              "炫耀技术"
+            ],
+            [
+              "第二耶路撒冷",
+              "重塑耶路撒冷",
+              "巩固王权合法性",
+              "政治剧场",
+              "耶路撒冷"
+            ],
+            [
+              "扩张商业税收",
+              "增加商业税收",
+              "对外贸易",
+              "收商业税",
+              "商业利益"
+            ]
+          ],
+          "answer_idx": 2,
+          "voice_keywords": [
+            "第二耶路撒冷",
+            "重塑耶路撒冷",
+            "巩固王权合法性",
+            "政治剧场",
+            "耶路撒冷"
+          ],
+          "blackboard_note": "圣物交易 + 玻璃史诗 = 君权神授的政治剧场",
+          "field_cue": "站在圣礼拜堂上层第十五扇彩窗前，观察窗上画着路易九世赤脚捧迎荆棘冠的历史场景。",
+          "q_audio": "./audio/quiz/tri_06_light_architecture_q01_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_06_light_architecture_q01_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_06_light_architecture_q01_k0.mp3",
+              "./audio/quiz/tri_06_light_architecture_q01_k1.mp3",
+              "./audio/quiz/tri_06_light_architecture_q01_k2.mp3",
+              "./audio/quiz/tri_06_light_architecture_q01_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_06_light_architecture_q01_e.mp3",
+          "b_audio": "./audio/quiz/tri_06_light_architecture_q01_b.mp3"
+        },
+        {
+          "id": "tri_06_light_architecture_q02",
+          "act_idx": 0,
+          "tag": "结构革命",
+          "prompt": "哥特式建筑能够将传统罗马式教堂厚重的石墙拆除、换上十五米高彩色玻璃的力学关键是什么？",
+          "choices": [
+            "引入了飞扶壁与肋架拱顶卸载墙体重量",
+            "采用木质大梁替代了重型石质屋顶",
+            "依靠地基深处的水泥灌浆技术固化墙基",
+            "在石缝中大量浇筑铁水以增强墙体刚度"
+          ],
+          "choice_keywords": [
+            "飞扶壁肋架拱",
+            "木质大梁替代",
+            "深层水泥灌浆",
+            "石缝浇筑铁水"
+          ],
+          "choice_aliases": [
+            [
+              "飞扶壁肋架拱",
+              "飞扶壁",
+              "肋架拱顶",
+              "卸载墙体",
+              "飞扶壁技术"
+            ],
+            [
+              "木质大梁替代",
+              "木大梁",
+              "木质屋顶",
+              "木梁架构"
+            ],
+            [
+              "深层水泥灌浆",
+              "水泥灌浆",
+              "固化墙基",
+              "基础灌浆"
+            ],
+            [
+              "石缝浇筑铁水",
+              "浇筑铁水",
+              "铁水固定",
+              "铁水刚度"
+            ]
+          ],
+          "answer_idx": 0,
+          "voice_keywords": [
+            "飞扶壁肋架拱",
+            "飞扶壁",
+            "肋架拱顶",
+            "卸载墙体",
+            "飞扶壁技术"
+          ],
+          "blackboard_note": "飞扶壁 + 肋架拱顶 -> 石头骨架化 -> 玻璃幕墙",
+          "field_cue": "仰头观察圣礼拜堂束柱与尖拱的交接点，感受数厘米宽的石柱如何撑起整个教堂。",
+          "q_audio": "./audio/quiz/tri_06_light_architecture_q02_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_06_light_architecture_q02_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_06_light_architecture_q02_k0.mp3",
+              "./audio/quiz/tri_06_light_architecture_q02_k1.mp3",
+              "./audio/quiz/tri_06_light_architecture_q02_k2.mp3",
+              "./audio/quiz/tri_06_light_architecture_q02_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_06_light_architecture_q02_e.mp3",
+          "b_audio": "./audio/quiz/tri_06_light_architecture_q02_b.mp3"
+        },
+        {
+          "id": "tri_06_light_architecture_q03",
+          "act_idx": 1,
+          "tag": "几何水影",
+          "prompt": "阿尔罕布拉宫中密布的光滑水池与细长水渠，除了用于夏季降温外还兼具什么隐秘功能？",
+          "choices": [
+            "储存战备饮用水与饲养珍稀观赏鱼类",
+            "借助弱水声防窃听与利用水面形成建筑镜像",
+            "作为宫廷祭祀时浸泡圣水的仪式洗礼池",
+            "驱动地下机关以防范刺客潜入内部"
+          ],
+          "choice_keywords": [
+            "战备水与观赏鱼",
+            "防窃听与水镜像",
+            "祭祀洗礼水池",
+            "驱动地下机关"
+          ],
+          "choice_aliases": [
+            [
+              "战备水与观赏鱼",
+              "战备饮用水",
+              "养观赏鱼",
+              "储存水"
+            ],
+            [
+              "防窃听与水镜像",
+              "防窃听",
+              "水面镜像",
+              "声学防窃听",
+              "镜像游戏"
+            ],
+            [
+              "祭祀洗礼水池",
+              "祭祀洗礼",
+              "仪式洗礼",
+              "洗礼池"
+            ],
+            [
+              "驱动地下机关",
+              "防范刺客",
+              "机关水力",
+              "水力机关"
+            ]
+          ],
+          "answer_idx": 1,
+          "voice_keywords": [
+            "防窃听与水镜像",
+            "防窃听",
+            "水面镜像",
+            "声学防窃听",
+            "镜像游戏"
+          ],
+          "blackboard_note": "水力学 = 气候调节 + 声学防窃听 + 虚实镜像",
+          "field_cue": "站在桃金娘庭院端点，注视水面倒影与大理石地面的无缝衔接。",
+          "q_audio": "./audio/quiz/tri_06_light_architecture_q03_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_06_light_architecture_q03_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_06_light_architecture_q03_k0.mp3",
+              "./audio/quiz/tri_06_light_architecture_q03_k1.mp3",
+              "./audio/quiz/tri_06_light_architecture_q03_k2.mp3",
+              "./audio/quiz/tri_06_light_architecture_q03_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_06_light_architecture_q03_e.mp3",
+          "b_audio": "./audio/quiz/tri_06_light_architecture_q03_b.mp3"
+        },
+        {
+          "id": "tri_06_light_architecture_q04",
+          "act_idx": 1,
+          "tag": "钟乳石穹",
+          "prompt": "阿尔罕布拉宫阿本塞拉赫斯厅穹顶的木卡纳斯（Muqarnas）蜂窝拱，其独特的光学效果是如何产生的？",
+          "choices": [
+            "依靠涂抹荧光颜料在暗处自行发光",
+            "在蜂窝孔隙中镶嵌铜镜反射日光",
+            "利用顶部玻璃天窗直接投射直射光束",
+            "上万个石膏凸起将侧窗斜射的光线打散折射"
+          ],
+          "choice_keywords": [
+            "荧光颜料发光",
+            "镶嵌铜镜反射",
+            "玻璃天窗直射",
+            "蜂窝凸起打散光"
+          ],
+          "choice_aliases": [
+            [
+              "荧光颜料发光",
+              "涂抹荧光颜料",
+              "自发光",
+              "荧光颜料"
+            ],
+            [
+              "镶嵌铜镜反射",
+              "铜镜反射",
+              "镶嵌铜镜",
+              "镜面反射"
+            ],
+            [
+              "玻璃天窗直射",
+              "天窗直射",
+              "顶部天窗",
+              "直射光束"
+            ],
+            [
+              "蜂窝凸起打散光",
+              "石膏凸起打散光",
+              "打散光线",
+              "折射日光",
+              "蜂窝拱折射"
+            ]
+          ],
+          "answer_idx": 3,
+          "voice_keywords": [
+            "蜂窝凸起打散光",
+            "石膏凸起打散光",
+            "打散光线",
+            "折射日光",
+            "蜂窝拱折射"
+          ],
+          "blackboard_note": "Muqarnas (木卡纳斯) = 重型石料的微观雕凿 + 光影碎阵",
+          "field_cue": "在午后三点斜光下仰望阿本塞拉赫斯厅穹顶，感受光在数万蜂窝刻面上的流动。",
+          "q_audio": "./audio/quiz/tri_06_light_architecture_q04_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_06_light_architecture_q04_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_06_light_architecture_q04_k0.mp3",
+              "./audio/quiz/tri_06_light_architecture_q04_k1.mp3",
+              "./audio/quiz/tri_06_light_architecture_q04_k2.mp3",
+              "./audio/quiz/tri_06_light_architecture_q04_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_06_light_architecture_q04_e.mp3",
+          "b_audio": "./audio/quiz/tri_06_light_architecture_q04_b.mp3"
+        },
+        {
+          "id": "tri_06_light_architecture_q05",
+          "act_idx": 2,
+          "tag": "倒吊悬链",
+          "prompt": "高迪在设计圣家堂等建筑时，如何依靠沙袋与悬链线模型计算出完全不需要飞扶壁支撑的拱顶？",
+          "choices": [
+            "将重物系在绳上任其自然下垂再将弧线镜像翻转",
+            "利用水流冲刷泥沙自然形成的河床侵蚀曲线",
+            "测量植物藤蔓受重力弯曲的天然生长角度",
+            "根据太阳升落的黄道轨迹推演天体运行弧线"
+          ],
+          "choice_keywords": [
+            "绳索下垂翻转",
+            "水流冲刷曲线",
+            "植物藤蔓角度",
+            "太阳黄道轨迹"
+          ],
+          "choice_aliases": [
+            [
+              "绳索下垂翻转",
+              "悬链线翻转",
+              "沙袋悬链线",
+              "绳索自然下垂",
+              "倒吊绳索"
+            ],
+            [
+              "水流冲刷曲线",
+              "河床侵蚀",
+              "水流冲刷",
+              "泥沙曲线"
+            ],
+            [
+              "植物藤蔓角度",
+              "藤蔓弯曲",
+              "植物生长角度",
+              "藤蔓角度"
+            ],
+            [
+              "太阳黄道轨迹",
+              "黄道轨迹",
+              "天体弧线",
+              "太阳轨迹"
+            ]
+          ],
+          "answer_idx": 0,
+          "voice_keywords": [
+            "绳索下垂翻转",
+            "悬链线翻转",
+            "沙袋悬链线",
+            "绳索自然下垂",
+            "倒吊绳索"
+          ],
+          "blackboard_note": "倒吊悬链线：受拉拉力弧线 -> 180度翻转 -> 纯受压完美石拱",
+          "field_cue": "在圣家堂地下展厅观看倒吊绳索模型底部的反射镜面。",
+          "q_audio": "./audio/quiz/tri_06_light_architecture_q05_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_06_light_architecture_q05_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_06_light_architecture_q05_k0.mp3",
+              "./audio/quiz/tri_06_light_architecture_q05_k1.mp3",
+              "./audio/quiz/tri_06_light_architecture_q05_k2.mp3",
+              "./audio/quiz/tri_06_light_architecture_q05_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_06_light_architecture_q05_e.mp3",
+          "b_audio": "./audio/quiz/tri_06_light_architecture_q05_b.mp3"
+        },
+        {
+          "id": "tri_06_light_architecture_q06",
+          "act_idx": 2,
+          "tag": "蓝色天井",
+          "prompt": "高迪在巴特罗之家的中庭采光天井中，采用了什么设计来消除自然光垂直向下照射时的衰减？",
+          "choices": [
+            "在天井底部安装巨型反光镜将阳光射向高层",
+            "从上至下瓷砖颜色渐深且窗洞尺寸顺向缩小",
+            "从上至下瓷砖颜色渐浅且窗洞尺寸逆向放大",
+            "全部采用纯白瓷砖与等大窗洞进行全反射"
+          ],
+          "choice_keywords": [
+            "底座巨型反光镜",
+            "瓷砖渐深窗缩小",
+            "瓷砖渐浅窗放大",
+            "纯白瓷砖等大窗"
+          ],
+          "choice_aliases": [
+            [
+              "底座巨型反光镜",
+              "反光镜照射",
+              "底部反光镜"
+            ],
+            [
+              "瓷砖渐深窗缩小",
+              "颜色渐深窗缩小",
+              "顺向缩小"
+            ],
+            [
+              "瓷砖渐浅窗放大",
+              "瓷砖颜色渐浅窗户放大",
+              "深蓝变浅蓝窗变大",
+              "光补偿设计",
+              "逆向渐变"
+            ],
+            [
+              "纯白瓷砖等大窗",
+              "纯白瓷砖",
+              "窗户等大"
+            ]
+          ],
+          "answer_idx": 2,
+          "voice_keywords": [
+            "瓷砖渐浅窗放大",
+            "瓷砖颜色渐浅窗户放大",
+            "深蓝变浅蓝窗变大",
+            "光补偿设计",
+            "逆向渐变"
+          ],
+          "blackboard_note": "光衰减物理补偿 = 浅色瓷砖（反射） + 放大窗洞（通光）",
+          "field_cue": "站在巴特罗之家一楼天井仰头看，体验整栋楼垂直光照感如何做到绝对均匀。",
+          "q_audio": "./audio/quiz/tri_06_light_architecture_q06_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_06_light_architecture_q06_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_06_light_architecture_q06_k0.mp3",
+              "./audio/quiz/tri_06_light_architecture_q06_k1.mp3",
+              "./audio/quiz/tri_06_light_architecture_q06_k2.mp3",
+              "./audio/quiz/tri_06_light_architecture_q06_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_06_light_architecture_q06_e.mp3",
+          "b_audio": "./audio/quiz/tri_06_light_architecture_q06_b.mp3"
+        },
+        {
+          "id": "tri_06_light_architecture_q07",
+          "act_idx": 3,
+          "tag": "钛金鱼鳞",
+          "prompt": "毕尔巴鄂古根海姆博物馆外立面覆盖的三万三千片钛合金板，在物理与文化层面扮演了什么角色？",
+          "choices": [
+            "纯粹作为装饰性外壳而不具备任何耐久功能",
+            "屏蔽海风侵蚀并作为太阳能板为全馆供电",
+            "吸收周边噪音以保护馆内艺术品的声学环境",
+            "随气候变幻光彩并象征重工业废墟的科技蜕变"
+          ],
+          "choice_keywords": [
+            "纯装饰无耐久性",
+            "防风与太阳能供电",
+            "吸音与保护声学",
+            "变光与老工业蜕变"
+          ],
+          "choice_aliases": [
+            [
+              "纯装饰无耐久性",
+              "纯粹装饰",
+              "无耐久功能",
+              "纯装饰"
+            ],
+            [
+              "防风与太阳能供电",
+              "太阳能供电",
+              "屏蔽海风",
+              "太阳能板"
+            ],
+            [
+              "吸音与保护声学",
+              "吸收噪音",
+              "声学保护",
+              "吸音功能"
+            ],
+            [
+              "变光与老工业蜕变",
+              "光影变幻与工业蜕变",
+              "钛金鱼鳞变光",
+              "巴斯克重工业蜕变",
+              "钛合金光影"
+            ]
+          ],
+          "answer_idx": 3,
+          "voice_keywords": [
+            "变光与老工业蜕变",
+            "光影变幻与工业蜕变",
+            "钛金鱼鳞变光",
+            "巴斯克重工业蜕变",
+            "钛合金光影"
+          ],
+          "blackboard_note": "钛金鱼鳞 + CATIA软件算量 = 工业衰退废墟上的科技重构",
+          "field_cue": "在毕尔巴鄂的内维翁河畔盯着钛金板在微风与云影下的色彩变幻。",
+          "q_audio": "./audio/quiz/tri_06_light_architecture_q07_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_06_light_architecture_q07_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_06_light_architecture_q07_k0.mp3",
+              "./audio/quiz/tri_06_light_architecture_q07_k1.mp3",
+              "./audio/quiz/tri_06_light_architecture_q07_k2.mp3",
+              "./audio/quiz/tri_06_light_architecture_q07_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_06_light_architecture_q07_e.mp3",
+          "b_audio": "./audio/quiz/tri_06_light_architecture_q07_b.mp3"
+        },
+        {
+          "id": "tri_06_light_architecture_q08",
+          "act_idx": 3,
+          "tag": "黑混凝土",
+          "prompt": "马赛欧洲与地中海文明博物馆（MuCEM）采用黑色超高性能混凝土（UHPC）编织外壳，形成了怎样的建筑对话？",
+          "choices": [
+            "以封闭的混凝土堡垒完全遮挡古堡与大海的视线",
+            "以黑蕾丝般的通透轻盈对话旁边沉重的古堡巨石",
+            "以完全仿造古堡样式的黄褐色石块进行复古拼接",
+            "以高反射度的镜面玻璃反射周边古迹与海浪"
+          ],
+          "choice_keywords": [
+            "封闭堡垒遮挡视线",
+            "黑蕾丝对话古堡",
+            "仿造古堡复古拼接",
+            "镜面玻璃反射古迹"
+          ],
+          "choice_aliases": [
+            [
+              "封闭堡垒遮挡视线",
+              "遮挡视线",
+              "封闭混凝土",
+              "封闭堡垒"
+            ],
+            [
+              "黑蕾丝对话古堡",
+              "黑蕾丝轻盈对话",
+              "UHPC黑蕾丝",
+              "对撞十七世纪古堡",
+              "黑水泥蕾丝"
+            ],
+            [
+              "仿造古堡复古拼接",
+              "复古拼接",
+              "仿造古堡",
+              "黄褐色石块"
+            ],
+            [
+              "镜面玻璃反射古迹",
+              "镜面玻璃",
+              "反射古迹",
+              "高反射玻璃"
+            ]
+          ],
+          "answer_idx": 1,
+          "voice_keywords": [
+            "黑蕾丝对话古堡",
+            "黑蕾丝轻盈对话",
+            "UHPC黑蕾丝",
+            "对撞十七世纪古堡",
+            "黑水泥蕾丝"
+          ],
+          "blackboard_note": "UHPC黑蕾丝外壳 vs 17世纪古石堡 = 重力撕裂与光影穿透",
+          "field_cue": "走在马赛连通新馆与古堡的高空连廊上，看黑色镂空墙在身上投下的图案。",
+          "q_audio": "./audio/quiz/tri_06_light_architecture_q08_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_06_light_architecture_q08_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_06_light_architecture_q08_k0.mp3",
+              "./audio/quiz/tri_06_light_architecture_q08_k1.mp3",
+              "./audio/quiz/tri_06_light_architecture_q08_k2.mp3",
+              "./audio/quiz/tri_06_light_architecture_q08_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_06_light_architecture_q08_e.mp3",
+          "b_audio": "./audio/quiz/tri_06_light_architecture_q08_b.mp3"
+        },
+        {
+          "id": "tri_06_light_architecture_q09",
+          "act_idx": 4,
+          "tag": "旺斯白瓷",
+          "prompt": "马蒂斯在南法旺斯的玫瑰礼拜堂中，为何放弃了浓烈的油彩，转而在白瓷砖上用黑线勾勒圣像？",
+          "choices": [
+            "以极致留白承接彩色玻璃投射的高浓度流动光影",
+            "因晚年视力衰退而无法辨识复杂颜色的无奈之举",
+            "受当地教会严格禁令限制不得使用任何彩色颜料",
+            "为降低造价而采用最廉价的工业白瓷砖与墨水"
+          ],
+          "choice_keywords": [
+            "留白承接彩光影",
+            "晚年视力衰退无奈",
+            "教会禁令限制颜料",
+            "降低造价采用廉价"
+          ],
+          "choice_aliases": [
+            [
+              "留白承接彩光影",
+              "极致留白承接光影",
+              "白瓷砖黑线",
+              "留白承接光斑",
+              "纯白光影剧场"
+            ],
+            [
+              "晚年视力衰退无奈",
+              "视力衰退",
+              "眼睛不好",
+              "视力下降"
+            ],
+            [
+              "教会禁令限制颜料",
+              "教会禁令",
+              "宗教禁令",
+              "限制颜料"
+            ],
+            [
+              "降低造价采用廉价",
+              "降低造价",
+              "廉价材料",
+              "省钱"
+            ]
+          ],
+          "answer_idx": 0,
+          "voice_keywords": [
+            "留白承接彩光影",
+            "极致留白承接光影",
+            "白瓷砖黑线",
+            "留白承接光斑",
+            "纯白光影剧场"
+          ],
+          "blackboard_note": "减法艺术：白瓷砖黑线 + 三色玻璃光影 = 光的东方禅意剧场",
+          "field_cue": "正午坐在旺斯礼拜堂内，观看三色玻璃光印在白瓷砖黑线圣像上的游走。",
+          "q_audio": "./audio/quiz/tri_06_light_architecture_q09_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_06_light_architecture_q09_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_06_light_architecture_q09_k0.mp3",
+              "./audio/quiz/tri_06_light_architecture_q09_k1.mp3",
+              "./audio/quiz/tri_06_light_architecture_q09_k2.mp3",
+              "./audio/quiz/tri_06_light_architecture_q09_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_06_light_architecture_q09_e.mp3",
+          "b_audio": "./audio/quiz/tri_06_light_architecture_q09_b.mp3"
+        },
+        {
+          "id": "tri_06_light_architecture_q10",
+          "act_idx": 4,
+          "tag": "海边茶室",
+          "prompt": "普利兹克奖得主西扎设计的波阿·诺瓦海边茶室，如何处理建筑与大西洋汹涌波涛的关系？",
+          "choices": [
+            "悬空于崖顶之上利用钢索吊挂以避开海浪冲击",
+            "建起高大混凝土防浪墙隔绝大西洋的水汽与咆哮",
+            "采用全透明玻璃幕墙让海浪直接拍打建筑主体",
+            "压低混凝土屋顶并用木窗框将海浪裁剪为禅意画卷"
+          ],
+          "choice_keywords": [
+            "悬空吊挂避浪",
+            "高防浪墙隔绝",
+            "全透明玻璃拍打",
+            "低屋顶木框裁剪"
+          ],
+          "choice_aliases": [
+            [
+              "悬空吊挂避浪",
+              "悬空吊挂",
+              "钢索吊挂",
+              "悬空崖顶"
+            ],
+            [
+              "高防浪墙隔绝",
+              "防浪墙隔绝",
+              "隔绝海浪",
+              "防浪墙"
+            ],
+            [
+              "全透明玻璃拍打",
+              "全透明玻璃",
+              "玻璃拍打",
+              "全玻璃幕墙"
+            ],
+            [
+              "低屋顶木框裁剪",
+              "压低屋顶木框裁剪",
+              "裁剪海浪",
+              "低屋顶框景",
+              "大西洋禅意"
+            ]
+          ],
+          "answer_idx": 3,
+          "voice_keywords": [
+            "低屋顶木框裁剪",
+            "压低屋顶木框裁剪",
+            "裁剪海浪",
+            "低屋顶框景",
+            "大西洋禅意"
+          ],
+          "blackboard_note": "贴地建造 + 红木框景 = 暴烈大西洋的东方禅意沉淀",
+          "field_cue": "坐在茶室木椅上盯住落地窗框与大西洋礁石重合的红木缝隙。",
+          "q_audio": "./audio/quiz/tri_06_light_architecture_q10_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_06_light_architecture_q10_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_06_light_architecture_q10_k0.mp3",
+              "./audio/quiz/tri_06_light_architecture_q10_k1.mp3",
+              "./audio/quiz/tri_06_light_architecture_q10_k2.mp3",
+              "./audio/quiz/tri_06_light_architecture_q10_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_06_light_architecture_q10_e.mp3",
+          "b_audio": "./audio/quiz/tri_06_light_architecture_q10_b.mp3"
+        }
+      ]
     }
   ],
   "daily_schedule": [
-    {
-      "day_num": 6,
-      "release_date": "2026-12-04",
-      "id": "tri_06_light_architecture",
-      "code": "第六课",
-      "country_label": "法 · 西 · 葡融通",
-      "short": "石头里的光与禅白：三国建筑空间美学通课",
-      "title": "石头里的光与禅白：圣礼拜堂、阿尔罕布拉、圣家堂与西扎海边茶室",
-      "accent": "moss"
-    },
     {
       "day_num": 7,
       "release_date": "2026-12-05",
@@ -6641,6 +7672,16 @@
       "short": "银幕、琴声与孤岛诗人：三国电影、音乐与文学现场",
       "title": "银幕、琴声与孤岛诗人：里昂电影、巴黎沙龙、阿莫多瓦与里斯本佩索阿",
       "accent": "ochre"
+    },
+    {
+      "day_num": 12,
+      "release_date": "2026-12-10",
+      "id": "tri_12_countryside_villages",
+      "code": "第十二课",
+      "country_label": "法 · 西 · 葡融通",
+      "short": "古堡、山海与冬日慢居：离开大城市的法西葡真乡野",
+      "title": "离开大城市的真欧洲：卢瓦尔古堡庄园、安达卢西亚白镇与杜罗河谷梯田",
+      "accent": "moss"
     }
   ],
   "places": [
