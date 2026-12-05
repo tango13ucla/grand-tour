@@ -2,7 +2,7 @@
   "schema": "grand-tour/6.0",
   "title": "行途",
   "subtitle": "法 · 西 · 葡三国融通声画大学课",
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-05",
   "course_meta": {
     "country": "法 · 西 · 葡",
     "semester_title": "法西葡通识课",
@@ -7620,19 +7620,1059 @@
           "b_audio": "./audio/quiz/tri_06_light_architecture_q10_b.mp3"
         }
       ]
+    },
+    {
+      "id": "tri_07_eight_masterpieces",
+      "day_num": 7,
+      "release_date": "2026-12-05",
+      "country_id": "trination",
+      "country_label": "法 · 西 · 葡融通",
+      "code": "第七课",
+      "stage": "WHY + WHAT",
+      "short": "不用背艺术史：八件镇馆之宝通关三国美术馆",
+      "title": "不用背艺术史：只盯八件镇馆神作，看穿卢浮宫、普拉多与东方博物馆",
+      "sub": "告别走断腿的博物馆打卡，站到画前十秒直接看懂五百年西方视觉革命",
+      "cover": "./img/es_prado.jpg",
+      "act_covers": [
+        "./img/c02_04.jpg",
+        "./img/es_prado.jpg",
+        "./img/c02_07.jpg",
+        "./img/es_madrid.jpg",
+        "./img/pt_belem.jpg"
+      ],
+      "accent": "bengara",
+      "pass_ratio": 0.75,
+      "audio": "./audio/course_tri_07_eight_masterpieces.mp3",
+      "duration_sec": 1631.7,
+      "acts": [
+        {
+          "id": "tri_07_eight_masterpieces_a1",
+          "short": "一·王权怎么露脸",
+          "title": "腿上的霸权与镜里的余晖：卢浮宫与普拉多怎么看懂王权露脸",
+          "cover": "./img/c02_04.jpg",
+          "start": 0.5,
+          "blackboard": {
+            "thesis": "法国的王权是一场高调展示肌肉的舞台剧，而西班牙的王权则在一块小镜子的隐喻里悄然滑向末路。",
+            "points": [
+              "里戈用红底高跟鞋与白丝袜，将路易十四的绝对君主制固化为神圣的肉体仪式。",
+              "委拉斯开兹在《宫娥》中把国王夫妇挤进背景的隐秘小镜子，用视角迷宫颠覆了谁才是主宰。",
+              "凡尔赛的极权美学对照马德里的宫廷迷雾，直接预演了法西两国近代国运的生死分野。"
+            ],
+            "field_cue": "卢浮宫里盯紧路易十四踩着红鞋跟的右腿肌肉，普拉多里越过小公主的头顶盯住黑框小镜子里那抹极微弱的倒影。"
+          }
+        },
+        {
+          "id": "tri_07_eight_masterpieces_a2",
+          "short": "二·黑暗里的清醒",
+          "title": "二·黑暗里的清醒：从泥脚圣徒到吃子的农神",
+          "cover": "./img/es_prado.jpg",
+          "start": 461.7,
+          "blackboard": {
+            "thesis": "当艺术不再服侍神明与权贵，暗室里的痛苦与癫狂便成了人类自我觉醒的剧场",
+            "points": [
+              "Caravaggio 用脏脚丫与尸体打破神权圣洁光环，强光即现实裁决",
+              "Goya 在 Quinta del Sordo 墙上撕开文明伪装，将理性沉睡后的噩梦撕裂给世人",
+              "从赞助人定制到私密黑画，艺术完成了从权力侍从到个人灵魂审判席的终极裂变"
+            ],
+            "field_cue": "在 El Prado 盯着 Goya《Saturn Devouring His Son》中农神那双因极度恐惧而发狂凸出的眼珠，以及他死死捏紧躯干的白关节"
+          }
+        },
+        {
+          "id": "tri_07_eight_masterpieces_a3",
+          "short": "三·东方纸炸翻画坛",
+          "title": "东方纸炸翻画坛：从包装纸到莫奈睡莲与奥赛梵高",
+          "cover": "./img/c02_07.jpg",
+          "start": 766.6,
+          "blackboard": {
+            "thesis": "东方平面线条打破了西方五百年的焦点透视神话，艺术不再是模仿客观世界的镜子，而是释放内心与时间感的主观剧场。",
+            "points": [
+              "1867巴黎世博会的历史巧合：塞在瓷器箱里的浮世绘包装纸引爆欧洲艺术革命",
+              "橘园展厅莫奈《睡莲》：地平线与消亡的透视，把流动光影凝固成二维时间",
+              "奥赛博物馆梵高的线条狂热：东方平面的无阴影色彩给西方精神危机提供避难所"
+            ],
+            "field_cue": "站在巴黎橘园美术馆椭圆展厅正中央，摘下眼镜盯住莫奈《睡莲》巨大画布的边缘，寻找那个完全消失的地平线与天空倒影。"
+          }
+        },
+        {
+          "id": "tri_07_eight_masterpieces_a4",
+          "short": "四·战争的两极表达",
+          "title": "战争的两极：格尔尼卡的黑白剧场与莫奈睡莲的终极止痛药",
+          "cover": "./img/es_madrid.jpg",
+          "start": 1086.9,
+          "blackboard": {
+            "thesis": "面对二十世纪战火的创伤，现代艺术给出了两极解法：毕加索用撕裂的黑白符号设立人类道德法庭，莫奈则在炮声中用无边界的水波筑造精神避难所。",
+            "points": [
+              "Museo Reina Sofía 的 Guernica 放弃血红色，以报纸质感的黑白灰将地毯式轰炸永恒凝固为全人类的受难剧场。",
+              "Musée de l'Orangerie 的环形 Water Lilies 是莫奈在一战停战日献给国家的礼物，用无地平线的光影包裹打造极致疗愈空间。",
+              "巴塞罗那毕加索博物馆中十四岁的神童功底，证明了真正的现代主义解构并非胡来，而是彻底吃透传统后的主动摧毁。"
+            ],
+            "field_cue": "站在 Museo Reina Sofía 的 Guernica 面前，盯住上方那个发出刺眼光芒的裸露灯泡与下方报纸般的网格纹理；转到 Musée de l'Orangerie 椭圆展厅中央，坐下来感受没有画框边界的水面如何吞噬视线。"
+          }
+        },
+        {
+          "id": "tri_07_eight_masterpieces_a5",
+          "short": "五·逆向凝视的东方",
+          "title": "逆向凝视的东方：南蛮屏风与蓝白瓷砖里的全球化童话",
+          "cover": "./img/pt_belem.jpg",
+          "start": 1367.2,
+          "blackboard": {
+            "thesis": "当西方用画笔征服世界时，东方在屏风与瓷砖上反向记录了帝国的狂妄与荒诞。",
+            "points": [
+              "日本画师笔下的南蛮屏风用金箔与戏谑，将葡萄牙船长与传教士定格为异域怪物。",
+              "葡萄牙 Azulejo 瓷砖从风靡欧洲的明代克拉克青花瓷中吸收灵感，把整座里斯本染成东方蓝。",
+              "艺术的终极魅力不在于单向的征服，而在于文明相遇时彼此凝视所留下的历史倒影。"
+            ],
+            "field_cue": "在里斯本 Museu do Oriente 站到南蛮屏风前，死死盯住屏风右侧那个穿着灯笼裤、鼻梁高耸得近乎夸张的葡萄牙船长，再看他脚下黑人仆从牵着的珍禽异兽，那是四百年前东方对大航海时代的戏谑侧写。"
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "s": 0.45,
+          "e": 37.85,
+          "spk": "W"
+        },
+        {
+          "s": 38.1,
+          "e": 90.19,
+          "spk": "D"
+        },
+        {
+          "s": 90.44,
+          "e": 130.81,
+          "spk": "X"
+        },
+        {
+          "s": 131.06,
+          "e": 178.2,
+          "spk": "D"
+        },
+        {
+          "s": 178.45,
+          "e": 202.49,
+          "spk": "W"
+        },
+        {
+          "s": 202.74,
+          "e": 260.0,
+          "spk": "X"
+        },
+        {
+          "s": 260.25,
+          "e": 304.13,
+          "spk": "D"
+        },
+        {
+          "s": 304.38,
+          "e": 341.93,
+          "spk": "W"
+        },
+        {
+          "s": 342.18,
+          "e": 383.79,
+          "spk": "X"
+        },
+        {
+          "s": 384.04,
+          "e": 425.47,
+          "spk": "D"
+        },
+        {
+          "s": 425.72,
+          "e": 460.93,
+          "spk": "W"
+        },
+        {
+          "s": 461.73,
+          "e": 484.82,
+          "spk": "W"
+        },
+        {
+          "s": 485.07,
+          "e": 508.29,
+          "spk": "D"
+        },
+        {
+          "s": 508.54,
+          "e": 534.83,
+          "spk": "X"
+        },
+        {
+          "s": 535.08,
+          "e": 554.09,
+          "spk": "W"
+        },
+        {
+          "s": 554.34,
+          "e": 580.38,
+          "spk": "D"
+        },
+        {
+          "s": 580.63,
+          "e": 603.13,
+          "spk": "X"
+        },
+        {
+          "s": 603.38,
+          "e": 625.24,
+          "spk": "W"
+        },
+        {
+          "s": 625.49,
+          "e": 656.19,
+          "spk": "D"
+        },
+        {
+          "s": 656.44,
+          "e": 684.33,
+          "spk": "X"
+        },
+        {
+          "s": 684.58,
+          "e": 703.6,
+          "spk": "W"
+        },
+        {
+          "s": 703.85,
+          "e": 723.24,
+          "spk": "D"
+        },
+        {
+          "s": 723.49,
+          "e": 741.74,
+          "spk": "X"
+        },
+        {
+          "s": 741.99,
+          "e": 765.76,
+          "spk": "W"
+        },
+        {
+          "s": 766.56,
+          "e": 792.52,
+          "spk": "W"
+        },
+        {
+          "s": 792.77,
+          "e": 827.87,
+          "spk": "D"
+        },
+        {
+          "s": 828.12,
+          "e": 867.79,
+          "spk": "X"
+        },
+        {
+          "s": 868.04,
+          "e": 875.52,
+          "spk": "W"
+        },
+        {
+          "s": 875.77,
+          "e": 908.74,
+          "spk": "D"
+        },
+        {
+          "s": 908.99,
+          "e": 944.14,
+          "spk": "X"
+        },
+        {
+          "s": 944.39,
+          "e": 954.42,
+          "spk": "W"
+        },
+        {
+          "s": 954.67,
+          "e": 992.51,
+          "spk": "D"
+        },
+        {
+          "s": 992.76,
+          "e": 1026.62,
+          "spk": "X"
+        },
+        {
+          "s": 1026.87,
+          "e": 1042.69,
+          "spk": "W"
+        },
+        {
+          "s": 1042.94,
+          "e": 1069.46,
+          "spk": "D"
+        },
+        {
+          "s": 1069.71,
+          "e": 1086.09,
+          "spk": "X"
+        },
+        {
+          "s": 1086.89,
+          "e": 1116.28,
+          "spk": "W"
+        },
+        {
+          "s": 1116.53,
+          "e": 1156.24,
+          "spk": "D"
+        },
+        {
+          "s": 1156.49,
+          "e": 1194.0,
+          "spk": "X"
+        },
+        {
+          "s": 1194.25,
+          "e": 1224.85,
+          "spk": "W"
+        },
+        {
+          "s": 1225.1,
+          "e": 1267.11,
+          "spk": "D"
+        },
+        {
+          "s": 1267.36,
+          "e": 1302.6,
+          "spk": "X"
+        },
+        {
+          "s": 1302.85,
+          "e": 1342.71,
+          "spk": "W"
+        },
+        {
+          "s": 1342.96,
+          "e": 1366.37,
+          "spk": "D"
+        },
+        {
+          "s": 1367.17,
+          "e": 1390.15,
+          "spk": "W"
+        },
+        {
+          "s": 1390.4,
+          "e": 1421.22,
+          "spk": "D"
+        },
+        {
+          "s": 1421.47,
+          "e": 1451.49,
+          "spk": "X"
+        },
+        {
+          "s": 1451.74,
+          "e": 1475.15,
+          "spk": "W"
+        },
+        {
+          "s": 1475.3,
+          "e": 1514.33,
+          "spk": "D"
+        },
+        {
+          "s": 1514.48,
+          "e": 1543.35,
+          "spk": "X"
+        },
+        {
+          "s": 1543.5,
+          "e": 1575.29,
+          "spk": "W"
+        },
+        {
+          "s": 1575.44,
+          "e": 1602.87,
+          "spk": "D"
+        },
+        {
+          "s": 1603.02,
+          "e": 1629.95,
+          "spk": "X"
+        }
+      ],
+      "film": null,
+      "quiz": [
+        {
+          "id": "tri_07_eight_masterpieces_q01",
+          "act_idx": 0,
+          "tag": "王权露脸",
+          "prompt": "站在普拉多博物馆的《宫娥》面前，为什么说国王夫妇的视觉呈现打破了传统王权画的霸权逻辑？",
+          "choices": [
+            "画中完全去除了任何统治者与王室成员的痕迹",
+            "画家将国王夫妇画成了脚踩泥巴的平民形象",
+            "画面中央被写实侍从占据，国王夫妇仅缩在背景黑框小镜里",
+            "国王亲自站在画布前抢夺画笔并成为第一视角"
+          ],
+          "choice_keywords": [
+            "完全去除王室",
+            "画成泥脚平民",
+            "缩进背景小镜",
+            "国王抢夺画笔"
+          ],
+          "choice_aliases": [
+            [
+              "去除王室",
+              "完全去除",
+              "没有王室",
+              "抹去王室"
+            ],
+            [
+              "画成平民",
+              "泥脚平民",
+              "平民形象",
+              "脚踩泥巴"
+            ],
+            [
+              "缩进背景小镜",
+              "小镜子",
+              "背景小镜",
+              "缩在小镜子里",
+              "镜子里的倒影"
+            ],
+            [
+              "国王抢笔",
+              "抢夺画笔",
+              "亲自拿笔",
+              "抢画笔"
+            ]
+          ],
+          "answer_idx": 2,
+          "voice_keywords": [
+            "缩进背景小镜",
+            "小镜子",
+            "背景小镜",
+            "缩在小镜子里",
+            "镜子里的倒影"
+          ],
+          "blackboard_note": "委拉斯开兹《宫娥》：权力实体消解于背景小镜，打破焦点霸权。",
+          "field_cue": "普拉多博物馆里越过小公主头顶，盯着黑框小镜里那抹微弱的倒影。",
+          "q_audio": "./audio/quiz/tri_07_eight_masterpieces_q01_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_07_eight_masterpieces_q01_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_07_eight_masterpieces_q01_k0.mp3",
+              "./audio/quiz/tri_07_eight_masterpieces_q01_k1.mp3",
+              "./audio/quiz/tri_07_eight_masterpieces_q01_k2.mp3",
+              "./audio/quiz/tri_07_eight_masterpieces_q01_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_07_eight_masterpieces_q01_e.mp3",
+          "b_audio": "./audio/quiz/tri_07_eight_masterpieces_q01_b.mp3"
+        },
+        {
+          "id": "tri_07_eight_masterpieces_q02",
+          "act_idx": 0,
+          "tag": "路易十四",
+          "prompt": "卢浮宫里路易十四肖像画中，最能凸显法国极权美学与肌肉炫耀的标志性服饰细节是什么？",
+          "choices": [
+            "红底高跟鞋与白丝袜",
+            "暗沉的棕褐色普通斗篷",
+            "粗糙且沾满泥巴的军靴",
+            "朴素无华的黑袍神父装"
+          ],
+          "choice_keywords": [
+            "红鞋跟白丝袜",
+            "暗沉棕褐色斗篷",
+            "粗糙泥巴靴子",
+            "朴素黑袍神父"
+          ],
+          "choice_aliases": [
+            [
+              "红鞋跟白丝袜",
+              "红底高跟鞋",
+              "高跟鞋白丝袜",
+              "红鞋跟",
+              "白丝袜"
+            ],
+            [
+              "棕褐斗篷",
+              "普通斗篷",
+              "暗沉斗篷",
+              "棕色斗篷"
+            ],
+            [
+              "泥巴靴子",
+              "粗糙军靴",
+              "沾泥军靴",
+              "泥巴靴"
+            ],
+            [
+              "黑袍神父",
+              "朴素黑袍",
+              "神父装",
+              "黑袍"
+            ]
+          ],
+          "answer_idx": 0,
+          "voice_keywords": [
+            "红鞋跟白丝袜",
+            "红底高跟鞋",
+            "高跟鞋白丝袜",
+            "红鞋跟",
+            "白丝袜"
+          ],
+          "blackboard_note": "里戈《路易十四》：红底高跟鞋与白丝袜构筑绝对君主制剧场美学。",
+          "field_cue": "卢浮宫内盯紧路易十四踩着红鞋跟的右腿肌肉与貂皮大衣纹理。",
+          "q_audio": "./audio/quiz/tri_07_eight_masterpieces_q02_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_07_eight_masterpieces_q02_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_07_eight_masterpieces_q02_k0.mp3",
+              "./audio/quiz/tri_07_eight_masterpieces_q02_k1.mp3",
+              "./audio/quiz/tri_07_eight_masterpieces_q02_k2.mp3",
+              "./audio/quiz/tri_07_eight_masterpieces_q02_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_07_eight_masterpieces_q02_e.mp3",
+          "b_audio": "./audio/quiz/tri_07_eight_masterpieces_q02_b.mp3"
+        },
+        {
+          "id": "tri_07_eight_masterpieces_q03",
+          "act_idx": 1,
+          "tag": "泥脚圣徒",
+          "prompt": "卡拉瓦乔在绘制圣母升天等神圣题材时，因何种处理方式彻底激怒了教廷与传统赞助人？",
+          "choices": [
+            "滥用大量纯金金箔描绘夸张神圣光圈",
+            "用打捞上来的溺水妓女当模特且脚底带泥",
+            "完全放弃任何人物描写仅绘制乡村风景",
+            "依照教皇肖像严格复刻圣母的面部特征"
+          ],
+          "choice_keywords": [
+            "滥用纯金光圈",
+            "妓女尸体带泥",
+            "放弃人物风景",
+            "复刻教皇肖像"
+          ],
+          "choice_aliases": [
+            [
+              "纯金光圈",
+              "大量金箔",
+              "夸张光圈",
+              "金箔光圈"
+            ],
+            [
+              "妓女尸体带泥",
+              "溺水妓女",
+              "脚底带泥",
+              "浮尸模特",
+              "妓女模特"
+            ],
+            [
+              "放弃人物",
+              "只画风景",
+              "乡村风景",
+              "没有人物"
+            ],
+            [
+              "复刻教皇",
+              "照抄教皇",
+              "教皇面部",
+              "教皇肖像"
+            ]
+          ],
+          "answer_idx": 1,
+          "voice_keywords": [
+            "妓女尸体带泥",
+            "溺水妓女",
+            "脚底带泥",
+            "浮尸模特",
+            "妓女模特"
+          ],
+          "blackboard_note": "卡拉瓦乔：现实泥巴与光影裁决，撕碎神权宣教伪装。",
+          "field_cue": "看卡拉瓦乔作品时盯住人物脚底的泥巴与暗色背景中劈过来的强光。",
+          "q_audio": "./audio/quiz/tri_07_eight_masterpieces_q03_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_07_eight_masterpieces_q03_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_07_eight_masterpieces_q03_k0.mp3",
+              "./audio/quiz/tri_07_eight_masterpieces_q03_k1.mp3",
+              "./audio/quiz/tri_07_eight_masterpieces_q03_k2.mp3",
+              "./audio/quiz/tri_07_eight_masterpieces_q03_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_07_eight_masterpieces_q03_e.mp3",
+          "b_audio": "./audio/quiz/tri_07_eight_masterpieces_q03_b.mp3"
+        },
+        {
+          "id": "tri_07_eight_masterpieces_q04",
+          "act_idx": 1,
+          "tag": "黑画审判",
+          "prompt": "哥雅晚年在聋人屋墙上所作的《农神吞噬其子》，其深层隐喻超越了希腊神话本身，真正揭示了什么？",
+          "choices": [
+            "展示宫廷欢愉生活与奢华派对的虚幻",
+            "赞美古希腊神权体制的神圣不可侵犯",
+            "描绘西班牙民间丰收季节的农耕祭祀",
+            "权力与盲目理性疯狂吞噬下一代的悲剧"
+          ],
+          "choice_keywords": [
+            "宫廷欢愉虚幻",
+            "赞美神权神圣",
+            "农耕祭祀仪式",
+            "权力吞噬下一代"
+          ],
+          "choice_aliases": [
+            [
+              "宫廷欢愉",
+              "虚幻派对",
+              "奢华派对",
+              "宫廷派对"
+            ],
+            [
+              "赞美神权",
+              "神权神圣",
+              "神圣不可侵犯",
+              "维护神权"
+            ],
+            [
+              "农耕祭祀",
+              "丰收祭祀",
+              "民间祭祀",
+              "农耕季节"
+            ],
+            [
+              "权力吞噬下一代",
+              "吞噬下一代",
+              "盲目理性",
+              "理性产出怪兽",
+              "权力悲剧"
+            ]
+          ],
+          "answer_idx": 3,
+          "voice_keywords": [
+            "权力吞噬下一代",
+            "吞噬下一代",
+            "盲目理性",
+            "理性产出怪兽",
+            "权力悲剧"
+          ],
+          "blackboard_note": "哥雅黑画：个人灵魂审判席，理性沉睡产出绝望怪兽。",
+          "field_cue": "普拉多黑画展厅盯紧农神发狂凸出的眼珠与死死捏紧躯干的白关节。",
+          "q_audio": "./audio/quiz/tri_07_eight_masterpieces_q04_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_07_eight_masterpieces_q04_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_07_eight_masterpieces_q04_k0.mp3",
+              "./audio/quiz/tri_07_eight_masterpieces_q04_k1.mp3",
+              "./audio/quiz/tri_07_eight_masterpieces_q04_k2.mp3",
+              "./audio/quiz/tri_07_eight_masterpieces_q04_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_07_eight_masterpieces_q04_e.mp3",
+          "b_audio": "./audio/quiz/tri_07_eight_masterpieces_q04_b.mp3"
+        },
+        {
+          "id": "tri_07_eight_masterpieces_q05",
+          "act_idx": 2,
+          "tag": "浮世绘冲击",
+          "prompt": "十九世纪末颠覆西方艺术焦点透视法、启发印象派革命的东方视觉符号，最初是以什么形式传入欧洲的？",
+          "choices": [
+            "塞在东方瓷器运输箱底的废纸包装垫物",
+            "卢浮宫高价从亚洲采购的皇室顶级收藏",
+            "西方教皇派遣传教使团带回的圣物画卷",
+            "巴黎世界博览会上公开高价拍卖的油画"
+          ],
+          "choice_keywords": [
+            "瓷器箱底包装纸",
+            "卢浮宫高价收藏",
+            "使团带回的圣物",
+            "世博会极品油画"
+          ],
+          "choice_aliases": [
+            [
+              "瓷器箱底包装纸",
+              "包装纸",
+              "瓷器包装纸",
+              "箱底废纸",
+              "垫箱废纸"
+            ],
+            [
+              "卢浮宫高价收藏",
+              "皇室收藏",
+              "高价采购",
+              "卢浮宫采购"
+            ],
+            [
+              "使团带回的圣物",
+              "传教圣物",
+              "带回圣物",
+              "教皇使团"
+            ],
+            [
+              "世博会极品油画",
+              "世博会拍卖",
+              "高价油画",
+              "世博油画"
+            ]
+          ],
+          "answer_idx": 0,
+          "voice_keywords": [
+            "瓷器箱底包装纸",
+            "包装纸",
+            "瓷器包装纸",
+            "箱底废纸",
+            "垫箱废纸"
+          ],
+          "blackboard_note": "东方平面美学：从包装废纸到打破西方五百年焦点透视神话。",
+          "field_cue": "在奥赛与橘园体会浮世绘平涂色彩对西方传统三维假窗户的解构。",
+          "q_audio": "./audio/quiz/tri_07_eight_masterpieces_q05_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_07_eight_masterpieces_q05_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_07_eight_masterpieces_q05_k0.mp3",
+              "./audio/quiz/tri_07_eight_masterpieces_q05_k1.mp3",
+              "./audio/quiz/tri_07_eight_masterpieces_q05_k2.mp3",
+              "./audio/quiz/tri_07_eight_masterpieces_q05_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_07_eight_masterpieces_q05_e.mp3",
+          "b_audio": "./audio/quiz/tri_07_eight_masterpieces_q05_b.mp3"
+        },
+        {
+          "id": "tri_07_eight_masterpieces_q06",
+          "act_idx": 2,
+          "tag": "橘园睡莲",
+          "prompt": "巴黎橘园美术馆展出的莫奈《睡莲》巨幅画作，在视觉空间处理上有何重大突破？",
+          "choices": [
+            "用浓重的黑色木刻轮廓线勾勒水波",
+            "严格采用古典单点透视法拉深空间",
+            "消解了地平线与画框边界形成流动平面",
+            "画满了宏大而精密的宫廷建筑背景"
+          ],
+          "choice_keywords": [
+            "黑色轮廓勾勒",
+            "严格单点透视",
+            "消解地平线边界",
+            "宏大宫廷背景"
+          ],
+          "choice_aliases": [
+            [
+              "黑色轮廓勾勒",
+              "黑色轮廓",
+              "木刻轮廓",
+              "勾勒水波"
+            ],
+            [
+              "严格单点透视",
+              "单点透视",
+              "古典透视",
+              "拉深空间"
+            ],
+            [
+              "消解地平线边界",
+              "消解地平线",
+              "没有地平线",
+              "无画框边界",
+              "流动平面"
+            ],
+            [
+              "宏大宫廷背景",
+              "宫廷背景",
+              "建筑背景",
+              "宫廷建筑"
+            ]
+          ],
+          "answer_idx": 2,
+          "voice_keywords": [
+            "消解地平线边界",
+            "消解地平线",
+            "没有地平线",
+            "无画框边界",
+            "流动平面"
+          ],
+          "blackboard_note": "莫奈《睡莲》：消解透视与地平线，二维平面上的时间凝固。",
+          "field_cue": "巴黎橘园椭圆展厅正中央，摘下眼镜感受没有画框边界的水面吞噬视线。",
+          "q_audio": "./audio/quiz/tri_07_eight_masterpieces_q06_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_07_eight_masterpieces_q06_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_07_eight_masterpieces_q06_k0.mp3",
+              "./audio/quiz/tri_07_eight_masterpieces_q06_k1.mp3",
+              "./audio/quiz/tri_07_eight_masterpieces_q06_k2.mp3",
+              "./audio/quiz/tri_07_eight_masterpieces_q06_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_07_eight_masterpieces_q06_e.mp3",
+          "b_audio": "./audio/quiz/tri_07_eight_masterpieces_q06_b.mp3"
+        },
+        {
+          "id": "tri_07_eight_masterpieces_q07",
+          "act_idx": 3,
+          "tag": "格尔尼卡",
+          "prompt": "毕加索在巨幅画作《格尔尼卡》中放弃血红色而使用全黑白灰调，其最核心的艺术意图是什么？",
+          "choices": [
+            "完全模仿西方中世纪教堂彩色玻璃的排版",
+            "向观众证明自己依然保留古典写实功底",
+            "迎合当时画廊商人对暗色室内装饰的需求",
+            "用报纸质感与碎裂符号凝固战争屠杀惨剧"
+          ],
+          "choice_keywords": [
+            "模仿彩色玻璃",
+            "证明古典功底",
+            "迎合装饰需求",
+            "凝固战争惨剧"
+          ],
+          "choice_aliases": [
+            [
+              "模仿彩色玻璃",
+              "中世纪玻璃",
+              "彩色玻璃",
+              "玻璃排版"
+            ],
+            [
+              "证明古典功底",
+              "古典功底",
+              "证明基本功",
+              "写实功底"
+            ],
+            [
+              "迎合装饰需求",
+              "画廊需求",
+              "室内装饰",
+              "商人需求"
+            ],
+            [
+              "凝固战争惨剧",
+              "报纸质感",
+              "碎裂符号",
+              "凝固惨剧",
+              "表达战争"
+            ]
+          ],
+          "answer_idx": 3,
+          "voice_keywords": [
+            "凝固战争惨剧",
+            "报纸质感",
+            "碎裂符号",
+            "凝固惨剧",
+            "表达战争"
+          ],
+          "blackboard_note": "毕加索《格尔尼卡》：解构古典透视，黑白灰符号构筑道德法庭。",
+          "field_cue": "索菲亚王后国家艺术中心展厅，盯住画面顶部的裸露灯泡与报纸网格纹理。",
+          "q_audio": "./audio/quiz/tri_07_eight_masterpieces_q07_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_07_eight_masterpieces_q07_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_07_eight_masterpieces_q07_k0.mp3",
+              "./audio/quiz/tri_07_eight_masterpieces_q07_k1.mp3",
+              "./audio/quiz/tri_07_eight_masterpieces_q07_k2.mp3",
+              "./audio/quiz/tri_07_eight_masterpieces_q07_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_07_eight_masterpieces_q07_e.mp3",
+          "b_audio": "./audio/quiz/tri_07_eight_masterpieces_q07_b.mp3"
+        },
+        {
+          "id": "tri_07_eight_masterpieces_q08",
+          "act_idx": 3,
+          "tag": "战火避难所",
+          "prompt": "莫奈在一战停战日将巨幅《睡莲》捐给法国，与毕加索的《格尔尼卡》相比，这两幅面对战争的艺术表达构成了怎样的两极？",
+          "choices": [
+            "冷酷的帝国集权炫耀与悲惨的平民受难剧场",
+            "极致的私人心灵疗愈与强烈的公共道德法庭",
+            "纯粹的宗教宣教工具与荒诞的市井马戏表演",
+            "写实的物理世界记录与虚构的科幻梦境探索"
+          ],
+          "choice_keywords": [
+            "集权炫耀与平民受难",
+            "私人疗愈与道德法庭",
+            "宗教宣教与市井马戏",
+            "写实记录与科幻梦境"
+          ],
+          "choice_aliases": [
+            [
+              "集权炫耀与平民受难",
+              "集权炫耀",
+              "平民受难",
+              "肌肉炫耀",
+              "受难剧场"
+            ],
+            [
+              "私人疗愈与道德法庭",
+              "私人疗愈",
+              "公共道德法庭",
+              "心灵疗愈",
+              "两极表达"
+            ],
+            [
+              "宗教宣教与市井马戏",
+              "宗教宣教",
+              "市井马戏",
+              "宣教工具",
+              "马戏表演"
+            ],
+            [
+              "写实记录与科幻梦境",
+              "写实记录",
+              "科幻梦境",
+              "物理记录",
+              "梦境探索"
+            ]
+          ],
+          "answer_idx": 1,
+          "voice_keywords": [
+            "私人疗愈与道德法庭",
+            "私人疗愈",
+            "公共道德法庭",
+            "心灵疗愈",
+            "两极表达"
+          ],
+          "blackboard_note": "战争艺术的两极：格尔尼卡的黑白警钟 vs 睡莲的无限包裹避难所。",
+          "field_cue": "对比索菲亚王后美术馆的刺耳尖叫与橘园椭圆展厅的极致沉静。",
+          "q_audio": "./audio/quiz/tri_07_eight_masterpieces_q08_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_07_eight_masterpieces_q08_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_07_eight_masterpieces_q08_k0.mp3",
+              "./audio/quiz/tri_07_eight_masterpieces_q08_k1.mp3",
+              "./audio/quiz/tri_07_eight_masterpieces_q08_k2.mp3",
+              "./audio/quiz/tri_07_eight_masterpieces_q08_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_07_eight_masterpieces_q08_e.mp3",
+          "b_audio": "./audio/quiz/tri_07_eight_masterpieces_q08_b.mp3"
+        },
+        {
+          "id": "tri_07_eight_masterpieces_q09",
+          "act_idx": 4,
+          "tag": "南蛮屏风",
+          "prompt": "在里斯本东方博物馆收藏的日本《南蛮屏风》中，东方画师是如何描绘西方大航海时代的来访者的？",
+          "choices": [
+            "用金箔与夸张戏谑笔触将西方人画成异域怪物",
+            "以无比崇拜敬畏的视角将其塑造为降世神仙",
+            "严格遵从西方古典油画透视法精确复刻船员",
+            "将其描绘为被东方军队俘虏并押送的战犯"
+          ],
+          "choice_keywords": [
+            "戏谑逆向凝视",
+            "敬畏塑造神仙",
+            "遵从西方透视",
+            "描绘战犯俘虏"
+          ],
+          "choice_aliases": [
+            [
+              "戏谑逆向凝视",
+              "金箔戏谑",
+              "异域怪物",
+              "戏谑笔触",
+              "反向凝视"
+            ],
+            [
+              "敬畏塑造神仙",
+              "崇拜敬畏",
+              "降世神仙",
+              "塑造神仙",
+              "敬畏视角"
+            ],
+            [
+              "遵从西方透视",
+              "西方透视",
+              "精确复刻",
+              "遵从透视"
+            ],
+            [
+              "描绘战犯俘虏",
+              "战犯俘虏",
+              "押送战犯",
+              "军队俘虏"
+            ]
+          ],
+          "answer_idx": 0,
+          "voice_keywords": [
+            "戏谑逆向凝视",
+            "金箔戏谑",
+            "异域怪物",
+            "戏谑笔触",
+            "反向凝视"
+          ],
+          "blackboard_note": "南蛮屏风：大航海时代的逆向凝视，文明相遇的戏谑侧写。",
+          "field_cue": "在里斯本东方博物馆站到屏风前，盯住高鼻梁葡萄牙船长与灯笼裤细节。",
+          "q_audio": "./audio/quiz/tri_07_eight_masterpieces_q09_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_07_eight_masterpieces_q09_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_07_eight_masterpieces_q09_k0.mp3",
+              "./audio/quiz/tri_07_eight_masterpieces_q09_k1.mp3",
+              "./audio/quiz/tri_07_eight_masterpieces_q09_k2.mp3",
+              "./audio/quiz/tri_07_eight_masterpieces_q09_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_07_eight_masterpieces_q09_e.mp3",
+          "b_audio": "./audio/quiz/tri_07_eight_masterpieces_q09_b.mp3"
+        },
+        {
+          "id": "tri_07_eight_masterpieces_q10",
+          "act_idx": 4,
+          "tag": "青花瓷砖",
+          "prompt": "葡萄牙风靡全国的蓝白瓷砖（Azulejo），其视觉美学与颜色灵感直接来源于何处？",
+          "choices": [
+            "古埃及墓葬中出土的五彩釉面陶罐",
+            "日本京都皇家神社使用的金箔漆器屏风",
+            "印度莫卧儿帝国宫廷刺绣中的几何图腾",
+            "中国景德镇出口欧洲的克拉克青花瓷器"
+          ],
+          "choice_keywords": [
+            "古埃及五彩陶",
+            "日本金箔漆器",
+            "印度图腾刺绣",
+            "景德镇青花瓷"
+          ],
+          "choice_aliases": [
+            [
+              "古埃及五彩陶",
+              "埃及陶罐",
+              "五彩釉面",
+              "古埃及陶器"
+            ],
+            [
+              "日本金箔漆器",
+              "金箔漆器",
+              "漆器屏风",
+              "日本漆器"
+            ],
+            [
+              "印度图腾刺绣",
+              "莫卧儿刺绣",
+              "几何图腾",
+              "印度刺绣"
+            ],
+            [
+              "景德镇青花瓷",
+              "青花瓷",
+              "克拉克瓷",
+              "景德镇瓷器",
+              "中国青花瓷"
+            ]
+          ],
+          "answer_idx": 3,
+          "voice_keywords": [
+            "景德镇青花瓷",
+            "青花瓷",
+            "克拉克瓷",
+            "景德镇瓷器",
+            "中国青花瓷"
+          ],
+          "blackboard_note": "Azulejo 瓷砖：景德镇克拉克青花瓷对伊比利亚半岛的视觉重构。",
+          "field_cue": "观察里斯本建筑墙面瓷砖上纯净的钴蓝颜料与东方青花瓷叙事风格。",
+          "q_audio": "./audio/quiz/tri_07_eight_masterpieces_q10_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_07_eight_masterpieces_q10_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_07_eight_masterpieces_q10_k0.mp3",
+              "./audio/quiz/tri_07_eight_masterpieces_q10_k1.mp3",
+              "./audio/quiz/tri_07_eight_masterpieces_q10_k2.mp3",
+              "./audio/quiz/tri_07_eight_masterpieces_q10_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_07_eight_masterpieces_q10_e.mp3",
+          "b_audio": "./audio/quiz/tri_07_eight_masterpieces_q10_b.mp3"
+        }
+      ]
     }
   ],
   "daily_schedule": [
-    {
-      "day_num": 7,
-      "release_date": "2026-12-05",
-      "id": "tri_07_eight_masterpieces",
-      "code": "第七课",
-      "country_label": "法 · 西 · 葡融通",
-      "short": "不用背艺术史：八件镇馆之宝通关三国美术馆",
-      "title": "不用背艺术史：只盯八件镇馆神作，看穿卢浮宫、普拉多与东方博物馆",
-      "accent": "bengara"
-    },
     {
       "day_num": 8,
       "release_date": "2026-12-06",
@@ -7682,6 +8722,16 @@
       "short": "古堡、山海与冬日慢居：离开大城市的法西葡真乡野",
       "title": "离开大城市的真欧洲：卢瓦尔古堡庄园、安达卢西亚白镇与杜罗河谷梯田",
       "accent": "moss"
+    },
+    {
+      "day_num": 13,
+      "release_date": "2026-12-11",
+      "id": "tri_13_live_2026",
+      "code": "第十三课",
+      "country_label": "法 · 西 · 葡融通",
+      "short": "2026 活生生的今天：三国在欧元、移民与科技里的博弈",
+      "title": "2026 活生生的今天：核电大模型、反旅游水枪与数字游民下的真实三国",
+      "accent": "bengara"
     }
   ],
   "places": [
