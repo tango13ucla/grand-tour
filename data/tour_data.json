@@ -2,7 +2,7 @@
   "schema": "grand-tour/6.0",
   "title": "行途",
   "subtitle": "法 · 西 · 葡三国融通声画大学课",
-  "updated_at": "2026-12-05",
+  "updated_at": "2026-12-06",
   "course_meta": {
     "country": "法 · 西 · 葡",
     "semester_title": "法西葡通识课",
@@ -8670,19 +8670,998 @@
           "b_audio": "./audio/quiz/tri_07_eight_masterpieces_q10_b.mp3"
         }
       ]
+    },
+    {
+      "id": "tri_08_streets_revolutions",
+      "day_num": 8,
+      "release_date": "2026-12-06",
+      "country_id": "trination",
+      "country_label": "法 · 西 · 葡融通",
+      "code": "第八课",
+      "stage": "WHY + WHAT",
+      "short": "街头的声音：三国学运、内战与和平转型现场",
+      "title": "街头的声音：1968 索邦、1937 巴塞罗那、1969 科英布拉与 1974 康乃馨",
+      "sub": "为什么这三国把公共广场、大学校园和街头抗议写成了现代公民必修课",
+      "cover": "./img/pt_carmo.jpg",
+      "act_covers": [
+        "./img/c02_08.jpg",
+        "./img/fr_lyon.jpg",
+        "./img/es_sagrada.jpg",
+        "./img/pt_coimbra.jpg",
+        "./img/pt_carmo.jpg"
+      ],
+      "accent": "ochre",
+      "pass_ratio": 0.75,
+      "audio": "./audio/course_tri_08_streets_revolutions.mp3",
+      "duration_sec": 1988.9,
+      "acts": [
+        {
+          "id": "tri_08_streets_revolutions_a1",
+          "short": "一·左岸撬起铺路石",
+          "title": "撬起铺路石：1968索邦大学的狂欢与裂变",
+          "cover": "./img/c02_08.jpg",
+          "start": 0.5,
+          "blackboard": {
+            "thesis": "1968年五月风暴并非单纯的政治骚乱，而是一场旨在打破父权秩序、将诗意强行植入平庸现实的审美革命。",
+            "points": [
+              "索邦大学作为精神原点：从经院哲学堡垒到反叛实验室的转变",
+              "铺路石下的海滩：解析Sous les pavés, la plage背后的存在主义空间观",
+              "权力结构的松动：戴高乐主义的家长制在青年消费文化冲击下的全面溃败"
+            ],
+            "field_cue": "在巴黎拉丁区Rue Gay-Lussac街头，低头观察那些不规则的、被磨掉棱角的深色花岗岩铺路石，想象它们被撬起堆叠成堡垒的触感。"
+          }
+        },
+        {
+          "id": "tri_08_streets_revolutions_a2",
+          "short": "二·穿楼暗道的骨气",
+          "title": "穿楼暗道的骨气：里昂丝绸工人与巴黎公社的血色遗产",
+          "cover": "./img/fr_lyon.jpg",
+          "start": 388.6,
+          "blackboard": {
+            "thesis": "法国的反抗基因并非源于抽象的口号，而是源于工人阶级对尊严近乎审美的固执，这种力量隐藏在里昂的 Traboules 暗道与巴黎的石板路下。",
+            "points": [
+              "1831年里昂 Canuts 丝绸工人起义确立了黑旗所代表的绝望与尊严",
+              "Traboules 穿楼暗道不仅是运输丝绸的捷径，更是城市游击战的建筑原型",
+              "1871年巴黎公社是对奥斯曼城市改造的一次暴力纠偏，将街道还给人民"
+            ],
+            "field_cue": "在里昂 Croix-Rousse 区寻找那些看似民宅入口却能横穿整栋建筑的 Traboules，指尖划过被丝绸包裹磨掉棱角的石墙。"
+          }
+        },
+        {
+          "id": "tri_08_streets_revolutions_a3",
+          "short": "三·奥威尔与弹坑墙",
+          "title": "理想的弹孔：奥威尔的真相与康乃馨的余温",
+          "cover": "./img/es_sagrada.jpg",
+          "start": 775.9,
+          "blackboard": {
+            "thesis": "革命不仅是浪漫的街垒，更是兰布拉大街上被同胞误解的枪声，与墙上拒绝修复的深重凹痕。",
+            "points": [
+              "1937年巴塞罗那内讧：当理想主义撞上斯大林式的权力清洗",
+              "Plaça de Sant Felip Neri：沉默的弹坑与被凝固的法西斯暴行",
+              "康乃馨革命：葡萄牙式的温情如何终结漫长的萨拉查独裁"
+            ],
+            "field_cue": "在巴塞罗那圣菲利普内里广场，伸出手指去触摸那些没被填平的墙面弹坑，那是1938年空袭留下的真实触感。"
+          }
+        },
+        {
+          "id": "tri_08_streets_revolutions_a4",
+          "short": "四·黑袍少年的裂缝",
+          "title": "黑袍少年的裂缝：科英布拉1969与独裁者的黄昏",
+          "cover": "./img/pt_coimbra.jpg",
+          "start": 1125.6,
+          "blackboard": {
+            "thesis": "科英布拉的黑袍不仅是哈利波特的灵感来源，更是葡萄牙精英阶层从内部撕裂旧世界的投名状。",
+            "points": [
+              "1969年罢考：从顺从的学术官僚摇篮到反抗殖民战争的策源地",
+              "黑袍的隐喻：七百年传统包裹下的身体，如何在大广场上拒绝向独裁者致敬",
+              "图书馆的蝙蝠：在金碧辉煌的权力叙事下，保护知识的往往是某种阴暗的力量"
+            ],
+            "field_cue": "盯住科英布拉大学 Paço das Escolas 广场的地砖，想象1969年数千名黑袍学生沉默对峙的压抑感。"
+          }
+        },
+        {
+          "id": "tri_08_streets_revolutions_a5",
+          "short": "五·广场上的两场转身",
+          "title": "广场上的两场转身：康乃馨的诗意与遗忘的契约",
+          "cover": "./img/pt_carmo.jpg",
+          "start": 1563.3,
+          "blackboard": {
+            "thesis": "葡萄牙用鲜花终结了漫长的午睡，而西班牙用沉默缝合了撕裂的伤口，这种截然不同的转身姿态至今决定着伊比利亚半岛的政治底色。",
+            "points": [
+              "1974里斯本卡尔莫广场的电台暗号与红色康乃馨的偶然性美学",
+              "西班牙遗忘协定Pacto del Olvido的现实主义悲剧与美学代价",
+              "2026街头民粹回潮对两种转型模式的当代拷问与回声"
+            ],
+            "field_cue": "站在里斯本Largo do Carmo喷泉旁，盯着国民警卫队总部那道紧闭的大门，想象1974年4月25日清晨空气中飘荡的Grândola歌声。"
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "s": 0.45,
+          "e": 29.83,
+          "spk": "W"
+        },
+        {
+          "s": 30.08,
+          "e": 67.35,
+          "spk": "D"
+        },
+        {
+          "s": 67.6,
+          "e": 100.79,
+          "spk": "X"
+        },
+        {
+          "s": 101.04,
+          "e": 124.17,
+          "spk": "W"
+        },
+        {
+          "s": 124.42,
+          "e": 163.66,
+          "spk": "D"
+        },
+        {
+          "s": 163.91,
+          "e": 200.47,
+          "spk": "X"
+        },
+        {
+          "s": 200.72,
+          "e": 224.62,
+          "spk": "W"
+        },
+        {
+          "s": 224.87,
+          "e": 267.87,
+          "spk": "D"
+        },
+        {
+          "s": 268.12,
+          "e": 293.81,
+          "spk": "X"
+        },
+        {
+          "s": 294.06,
+          "e": 310.94,
+          "spk": "W"
+        },
+        {
+          "s": 311.19,
+          "e": 343.17,
+          "spk": "D"
+        },
+        {
+          "s": 343.42,
+          "e": 366.12,
+          "spk": "X"
+        },
+        {
+          "s": 366.37,
+          "e": 387.8,
+          "spk": "W"
+        },
+        {
+          "s": 388.6,
+          "e": 417.75,
+          "spk": "W"
+        },
+        {
+          "s": 418.0,
+          "e": 461.63,
+          "spk": "D"
+        },
+        {
+          "s": 461.88,
+          "e": 495.83,
+          "spk": "X"
+        },
+        {
+          "s": 496.08,
+          "e": 525.62,
+          "spk": "D"
+        },
+        {
+          "s": 525.87,
+          "e": 541.72,
+          "spk": "W"
+        },
+        {
+          "s": 541.97,
+          "e": 582.77,
+          "spk": "X"
+        },
+        {
+          "s": 583.02,
+          "e": 628.75,
+          "spk": "D"
+        },
+        {
+          "s": 629.0,
+          "e": 660.14,
+          "spk": "W"
+        },
+        {
+          "s": 660.39,
+          "e": 702.23,
+          "spk": "X"
+        },
+        {
+          "s": 702.48,
+          "e": 741.06,
+          "spk": "D"
+        },
+        {
+          "s": 741.31,
+          "e": 775.05,
+          "spk": "W"
+        },
+        {
+          "s": 775.85,
+          "e": 808.04,
+          "spk": "W"
+        },
+        {
+          "s": 808.29,
+          "e": 847.91,
+          "spk": "D"
+        },
+        {
+          "s": 848.16,
+          "e": 879.86,
+          "spk": "X"
+        },
+        {
+          "s": 880.11,
+          "e": 918.03,
+          "spk": "D"
+        },
+        {
+          "s": 918.28,
+          "e": 927.41,
+          "spk": "W"
+        },
+        {
+          "s": 927.66,
+          "e": 953.07,
+          "spk": "X"
+        },
+        {
+          "s": 953.32,
+          "e": 989.69,
+          "spk": "D"
+        },
+        {
+          "s": 989.94,
+          "e": 1020.86,
+          "spk": "X"
+        },
+        {
+          "s": 1021.11,
+          "e": 1039.89,
+          "spk": "W"
+        },
+        {
+          "s": 1040.14,
+          "e": 1071.14,
+          "spk": "D"
+        },
+        {
+          "s": 1071.39,
+          "e": 1107.52,
+          "spk": "X"
+        },
+        {
+          "s": 1107.77,
+          "e": 1124.83,
+          "spk": "W"
+        },
+        {
+          "s": 1125.63,
+          "e": 1160.87,
+          "spk": "W"
+        },
+        {
+          "s": 1161.12,
+          "e": 1197.14,
+          "spk": "D"
+        },
+        {
+          "s": 1197.39,
+          "e": 1236.96,
+          "spk": "X"
+        },
+        {
+          "s": 1237.21,
+          "e": 1267.33,
+          "spk": "W"
+        },
+        {
+          "s": 1267.58,
+          "e": 1302.4,
+          "spk": "D"
+        },
+        {
+          "s": 1302.65,
+          "e": 1336.08,
+          "spk": "X"
+        },
+        {
+          "s": 1336.33,
+          "e": 1359.37,
+          "spk": "W"
+        },
+        {
+          "s": 1359.62,
+          "e": 1394.59,
+          "spk": "D"
+        },
+        {
+          "s": 1394.84,
+          "e": 1433.99,
+          "spk": "X"
+        },
+        {
+          "s": 1434.24,
+          "e": 1465.97,
+          "spk": "W"
+        },
+        {
+          "s": 1466.22,
+          "e": 1498.83,
+          "spk": "D"
+        },
+        {
+          "s": 1499.08,
+          "e": 1529.05,
+          "spk": "X"
+        },
+        {
+          "s": 1529.3,
+          "e": 1562.49,
+          "spk": "W"
+        },
+        {
+          "s": 1563.29,
+          "e": 1592.65,
+          "spk": "W"
+        },
+        {
+          "s": 1592.9,
+          "e": 1631.64,
+          "spk": "D"
+        },
+        {
+          "s": 1631.89,
+          "e": 1672.43,
+          "spk": "X"
+        },
+        {
+          "s": 1672.68,
+          "e": 1707.27,
+          "spk": "D"
+        },
+        {
+          "s": 1707.52,
+          "e": 1732.25,
+          "spk": "W"
+        },
+        {
+          "s": 1732.5,
+          "e": 1770.96,
+          "spk": "X"
+        },
+        {
+          "s": 1771.21,
+          "e": 1809.61,
+          "spk": "D"
+        },
+        {
+          "s": 1809.86,
+          "e": 1840.09,
+          "spk": "W"
+        },
+        {
+          "s": 1840.24,
+          "e": 1870.86,
+          "spk": "X"
+        },
+        {
+          "s": 1871.01,
+          "e": 1911.24,
+          "spk": "D"
+        },
+        {
+          "s": 1911.39,
+          "e": 1943.72,
+          "spk": "W"
+        },
+        {
+          "s": 1943.87,
+          "e": 1965.38,
+          "spk": "X"
+        },
+        {
+          "s": 1965.53,
+          "e": 1987.18,
+          "spk": "D"
+        }
+      ],
+      "film": null,
+      "quiz": [
+        {
+          "id": "tri_08_streets_revolutions_q01",
+          "act_idx": 0,
+          "tag": "审美革命",
+          "prompt": "1968年巴黎索邦大学学生撬起铺路石，喊出“路面之下，就是沙滩”，这句口号最核心的诉求是什么？",
+          "choices": [
+            "要求政府增加学生就业补贴",
+            "通过暴力手段夺取国家政权",
+            "打破平庸现实追求诗意生活",
+            "全面恢复传统的经院哲学教育"
+          ],
+          "choice_keywords": [
+            "增加就业补贴",
+            "夺取国家政权",
+            "追求诗意生活",
+            "恢复传统教育"
+          ],
+          "choice_aliases": [
+            [
+              "发钱",
+              "给工作",
+              "就业补助",
+              "改善伙食",
+              "提高待遇"
+            ],
+            [
+              "武装夺权",
+              "推翻政府",
+              "政治革命",
+              "改朝换代",
+              "暴力革命"
+            ],
+            [
+              "追求诗意生活",
+              "诗意生活",
+              "审美革命",
+              "打破平庸",
+              "存在主义",
+              "解放灵魂"
+            ],
+            [
+              "复古教育",
+              "哲学堡垒",
+              "传统教学",
+              "经院哲学",
+              "学术回归"
+            ]
+          ],
+          "answer_idx": 2,
+          "voice_keywords": [
+            "追求诗意生活",
+            "诗意生活",
+            "审美革命",
+            "打破平庸",
+            "存在主义"
+          ],
+          "blackboard_note": "1968五月风暴的核心是审美与存在主义，而非单纯的经济诉求。",
+          "field_cue": "想象在巴黎拉丁区，脚下那些被磨掉棱角的深色花岗岩铺路石。",
+          "q_audio": "./audio/quiz/tri_08_streets_revolutions_q01_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_08_streets_revolutions_q01_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_08_streets_revolutions_q01_k0.mp3",
+              "./audio/quiz/tri_08_streets_revolutions_q01_k1.mp3",
+              "./audio/quiz/tri_08_streets_revolutions_q01_k2.mp3",
+              "./audio/quiz/tri_08_streets_revolutions_q01_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_08_streets_revolutions_q01_e.mp3",
+          "b_audio": "./audio/quiz/tri_08_streets_revolutions_q01_b.mp3"
+        },
+        {
+          "id": "tri_08_streets_revolutions_q02",
+          "act_idx": 1,
+          "tag": "工人尊严",
+          "prompt": "里昂的丝绸工人起义和巴黎公社的斗争，在精神内核上与普通骚乱最大的区别在于什么？",
+          "choices": [
+            "对人格尊严近乎审美的执着",
+            "对生存物资的极度匮乏",
+            "受过高等教育的精英领导",
+            "单纯为了缩短每日工作时长"
+          ],
+          "choice_keywords": [
+            "审美式的尊严",
+            "生存物资匮乏",
+            "精英阶层领导",
+            "缩短工作时长"
+          ],
+          "choice_aliases": [
+            [
+              "审美式的尊严",
+              "人格尊严",
+              "审美执着",
+              "工人格调",
+              "公民意识",
+              "尊严第一"
+            ],
+            [
+              "为了填饱肚子",
+              "生存需求",
+              "物资短缺",
+              "吃不饱饭",
+              "基本生活"
+            ],
+            [
+              "大学生带头",
+              "精英领导",
+              "知识分子",
+              "上层指挥",
+              "领袖气质"
+            ],
+            [
+              "减少加班",
+              "工时要求",
+              "休息时间",
+              "加班费",
+              "劳动保护"
+            ]
+          ],
+          "answer_idx": 0,
+          "voice_keywords": [
+            "审美式的尊严",
+            "人格尊严",
+            "审美执着",
+            "工人格调",
+            "公民意识"
+          ],
+          "blackboard_note": "法国工人运动的底色：尊严、自由格调与哲学储备。",
+          "field_cue": "在里昂寻找那些穿透民居的Traboules暗道，那是尊严的建筑原型。",
+          "q_audio": "./audio/quiz/tri_08_streets_revolutions_q02_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_08_streets_revolutions_q02_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_08_streets_revolutions_q02_k0.mp3",
+              "./audio/quiz/tri_08_streets_revolutions_q02_k1.mp3",
+              "./audio/quiz/tri_08_streets_revolutions_q02_k2.mp3",
+              "./audio/quiz/tri_08_streets_revolutions_q02_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_08_streets_revolutions_q02_e.mp3",
+          "b_audio": "./audio/quiz/tri_08_streets_revolutions_q02_b.mp3"
+        },
+        {
+          "id": "tri_08_streets_revolutions_q03",
+          "act_idx": 1,
+          "tag": "城市改造",
+          "prompt": "拿破仑三世支持奥斯曼男爵对巴黎进行大刀阔斧的城市改造，其隐藏的军事目的是什么？",
+          "choices": [
+            "为了增加城市绿化面积",
+            "让大炮能瞄准街头堡垒",
+            "为了修建更多华丽的宫殿",
+            "为了彻底消除贫民窟区域"
+          ],
+          "choice_keywords": [
+            "增加绿化面积",
+            "大炮瞄准街垒",
+            "修建华丽宫殿",
+            "消除贫民区域"
+          ],
+          "choice_aliases": [
+            [
+              "绿化环境",
+              "城市美化",
+              "公园建设",
+              "种树造林",
+              "生态城市"
+            ],
+            [
+              "大炮瞄准街垒",
+              "开阔视野",
+              "大炮直射",
+              "骑兵冲锋",
+              "瓦解街垒",
+              "军事通行"
+            ],
+            [
+              "盖房子",
+              "修宫殿",
+              "皇室建筑",
+              "宏伟建筑",
+              "奢华装修"
+            ],
+            [
+              "旧城改造",
+              "拆迁贫民窟",
+              "人口疏散",
+              "社区更新",
+              "居住环境"
+            ]
+          ],
+          "answer_idx": 1,
+          "voice_keywords": [
+            "大炮瞄准街垒",
+            "开阔视野",
+            "大炮直射",
+            "骑兵冲锋",
+            "瓦解街垒"
+          ],
+          "blackboard_note": "奥斯曼改造：以美学之名行军事管控之实。",
+          "field_cue": "站在香榭丽舍大道，感受这种视野开阔背后潜伏的军事威慑力。",
+          "q_audio": "./audio/quiz/tri_08_streets_revolutions_q03_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_08_streets_revolutions_q03_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_08_streets_revolutions_q03_k0.mp3",
+              "./audio/quiz/tri_08_streets_revolutions_q03_k1.mp3",
+              "./audio/quiz/tri_08_streets_revolutions_q03_k2.mp3",
+              "./audio/quiz/tri_08_streets_revolutions_q03_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_08_streets_revolutions_q03_e.mp3",
+          "b_audio": "./audio/quiz/tri_08_streets_revolutions_q03_b.mp3"
+        },
+        {
+          "id": "tri_08_streets_revolutions_q04",
+          "act_idx": 2,
+          "tag": "真相代价",
+          "prompt": "奥威尔在《向加泰罗尼亚致敬》中记录的巴塞罗那之痛，最让他感到幻灭的是什么？",
+          "choices": [
+            "敌军狙击手的精准射击",
+            "巴塞罗那城市的破败景象",
+            "前线物资的极度匮乏",
+            "被同僚诬陷为法西斯间谍"
+          ],
+          "choice_keywords": [
+            "敌军狙击伤害",
+            "城市景观破败",
+            "前线物资匮乏",
+            "被战友诬陷"
+          ],
+          "choice_aliases": [
+            [
+              "子弹打穿脖子",
+              "战场受伤",
+              "敌军火力",
+              "身体创伤",
+              "战争残酷"
+            ],
+            [
+              "建筑坍塌",
+              "街道脏乱",
+              "城市落后",
+              "风景不再",
+              "断壁残垣"
+            ],
+            [
+              "没有子弹",
+              "肚子饿",
+              "补给中断",
+              "装备差",
+              "后勤问题"
+            ],
+            [
+              "被战友诬陷",
+              "内部清洗",
+              "自己人背叛",
+              "舆论抹黑",
+              "政治诬告",
+              "卡夫卡陷阱"
+            ]
+          ],
+          "answer_idx": 3,
+          "voice_keywords": [
+            "被战友诬陷",
+            "内部清洗",
+            "自己人背叛",
+            "舆论抹黑",
+            "政治诬告"
+          ],
+          "blackboard_note": "奥威尔的教训：街头是真相显现的地方，也是谎言最毒辣的地方。",
+          "field_cue": "在兰布拉大街寻找那些被子弹打穿却未曾修补的墙壁。",
+          "q_audio": "./audio/quiz/tri_08_streets_revolutions_q04_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_08_streets_revolutions_q04_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_08_streets_revolutions_q04_k0.mp3",
+              "./audio/quiz/tri_08_streets_revolutions_q04_k1.mp3",
+              "./audio/quiz/tri_08_streets_revolutions_q04_k2.mp3",
+              "./audio/quiz/tri_08_streets_revolutions_q04_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_08_streets_revolutions_q04_e.mp3",
+          "b_audio": "./audio/quiz/tri_08_streets_revolutions_q04_b.mp3"
+        },
+        {
+          "id": "tri_08_streets_revolutions_q05",
+          "act_idx": 3,
+          "tag": "黑袍反叛",
+          "prompt": "1969年科英布拉大学的黑袍少年们集体罢考，其最根本的政治导火索是什么？",
+          "choices": [
+            "拒绝参加残酷的殖民战争",
+            "要求获得自由恋爱的权利",
+            "抗议学校食堂伙食太差",
+            "反对教授的学术垄断地位"
+          ],
+          "choice_keywords": [
+            "拒绝殖民战争",
+            "争取恋爱自由",
+            "抗议食堂伙食",
+            "反对学术垄断"
+          ],
+          "choice_aliases": [
+            [
+              "拒绝殖民战争",
+              "不去非洲",
+              "反对战争",
+              "逃避兵役",
+              "殖民地独立",
+              "和平主义"
+            ],
+            [
+              "男女交往",
+              "宿舍管理",
+              "恋爱权利",
+              "自由交友",
+              "打破禁欲"
+            ],
+            [
+              "伙食问题",
+              "吃饭太贵",
+              "改善生活",
+              "食堂改革",
+              "肚子饿"
+            ],
+            [
+              "学术自由",
+              "教授专权",
+              "教学改革",
+              "打破权威",
+              "学生自治"
+            ]
+          ],
+          "answer_idx": 0,
+          "voice_keywords": [
+            "拒绝殖民战争",
+            "不去非洲",
+            "反对战争",
+            "逃避兵役",
+            "殖民地独立"
+          ],
+          "blackboard_note": "1969科英布拉：精英阶层的觉醒与对殖民主义的拒绝。",
+          "field_cue": "想象Paço das Escolas广场上，数千名黑袍学生沉默对峙的压抑感。",
+          "q_audio": "./audio/quiz/tri_08_streets_revolutions_q05_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_08_streets_revolutions_q05_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_08_streets_revolutions_q05_k0.mp3",
+              "./audio/quiz/tri_08_streets_revolutions_q05_k1.mp3",
+              "./audio/quiz/tri_08_streets_revolutions_q05_k2.mp3",
+              "./audio/quiz/tri_08_streets_revolutions_q05_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_08_streets_revolutions_q05_e.mp3",
+          "b_audio": "./audio/quiz/tri_08_streets_revolutions_q05_b.mp3"
+        },
+        {
+          "id": "tri_08_streets_revolutions_q06",
+          "act_idx": 3,
+          "tag": "文化隐喻",
+          "prompt": "在科英布拉著名的若阿内斯图书馆，养着一群蝙蝠，这在课程中被隐喻为什么？",
+          "choices": [
+            "图书馆管理的混乱与荒废",
+            "独裁政权对知识的严密监控",
+            "保护知识不被腐蚀的边缘力量",
+            "葡萄牙古老传说中的学术守护神"
+          ],
+          "choice_keywords": [
+            "管理混乱荒废",
+            "独裁严密监控",
+            "边缘保护力量",
+            "学术守护神灵"
+          ],
+          "choice_aliases": [
+            [
+              "脏乱差",
+              "不负责任",
+              "设施陈旧",
+              "荒芜感",
+              "管理不善"
+            ],
+            [
+              "特务机构",
+              "思想警察",
+              "政治监控",
+              "压制自由",
+              "白色恐怖"
+            ],
+            [
+              "边缘保护力量",
+              "黑暗守护",
+              "以毒攻毒",
+              "非正统力量",
+              "保存文化",
+              "反叛者"
+            ],
+            [
+              "迷信传说",
+              "吉祥物",
+              "神话色彩",
+              "传统象征",
+              "灵异现象"
+            ]
+          ],
+          "answer_idx": 2,
+          "voice_keywords": [
+            "边缘保护力量",
+            "黑暗守护",
+            "以毒攻毒",
+            "非正统力量",
+            "保存文化"
+          ],
+          "blackboard_note": "图书馆的蝙蝠：阴影中的守护者，正如反叛者保存了文化内核。",
+          "field_cue": "在金碧辉煌的巴洛克式书架间，寻找那些看不见的‘守护者’。",
+          "q_audio": "./audio/quiz/tri_08_streets_revolutions_q06_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_08_streets_revolutions_q06_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_08_streets_revolutions_q06_k0.mp3",
+              "./audio/quiz/tri_08_streets_revolutions_q06_k1.mp3",
+              "./audio/quiz/tri_08_streets_revolutions_q06_k2.mp3",
+              "./audio/quiz/tri_08_streets_revolutions_q06_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_08_streets_revolutions_q06_e.mp3",
+          "b_audio": "./audio/quiz/tri_08_streets_revolutions_q06_b.mp3"
+        },
+        {
+          "id": "tri_08_streets_revolutions_q07",
+          "act_idx": 4,
+          "tag": "民族灵魂",
+          "prompt": "葡萄牙的康乃馨革命以一种极其温柔的方式终结了独裁，这背后体现了哪种独特的民族气质？",
+          "choices": [
+            "极度的理性和冷酷的逻辑",
+            "对所有历史记忆的彻底遗忘",
+            "永不妥协的激烈对抗精神",
+            "带着渴望与忧郁感的Saudade"
+          ],
+          "choice_keywords": [
+            "理性冷酷逻辑",
+            "彻底遗忘记忆",
+            "激烈对抗精神",
+            "忧郁的Saudade"
+          ],
+          "choice_aliases": [
+            [
+              "德国式严谨",
+              "冷漠理性",
+              "逻辑至上",
+              "铁血精神",
+              "算计"
+            ],
+            [
+              "不记仇",
+              "抹除过去",
+              "失忆症",
+              "向前看",
+              "切割历史"
+            ],
+            [
+              "死磕到底",
+              "暴力美学",
+              "绝不让步",
+              "刚烈气质",
+              "鲜血洗礼"
+            ],
+            [
+              "忧郁的Saudade",
+              "萨乌达德",
+              "温柔忧郁",
+              "怀旧渴望",
+              "温润如瓷",
+              "诗意感"
+            ]
+          ],
+          "answer_idx": 3,
+          "voice_keywords": [
+            "忧郁的Saudade",
+            "萨乌达德",
+            "温柔忧郁",
+            "怀旧渴望",
+            "温润如瓷"
+          ],
+          "blackboard_note": "康乃馨革命：Saudade气质下的诗意政治转型。",
+          "field_cue": "闭上眼，想象里斯本街头回荡的Grândola Vila Morena歌声。",
+          "q_audio": "./audio/quiz/tri_08_streets_revolutions_q07_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_08_streets_revolutions_q07_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_08_streets_revolutions_q07_k0.mp3",
+              "./audio/quiz/tri_08_streets_revolutions_q07_k1.mp3",
+              "./audio/quiz/tri_08_streets_revolutions_q07_k2.mp3",
+              "./audio/quiz/tri_08_streets_revolutions_q07_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_08_streets_revolutions_q07_e.mp3",
+          "b_audio": "./audio/quiz/tri_08_streets_revolutions_q07_b.mp3"
+        },
+        {
+          "id": "tri_08_streets_revolutions_q08",
+          "act_idx": 4,
+          "tag": "历史转型",
+          "prompt": "与葡萄牙“诗意的突变”不同，西班牙在佛朗哥死后采取的转型方式被称为？",
+          "choices": [
+            "彻底的法律清算协议",
+            "遗忘协定Pacto del Olvido",
+            "血腥的第二次国内战争",
+            "全面的君主立宪复古"
+          ],
+          "choice_keywords": [
+            "法律清算协议",
+            "遗忘协定",
+            "第二次内战",
+            "君主立宪复古"
+          ],
+          "choice_aliases": [
+            [
+              "纽伦堡审判",
+              "法律追责",
+              "大清算",
+              "拨乱反正",
+              "正义审判"
+            ],
+            [
+              "遗忘协定",
+              "不提往事",
+              "集体失忆",
+              "沉默契约",
+              "缝合伤口",
+              "现实主义妥协"
+            ],
+            [
+              "再次开打",
+              "流血冲突",
+              "暴力对抗",
+              "内乱升级",
+              "武装斗争"
+            ],
+            [
+              "恢复王权",
+              "旧制回归",
+              "皇室统治",
+              "君主制",
+              "传统回归"
+            ]
+          ],
+          "answer_idx": 1,
+          "voice_keywords": [
+            "遗忘协定",
+            "不提往事",
+            "集体失忆",
+            "沉默契约",
+            "缝合伤口"
+          ],
+          "blackboard_note": "西班牙转型：遗忘协定与沉默的现实主义代价。",
+          "field_cue": "在马德里太阳门广场，思考那道被沉默缝合的历史裂缝。",
+          "q_audio": "./audio/quiz/tri_08_streets_revolutions_q08_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_08_streets_revolutions_q08_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_08_streets_revolutions_q08_k0.mp3",
+              "./audio/quiz/tri_08_streets_revolutions_q08_k1.mp3",
+              "./audio/quiz/tri_08_streets_revolutions_q08_k2.mp3",
+              "./audio/quiz/tri_08_streets_revolutions_q08_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_08_streets_revolutions_q08_e.mp3",
+          "b_audio": "./audio/quiz/tri_08_streets_revolutions_q08_b.mp3"
+        }
+      ]
     }
   ],
   "daily_schedule": [
-    {
-      "day_num": 8,
-      "release_date": "2026-12-06",
-      "id": "tri_08_streets_revolutions",
-      "code": "第八课",
-      "country_label": "法 · 西 · 葡融通",
-      "short": "街头的声音：三国学运、内战与和平转型现场",
-      "title": "街头的声音：1968 索邦、1937 巴塞罗那、1969 科英布拉与 1974 康乃馨",
-      "accent": "ochre"
-    },
     {
       "day_num": 9,
       "release_date": "2026-12-07",
@@ -8732,6 +9711,16 @@
       "short": "2026 活生生的今天：三国在欧元、移民与科技里的博弈",
       "title": "2026 活生生的今天：核电大模型、反旅游水枪与数字游民下的真实三国",
       "accent": "bengara"
+    },
+    {
+      "day_num": 14,
+      "release_date": "2026-12-12",
+      "id": "tri_14_twelve_moments",
+      "code": "第十四课",
+      "country_label": "法 · 西 · 葡融通",
+      "short": "站在旧世界西端回望中美日：最值得印证的十二瞬间",
+      "title": "站在旧世界西端回望中美日：法西葡最值得亲眼印证的十二个鸡皮疙瘩瞬间",
+      "accent": "ochre"
     }
   ],
   "places": [
