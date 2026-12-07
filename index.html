@@ -55,10 +55,10 @@
     --card-rim: rgba(255, 254, 250, 0.82);
     --sheet-shadow: 0 14px 36px rgba(15, 28, 46, 0.14), inset 0 1px 0 rgba(255, 254, 250, 0.84);
     --print-shadow: 0 10px 26px rgba(16, 28, 44, 0.14), 0 1px 3px rgba(16, 28, 44, 0.08);
-    --grain-op: 0.072;
-    --grain-blend: multiply;
+    --grain-op: 0.042;
+    --grain-blend: normal;
     --ease-baren: cubic-bezier(0.22, 1, 0.36, 1);
-    --sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    --sans: "PingFang SC", "Noto Sans CJK SC", "Noto Sans SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
     --serif: "Hiragino Mincho ProN", "Songti SC", "Yu Mincho", "Noto Serif CJK SC", "Noto Serif SC", "Noto Serif CJK JP", Georgia, serif;
   }
   /* Hasui Diurnal Light I: Asa Morning Mist (晨雾浅葱 · 05:00-10:59) */
@@ -117,8 +117,8 @@
       --card-rim: rgba(204, 224, 248, 0.12);
       --sheet-shadow: 0 18px 46px rgba(3, 8, 16, 0.60), inset 0 1px 0 rgba(204, 224, 248, 0.13);
       --print-shadow: 0 14px 36px rgba(3, 8, 16, 0.56), 0 1px 3px rgba(3, 8, 16, 0.36);
-      --grain-op: 0.070;
-      --grain-blend: soft-light;
+      --grain-op: 0.030;
+      --grain-blend: normal;
     }
   }
 
@@ -138,8 +138,8 @@
   /* Echizen Hosho Laid Mulberry Paper & Baren Fiber (越前奉書簀目和紙) */
   body::after {
     content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 115;
-    contain: strict;
-    opacity: var(--grain-op); mix-blend-mode: var(--grain-blend);
+    contain: strict; transform: translateZ(0); backface-visibility: hidden;
+    opacity: var(--grain-op);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.14 0.72' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23w)'/%3E%3C/svg%3E");
     background-size: 220px 220px;
   }
@@ -215,10 +215,10 @@
     display: none; flex: 1; min-height: 0; flex-direction: column; contain: layout style;
   }
   .view-pane.active { display: flex; }
-  .view-pane.nav-from-right, .sub-pane.nav-from-right { animation: gtSlideR 0.19s var(--ease-baren); }
-  .view-pane.nav-from-left, .sub-pane.nav-from-left { animation: gtSlideL 0.19s var(--ease-baren); }
-  @keyframes gtSlideR { from { opacity: 0.48; transform: translate3d(12px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
-  @keyframes gtSlideL { from { opacity: 0.48; transform: translate3d(-12px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+  .view-pane.nav-from-right, .sub-pane.nav-from-right { will-change: transform, opacity; animation: gtSlideR 0.15s var(--ease-baren); }
+  .view-pane.nav-from-left, .sub-pane.nav-from-left { will-change: transform, opacity; animation: gtSlideL 0.15s var(--ease-baren); }
+  @keyframes gtSlideR { from { opacity: 0.90; transform: translate3d(7px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+  @keyframes gtSlideL { from { opacity: 0.90; transform: translate3d(-7px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
 
   /* Shared Audio-Editorial Canvas */
   .editorial-pane {
@@ -431,11 +431,11 @@
   .exam-eyebrow .eyebrow-tag { color: var(--ochre); font-weight: 500; letter-spacing: 0.05em; }
 
   @keyframes exFadeIn {
-    from { opacity: 0; transform: translate3d(-14px, 0, 0); }
+    from { opacity: 0.88; transform: translate3d(-7px, 0, 0); }
     to { opacity: 1; transform: translate3d(0, 0, 0); }
   }
   @keyframes debriefReveal {
-    from { opacity: 0; transform: translate3d(0, 8px, 0); }
+    from { opacity: 0.84; transform: translate3d(0, 5px, 0); }
     to { opacity: 1; transform: translate3d(0, 0, 0); }
   }
   .exam-scroll {
