@@ -2,7 +2,7 @@
   "schema": "grand-tour/6.0",
   "title": "行途",
   "subtitle": "法 · 西 · 葡三国融通声画大学课",
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-07",
   "course_meta": {
     "country": "法 · 西 · 葡",
     "semester_title": "法西葡通识课",
@@ -9659,19 +9659,1041 @@
           "b_audio": "./audio/quiz/tri_08_streets_revolutions_q08_b.mp3"
         }
       ]
+    },
+    {
+      "id": "tri_09_peoples_table",
+      "day_num": 9,
+      "release_date": "2026-12-07",
+      "country_id": "trination",
+      "country_label": "法 · 西 · 葡融通",
+      "code": "第九课",
+      "stage": "WHY + WHAT",
+      "short": "穷人锅里的硬菜：法西葡平民餐桌与内脏史",
+      "title": "为什么最硬的菜都藏在穷人锅里？法西葡平民餐桌、内脏美学与街头江湖",
+      "sub": "告别景区旅游团餐，从里昂老母馆、巴斯克秘密美食社吃到波尔图牛肚锅",
+      "cover": "./img/fr_lyon.jpg",
+      "act_covers": [
+        "./img/c02_06.jpg",
+        "./img/fr_lyon.jpg",
+        "./img/es_basque.jpg",
+        "./img/es_seville.jpg",
+        "./img/pt_porto.jpg"
+      ],
+      "accent": "bengara",
+      "pass_ratio": 0.75,
+      "audio": "./audio/course_tri_09_peoples_table.mp3",
+      "duration_sec": 1657.8,
+      "acts": [
+        {
+          "id": "tri_09_peoples_table_a1",
+          "short": "一·大革命御厨下岗",
+          "title": "断头台下放出来的顶级御厨：1789与平民平价Bouillon的神话",
+          "cover": "./img/c02_06.jpg",
+          "start": 0.5,
+          "blackboard": {
+            "thesis": "大革命斩断了贵族的头颅，却意外打破了权贵对顶级烹饪技艺的垄断，将内脏与骨髓锻造成平民的阶级勋章。",
+            "points": [
+              "1789年宫廷御厨流落街头，直接促成现代Restaurant与平价食堂Bouillon的诞生。",
+              "法式洋葱汤与烤牛骨髓是皇家烹饪技艺对廉价食材进行化学重构的典范。",
+              "中央市场Les Halles的深夜烟火，将劳工阶层的抗疲劳浓汤升华为法餐经典。"
+            ],
+            "field_cue": "推开 Bouillon Chartier 的黄铜大门，别看木质拉门和 Belle Époque 挑高天花板，毒眼盯住服务员直接用铅笔抄写在白色纸台布上的账单数字与桌上那一盘撒着海盐的 Os à moelle。"
+          }
+        },
+        {
+          "id": "tri_09_peoples_table_a2",
+          "short": "二·里昂老母厨师团",
+          "title": "里昂老母厨师团：从富户帮佣到米其林祖师的内脏逆袭",
+          "cover": "./img/fr_lyon.jpg",
+          "start": 224.6,
+          "blackboard": {
+            "thesis": "当大资产阶级收紧钱包撤走家厨，一群被解雇的女人用猪杂与牛肚，在里昂小酒馆砸出了法国美食的灵魂脊梁。",
+            "points": [
+              "经济危机逼出的女性创业：Mères Lyonnaises 从豪门家佣退到老街开辟 Bouchon。",
+              "粗粝食材的高贵重塑：Tablier de Sapeur 与 Andouillette 展现内脏极致加工艺术。",
+              "现代美学根基：Paul Bocuse 等顶级大厨背后的女性导师与阶级审美颠覆。"
+            ],
+            "field_cue": "在里昂老城弯曲巷弄里的 Bouchon 门前，死死盯着那张裹满面包糠下锅炸得金黄酥脆的工兵围裙牛肚 Tablier de Sapeur，以及空气中漂浮的酸臭与牛油混杂的霸道香气。"
+          }
+        },
+        {
+          "id": "tri_09_peoples_table_a3",
+          "short": "三·巴斯克秘密厨房",
+          "title": "秘密社团、男人的避难所与一支竹签的巴斯克味觉革命",
+          "cover": "./img/es_basque.jpg",
+          "start": 562.9,
+          "blackboard": {
+            "thesis": "当法国美味用宫廷规矩封圣，巴斯克人却在避开独裁者眼线的私密地下室里，用男人的避难所与一支竹签砸出了世界级的味觉巅峰。",
+            "points": [
+              "从避开政权监视与家庭母权的地下 Txoko 社团，看兄弟会式的平民饮食民主制。",
+              "从一串 Gilda 腌菜到 Bacalao al Pil-Pil 的乳化奇迹，街头 Pintxos 巡吧背后的微型建筑学。",
+              "淘汰奶牛的炭火重生（Chuletón）与 La Viña 的焦黑失误，证明最硬核的顶级美味皆源自对匮乏的妥协。"
+            ],
+            "field_cue": "站在 San Sebastián 老城 31 de Agosto 街区，别光看热闹的酒吧台，顺着窄巷侧门盯住那些悬挂铜牌、只凭一把钥匙才能开启的 Txoko 私人会所，以及 La Viña 店门外堆叠的金属烤盘边那一抹焦黑黏稠的流心。"
+          }
+        },
+        {
+          "id": "tri_09_peoples_table_a4",
+          "short": "四·橡果猪、雪莉与牛肚",
+          "title": "橡果猪、雪莉酒与炖牛肚：穷人锅里的味觉硬通货",
+          "cover": "./img/es_seville.jpg",
+          "start": 967.1,
+          "blackboard": {
+            "thesis": "贵族用礼仪封印食材，平民用匮乏炼化风味：伊比利亚的极品美味不过是生存逼出来的土地智慧。",
+            "points": [
+              "Dehesa 橡树牧场的生态生存学：橡果脂肪让黑猪成为会走的橄榄树",
+              "Callos 炖牛肚的阶级政治：贵族挑走精肉后留给底层劳工的硬核热量",
+              "Solera 叠桶酿造法的风土哲学：雪莉酒桶里的微生物与时间无尽融合"
+            ],
+            "field_cue": "在马德里老城小酒馆里盯住那一碗滚烫红亮的 Callos a la madrileña，看胶质如何封住唇齿，再抿一口冷冽冰凉的 Fino 雪莉酒"
+          }
+        },
+        {
+          "id": "tri_09_peoples_table_a5",
+          "short": "五·吃牛肚的波尔图人",
+          "title": "吃牛肚的波尔图人：咸鳕鱼、下水锅与大西洋的平民生存学",
+          "cover": "./img/pt_porto.jpg",
+          "start": 1314.7,
+          "blackboard": {
+            "thesis": "帝国拿走肌肉，平民炼化器官；法西葡最强韧的风味底色，全藏在大航海遗留的内脏与盐粒之中。",
+            "points": [
+              "1415年波尔图献肉留脏的自豪典故与Tripas炖锅风味",
+              "大西洋风浪封印的Bacalhau咸鳕鱼与帝国物流隐喻",
+              "里斯本Tasca烟火、Fado叹咏与伊比利亚底层美食的终极闭环"
+            ],
+            "field_cue": "站到波尔图Ribeira旧城或里斯本Alfama区的黄漆Tasca小馆，盯住粗陶锅里白豆与牛肚胶质凝固的琥珀色汤汁，以及Bacalhau破开后如树木年轮般的紧实咸肉纤维。"
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "s": 0.45,
+          "e": 18.08,
+          "spk": "W"
+        },
+        {
+          "s": 18.33,
+          "e": 49.17,
+          "spk": "D"
+        },
+        {
+          "s": 49.42,
+          "e": 72.96,
+          "spk": "X"
+        },
+        {
+          "s": 73.21,
+          "e": 85.68,
+          "spk": "W"
+        },
+        {
+          "s": 85.93,
+          "e": 116.17,
+          "spk": "D"
+        },
+        {
+          "s": 116.42,
+          "e": 140.56,
+          "spk": "X"
+        },
+        {
+          "s": 140.81,
+          "e": 150.23,
+          "spk": "W"
+        },
+        {
+          "s": 150.48,
+          "e": 188.25,
+          "spk": "D"
+        },
+        {
+          "s": 188.5,
+          "e": 209.54,
+          "spk": "X"
+        },
+        {
+          "s": 209.79,
+          "e": 223.77,
+          "spk": "W"
+        },
+        {
+          "s": 224.57,
+          "e": 260.17,
+          "spk": "W"
+        },
+        {
+          "s": 260.42,
+          "e": 296.15,
+          "spk": "D"
+        },
+        {
+          "s": 296.4,
+          "e": 318.58,
+          "spk": "X"
+        },
+        {
+          "s": 318.83,
+          "e": 333.24,
+          "spk": "W"
+        },
+        {
+          "s": 333.49,
+          "e": 376.13,
+          "spk": "D"
+        },
+        {
+          "s": 376.38,
+          "e": 395.99,
+          "spk": "X"
+        },
+        {
+          "s": 396.24,
+          "e": 405.47,
+          "spk": "W"
+        },
+        {
+          "s": 405.72,
+          "e": 437.39,
+          "spk": "D"
+        },
+        {
+          "s": 437.64,
+          "e": 466.19,
+          "spk": "X"
+        },
+        {
+          "s": 466.44,
+          "e": 475.8,
+          "spk": "W"
+        },
+        {
+          "s": 476.05,
+          "e": 511.86,
+          "spk": "D"
+        },
+        {
+          "s": 512.11,
+          "e": 538.01,
+          "spk": "X"
+        },
+        {
+          "s": 538.26,
+          "e": 562.07,
+          "spk": "W"
+        },
+        {
+          "s": 562.87,
+          "e": 589.55,
+          "spk": "W"
+        },
+        {
+          "s": 589.8,
+          "e": 627.23,
+          "spk": "D"
+        },
+        {
+          "s": 627.48,
+          "e": 662.54,
+          "spk": "X"
+        },
+        {
+          "s": 662.79,
+          "e": 698.74,
+          "spk": "W"
+        },
+        {
+          "s": 698.99,
+          "e": 750.67,
+          "spk": "D"
+        },
+        {
+          "s": 750.92,
+          "e": 802.26,
+          "spk": "X"
+        },
+        {
+          "s": 802.51,
+          "e": 840.27,
+          "spk": "W"
+        },
+        {
+          "s": 840.52,
+          "e": 888.44,
+          "spk": "D"
+        },
+        {
+          "s": 888.69,
+          "e": 934.11,
+          "spk": "X"
+        },
+        {
+          "s": 934.36,
+          "e": 966.25,
+          "spk": "W"
+        },
+        {
+          "s": 967.05,
+          "e": 1002.27,
+          "spk": "W"
+        },
+        {
+          "s": 1002.52,
+          "e": 1047.14,
+          "spk": "D"
+        },
+        {
+          "s": 1047.39,
+          "e": 1082.91,
+          "spk": "X"
+        },
+        {
+          "s": 1083.16,
+          "e": 1110.18,
+          "spk": "W"
+        },
+        {
+          "s": 1110.43,
+          "e": 1151.47,
+          "spk": "X"
+        },
+        {
+          "s": 1151.72,
+          "e": 1184.33,
+          "spk": "D"
+        },
+        {
+          "s": 1184.58,
+          "e": 1196.49,
+          "spk": "W"
+        },
+        {
+          "s": 1196.74,
+          "e": 1243.78,
+          "spk": "D"
+        },
+        {
+          "s": 1244.03,
+          "e": 1278.67,
+          "spk": "X"
+        },
+        {
+          "s": 1278.92,
+          "e": 1313.85,
+          "spk": "W"
+        },
+        {
+          "s": 1314.65,
+          "e": 1340.29,
+          "spk": "W"
+        },
+        {
+          "s": 1340.54,
+          "e": 1369.38,
+          "spk": "D"
+        },
+        {
+          "s": 1369.63,
+          "e": 1394.04,
+          "spk": "X"
+        },
+        {
+          "s": 1394.29,
+          "e": 1417.24,
+          "spk": "W"
+        },
+        {
+          "s": 1417.49,
+          "e": 1449.45,
+          "spk": "D"
+        },
+        {
+          "s": 1449.7,
+          "e": 1474.94,
+          "spk": "X"
+        },
+        {
+          "s": 1475.19,
+          "e": 1505.61,
+          "spk": "D"
+        },
+        {
+          "s": 1505.86,
+          "e": 1532.12,
+          "spk": "W"
+        },
+        {
+          "s": 1532.27,
+          "e": 1559.48,
+          "spk": "X"
+        },
+        {
+          "s": 1559.63,
+          "e": 1583.0,
+          "spk": "D"
+        },
+        {
+          "s": 1583.15,
+          "e": 1604.97,
+          "spk": "W"
+        },
+        {
+          "s": 1605.12,
+          "e": 1633.71,
+          "spk": "X"
+        },
+        {
+          "s": 1633.86,
+          "e": 1656.06,
+          "spk": "D"
+        }
+      ],
+      "film": null,
+      "quiz": [
+        {
+          "id": "tri_09_peoples_table_q01",
+          "act_idx": 0,
+          "tag": "历史拐点",
+          "prompt": "1789年法国大革命爆发后，巴黎街头突然涌现出大量现代餐厅（Restaurant）与平价工人食堂（Bouillon），这一现象直接源于什么？",
+          "choices": [
+            "海外香料大量涌入降低烹饪成本",
+            "皇室下令向平民开放皇家后厨",
+            "贵族解体导致宫廷御厨流落街头",
+            "工业化机械屠宰技术的全面普及"
+          ],
+          "choice_keywords": [
+            "海外香料大量涌入",
+            "皇室开放皇家后厨",
+            "御厨失业流落街头",
+            "机械屠宰全面普及"
+          ],
+          "choice_aliases": [
+            [
+              "海外香料涌入",
+              "香料降低成本",
+              "香料大量输入"
+            ],
+            [
+              "皇室开放后厨",
+              "开放皇家后厨",
+              "皇室下令"
+            ],
+            [
+              "御厨失业流落街头",
+              "御厨流落街头",
+              "宫廷御厨失业",
+              "御厨开店",
+              "御厨下岗",
+              "大革命御厨"
+            ],
+            [
+              "机械屠宰普及",
+              "工业化屠宰",
+              "屠宰技术普及"
+            ]
+          ],
+          "answer_idx": 2,
+          "voice_keywords": [
+            "御厨失业流落街头",
+            "御厨流落街头",
+            "宫廷御厨失业",
+            "御厨开店",
+            "御厨下岗"
+          ],
+          "blackboard_note": "1789年御厨下岗引发烹饪技术降维打击，Restaurant与Bouillon诞生。",
+          "field_cue": "推开 Bouillon Chartier 的黄铜大门，别看木质拉门和 Belle Époque 挑高天花板，毒眼盯住服务员直接用铅笔抄写在白色纸台布上的账单数字与桌上那一盘撒着海盐的 Os à moelle。",
+          "q_audio": "./audio/quiz/tri_09_peoples_table_q01_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_09_peoples_table_q01_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_09_peoples_table_q01_k0.mp3",
+              "./audio/quiz/tri_09_peoples_table_q01_k1.mp3",
+              "./audio/quiz/tri_09_peoples_table_q01_k2.mp3",
+              "./audio/quiz/tri_09_peoples_table_q01_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_09_peoples_table_q01_e.mp3",
+          "b_audio": "./audio/quiz/tri_09_peoples_table_q01_b.mp3"
+        },
+        {
+          "id": "tri_09_peoples_table_q02",
+          "act_idx": 0,
+          "tag": "味觉平权",
+          "prompt": "法式洋葱汤与烤牛骨髓等低廉食材，之所以能从早期的劳工抗疲劳餐升华为法餐国菜，其核心逻辑是什么？",
+          "choices": [
+            "顶级御厨用复杂技艺重构廉价食材",
+            "贵族阶层主动倡导节俭饮食风尚",
+            "教会规定斋戒期间必须禁食红肉",
+            "外来移民带入了异域风味的烹饪法"
+          ],
+          "choice_keywords": [
+            "御厨降维重构食材",
+            "贵族倡导节俭风尚",
+            "教会规定斋戒禁肉",
+            "外来移民带入异法"
+          ],
+          "choice_aliases": [
+            [
+              "御厨降维重构食材",
+              "御厨重构食材",
+              "复杂技艺重构廉价食材",
+              "降维打法",
+              "味觉平权"
+            ],
+            [
+              "贵族倡导节俭",
+              "节俭饮食风尚",
+              "贵族节俭"
+            ],
+            [
+              "教会规定斋戒",
+              "斋戒禁食红肉",
+              "教会斋戒"
+            ],
+            [
+              "外来移民烹饪",
+              "移民带入异法",
+              "异域风味"
+            ]
+          ],
+          "answer_idx": 0,
+          "voice_keywords": [
+            "御厨降维重构食材",
+            "御厨重构食材",
+            "复杂技艺重构廉价食材",
+            "降维打法",
+            "味觉平权"
+          ],
+          "blackboard_note": "法式洋葱汤与牛骨髓：皇家烹饪技艺对便宜食材的化学重构。",
+          "field_cue": "在中央市场 Les Halles 的深夜烟火里，看一碗盖满金黄焦香芝士的洋葱汤如何封死碗口的热气。",
+          "q_audio": "./audio/quiz/tri_09_peoples_table_q02_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_09_peoples_table_q02_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_09_peoples_table_q02_k0.mp3",
+              "./audio/quiz/tri_09_peoples_table_q02_k1.mp3",
+              "./audio/quiz/tri_09_peoples_table_q02_k2.mp3",
+              "./audio/quiz/tri_09_peoples_table_q02_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_09_peoples_table_q02_e.mp3",
+          "b_audio": "./audio/quiz/tri_09_peoples_table_q02_b.mp3"
+        },
+        {
+          "id": "tri_09_peoples_table_q03",
+          "act_idx": 1,
+          "tag": "内脏美学",
+          "prompt": "里昂老母厨师团（Mères Lyonnaises）在富户解雇家厨后，为何能用猪杂与牛肚在小酒馆里砸出法国美食的脊梁？",
+          "choices": [
+            "依靠贵族资金赞助大量引入顶级松露",
+            "用极致繁复工序去腥并炼化劣质食材",
+            "完全复制凡尔赛宫廷宴会的精美菜谱",
+            "采用现代微波技术保留内脏的原汁原味"
+          ],
+          "choice_keywords": [
+            "贵族赞助引入松露",
+            "繁复工序去腥炼化",
+            "复制凡尔赛宫廷菜",
+            "微波技术保留原味"
+          ],
+          "choice_aliases": [
+            [
+              "贵族赞助松露",
+              "引入顶级松露",
+              "赞助松露"
+            ],
+            [
+              "繁复工序去腥炼化",
+              "繁复工序去腥",
+              "炼化劣质食材",
+              "去腥提味",
+              "工序繁复"
+            ],
+            [
+              "复制宫廷菜谱",
+              "复制凡尔赛菜谱",
+              "宫廷菜谱"
+            ],
+            [
+              "微波技术保留",
+              "微波保留原味",
+              "现代微波"
+            ]
+          ],
+          "answer_idx": 1,
+          "voice_keywords": [
+            "繁复工序去腥炼化",
+            "繁复工序去腥",
+            "炼化劣质食材",
+            "去腥提味",
+            "工序繁复"
+          ],
+          "blackboard_note": "工兵围裙牛肚 Tablier de Sapeur 与 Andouillette 展现内脏极致加工艺术。",
+          "field_cue": "在里昂老城弯曲巷弄里的 Bouchon 门前，死死盯着那张裹满面包糠下锅炸得金黄酥脆的工兵围裙牛肚 Tablier de Sapeur。",
+          "q_audio": "./audio/quiz/tri_09_peoples_table_q03_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_09_peoples_table_q03_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_09_peoples_table_q03_k0.mp3",
+              "./audio/quiz/tri_09_peoples_table_q03_k1.mp3",
+              "./audio/quiz/tri_09_peoples_table_q03_k2.mp3",
+              "./audio/quiz/tri_09_peoples_table_q03_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_09_peoples_table_q03_e.mp3",
+          "b_audio": "./audio/quiz/tri_09_peoples_table_q03_b.mp3"
+        },
+        {
+          "id": "tri_09_peoples_table_q04",
+          "act_idx": 1,
+          "tag": "师承传奇",
+          "prompt": "现代法餐教父保罗·博古斯（Paul Bocuse）终其一生都坦言，自己对食材的敬畏与风味根基全源自哪位导师？",
+          "choices": [
+            "巴斯克地下美食社团创始人",
+            "拿破仑御用厨师卡莱姆",
+            "巴黎高级餐厅的男权主厨",
+            "传奇女厨欧仁妮·布拉齐耶"
+          ],
+          "choice_keywords": [
+            "巴斯克民间社团",
+            "宫廷御厨卡莱姆",
+            "巴黎高级男权主厨",
+            "传奇女厨布拉齐耶"
+          ],
+          "choice_aliases": [
+            [
+              "巴斯克社团创始人",
+              "巴斯克民间社团",
+              "巴斯克社团"
+            ],
+            [
+              "御厨卡莱姆",
+              "宫廷御厨卡莱姆",
+              "卡莱姆"
+            ],
+            [
+              "巴黎男权主厨",
+              "高级男权主厨",
+              "巴黎主厨"
+            ],
+            [
+              "传奇女厨布拉齐耶",
+              "布拉齐耶大娘",
+              "布拉齐耶",
+              "Mère Brazier",
+              "女厨布拉齐耶"
+            ]
+          ],
+          "answer_idx": 3,
+          "voice_keywords": [
+            "传奇女厨布拉齐耶",
+            "布拉齐耶大娘",
+            "布拉齐耶",
+            "Mère Brazier",
+            "女厨布拉齐耶"
+          ],
+          "blackboard_note": "Mère Brazier：历史上首位双获得米其林三星的女性，现代法餐的真正基石。",
+          "field_cue": "记住 Paul Bocuse 说的：法国真正的美食首都不是巴黎，是里昂！",
+          "q_audio": "./audio/quiz/tri_09_peoples_table_q04_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_09_peoples_table_q04_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_09_peoples_table_q04_k0.mp3",
+              "./audio/quiz/tri_09_peoples_table_q04_k1.mp3",
+              "./audio/quiz/tri_09_peoples_table_q04_k2.mp3",
+              "./audio/quiz/tri_09_peoples_table_q04_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_09_peoples_table_q04_e.mp3",
+          "b_audio": "./audio/quiz/tri_09_peoples_table_q04_b.mp3"
+        },
+        {
+          "id": "tri_09_peoples_table_q05",
+          "act_idx": 2,
+          "tag": "巴斯克自治",
+          "prompt": "巴斯克地区的 Txoko 私人美食社团最初是男人的避难所，它在烹饪文化演进中形成了怎样的平民制度？",
+          "choices": [
+            "合作社式的地下平民民主制",
+            "严格等级制的中世纪骑士团",
+            "专供皇室采买的秘密供应商",
+            "由教会主导的慈善救济机构"
+          ],
+          "choice_keywords": [
+            "平民合作社民主制",
+            "中世纪骑士等级制",
+            "皇室秘密采买机构",
+            "教会主导慈善救济"
+          ],
+          "choice_aliases": [
+            [
+              "平民合作社民主制",
+              "地下平民民主制",
+              "合作社民主制",
+              "Txoko民主制",
+              "平民民主制"
+            ],
+            [
+              "中世纪骑士团",
+              "骑士等级制",
+              "中世纪等级制"
+            ],
+            [
+              "皇室秘密供应商",
+              "秘密采买机构",
+              "皇室采买"
+            ],
+            [
+              "教会慈善救济",
+              "慈善救济机构",
+              "教会救济"
+            ]
+          ],
+          "answer_idx": 0,
+          "voice_keywords": [
+            "平民合作社民主制",
+            "地下平民民主制",
+            "合作社民主制",
+            "Txoko民主制",
+            "平民民主制"
+          ],
+          "blackboard_note": "Txoko 兄弟会：地下私人会所演变成的民主烹饪合作社。",
+          "field_cue": "顺着窄巷侧门盯住那些悬挂铜牌、只凭一把钥匙才能开启的 Txoko 私人会所。",
+          "q_audio": "./audio/quiz/tri_09_peoples_table_q05_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_09_peoples_table_q05_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_09_peoples_table_q05_k0.mp3",
+              "./audio/quiz/tri_09_peoples_table_q05_k1.mp3",
+              "./audio/quiz/tri_09_peoples_table_q05_k2.mp3",
+              "./audio/quiz/tri_09_peoples_table_q05_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_09_peoples_table_q05_e.mp3",
+          "b_audio": "./audio/quiz/tri_09_peoples_table_q05_b.mp3"
+        },
+        {
+          "id": "tri_09_peoples_table_q06",
+          "act_idx": 2,
+          "tag": "微型美学",
+          "prompt": "巴斯克经典小吃 Gilda 和焦香芝士蛋糕 La Viña，在颠覆传统法式精致美学上展现了什么共同点？",
+          "choices": [
+            "依赖极其昂贵的稀缺进口香料",
+            "追求严丝合缝的几何对称造型",
+            "对食材匮乏与烘焙失误的巧妙逆袭",
+            "极力模仿巴黎宫廷的精细雕花"
+          ],
+          "choice_keywords": [
+            "使用昂贵进口香料",
+            "追求严格几何对称",
+            "对匮乏与失误逆袭",
+            "模仿巴黎宫廷雕花"
+          ],
+          "choice_aliases": [
+            [
+              "使用昂贵香料",
+              "稀缺进口香料",
+              "进口香料"
+            ],
+            [
+              "追求几何对称",
+              "严格几何对称",
+              "几何对称"
+            ],
+            [
+              "对匮乏与失误逆袭",
+              "对匮乏的逆袭",
+              "烘焙失误逆袭",
+              "妥协与逆袭",
+              "匮乏逆袭"
+            ],
+            [
+              "模仿宫廷雕花",
+              "巴黎宫廷雕花",
+              "精细雕花"
+            ]
+          ],
+          "answer_idx": 2,
+          "voice_keywords": [
+            "对匮乏与失误逆袭",
+            "对匮乏的逆袭",
+            "烘焙失误逆袭",
+            "妥协与逆袭",
+            "匮乏逆袭"
+          ],
+          "blackboard_note": "Pintxos 微型建筑学与 La Viña 焦黑蛋糕：对传统宫廷审判的粗粝反击。",
+          "field_cue": "盯住 La Viña 店门外堆叠的金属烤盘边那一抹焦黑黏稠的流心。",
+          "q_audio": "./audio/quiz/tri_09_peoples_table_q06_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_09_peoples_table_q06_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_09_peoples_table_q06_k0.mp3",
+              "./audio/quiz/tri_09_peoples_table_q06_k1.mp3",
+              "./audio/quiz/tri_09_peoples_table_q06_k2.mp3",
+              "./audio/quiz/tri_09_peoples_table_q06_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_09_peoples_table_q06_e.mp3",
+          "b_audio": "./audio/quiz/tri_09_peoples_table_q06_b.mp3"
+        },
+        {
+          "id": "tri_09_peoples_table_q07",
+          "act_idx": 3,
+          "tag": "风土密码",
+          "prompt": "西班牙顶级伊比利亚黑猪火腿之所以能做到油脂在手温下融化、风味独特，主要得益于怎样的养殖生态？",
+          "choices": [
+            "雪山冷库长期低温风干",
+            "马厩内高蛋白谷物精细饲养",
+            "地中海海盐高压喷雾熟化",
+            "橡树林放养自由采食橡果"
+          ],
+          "choice_keywords": [
+            "雪山冷库低温风干",
+            "马厩谷物高精饲养",
+            "海盐高压喷雾熟化",
+            "橡树林采食橡果"
+          ],
+          "choice_aliases": [
+            [
+              "雪山低温风干",
+              "冷库低温风干",
+              "雪山风干"
+            ],
+            [
+              "马厩谷物精养",
+              "谷物精细饲养",
+              "高蛋白谷物"
+            ],
+            [
+              "海盐喷雾熟化",
+              "高压喷雾熟化",
+              "地中海海盐"
+            ],
+            [
+              "橡树林采食橡果",
+              "采食橡果",
+              "放养吃橡果",
+              "吃橡果",
+              "Dehesa橡树林"
+            ]
+          ],
+          "answer_idx": 3,
+          "voice_keywords": [
+            "橡树林采食橡果",
+            "采食橡果",
+            "放养吃橡果",
+            "吃橡果",
+            "Dehesa橡树林"
+          ],
+          "blackboard_note": "Dehesa 橡树牧场：高油酸橡果让伊比利亚黑猪成为会走的橄榄树。",
+          "field_cue": "看切片师切下薄如蝉翼的火腿，拿在手心里微微变软发亮。",
+          "q_audio": "./audio/quiz/tri_09_peoples_table_q07_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_09_peoples_table_q07_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_09_peoples_table_q07_k0.mp3",
+              "./audio/quiz/tri_09_peoples_table_q07_k1.mp3",
+              "./audio/quiz/tri_09_peoples_table_q07_k2.mp3",
+              "./audio/quiz/tri_09_peoples_table_q07_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_09_peoples_table_q07_e.mp3",
+          "b_audio": "./audio/quiz/tri_09_peoples_table_q07_b.mp3"
+        },
+        {
+          "id": "tri_09_peoples_table_q08",
+          "act_idx": 3,
+          "tag": "时间哲学",
+          "prompt": "西班牙雪莉酒采用独特的 Solera 叠桶酿造系统，这一系统在风土哲学上体现了什么特点？",
+          "choices": [
+            "严格标榜特定年份的阳光雨水",
+            "通过新老酒混合消解单一年份",
+            "完全依赖单一酒庄的独家配方",
+            "采用全新橡木桶隔绝空气熟成"
+          ],
+          "choice_keywords": [
+            "严格标榜单一年份",
+            "新老酒混合消解年份",
+            "依赖独家秘制配方",
+            "全新木桶隔绝空气"
+          ],
+          "choice_aliases": [
+            [
+              "标榜特定年份",
+              "严格标榜年份",
+              "单一年份"
+            ],
+            [
+              "新老酒混合消解年份",
+              "消解单一年份",
+              "新老酒混合",
+              "Solera叠桶",
+              "消解年份"
+            ],
+            [
+              "依赖独家配方",
+              "单一酒庄配方",
+              "独家配方"
+            ],
+            [
+              "全新橡木桶隔绝",
+              "全新木桶熟成",
+              "隔绝空气"
+            ]
+          ],
+          "answer_idx": 1,
+          "voice_keywords": [
+            "新老酒混合消解年份",
+            "消解单一年份",
+            "新老酒混合",
+            "Solera叠桶",
+            "消解年份"
+          ],
+          "blackboard_note": "Solera 动态叠桶系统：老酒带新酒，消解年份的平民生存哲学。",
+          "field_cue": "在马德里老城小酒馆里抿一口冷冽冰凉的 Fino 雪莉酒，感受酵母与烤面包的咸香。",
+          "q_audio": "./audio/quiz/tri_09_peoples_table_q08_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_09_peoples_table_q08_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_09_peoples_table_q08_k0.mp3",
+              "./audio/quiz/tri_09_peoples_table_q08_k1.mp3",
+              "./audio/quiz/tri_09_peoples_table_q08_k2.mp3",
+              "./audio/quiz/tri_09_peoples_table_q08_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_09_peoples_table_q08_e.mp3",
+          "b_audio": "./audio/quiz/tri_09_peoples_table_q08_b.mp3"
+        },
+        {
+          "id": "tri_09_peoples_table_q09",
+          "act_idx": 4,
+          "tag": "城市勋章",
+          "prompt": "波尔图市民被外界戏称为“吃牛肚的人”（Tripeiros），这一极具自豪感的称号源于什么历史事件？",
+          "choices": [
+            "倾城捐献精肉远征军队留内脏自给",
+            "皇室宴会专门下赐牛内脏给底层平民",
+            "大航海时代从美洲首次引进牛肚食材",
+            "中世纪瘟疫时期政府强制配给内脏食粮"
+          ],
+          "choice_keywords": [
+            "倾城精肉远征留下脏",
+            "皇室下赐内脏给平民",
+            "航海美洲引进牛肚",
+            "瘟疫强制配给内脏"
+          ],
+          "choice_aliases": [
+            [
+              "倾城精肉远征留下脏",
+              "倾城捐肉留内脏",
+              "精肉远征留内脏",
+              "献肉留脏",
+              "1415献肉"
+            ],
+            [
+              "皇室下赐内脏",
+              "下赐牛内脏",
+              "皇室下赐"
+            ],
+            [
+              "美洲引进牛肚",
+              "大航海引进牛肚",
+              "美洲引进"
+            ],
+            [
+              "瘟疫强制配给",
+              "强制配给内脏",
+              "瘟疫配给"
+            ]
+          ],
+          "answer_idx": 0,
+          "voice_keywords": [
+            "倾城精肉远征留下脏",
+            "倾城捐肉留内脏",
+            "精肉远征留内脏",
+            "献肉留脏",
+            "1415献肉"
+          ],
+          "blackboard_note": "1415年波尔图献肉留脏：Tripas 炖牛肚成为城市英雄主义的食谱印记。",
+          "field_cue": "盯住粗陶锅里白豆与牛肚胶质凝固的琥珀色汤汁。",
+          "q_audio": "./audio/quiz/tri_09_peoples_table_q09_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_09_peoples_table_q09_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_09_peoples_table_q09_k0.mp3",
+              "./audio/quiz/tri_09_peoples_table_q09_k1.mp3",
+              "./audio/quiz/tri_09_peoples_table_q09_k2.mp3",
+              "./audio/quiz/tri_09_peoples_table_q09_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_09_peoples_table_q09_e.mp3",
+          "b_audio": "./audio/quiz/tri_09_peoples_table_q09_b.mp3"
+        },
+        {
+          "id": "tri_09_peoples_table_q10",
+          "act_idx": 4,
+          "tag": "大航海物语",
+          "prompt": "葡萄牙全国风靡的咸鳕鱼（Bacalhau）之所以能成为国民级硬核食材，本质上是因为什么？",
+          "choices": [
+            "巴斯克烧烤店主在偶然间发明的做法",
+            "本地近海鲜鱼产量过剩急需消化",
+            "受到法国宫廷贵族的大肆推崇引进",
+            "盐渍技术封印时间支撑远洋航行"
+          ],
+          "choice_keywords": [
+            "烧烤店的偶然发明",
+            "近海鲜鱼产量过剩",
+            "法国宫廷推崇引进",
+            "盐渍技术支撑远洋"
+          ],
+          "choice_aliases": [
+            [
+              "烧烤店偶然发明",
+              "偶然发明",
+              "烧烤店发明"
+            ],
+            [
+              "近海鲜鱼过剩",
+              "鲜鱼产量过剩",
+              "近海鲜鱼"
+            ],
+            [
+              "法国宫廷推崇",
+              "宫廷推崇引进",
+              "法国宫廷"
+            ],
+            [
+              "盐渍技术支撑远洋",
+              "盐渍技术封印时间",
+              "盐封印时间",
+              "支撑远洋航行",
+              "大航海保鲜"
+            ]
+          ],
+          "answer_idx": 3,
+          "voice_keywords": [
+            "盐渍技术支撑远洋",
+            "盐渍技术封印时间",
+            "盐封印时间",
+            "支撑远洋航行",
+            "大航海保鲜"
+          ],
+          "blackboard_note": "Bacalhau 咸鳕鱼：盐封印时间，大航海帝国战略物资降维成平民口粮。",
+          "field_cue": "看 Bacalhau 破开后如树木年轮般的紧实咸肉纤维，再听一声 Fado 吉他的颤音。",
+          "q_audio": "./audio/quiz/tri_09_peoples_table_q10_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_09_peoples_table_q10_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_09_peoples_table_q10_k0.mp3",
+              "./audio/quiz/tri_09_peoples_table_q10_k1.mp3",
+              "./audio/quiz/tri_09_peoples_table_q10_k2.mp3",
+              "./audio/quiz/tri_09_peoples_table_q10_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_09_peoples_table_q10_e.mp3",
+          "b_audio": "./audio/quiz/tri_09_peoples_table_q10_b.mp3"
+        }
+      ]
     }
   ],
   "daily_schedule": [
-    {
-      "day_num": 9,
-      "release_date": "2026-12-07",
-      "id": "tri_09_peoples_table",
-      "code": "第九课",
-      "country_label": "法 · 西 · 葡融通",
-      "short": "穷人锅里的硬菜：法西葡平民餐桌与内脏史",
-      "title": "为什么最硬的菜都藏在穷人锅里？法西葡平民餐桌、内脏美学与街头江湖",
-      "accent": "bengara"
-    },
     {
       "day_num": 10,
       "release_date": "2026-12-08",
@@ -9721,6 +10743,16 @@
       "short": "站在旧世界西端回望中美日：最值得印证的十二瞬间",
       "title": "站在旧世界西端回望中美日：法西葡最值得亲眼印证的十二个鸡皮疙瘩瞬间",
       "accent": "ochre"
+    },
+    {
+      "day_num": 15,
+      "release_date": "2026-12-13",
+      "id": "tri_15_wine_civilization",
+      "code": "第十五课",
+      "country_label": "法 · 西 · 葡融通",
+      "short": "三杯酒里的西欧史：波尔多、里奥哈与波特酒江湖",
+      "title": "三杯酒里的西欧权谋史：波尔多酒堡、西班牙里奥哈与葡萄牙杜罗波特酒",
+      "accent": "bengara"
     }
   ],
   "places": [
