@@ -248,7 +248,7 @@ async def synth_clip(vk: str, txt: str, sem: asyncio.Semaphore) -> str:
         for attempt in range(5):
             try:
                 comm = edge_tts.Communicate(clean, voice=voice, rate=rate, pitch=pitch)
-                await comm.save(dest)
+                await asyncio.wait_for(comm.save(dest), timeout=45.0)
                 if os.path.exists(dest) and os.path.getsize(dest) > 500:
                     return dest
             except Exception as e:
@@ -260,9 +260,19 @@ async def synth_clip(vk: str, txt: str, sem: asyncio.Semaphore) -> str:
 
 def pull_latest_from_relay(topic: str, existing_ids: set[str]) -> dict | None:
     url = f"https://ntfy.sh/{topic}/json?poll=1&since=all"
-    req = urllib.request.Request(url, headers={"User-Agent": "GrandTourDailyPublisher/1.0"})
-    with urllib.request.urlopen(req, timeout=15.0) as resp:
-        lines = resp.read().decode("utf-8", errors="replace").splitlines()
+    lines: list[str] = []
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "GrandTourDailyPublisher/1.0"})
+            with urllib.request.urlopen(req, timeout=15.0) as resp:
+                lines = resp.read().decode("utf-8", errors="replace").splitlines()
+            break
+        except Exception as e:
+            if attempt == 2:
+                print(f"[gt-publish] Relay poll failed after 3 tries ({e}); skipping cleanly.", flush=True)
+                return None
+            import time as _t_rel
+            _t_rel.sleep(2.0 * (attempt + 1))
     buckets: dict[str, dict] = {}
     for line in lines:
         try:
