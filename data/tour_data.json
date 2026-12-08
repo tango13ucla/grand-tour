@@ -2,7 +2,7 @@
   "schema": "grand-tour/6.0",
   "title": "行途",
   "subtitle": "法 · 西 · 葡三国融通声画大学课",
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-08",
   "course_meta": {
     "country": "法 · 西 · 葡",
     "semester_title": "法西葡通识课",
@@ -10691,19 +10691,921 @@
           "b_audio": "./audio/quiz/tri_09_peoples_table_q10_b.mp3"
         }
       ]
+    },
+    {
+      "id": "tri_10_east_asia_echoes",
+      "day_num": 10,
+      "release_date": "2026-12-08",
+      "country_id": "trination",
+      "country_label": "法 · 西 · 葡融通",
+      "code": "第十课",
+      "stage": "WHY + WHAT",
+      "short": "跨海四百年：东亚、日本与法西葡的隐秘回声",
+      "title": "跨海四百年：从种子岛铁炮、明朝白银到巴黎浮世绘，东亚与三国的隐秘血脉",
+      "sub": "为什么一个懂中国与日本的人走法西葡，处处都能听见四百年前跨越欧亚的回声",
+      "cover": "./img/c02_07.jpg",
+      "act_covers": [
+        "./img/pt_belem.jpg",
+        "./img/es_seville.jpg",
+        "./img/c02_07.jpg",
+        "./img/fr_pantheon.jpg",
+        "./img/pt_siza.jpg"
+      ],
+      "accent": "moss",
+      "pass_ratio": 0.75,
+      "audio": "./audio/course_tri_10_east_asia_echoes.mp3",
+      "duration_sec": 1718.0,
+      "acts": [
+        {
+          "id": "tri_10_east_asia_echoes_a1",
+          "short": "一·1543 葡日初遇",
+          "title": "种子岛的惊雷：黑船、铁炮与白银的东亚大化合",
+          "cover": "./img/pt_belem.jpg",
+          "start": 0.5,
+          "blackboard": {
+            "thesis": "一支在种子岛搁浅的葡萄牙火绳枪，不仅改变了日本战国格局，更撬动了连接澳门、长崎与明朝白银的全球大化合反应。",
+            "points": [
+              "种子岛铁炮与黑船贸易：大航海时代的葡萄牙冒险家如何用火绳枪重塑东亚地缘与战争形态。",
+              "日常生活中的文明遗存：从 Tempura 到 Pão，日语语言深处烙下的葡萄牙印记。",
+              "Museu do Oriente 的《南蛮屏风》：以东方人的视角审视西方入侵者的高鼻梁、大羽帽与异国神学。"
+            ],
+            "field_cue": "在里斯本 Museu do Oriente 站在《南蛮屏风》前，紧盯着屏风上葡萄牙商人腰间挂着的火绳枪金丝纹路，以及日本画师用金箔描绘的黑船高耸桅杆。"
+          }
+        },
+        {
+          "id": "tri_10_east_asia_echoes_a2",
+          "short": "二·西属白银改大明",
+          "title": "二·西属白银改大明：马尼拉大帆船与被白银绑架的帝国",
+          "cover": "./img/es_seville.jpg",
+          "start": 287.5,
+          "blackboard": {
+            "thesis": "西班牙在大航海时代的全球霸权，本质上是充当了美洲银矿与大明内需之间的“跨洋物流”，这种早期的全球化让东西方在不自觉中完成了金融与审美的深度合体。",
+            "points": [
+              "马尼拉大帆船（Galeón de Manila）构筑了人类史上第一条环球贸易闭环",
+              "西班牙在波托西（Potosí）挖掘的不仅是白银，更是张居正改革的底气",
+              "克拉克瓷（Kraakporselein）的出现标志着中国审美开始为欧洲订单量身定制"
+            ],
+            "field_cue": "在塞维利亚的西印度群岛档案馆，盯住那些泛黄的货单，你会发现西班牙人的账本里全是福建商人的影子"
+          }
+        },
+        {
+          "id": "tri_10_east_asia_echoes_a3",
+          "short": "三·巴黎浮世绘地震",
+          "title": "巴黎地震：被包装纸救赎的西方现代性",
+          "cover": "./img/c02_07.jpg",
+          "start": 710.0,
+          "blackboard": {
+            "thesis": "浮世绘对印象派的降维打击，不是异域风情的点缀，而是东方散点透视对西洋消失点权力的彻底解构。",
+            "points": [
+              "1867巴黎世博会：一个行将崩塌的幕府如何用陶瓷包装纸意外引燃了欧洲艺术革命",
+              "空间权力的移交：从Monet的吉维尼花园到Degas的构图，东方线条如何拆掉了西方的透视墙",
+              "通感的力量：Debussy的《大海》与Hokusai的巨浪，如何共同完成了现代简约美学的闭环"
+            ],
+            "field_cue": "在Musée d'Orsay盯着Monet的画框边缘看，注意那些被切断的人物和违反比例的拱桥，那是浮世绘留下的刀痕。"
+          }
+        },
+        {
+          "id": "tri_10_east_asia_echoes_a4",
+          "short": "四·思想词汉字回流",
+          "title": "词语的幽灵：中江兆民与汉字革命的巴黎底色",
+          "cover": "./img/fr_pantheon.jpg",
+          "start": 1034.0,
+          "blackboard": {
+            "thesis": "东亚近代的觉醒并非源于对西方的直接照搬，而是通过日本知识分子在法兰西将儒家辞章炼金为现代思想词，完成了一次改变中国命运的语言回流。",
+            "points": [
+              "中江兆民在里昂与巴黎对卢梭思想的汉文转译",
+              "自由与权利等核心词汇从贬义词到神圣属性的语义反转",
+              "汉字作为东亚跨时空公约数在明治与晚清间的借火"
+            ],
+            "field_cue": "在里昂旧中法大学的石柱前，想象中江兆民如何用毛笔在法文版社会契约论旁标注出那些足以引爆旧世界的汉字"
+          }
+        },
+        {
+          "id": "tri_10_east_asia_echoes_a5",
+          "short": "五·物哀与 Saudade",
+          "title": "物哀与Saudade：在大西洋尽头撞见东亚的空寂",
+          "cover": "./img/pt_siza.jpg",
+          "start": 1368.0,
+          "blackboard": {
+            "thesis": "葡萄牙的甜痛乡愁与日本的物哀美学，本质上是人类面对大航海时代以来全球化孤独的同一种审美回声。",
+            "points": [
+              "Azulejo瓷砖墙是明朝青花瓷在全球化贸易中留下的基因倒影",
+              "Saudade并非单纯的悲伤，而是对不复存在之物的深情凝视",
+              "从西扎的建筑到马蒂斯的白墙，极简主义的根源潜伏在东方空性中"
+            ],
+            "field_cue": "在里斯本Alfama区的巷子里，伸手摸一下那些剥落的蓝白瓷砖缝隙，那里的潮气里藏着十六世纪澳门的季风。"
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "s": 0.45,
+          "e": 28.04,
+          "spk": "W"
+        },
+        {
+          "s": 28.29,
+          "e": 64.87,
+          "spk": "D"
+        },
+        {
+          "s": 65.12,
+          "e": 94.05,
+          "spk": "X"
+        },
+        {
+          "s": 94.3,
+          "e": 108.82,
+          "spk": "W"
+        },
+        {
+          "s": 109.07,
+          "e": 139.09,
+          "spk": "X"
+        },
+        {
+          "s": 139.34,
+          "e": 175.8,
+          "spk": "D"
+        },
+        {
+          "s": 176.05,
+          "e": 204.49,
+          "spk": "X"
+        },
+        {
+          "s": 204.74,
+          "e": 226.14,
+          "spk": "W"
+        },
+        {
+          "s": 226.39,
+          "e": 256.58,
+          "spk": "D"
+        },
+        {
+          "s": 256.83,
+          "e": 286.71,
+          "spk": "X"
+        },
+        {
+          "s": 287.51,
+          "e": 320.34,
+          "spk": "W"
+        },
+        {
+          "s": 320.59,
+          "e": 364.36,
+          "spk": "D"
+        },
+        {
+          "s": 364.61,
+          "e": 402.94,
+          "spk": "X"
+        },
+        {
+          "s": 403.19,
+          "e": 422.48,
+          "spk": "W"
+        },
+        {
+          "s": 422.73,
+          "e": 466.05,
+          "spk": "X"
+        },
+        {
+          "s": 466.3,
+          "e": 512.43,
+          "spk": "D"
+        },
+        {
+          "s": 512.68,
+          "e": 529.43,
+          "spk": "W"
+        },
+        {
+          "s": 529.68,
+          "e": 572.17,
+          "spk": "D"
+        },
+        {
+          "s": 572.42,
+          "e": 605.35,
+          "spk": "X"
+        },
+        {
+          "s": 605.6,
+          "e": 625.08,
+          "spk": "W"
+        },
+        {
+          "s": 625.33,
+          "e": 664.36,
+          "spk": "D"
+        },
+        {
+          "s": 664.61,
+          "e": 690.01,
+          "spk": "X"
+        },
+        {
+          "s": 690.26,
+          "e": 709.18,
+          "spk": "W"
+        },
+        {
+          "s": 709.98,
+          "e": 734.34,
+          "spk": "W"
+        },
+        {
+          "s": 734.59,
+          "e": 772.92,
+          "spk": "D"
+        },
+        {
+          "s": 773.17,
+          "e": 805.14,
+          "spk": "X"
+        },
+        {
+          "s": 805.39,
+          "e": 827.81,
+          "spk": "W"
+        },
+        {
+          "s": 828.06,
+          "e": 865.86,
+          "spk": "D"
+        },
+        {
+          "s": 866.11,
+          "e": 906.68,
+          "spk": "X"
+        },
+        {
+          "s": 906.93,
+          "e": 930.58,
+          "spk": "W"
+        },
+        {
+          "s": 930.83,
+          "e": 960.98,
+          "spk": "D"
+        },
+        {
+          "s": 961.23,
+          "e": 989.04,
+          "spk": "X"
+        },
+        {
+          "s": 989.29,
+          "e": 1015.26,
+          "spk": "W"
+        },
+        {
+          "s": 1015.51,
+          "e": 1033.17,
+          "spk": "D"
+        },
+        {
+          "s": 1033.97,
+          "e": 1060.0,
+          "spk": "W"
+        },
+        {
+          "s": 1060.25,
+          "e": 1084.41,
+          "spk": "D"
+        },
+        {
+          "s": 1084.66,
+          "e": 1105.38,
+          "spk": "X"
+        },
+        {
+          "s": 1105.63,
+          "e": 1120.4,
+          "spk": "W"
+        },
+        {
+          "s": 1120.65,
+          "e": 1143.1,
+          "spk": "D"
+        },
+        {
+          "s": 1143.35,
+          "e": 1171.47,
+          "spk": "X"
+        },
+        {
+          "s": 1171.72,
+          "e": 1188.8,
+          "spk": "W"
+        },
+        {
+          "s": 1189.05,
+          "e": 1212.69,
+          "spk": "D"
+        },
+        {
+          "s": 1212.94,
+          "e": 1235.81,
+          "spk": "X"
+        },
+        {
+          "s": 1236.06,
+          "e": 1245.91,
+          "spk": "W"
+        },
+        {
+          "s": 1246.16,
+          "e": 1271.85,
+          "spk": "D"
+        },
+        {
+          "s": 1272.1,
+          "e": 1294.12,
+          "spk": "X"
+        },
+        {
+          "s": 1294.37,
+          "e": 1302.66,
+          "spk": "W"
+        },
+        {
+          "s": 1302.91,
+          "e": 1326.78,
+          "spk": "D"
+        },
+        {
+          "s": 1327.03,
+          "e": 1345.49,
+          "spk": "X"
+        },
+        {
+          "s": 1345.74,
+          "e": 1360.97,
+          "spk": "W"
+        },
+        {
+          "s": 1361.22,
+          "e": 1367.18,
+          "spk": "D"
+        },
+        {
+          "s": 1367.98,
+          "e": 1396.57,
+          "spk": "W"
+        },
+        {
+          "s": 1396.82,
+          "e": 1439.0,
+          "spk": "D"
+        },
+        {
+          "s": 1439.25,
+          "e": 1484.37,
+          "spk": "X"
+        },
+        {
+          "s": 1484.62,
+          "e": 1522.55,
+          "spk": "D"
+        },
+        {
+          "s": 1522.8,
+          "e": 1558.86,
+          "spk": "W"
+        },
+        {
+          "s": 1559.01,
+          "e": 1599.61,
+          "spk": "X"
+        },
+        {
+          "s": 1599.76,
+          "e": 1636.66,
+          "spk": "D"
+        },
+        {
+          "s": 1636.81,
+          "e": 1668.43,
+          "spk": "W"
+        },
+        {
+          "s": 1668.58,
+          "e": 1694.43,
+          "spk": "X"
+        },
+        {
+          "s": 1694.58,
+          "e": 1716.22,
+          "spk": "D"
+        }
+      ],
+      "film": null,
+      "quiz": [
+        {
+          "id": "tri_10_east_asia_echoes_q01",
+          "act_idx": 0,
+          "tag": "地缘火种",
+          "prompt": "1543年种子岛上的那两支火绳枪，是如何在几十年后反向扇动了大明王朝边境的蝴蝶翅膀？",
+          "choices": [
+            "火绳枪技术直接导致了明朝生丝的滞销",
+            "葡萄牙人以此为筹码换取了澳门居住权",
+            "日本借此技术迅速统一并跨海入侵朝鲜",
+            "日本大名利用火枪封锁了东南沿海贸易"
+          ],
+          "choice_keywords": [
+            "导致生丝滞销",
+            "换取澳门权益",
+            "引发入侵朝鲜",
+            "封锁沿海贸易"
+          ],
+          "choice_aliases": [
+            [
+              "丝卖不动了",
+              "生丝危机",
+              "蚕丝滞销"
+            ],
+            [
+              "租借澳门",
+              "澳门居住权",
+              "换澳门"
+            ],
+            [
+              "引发入侵朝鲜",
+              "打朝鲜",
+              "丰臣秀吉入侵",
+              "万历朝鲜战争"
+            ],
+            [
+              "封锁海贸",
+              "大名锁国",
+              "海上封锁"
+            ]
+          ],
+          "answer_idx": 2,
+          "voice_keywords": [
+            "引发入侵朝鲜",
+            "打朝鲜",
+            "丰臣秀吉入侵",
+            "万历朝鲜战争"
+          ],
+          "blackboard_note": "种子岛铁炮：战国终结者与东亚地缘变局",
+          "field_cue": "在里斯本东方博物馆，盯着南蛮屏风上那些腰挂火绳枪的葡萄牙商人。",
+          "q_audio": "./audio/quiz/tri_10_east_asia_echoes_q01_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_10_east_asia_echoes_q01_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_10_east_asia_echoes_q01_k0.mp3",
+              "./audio/quiz/tri_10_east_asia_echoes_q01_k1.mp3",
+              "./audio/quiz/tri_10_east_asia_echoes_q01_k2.mp3",
+              "./audio/quiz/tri_10_east_asia_echoes_q01_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_10_east_asia_echoes_q01_e.mp3",
+          "b_audio": "./audio/quiz/tri_10_east_asia_echoes_q01_b.mp3"
+        },
+        {
+          "id": "tri_10_east_asia_echoes_q02",
+          "act_idx": 1,
+          "tag": "金融暗线",
+          "prompt": "课程中提到西班牙人成了大明朝的“快递员”，这种说法揭示了当时怎样的全球贸易真相？",
+          "choices": [
+            "西班牙完全掌控了明朝的生丝定价权",
+            "美洲白银经马尼拉最终流入中国市场",
+            "西班牙帆船主要负责运送中国的瓷器",
+            "明朝通过西班牙实现了对美洲的殖民"
+          ],
+          "choice_keywords": [
+            "美洲白银流入",
+            "掌控生丝定价",
+            "运送中国瓷器",
+            "殖民美洲大陆"
+          ],
+          "choice_aliases": [
+            [
+              "美洲白银流入",
+              "银子进中国",
+              "白银流入",
+              "收割美洲银矿"
+            ],
+            [
+              "定价权",
+              "生丝价格",
+              "丝绸定价"
+            ],
+            [
+              "运瓷器",
+              "瓷器贸易",
+              "克拉克瓷"
+            ],
+            [
+              "反向殖民",
+              "殖民美洲",
+              "大明殖民"
+            ]
+          ],
+          "answer_idx": 0,
+          "voice_keywords": [
+            "美洲白银流入",
+            "银子进中国",
+            "白银流入",
+            "收割美洲银矿"
+          ],
+          "blackboard_note": "马尼拉大帆船：美洲白银与大明内需的闭环",
+          "field_cue": "在塞维利亚西印度群岛档案馆，看那些堆满白银却最终流向福建商人的账本。",
+          "q_audio": "./audio/quiz/tri_10_east_asia_echoes_q02_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_10_east_asia_echoes_q02_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_10_east_asia_echoes_q02_k0.mp3",
+              "./audio/quiz/tri_10_east_asia_echoes_q02_k1.mp3",
+              "./audio/quiz/tri_10_east_asia_echoes_q02_k2.mp3",
+              "./audio/quiz/tri_10_east_asia_echoes_q02_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_10_east_asia_echoes_q02_e.mp3",
+          "b_audio": "./audio/quiz/tri_10_east_asia_echoes_q02_b.mp3"
+        },
+        {
+          "id": "tri_10_east_asia_echoes_q03",
+          "act_idx": 1,
+          "tag": "审美定制",
+          "prompt": "“克拉克瓷”的出现，在东西方文化交流史上标志着什么样的新阶段？",
+          "choices": [
+            "欧洲瓷器技术正式超越了景德镇水平",
+            "中国工匠开始为欧洲市场进行量身定制",
+            "青花瓷成为西班牙王室唯一的御用瓷器",
+            "中国审美彻底征服了西方的古典艺术"
+          ],
+          "choice_keywords": [
+            "欧洲技术超越",
+            "为欧市场定制",
+            "王室唯一御用",
+            "彻底征服西方"
+          ],
+          "choice_aliases": [
+            [
+              "技术反超",
+              "超越景德镇",
+              "欧洲领先"
+            ],
+            [
+              "为欧市场定制",
+              "量身定制",
+              "外贸定制",
+              "欧洲订单"
+            ],
+            [
+              "西班牙御用",
+              "王室专用",
+              "唯一瓷器"
+            ],
+            [
+              "征服西方",
+              "审美霸权",
+              "文化统治"
+            ]
+          ],
+          "answer_idx": 1,
+          "voice_keywords": [
+            "为欧市场定制",
+            "量身定制",
+            "外贸定制",
+            "欧洲订单"
+          ],
+          "blackboard_note": "克拉克瓷：早期全球化的审美算法",
+          "field_cue": "在阿姆斯特丹国立博物馆，看那些带有欧洲家族徽章却产自景德镇的青花盘。",
+          "q_audio": "./audio/quiz/tri_10_east_asia_echoes_q03_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_10_east_asia_echoes_q03_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_10_east_asia_echoes_q03_k0.mp3",
+              "./audio/quiz/tri_10_east_asia_echoes_q03_k1.mp3",
+              "./audio/quiz/tri_10_east_asia_echoes_q03_k2.mp3",
+              "./audio/quiz/tri_10_east_asia_echoes_q03_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_10_east_asia_echoes_q03_e.mp3",
+          "b_audio": "./audio/quiz/tri_10_east_asia_echoes_q03_b.mp3"
+        },
+        {
+          "id": "tri_10_east_asia_echoes_q04",
+          "act_idx": 2,
+          "tag": "视觉革命",
+          "prompt": "浮世绘对印象派的“降维打击”，最核心的颠覆点在于什么？",
+          "choices": [
+            "利用木刻版画技术降低了艺术品的成本",
+            "向西方展示了油画无法企及的鲜艳色彩",
+            "首次将平民日常生活引入了艺术创作",
+            "用东方的散点透视解构了西洋消失点"
+          ],
+          "choice_keywords": [
+            "降低艺术成本",
+            "色彩更鲜艳",
+            "引入平民生活",
+            "解构消失点"
+          ],
+          "choice_aliases": [
+            [
+              "版画便宜",
+              "工业化",
+              "廉价艺术"
+            ],
+            [
+              "颜色躁",
+              "鲜艳色彩",
+              "色彩冲击"
+            ],
+            [
+              "画平民",
+              "日常题材",
+              "世俗生活"
+            ],
+            [
+              "解构消失点",
+              "打破透视",
+              "取消消失点",
+              "散点透视"
+            ]
+          ],
+          "answer_idx": 3,
+          "voice_keywords": [
+            "解构消失点",
+            "打破透视",
+            "取消消失点",
+            "散点透视"
+          ],
+          "blackboard_note": "Japonisme：从消失点到散点透视的权力移交",
+          "field_cue": "在奥赛博物馆盯着莫奈画框的边缘，寻找那些被故意切断的人物构图。",
+          "q_audio": "./audio/quiz/tri_10_east_asia_echoes_q04_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_10_east_asia_echoes_q04_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_10_east_asia_echoes_q04_k0.mp3",
+              "./audio/quiz/tri_10_east_asia_echoes_q04_k1.mp3",
+              "./audio/quiz/tri_10_east_asia_echoes_q04_k2.mp3",
+              "./audio/quiz/tri_10_east_asia_echoes_q04_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_10_east_asia_echoes_q04_e.mp3",
+          "b_audio": "./audio/quiz/tri_10_east_asia_echoes_q04_b.mp3"
+        },
+        {
+          "id": "tri_10_east_asia_echoes_q05",
+          "act_idx": 3,
+          "tag": "词语觉醒",
+          "prompt": "中江兆民在巴黎对卢梭思想的汉文转译，对中国近代思想史最重要的贡献是？",
+          "choices": [
+            "赋予了“自由”与“权利”等词汇现代性",
+            "证明了法文与古汉语拥有相同的语法",
+            "通过翻译卢梭彻底否定了孔子的儒家学说",
+            "直接导致了法兰西第三共和国在东亚建立"
+          ],
+          "choice_keywords": [
+            "赋予词汇现代性",
+            "语法逻辑相同",
+            "否定儒家学说",
+            "建立法式共和"
+          ],
+          "choice_aliases": [
+            [
+              "赋予词汇现代性",
+              "翻译现代词",
+              "词汇革命",
+              "注入灵魂"
+            ],
+            [
+              "语法相同",
+              "逻辑一致",
+              "语言互通"
+            ],
+            [
+              "打倒孔子",
+              "否定儒学",
+              "批判传统"
+            ],
+            [
+              "建立共和国",
+              "法式政体",
+              "东亚共和"
+            ]
+          ],
+          "answer_idx": 0,
+          "voice_keywords": [
+            "赋予词汇现代性",
+            "翻译现代词",
+            "词汇革命",
+            "注入灵魂"
+          ],
+          "blackboard_note": "出口转内销：汉字作为东亚思想的集成电路",
+          "field_cue": "在里昂旧中法大学的石柱前，想象用毛笔标注法文社会契约论的瞬间。",
+          "q_audio": "./audio/quiz/tri_10_east_asia_echoes_q05_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_10_east_asia_echoes_q05_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_10_east_asia_echoes_q05_k0.mp3",
+              "./audio/quiz/tri_10_east_asia_echoes_q05_k1.mp3",
+              "./audio/quiz/tri_10_east_asia_echoes_q05_k2.mp3",
+              "./audio/quiz/tri_10_east_asia_echoes_q05_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_10_east_asia_echoes_q05_e.mp3",
+          "b_audio": "./audio/quiz/tri_10_east_asia_echoes_q05_b.mp3"
+        },
+        {
+          "id": "tri_10_east_asia_echoes_q06",
+          "act_idx": 4,
+          "tag": "全球共情",
+          "prompt": "葡萄牙语中的“Saudade”与日本的“物哀”在本质上为何能产生美学共振？",
+          "choices": [
+            "因为葡萄牙语和日语在语系上具有同源性",
+            "都源于对明朝青花瓷被欧洲人仿制的愤怒",
+            "都是大航海时代以来全球化孤独的回声",
+            "两者都强调通过繁复的装饰来掩盖内心空虚"
+          ],
+          "choice_keywords": [
+            "语系同源属性",
+            "仿制青花瓷愤怒",
+            "全球化孤独回声",
+            "繁复装饰掩盖"
+          ],
+          "choice_aliases": [
+            [
+              "语系相同",
+              "语言同源",
+              "同源性"
+            ],
+            [
+              "仿制愤怒",
+              "知识产权",
+              "瓷器愤怒"
+            ],
+            [
+              "全球化孤独回声",
+              "孤独的回声",
+              "全人类共情",
+              "航海孤独"
+            ],
+            [
+              "繁复装饰",
+              "掩盖空虚",
+              "堆砌装饰"
+            ]
+          ],
+          "answer_idx": 2,
+          "voice_keywords": [
+            "全球化孤独回声",
+            "孤独的回声",
+            "全人类共情",
+            "航海孤独"
+          ],
+          "blackboard_note": "Saudade与物哀：两个海洋民族的审美镜像",
+          "field_cue": "在里斯本阿尔法玛区的巷子里，触摸那些剥落的蓝白瓷砖。",
+          "q_audio": "./audio/quiz/tri_10_east_asia_echoes_q06_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_10_east_asia_echoes_q06_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_10_east_asia_echoes_q06_k0.mp3",
+              "./audio/quiz/tri_10_east_asia_echoes_q06_k1.mp3",
+              "./audio/quiz/tri_10_east_asia_echoes_q06_k2.mp3",
+              "./audio/quiz/tri_10_east_asia_echoes_q06_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_10_east_asia_echoes_q06_e.mp3",
+          "b_audio": "./audio/quiz/tri_10_east_asia_echoes_q06_b.mp3"
+        },
+        {
+          "id": "tri_10_east_asia_echoes_q07",
+          "act_idx": 4,
+          "tag": "极简之源",
+          "prompt": "葡萄牙建筑师西扎的作品常被认为有“禅意”，这与东方的联系在于？",
+          "choices": [
+            "他曾长期在日本龙安寺担任主持建筑师",
+            "他在设计中大量使用了景德镇原始瓷片",
+            "他的建筑结构模仿了中国古代的榫卯",
+            "对空间留白与自然光的极致克制利用"
+          ],
+          "choice_keywords": [
+            "龙安寺主持",
+            "使用原始瓷片",
+            "模仿古代榫卯",
+            "留白与克制"
+          ],
+          "choice_aliases": [
+            [
+              "龙安寺",
+              "寺庙主持",
+              "日本经历"
+            ],
+            [
+              "用瓷片",
+              "碎瓷片",
+              "景德镇瓷"
+            ],
+            [
+              "榫卯结构",
+              "模仿榫卯",
+              "木结构"
+            ],
+            [
+              "留白与克制",
+              "留白克制",
+              "极简主义",
+              "自然光"
+            ]
+          ],
+          "answer_idx": 3,
+          "voice_keywords": [
+            "留白与克制",
+            "留白克制",
+            "极简主义",
+            "自然光"
+          ],
+          "blackboard_note": "西扎与空性：现代主义建筑里的东方回响",
+          "field_cue": "在勒萨达帕梅拉的海水游泳池，感受建筑与礁石的呼吸节奏。",
+          "q_audio": "./audio/quiz/tri_10_east_asia_echoes_q07_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_10_east_asia_echoes_q07_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_10_east_asia_echoes_q07_k0.mp3",
+              "./audio/quiz/tri_10_east_asia_echoes_q07_k1.mp3",
+              "./audio/quiz/tri_10_east_asia_echoes_q07_k2.mp3",
+              "./audio/quiz/tri_10_east_asia_echoes_q07_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_10_east_asia_echoes_q07_e.mp3",
+          "b_audio": "./audio/quiz/tri_10_east_asia_echoes_q07_b.mp3"
+        },
+        {
+          "id": "tri_10_east_asia_echoes_q08",
+          "act_idx": 0,
+          "tag": "语言烙印",
+          "prompt": "日语中将“天妇罗”称为Tempura，这反映了哪段隐秘的跨国历史？",
+          "choices": [
+            "明朝厨师在长崎将油炸技术传给日本人",
+            "葡萄牙传教士在斋戒期的饮食习惯流入",
+            "西班牙水手为了防腐而发明的海鲜吃法",
+            "这是日本古代皇室为了模仿西餐而造词"
+          ],
+          "choice_keywords": [
+            "明朝厨师传授",
+            "葡传教士斋戒",
+            "西水手防腐法",
+            "日本皇室造词"
+          ],
+          "choice_aliases": [
+            [
+              "明朝厨师",
+              "长崎技术",
+              "中国油炸"
+            ],
+            [
+              "葡传教士斋戒",
+              "传教士斋戒",
+              "斋戒期",
+              "葡萄牙习惯"
+            ],
+            [
+              "西班牙水手",
+              "航海防腐",
+              "海鲜吃法"
+            ],
+            [
+              "皇室模仿",
+              "西餐起名",
+              "日本造词"
+            ]
+          ],
+          "answer_idx": 1,
+          "voice_keywords": [
+            "葡传教士斋戒",
+            "传教士斋戒",
+            "斋戒期",
+            "葡萄牙习惯"
+          ],
+          "blackboard_note": "Tempura与Pão：舌尖上的大航海遗存",
+          "field_cue": "在长崎的街头吃一份天妇罗，回味那个葡语词根里的斋戒味道。",
+          "q_audio": "./audio/quiz/tri_10_east_asia_echoes_q08_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_10_east_asia_echoes_q08_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_10_east_asia_echoes_q08_k0.mp3",
+              "./audio/quiz/tri_10_east_asia_echoes_q08_k1.mp3",
+              "./audio/quiz/tri_10_east_asia_echoes_q08_k2.mp3",
+              "./audio/quiz/tri_10_east_asia_echoes_q08_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_10_east_asia_echoes_q08_e.mp3",
+          "b_audio": "./audio/quiz/tri_10_east_asia_echoes_q08_b.mp3"
+        }
+      ]
     }
   ],
   "daily_schedule": [
-    {
-      "day_num": 10,
-      "release_date": "2026-12-08",
-      "id": "tri_10_east_asia_echoes",
-      "code": "第十课",
-      "country_label": "法 · 西 · 葡融通",
-      "short": "跨海四百年：东亚、日本与法西葡的隐秘回声",
-      "title": "跨海四百年：从种子岛铁炮、明朝白银到巴黎浮世绘，东亚与三国的隐秘血脉",
-      "accent": "moss"
-    },
     {
       "day_num": 11,
       "release_date": "2026-12-09",
@@ -10753,6 +11655,16 @@
       "short": "三杯酒里的西欧史：波尔多、里奥哈与波特酒江湖",
       "title": "三杯酒里的西欧权谋史：波尔多酒堡、西班牙里奥哈与葡萄牙杜罗波特酒",
       "accent": "bengara"
+    },
+    {
+      "day_num": 16,
+      "release_date": "2026-12-14",
+      "id": "tri_16_sephardic_moorish",
+      "code": "第十六课",
+      "country_label": "法 · 西 · 葡融通",
+      "short": "千年流亡与暗涌：犹太人、摩尔人与伊比利亚失落的黄金",
+      "title": "一纸法令流散五百年：伊比利亚犹太人、摩尔人流亡史与今日街头回响",
+      "accent": "ochre"
     }
   ],
   "places": [
