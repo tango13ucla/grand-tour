@@ -38,8 +38,8 @@ jobs:
 
       - name: Install ffmpeg, edge-tts & numpy
         run: |
-          sudo apt-get update -qq -o Acquire::http::Timeout=20 -o Acquire::Retries=2
-          DEBIAN_FRONTEND=noninteractive sudo apt-get install -y -qq -o Acquire::http::Timeout=20 -o Acquire::Retries=2 --no-install-recommends ffmpeg
+          timeout 180 sudo apt-get update -qq -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=2
+          timeout 180 sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=2 --no-install-recommends ffmpeg
           pip install --timeout 30 --retries 3 -q edge-tts numpy
 
       - name: Pull Latest Authored Lesson & Master Pure-Voice Audio + Voice Exam
