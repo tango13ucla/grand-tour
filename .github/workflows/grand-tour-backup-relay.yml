@@ -1,0 +1,66 @@
+name: Grand Tour Backup Morning Relay
+
+on:
+  schedule:
+    # Independent complementary workflow on distinct prime-minute UTC slots so GitHub scheduler drops
+    # on one workflow file never stall daily France-Spain-Portugal course publication.
+    - cron: '13 7 * * *'
+    - cron: '31 9 * * *'
+    - cron: '43 11 * * *'
+    - cron: '29 12 * * *'
+    - cron: '59 12 * * *'
+    - cron: '37 13 * * *'
+    - cron: '7 14 * * *'
+    - cron: '49 14 * * *'
+    - cron: '19 16 * * *'
+    - cron: '53 19 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-grand-tour-release
+  cancel-in-progress: false
+
+jobs:
+  backup-relay-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout grand-tour
+        uses: actions/checkout@v4
+
+      - name: Set up Python & Node
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install ffmpeg, edge-tts & numpy
+        run: |
+          sudo apt-get update -qq -o Acquire::http::Timeout=20 -o Acquire::Retries=2
+          DEBIAN_FRONTEND=noninteractive sudo apt-get install -y -qq -o Acquire::http::Timeout=20 -o Acquire::Retries=2 --no-install-recommends ffmpeg
+          pip install --timeout 30 --retries 3 -q edge-tts numpy
+
+      - name: Pull Latest Authored Lesson & Master Pure-Voice Audio + Voice Exam
+        run: |
+          python -u scripts/daily_publish_lesson.py
+
+      - name: Commit & Publish if New Daily Lesson Added
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "Grand Tour Daily Studio"
+            git config user.email "actions@users.noreply.github.com"
+            git add data/tour_data.json sw.js audio/
+            git commit -m "feat(daily): publish new France-Spain-Portugal WHY+WHAT masterclass ($(TZ=America/Los_Angeles date +%F))"
+            for attempt in 1 2 3; do
+              git pull --rebase --autostash origin main || { git rebase --abort 2>/dev/null || true; exit 1; }
+              if git push origin main; then
+                break
+              fi
+              sleep 3
+              [ "$attempt" -eq 3 ] && exit 1
+            done
+          else
+            echo "No new lesson to publish today."
+          fi

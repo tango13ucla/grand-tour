@@ -2,13 +2,18 @@ name: Daily Grand Tour Course Release (04:30 AM PT)
 
 on:
   schedule:
-    # Morning pickup slots + lag-compensating slots (idempotent skip if nothing new on relay)
-    - cron: '30 3 * * *'
-    - cron: '30 7 * * *'
-    - cron: '30 11 * * *'
-    - cron: '30 12 * * *'
-    - cron: '30 13 * * *'
-    - cron: '15 15 * * *'
+    # 10 independent non-contention prime-minute UTC slots (avoiding GitHub's congested :00/:15/:30/:45 marks)
+    # Idempotent skip takes ~20s if nothing new on relay; ensures daily course lands reliably by 04:30 AM PT.
+    - cron: '7 6 * * *'
+    - cron: '19 8 * * *'
+    - cron: '29 10 * * *'
+    - cron: '11 12 * * *'
+    - cron: '41 12 * * *'
+    - cron: '17 13 * * *'
+    - cron: '53 13 * * *'
+    - cron: '23 14 * * *'
+    - cron: '37 15 * * *'
+    - cron: '47 17 * * *'
   workflow_dispatch:
 
 permissions:
@@ -48,8 +53,14 @@ jobs:
             git config user.email "actions@users.noreply.github.com"
             git add data/tour_data.json sw.js audio/
             git commit -m "feat(daily): publish new France-Spain-Portugal WHY+WHAT masterclass ($(TZ=America/Los_Angeles date +%F))"
-            git pull --rebase origin main
-            git push origin main
+            for attempt in 1 2 3; do
+              git pull --rebase --autostash origin main || { git rebase --abort 2>/dev/null || true; exit 1; }
+              if git push origin main; then
+                break
+              fi
+              sleep 3
+              [ "$attempt" -eq 3 ] && exit 1
+            done
           else
             echo "No new lesson to publish today."
           fi
