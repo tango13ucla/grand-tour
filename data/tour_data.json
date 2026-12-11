@@ -2,7 +2,7 @@
   "schema": "grand-tour/6.0",
   "title": "行途",
   "subtitle": "法 · 西 · 葡三国融通声画大学课",
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-10",
   "course_meta": {
     "country": "法 · 西 · 葡",
     "semester_title": "法西葡通识课",
@@ -12520,19 +12520,1059 @@
           "b_audio": "./audio/quiz/tri_11_cinema_music_books_q08_b.mp3"
         }
       ]
+    },
+    {
+      "id": "tri_12_countryside_villages",
+      "day_num": 12,
+      "release_date": "2026-12-10",
+      "country_id": "trination",
+      "country_label": "法 · 西 · 葡融通",
+      "code": "第十二课",
+      "stage": "WHY + WHAT",
+      "short": "古堡、山海与冬日慢居：离开大城市的法西葡真乡野",
+      "title": "离开大城市的真欧洲：卢瓦尔古堡庄园、安达卢西亚白镇与杜罗河谷梯田",
+      "sub": "唤醒乡下古堡住两晚的静谧悸动，读懂西欧乡村五百年不散的土地人情",
+      "cover": "./img/fr_closluce.jpg",
+      "act_covers": [
+        "./img/fr_closluce.jpg",
+        "./img/fr_marseille.jpg",
+        "./img/es_basque.jpg",
+        "./img/es_seville.jpg",
+        "./img/pt_porto.jpg"
+      ],
+      "accent": "moss",
+      "pass_ratio": 0.75,
+      "audio": "./audio/course_tri_12_countryside_villages.mp3",
+      "duration_sec": 1831.7,
+      "acts": [
+        {
+          "id": "tri_12_countryside_villages_a1",
+          "short": "一·卢瓦尔庄园壁炉",
+          "title": "盧瓦爾河谷的壁爐：莊園餐桌上的權力遺產與鄉野靈魂",
+          "cover": "./img/fr_closluce.jpg",
+          "start": 0.5,
+          "blackboard": {
+            "thesis": "真正的法國不在巴黎的鋼鐵與玻璃中，而在盧瓦爾河谷莊園那永不熄滅的壁爐火光與階級流動的餐桌禮儀裡。",
+            "points": [
+              "Château不是城堡而是生活方式的物理容器",
+              "Table d'Hôtes是貴族精神殘餘與中產階級幻覺的交匯點",
+              "壁爐作為法國鄉村文明的物理防線與社交核心"
+            ],
+            "field_cue": "盯住莊園餐廳長木桌上的蠟燭殘跡，以及壁爐石材上方那道被數百年煙燻出的深褐色包漿。"
+          }
+        },
+        {
+          "id": "tri_12_countryside_villages_a2",
+          "short": "二·普罗旺斯冬阳山城",
+          "title": "普羅旺斯的骨架：塞尚的聖維克多山與石砌山城的透明冬陽",
+          "cover": "./img/fr_marseille.jpg",
+          "start": 410.3,
+          "blackboard": {
+            "thesis": "普羅旺斯的真相不在盛夏的紫色花海，而在冬日冷冽透明陽光下露出的岩石骨架與孤獨靈魂。",
+            "points": [
+              "塞尚對聖維克多山的幾何偏執是現代繪畫的底層邏輯",
+              "米斯特拉風洗淨的透明度決定了南法色彩的絕對真實",
+              "山城石屋的階級隱喻：從防禦性避難到全球精英的逃避主義"
+            ],
+            "field_cue": "盯住聖維克多山石灰岩在下午四點斜射光下的青藍色陰影，那是現代藝術的起點。"
+          }
+        },
+        {
+          "id": "tri_12_countryside_villages_a3",
+          "short": "三·比利牛斯跨界海岸",
+          "title": "海之角与山之尾：巴斯克海岸的帝王野心与石头沉默",
+          "cover": "./img/es_basque.jpg",
+          "start": 775.5,
+          "blackboard": {
+            "thesis": "比利牛斯山脉坠入大西洋的碎裂瞬间，诞生了欧洲最顽固的文化离岛：巴斯克。",
+            "points": [
+              "Biarritz：从欧也妮皇后的度假孤岛到拿破仑三世的帝国斜阳。",
+              "San Sebastián：贝壳湾背后的男性烹饪社团与巴斯克舌尖霸权。",
+              "Peine del Viento：在生锈的钢铁中听见大西洋对欧陆文明的嘲弄。"
+            ],
+            "field_cue": "在圣塞巴斯蒂安贝壳湾尽头，死盯着 Chillida 那三组嵌入礁石的生铁巨钳，看海浪如何被铁锈撕碎。"
+          }
+        },
+        {
+          "id": "tri_12_countryside_villages_a4",
+          "short": "四·安达卢西亚白色悬崖",
+          "title": "悬崖上的白：安达卢西亚的防线与石灰掩盖的摩尔灵魂",
+          "cover": "./img/es_seville.jpg",
+          "start": 1114.9,
+          "blackboard": {
+            "thesis": "这种极致的白并非浪漫的装饰，而是地中海文明在瘟疫、战争与烈日灼烧下的生物性自卫。",
+            "points": [
+              "隆达深峡的视觉恐怖与 Puente Nuevo 的权力象征",
+              "Pueblos Blancos 的石灰涂料：从防疫消毒到文化遮蔽",
+              "地名后缀 de la Frontera 背后的百年拉锯战"
+            ],
+            "field_cue": "盯住隆达老城墙皮剥落处，你会看到一层叠一层的石灰厚度，那是数百年求生欲的物理堆叠。"
+          }
+        },
+        {
+          "id": "tri_12_countryside_villages_a5",
+          "short": "五·杜罗河谷千年梯田",
+          "title": "杜罗河谷：片岩上的千年契约与大西洋的微醺薄雾",
+          "cover": "./img/pt_porto.jpg",
+          "start": 1494.0,
+          "blackboard": {
+            "thesis": "杜罗河谷不仅是波特酒的摇篮，更是人类用片岩在贫瘠山脊上强行刻下的文明指纹，体现了地缘政治与自然极限的终极妥协。",
+            "points": [
+              "片岩的垂直奇迹：人类如何在几乎垂直的坡面上开垦出第一寸土地",
+              "1756年的界碑：波尔巴尔侯爵如何通过行政手段创造了全球首个法定产区",
+              "大西洋与地中海的博弈：海雾与烈日如何在杜罗河的转弯处达成微气候的平衡"
+            ],
+            "field_cue": "盯着那些手砌的干石墙Socalcos，看片岩纹理如何与葡萄藤根部纠缠，那是工业文明前最后的体力活丰碑"
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "s": 0.45,
+          "e": 28.73,
+          "spk": "W"
+        },
+        {
+          "s": 28.98,
+          "e": 65.88,
+          "spk": "D"
+        },
+        {
+          "s": 66.13,
+          "e": 96.47,
+          "spk": "X"
+        },
+        {
+          "s": 96.72,
+          "e": 126.1,
+          "spk": "W"
+        },
+        {
+          "s": 126.35,
+          "e": 174.27,
+          "spk": "D"
+        },
+        {
+          "s": 174.52,
+          "e": 213.3,
+          "spk": "X"
+        },
+        {
+          "s": 213.55,
+          "e": 232.06,
+          "spk": "W"
+        },
+        {
+          "s": 232.31,
+          "e": 273.55,
+          "spk": "D"
+        },
+        {
+          "s": 273.8,
+          "e": 303.96,
+          "spk": "X"
+        },
+        {
+          "s": 304.21,
+          "e": 323.62,
+          "spk": "W"
+        },
+        {
+          "s": 323.87,
+          "e": 358.37,
+          "spk": "D"
+        },
+        {
+          "s": 358.62,
+          "e": 385.25,
+          "spk": "X"
+        },
+        {
+          "s": 385.5,
+          "e": 409.48,
+          "spk": "W"
+        },
+        {
+          "s": 410.28,
+          "e": 438.38,
+          "spk": "W"
+        },
+        {
+          "s": 438.63,
+          "e": 476.04,
+          "spk": "D"
+        },
+        {
+          "s": 476.29,
+          "e": 511.83,
+          "spk": "X"
+        },
+        {
+          "s": 512.08,
+          "e": 534.33,
+          "spk": "W"
+        },
+        {
+          "s": 534.58,
+          "e": 570.56,
+          "spk": "D"
+        },
+        {
+          "s": 570.81,
+          "e": 604.78,
+          "spk": "X"
+        },
+        {
+          "s": 605.03,
+          "e": 626.06,
+          "spk": "W"
+        },
+        {
+          "s": 626.31,
+          "e": 665.32,
+          "spk": "D"
+        },
+        {
+          "s": 665.57,
+          "e": 702.55,
+          "spk": "X"
+        },
+        {
+          "s": 702.8,
+          "e": 723.26,
+          "spk": "W"
+        },
+        {
+          "s": 723.51,
+          "e": 755.02,
+          "spk": "D"
+        },
+        {
+          "s": 755.27,
+          "e": 774.74,
+          "spk": "X"
+        },
+        {
+          "s": 775.54,
+          "e": 801.42,
+          "spk": "W"
+        },
+        {
+          "s": 801.67,
+          "e": 834.16,
+          "spk": "D"
+        },
+        {
+          "s": 834.41,
+          "e": 869.29,
+          "spk": "X"
+        },
+        {
+          "s": 869.54,
+          "e": 891.49,
+          "spk": "W"
+        },
+        {
+          "s": 891.74,
+          "e": 923.68,
+          "spk": "X"
+        },
+        {
+          "s": 923.93,
+          "e": 958.44,
+          "spk": "D"
+        },
+        {
+          "s": 958.69,
+          "e": 966.13,
+          "spk": "W"
+        },
+        {
+          "s": 966.38,
+          "e": 996.77,
+          "spk": "D"
+        },
+        {
+          "s": 997.02,
+          "e": 1025.68,
+          "spk": "X"
+        },
+        {
+          "s": 1025.93,
+          "e": 1044.22,
+          "spk": "W"
+        },
+        {
+          "s": 1044.47,
+          "e": 1073.83,
+          "spk": "D"
+        },
+        {
+          "s": 1074.08,
+          "e": 1095.46,
+          "spk": "X"
+        },
+        {
+          "s": 1095.71,
+          "e": 1114.07,
+          "spk": "W"
+        },
+        {
+          "s": 1114.87,
+          "e": 1150.66,
+          "spk": "W"
+        },
+        {
+          "s": 1150.91,
+          "e": 1186.38,
+          "spk": "D"
+        },
+        {
+          "s": 1186.63,
+          "e": 1213.84,
+          "spk": "X"
+        },
+        {
+          "s": 1214.09,
+          "e": 1255.9,
+          "spk": "D"
+        },
+        {
+          "s": 1256.15,
+          "e": 1292.69,
+          "spk": "W"
+        },
+        {
+          "s": 1292.94,
+          "e": 1329.02,
+          "spk": "X"
+        },
+        {
+          "s": 1329.27,
+          "e": 1370.36,
+          "spk": "D"
+        },
+        {
+          "s": 1370.61,
+          "e": 1400.51,
+          "spk": "W"
+        },
+        {
+          "s": 1400.76,
+          "e": 1435.37,
+          "spk": "X"
+        },
+        {
+          "s": 1435.62,
+          "e": 1470.14,
+          "spk": "D"
+        },
+        {
+          "s": 1470.39,
+          "e": 1493.19,
+          "spk": "W"
+        },
+        {
+          "s": 1493.99,
+          "e": 1517.56,
+          "spk": "W"
+        },
+        {
+          "s": 1517.81,
+          "e": 1552.55,
+          "spk": "D"
+        },
+        {
+          "s": 1552.8,
+          "e": 1582.77,
+          "spk": "X"
+        },
+        {
+          "s": 1583.02,
+          "e": 1613.65,
+          "spk": "D"
+        },
+        {
+          "s": 1613.9,
+          "e": 1639.43,
+          "spk": "W"
+        },
+        {
+          "s": 1639.68,
+          "e": 1677.21,
+          "spk": "X"
+        },
+        {
+          "s": 1677.36,
+          "e": 1714.93,
+          "spk": "D"
+        },
+        {
+          "s": 1715.08,
+          "e": 1742.79,
+          "spk": "W"
+        },
+        {
+          "s": 1742.94,
+          "e": 1774.75,
+          "spk": "X"
+        },
+        {
+          "s": 1774.9,
+          "e": 1801.68,
+          "spk": "D"
+        },
+        {
+          "s": 1801.83,
+          "e": 1829.93,
+          "spk": "W"
+        }
+      ],
+      "film": null,
+      "quiz": [
+        {
+          "id": "tri_12_countryside_villages_q01",
+          "act_idx": 0,
+          "tag": "庄园灵魂",
+          "prompt": "在卢瓦尔河谷的庄园里，为什么说Chateau不仅仅是城堡，而是一种物理容器？",
+          "choices": [
+            "防御战争的堡垒",
+            "展示财富的展厅",
+            "生活方式容器",
+            "巴黎权力的副本"
+          ],
+          "choice_keywords": [
+            "防御战争堡垒",
+            "展示财富展厅",
+            "生活方式容器",
+            "巴黎权力副本"
+          ],
+          "choice_aliases": [
+            [
+              "第一个",
+              "选一",
+              "选第一个",
+              "一号选项",
+              "堡垒"
+            ],
+            [
+              "第三个",
+              "选三",
+              "选第三个",
+              "三号选项",
+              "展厅"
+            ],
+            [
+              "生活方式容器",
+              "第二个",
+              "选二",
+              "选第二个",
+              "二号选项",
+              "容器"
+            ],
+            [
+              "第四个",
+              "选四",
+              "选第四个",
+              "四号选项",
+              "副本"
+            ]
+          ],
+          "answer_idx": 2,
+          "voice_keywords": [
+            "生活方式容器",
+            "第二个",
+            "选二",
+            "选第二个",
+            "二号选项"
+          ],
+          "blackboard_note": "Château作为生活方式的物理载体，其核心在于对风土的忠诚与阶级规矩的延续。",
+          "field_cue": "想象一下你坐在长木桌前，墙上祖先油画的眼神正盯着你拿餐具的手势。",
+          "q_audio": "./audio/quiz/tri_12_countryside_villages_q01_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_12_countryside_villages_q01_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_12_countryside_villages_q01_k0.mp3",
+              "./audio/quiz/tri_12_countryside_villages_q01_k1.mp3",
+              "./audio/quiz/tri_12_countryside_villages_q01_k2.mp3",
+              "./audio/quiz/tri_12_countryside_villages_q01_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_12_countryside_villages_q01_e.mp3",
+          "b_audio": "./audio/quiz/tri_12_countryside_villages_q01_b.mp3"
+        },
+        {
+          "id": "tri_12_countryside_villages_q02",
+          "act_idx": 1,
+          "tag": "普罗旺斯",
+          "prompt": "为什么教授建议在冬天去普罗旺斯，而不是在薰衣草盛开的夏天？",
+          "choices": [
+            "智力的冷酷感",
+            "冬日阳光透明",
+            "避开旅游高峰",
+            "石造建筑廉价"
+          ],
+          "choice_keywords": [
+            "智力的冷酷感",
+            "冬日阳光透明",
+            "避开旅游高峰",
+            "石造建筑廉价"
+          ],
+          "choice_aliases": [
+            [
+              "智力的冷酷感",
+              "第三个",
+              "选三",
+              "选第三个",
+              "三号",
+              "智力"
+            ],
+            [
+              "第二个",
+              "选二",
+              "选第二个",
+              "二号",
+              "阳光"
+            ],
+            [
+              "第一个",
+              "选一",
+              "选第一个",
+              "一号",
+              "高峰"
+            ],
+            [
+              "第四个",
+              "选四",
+              "选第四个",
+              "四号",
+              "廉价"
+            ]
+          ],
+          "answer_idx": 0,
+          "voice_keywords": [
+            "智力的冷酷感",
+            "第三个",
+            "选三",
+            "选第三个",
+            "三号"
+          ],
+          "blackboard_note": "普罗旺斯的真相在于冬日阳光下露出的岩石骨架与塞尚式的几何逻辑。",
+          "field_cue": "盯住圣维克多山那些被斜射光切开的青蓝色阴影。",
+          "q_audio": "./audio/quiz/tri_12_countryside_villages_q02_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_12_countryside_villages_q02_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_12_countryside_villages_q02_k0.mp3",
+              "./audio/quiz/tri_12_countryside_villages_q02_k1.mp3",
+              "./audio/quiz/tri_12_countryside_villages_q02_k2.mp3",
+              "./audio/quiz/tri_12_countryside_villages_q02_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_12_countryside_villages_q02_e.mp3",
+          "b_audio": "./audio/quiz/tri_12_countryside_villages_q02_b.mp3"
+        },
+        {
+          "id": "tri_12_countryside_villages_q03",
+          "act_idx": 2,
+          "tag": "巴斯克骨气",
+          "prompt": "巴斯克文化能在大国夹缝中保持强悍独立性的核心原因是什么？",
+          "choices": [
+            "地理位置偏僻",
+            "欧洲语言孤岛",
+            "烹饪社团强大",
+            "帝国余晖庇护"
+          ],
+          "choice_keywords": [
+            "地理位置偏僻",
+            "欧洲语言孤岛",
+            "烹饪社团强大",
+            "帝国余晖庇护"
+          ],
+          "choice_aliases": [
+            [
+              "第一个",
+              "选一",
+              "选第一个",
+              "一号",
+              "偏僻"
+            ],
+            [
+              "欧洲语言孤岛",
+              "第二个",
+              "选二",
+              "选第二个",
+              "二号",
+              "语言"
+            ],
+            [
+              "第三个",
+              "选三",
+              "选第三个",
+              "三号",
+              "烹饪"
+            ],
+            [
+              "第四个",
+              "选四",
+              "选第四个",
+              "四号",
+              "庇护"
+            ]
+          ],
+          "answer_idx": 1,
+          "voice_keywords": [
+            "欧洲语言孤岛",
+            "第二个",
+            "选二",
+            "选第二个",
+            "二号"
+          ],
+          "blackboard_note": "巴斯克语Euskara是欧洲最古老的语言之一，是其民族认同的最后堡垒。",
+          "field_cue": "在圣塞巴斯蒂安听听当地人说话，那是一种完全陌生的频率。",
+          "q_audio": "./audio/quiz/tri_12_countryside_villages_q03_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_12_countryside_villages_q03_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_12_countryside_villages_q03_k0.mp3",
+              "./audio/quiz/tri_12_countryside_villages_q03_k1.mp3",
+              "./audio/quiz/tri_12_countryside_villages_q03_k2.mp3",
+              "./audio/quiz/tri_12_countryside_villages_q03_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_12_countryside_villages_q03_e.mp3",
+          "b_audio": "./audio/quiz/tri_12_countryside_villages_q03_b.mp3"
+        },
+        {
+          "id": "tri_12_countryside_villages_q04",
+          "act_idx": 3,
+          "tag": "安达卢西亚",
+          "prompt": "安达卢西亚小镇标志性的白色外墙，其最原始的驱动力是什么？",
+          "choices": [
+            "视觉审美需求",
+            "宗教虔诚象征",
+            "海明威的偏爱",
+            "生物性自卫"
+          ],
+          "choice_keywords": [
+            "视觉审美需求",
+            "宗教虔诚象征",
+            "海明威偏爱",
+            "生物性自卫"
+          ],
+          "choice_aliases": [
+            [
+              "第一个",
+              "选一",
+              "选第一个",
+              "一号",
+              "审美"
+            ],
+            [
+              "第二个",
+              "选二",
+              "选第二个",
+              "二号",
+              "宗教"
+            ],
+            [
+              "第四个",
+              "选四",
+              "选第四个",
+              "四号",
+              "海明威"
+            ],
+            [
+              "生物性自卫",
+              "第三个",
+              "选三",
+              "选第三个",
+              "三号",
+              "自卫"
+            ]
+          ],
+          "answer_idx": 3,
+          "voice_keywords": [
+            "生物性自卫",
+            "第三个",
+            "选三",
+            "选第三个",
+            "三号"
+          ],
+          "blackboard_note": "Pueblos Blancos的白色源于防疫、隔热与政治遮蔽的实用主义需求。",
+          "field_cue": "看那些老城墙皮剥落处，那一层叠一层的石灰厚度就是历史的求生欲。",
+          "q_audio": "./audio/quiz/tri_12_countryside_villages_q04_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_12_countryside_villages_q04_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_12_countryside_villages_q04_k0.mp3",
+              "./audio/quiz/tri_12_countryside_villages_q04_k1.mp3",
+              "./audio/quiz/tri_12_countryside_villages_q04_k2.mp3",
+              "./audio/quiz/tri_12_countryside_villages_q04_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_12_countryside_villages_q04_e.mp3",
+          "b_audio": "./audio/quiz/tri_12_countryside_villages_q04_b.mp3"
+        },
+        {
+          "id": "tri_12_countryside_villages_q05",
+          "act_idx": 4,
+          "tag": "杜罗河谷",
+          "prompt": "杜罗河谷的梯田景观被称为什么样的奇迹？",
+          "choices": [
+            "片岩垂直奇迹",
+            "工业化农业奇迹",
+            "大西洋水利奇迹",
+            "英国贸易奇迹"
+          ],
+          "choice_keywords": [
+            "片岩垂直奇迹",
+            "工业化农业",
+            "大西洋水利",
+            "英国贸易"
+          ],
+          "choice_aliases": [
+            [
+              "片岩垂直奇迹",
+              "第二个",
+              "选二",
+              "选第二个",
+              "二号",
+              "片岩"
+            ],
+            [
+              "第一个",
+              "选一",
+              "选第一个",
+              "一号",
+              "工业"
+            ],
+            [
+              "第三个",
+              "选三",
+              "选第三个",
+              "三号",
+              "水利"
+            ],
+            [
+              "第四个",
+              "选四",
+              "选第四个",
+              "四号",
+              "贸易"
+            ]
+          ],
+          "answer_idx": 0,
+          "voice_keywords": [
+            "片岩垂直奇迹",
+            "第二个",
+            "选二",
+            "选第二个",
+            "二号"
+          ],
+          "blackboard_note": "杜罗河谷梯田是人类利用片岩在自然极限边缘创造的农业文化景观。",
+          "field_cue": "盯着那些手砌的干石墙，看片岩纹理如何与葡萄藤根部死死纠缠。",
+          "q_audio": "./audio/quiz/tri_12_countryside_villages_q05_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_12_countryside_villages_q05_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_12_countryside_villages_q05_k0.mp3",
+              "./audio/quiz/tri_12_countryside_villages_q05_k1.mp3",
+              "./audio/quiz/tri_12_countryside_villages_q05_k2.mp3",
+              "./audio/quiz/tri_12_countryside_villages_q05_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_12_countryside_villages_q05_e.mp3",
+          "b_audio": "./audio/quiz/tri_12_countryside_villages_q05_b.mp3"
+        },
+        {
+          "id": "tri_12_countryside_villages_q06",
+          "act_idx": 0,
+          "tag": "权力餐桌",
+          "prompt": "在卢瓦尔庄园的餐桌上，庄主强调食材来源的真实意图是什么？",
+          "choices": [
+            "推销当地特产",
+            "展示烹饪技术",
+            "宣示生活主权",
+            "欢迎外来游客"
+          ],
+          "choice_keywords": [
+            "推销当地特产",
+            "展示烹饪技术",
+            "宣示生活主权",
+            "欢迎外来游客"
+          ],
+          "choice_aliases": [
+            [
+              "第一个",
+              "选一",
+              "选第一个",
+              "一号",
+              "推销"
+            ],
+            [
+              "第三个",
+              "选三",
+              "选第三个",
+              "三号",
+              "技术"
+            ],
+            [
+              "宣示生活主权",
+              "第二个",
+              "选二",
+              "选第二个",
+              "二号",
+              "主权"
+            ],
+            [
+              "第四个",
+              "选四",
+              "选第四个",
+              "四号",
+              "游客"
+            ]
+          ],
+          "answer_idx": 2,
+          "voice_keywords": [
+            "宣示生活主权",
+            "第二个",
+            "选二",
+            "选第二个",
+            "二号"
+          ],
+          "blackboard_note": "Table d'Hôtes是贵族精神的残余，是风土（Terroir）与权力的交汇点。",
+          "field_cue": "庄主那件磨损的羊绒衫背后，藏着对土地几百年的执念。",
+          "q_audio": "./audio/quiz/tri_12_countryside_villages_q06_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_12_countryside_villages_q06_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_12_countryside_villages_q06_k0.mp3",
+              "./audio/quiz/tri_12_countryside_villages_q06_k1.mp3",
+              "./audio/quiz/tri_12_countryside_villages_q06_k2.mp3",
+              "./audio/quiz/tri_12_countryside_villages_q06_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_12_countryside_villages_q06_e.mp3",
+          "b_audio": "./audio/quiz/tri_12_countryside_villages_q06_b.mp3"
+        },
+        {
+          "id": "tri_12_countryside_villages_q07",
+          "act_idx": 1,
+          "tag": "塞尚的眼",
+          "prompt": "塞尚对圣维克多山的偏执观察，最终为现代艺术带来了什么？",
+          "choices": [
+            "写实的风景画法",
+            "宗教的神秘感",
+            "浪漫的色彩组合",
+            "现代绘画底色"
+          ],
+          "choice_keywords": [
+            "写实风景画法",
+            "宗教神秘感",
+            "浪漫色彩组合",
+            "现代绘画底色"
+          ],
+          "choice_aliases": [
+            [
+              "第一个",
+              "选一",
+              "选第一个",
+              "一号",
+              "写实"
+            ],
+            [
+              "第四个",
+              "选四",
+              "选第四个",
+              "四号",
+              "宗教"
+            ],
+            [
+              "第三个",
+              "选三",
+              "选第三个",
+              "三号",
+              "色彩"
+            ],
+            [
+              "现代绘画底色",
+              "第二个",
+              "选二",
+              "选第二个",
+              "二号",
+              "底色"
+            ]
+          ],
+          "answer_idx": 3,
+          "voice_keywords": [
+            "现代绘画底色",
+            "第二个",
+            "选二",
+            "选第二个",
+            "二号"
+          ],
+          "blackboard_note": "塞尚将自然还原为几何结构，完成了从印象派到现代艺术的跨越。",
+          "field_cue": "想象塞尚背着画架，每天面对那座死硬青灰色大山的折磨。",
+          "q_audio": "./audio/quiz/tri_12_countryside_villages_q07_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_12_countryside_villages_q07_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_12_countryside_villages_q07_k0.mp3",
+              "./audio/quiz/tri_12_countryside_villages_q07_k1.mp3",
+              "./audio/quiz/tri_12_countryside_villages_q07_k2.mp3",
+              "./audio/quiz/tri_12_countryside_villages_q07_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_12_countryside_villages_q07_e.mp3",
+          "b_audio": "./audio/quiz/tri_12_countryside_villages_q07_b.mp3"
+        },
+        {
+          "id": "tri_12_countryside_villages_q08",
+          "act_idx": 2,
+          "tag": "帝国春梦",
+          "prompt": "比亚里茨（Biarritz）的建筑风格反映了法国人什么样的心理？",
+          "choices": [
+            "极简主义追求",
+            "帝国余晖美学",
+            "巴斯克民俗风",
+            "未来主义尝试"
+          ],
+          "choice_keywords": [
+            "极简主义追求",
+            "帝国余晖美学",
+            "巴斯克民俗风",
+            "未来主义尝试"
+          ],
+          "choice_aliases": [
+            [
+              "第一个",
+              "选一",
+              "选第一个",
+              "一号",
+              "极简"
+            ],
+            [
+              "帝国余晖美学",
+              "第二个",
+              "选二",
+              "选第二个",
+              "二号",
+              "美学"
+            ],
+            [
+              "第三个",
+              "选三",
+              "选第三个",
+              "三号",
+              "民俗"
+            ],
+            [
+              "第四个",
+              "选四",
+              "选第四个",
+              "四号",
+              "未来"
+            ]
+          ],
+          "answer_idx": 1,
+          "voice_keywords": [
+            "帝国余晖美学",
+            "第二个",
+            "选二",
+            "选第二个",
+            "二号"
+          ],
+          "blackboard_note": "Biarritz体现了美好年代（Belle Époque）的繁复美学与帝国怀旧。",
+          "field_cue": "看那些礁石上的宫殿建筑，与大西洋狂浪形成的剧烈反差。",
+          "q_audio": "./audio/quiz/tri_12_countryside_villages_q08_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_12_countryside_villages_q08_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_12_countryside_villages_q08_k0.mp3",
+              "./audio/quiz/tri_12_countryside_villages_q08_k1.mp3",
+              "./audio/quiz/tri_12_countryside_villages_q08_k2.mp3",
+              "./audio/quiz/tri_12_countryside_villages_q08_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_12_countryside_villages_q08_e.mp3",
+          "b_audio": "./audio/quiz/tri_12_countryside_villages_q08_b.mp3"
+        },
+        {
+          "id": "tri_12_countryside_villages_q09",
+          "act_idx": 3,
+          "tag": "摩尔余韵",
+          "prompt": "安达卢西亚白镇窗户上的铁栅栏（Reja）体现了哪种文化残留？",
+          "choices": [
+            "摩尔文化残留",
+            "古罗马法治观念",
+            "大航海冒险精神",
+            "现代工业化装饰"
+          ],
+          "choice_keywords": [
+            "摩尔文化残留",
+            "古罗马法治",
+            "大航海精神",
+            "现代工业化"
+          ],
+          "choice_aliases": [
+            [
+              "摩尔文化残留",
+              "第二个",
+              "选二",
+              "选第二个",
+              "二号",
+              "摩尔"
+            ],
+            [
+              "第一个",
+              "选一",
+              "选第一个",
+              "一号",
+              "罗马"
+            ],
+            [
+              "第三个",
+              "选三",
+              "选第三个",
+              "三号",
+              "航海"
+            ],
+            [
+              "第四个",
+              "选四",
+              "选第四个",
+              "四号",
+              "工业"
+            ]
+          ],
+          "answer_idx": 0,
+          "voice_keywords": [
+            "摩尔文化残留",
+            "第二个",
+            "选二",
+            "选第二个",
+            "二号"
+          ],
+          "blackboard_note": "Reja栅栏与小窗设计体现了摩尔式封闭建筑向地中海式开放生活的过渡。",
+          "field_cue": "注意白墙上挂满天竺葵的窗台，那厚重的铁栅栏就是分界线。",
+          "q_audio": "./audio/quiz/tri_12_countryside_villages_q09_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_12_countryside_villages_q09_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_12_countryside_villages_q09_k0.mp3",
+              "./audio/quiz/tri_12_countryside_villages_q09_k1.mp3",
+              "./audio/quiz/tri_12_countryside_villages_q09_k2.mp3",
+              "./audio/quiz/tri_12_countryside_villages_q09_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_12_countryside_villages_q09_e.mp3",
+          "b_audio": "./audio/quiz/tri_12_countryside_villages_q09_b.mp3"
+        }
+      ]
     }
   ],
   "daily_schedule": [
-    {
-      "day_num": 12,
-      "release_date": "2026-12-10",
-      "id": "tri_12_countryside_villages",
-      "code": "第十二课",
-      "country_label": "法 · 西 · 葡融通",
-      "short": "古堡、山海与冬日慢居：离开大城市的法西葡真乡野",
-      "title": "离开大城市的真欧洲：卢瓦尔古堡庄园、安达卢西亚白镇与杜罗河谷梯田",
-      "accent": "moss"
-    },
     {
       "day_num": 13,
       "release_date": "2026-12-11",
