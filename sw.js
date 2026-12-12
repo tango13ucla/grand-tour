@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'grand-tour-shell-v27';
+const SHELL_CACHE = 'grand-tour-shell-v28';
 const IMMUTABLE_CACHE = 'grand-tour-immutable-v1';
 const MEDIA_CACHE = 'grand-tour-media-v6';
 const SHELL_URLS = [
@@ -105,18 +105,35 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // 0ms Instant Launch (Stale-While-Revalidate) for HTML shell, manifest & tour_data.json
+  // Fast Network-First (2.2s timeout -> offline cache fallback) for HTML shell & tour_data.json so daily lessons appear on first paint
   const isDocNav = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
+  const isFreshTarget = isDocNav || url.pathname.endsWith('/data/tour_data.json');
   e.respondWith(
     caches.open(SHELL_CACHE).then(async (c) => {
       const matchKey = isDocNav ? './index.html' : req;
-      const cached = await c.match(matchKey, { ignoreSearch: isDocNav });
       const netFetch = fetch(isDocNav ? './index.html' : req, { cache: 'no-cache' })
         .then((res) => {
-          if (res && res.status === 200) c.put(matchKey, res.clone()).catch(() => {});
-          return res;
+          if (res && res.status === 200) {
+            c.put(matchKey, res.clone()).catch(() => {});
+            if (isDocNav) c.put('./', res.clone()).catch(() => {});
+            return res;
+          }
+          return null;
         })
         .catch(() => null);
+      const cached = await c.match(matchKey, { ignoreSearch: isDocNav });
+      if (isFreshTarget) {
+        if (!cached) {
+          const fresh = await netFetch;
+          if (fresh) return fresh;
+          return fetch(req);
+        }
+        const timer = new Promise((resolve) => setTimeout(() => resolve(null), 2200));
+        const winner = await Promise.race([netFetch, timer]);
+        if (winner) return winner;
+        e.waitUntil(netFetch);
+        return cached;
+      }
       if (cached) {
         e.waitUntil(netFetch);
         return cached;
