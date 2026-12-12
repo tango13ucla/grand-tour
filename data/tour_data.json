@@ -2,7 +2,7 @@
   "schema": "grand-tour/6.0",
   "title": "行途",
   "subtitle": "法 · 西 · 葡三国融通声画大学课",
-  "updated_at": "2026-12-11",
+  "updated_at": "2026-12-12",
   "course_meta": {
     "country": "法 · 西 · 葡",
     "semester_title": "法西葡通识课",
@@ -14592,19 +14592,1049 @@
           "b_audio": "./audio/quiz/tri_13_live_2026_q09_b.mp3"
         }
       ]
+    },
+    {
+      "id": "tri_14_twelve_moments",
+      "day_num": 14,
+      "release_date": "2026-12-12",
+      "country_id": "trination",
+      "country_label": "法 · 西 · 葡融通",
+      "code": "第十四课",
+      "stage": "WHY + WHAT",
+      "short": "站在旧世界西端回望中美日：最值得印证的十二瞬间",
+      "title": "站在旧世界西端回望中美日：法西葡最值得亲眼印证的十二个鸡皮疙瘩瞬间",
+      "sub": "全学期三国大融通压轴盘点，把四百年历史压缩进站在现场就会发亮的瞬间",
+      "cover": "./img/pt_belem.jpg",
+      "act_covers": [
+        "./img/c02_07.jpg",
+        "./img/es_alhambra.jpg",
+        "./img/pt_carmo.jpg",
+        "./img/fr_lyon.jpg",
+        "./img/pt_siza.jpg"
+      ],
+      "accent": "ochre",
+      "pass_ratio": 0.75,
+      "audio": "./audio/course_tri_14_twelve_moments.mp3",
+      "duration_sec": 1865.4,
+      "acts": [
+        {
+          "id": "tri_14_twelve_moments_a1",
+          "short": "一·东西共振三瞬间",
+          "title": "东西方在欧陆最西端的灵魂击掌：从橘园睡莲到南蛮屏风的留白真相",
+          "cover": "./img/c02_07.jpg",
+          "start": 0.5,
+          "blackboard": {
+            "thesis": "所谓西方文明的现代性，本质上是一场与东方审美的跨时空偷情与深度误读。",
+            "points": [
+              "莫奈睡莲的环形包裹感是禅宗圆相的物理化身",
+              "南蛮屏风见证了全球化第一张自拍里的文化傲慢与好奇",
+              "西扎建筑的极简白并非虚无而是光影的精准捕获"
+            ],
+            "field_cue": "盯着橘园第二间展厅睡莲墙面那块看似没画完的淡紫色，以及南蛮屏风上葡萄牙人那夸张如气球的灯笼裤褶皱。"
+          }
+        },
+        {
+          "id": "tri_14_twelve_moments_a2",
+          "short": "二·王权崩塌三瞬间",
+          "title": "二·王权崩塌三瞬间：高跟鞋、小镜子与狮子庭院的流水",
+          "cover": "./img/es_alhambra.jpg",
+          "start": 376.4,
+          "blackboard": {
+            "thesis": "专制王权的巅峰时刻，本质是一场精密的声光电剧场表演，而其崩塌往往始于权力视角的倒错与审美过载。",
+            "points": [
+              "凡尔赛镜厅的红底鞋是路易十四用审美消费驯服贵族的政治陷阱",
+              "普拉多《宫娥》深处的小镜子破译了王权从凝视者降格为被凝视者的危机",
+              "阿尔罕布拉宫狮子庭院的流水预言了极致精细审美伴随的帝国猝亡"
+            ],
+            "field_cue": "在 Galerie des Glaces 贴着镜面看向地砖，在 El Prado 站在 Las Meninas 三米外直视画布中央的那面微光镜子，在 Alhambra 的 Patio de los Leones 蹲下听水道水流撞击声。"
+          }
+        },
+        {
+          "id": "tri_14_twelve_moments_a3",
+          "short": "三·公民觉醒三瞬间",
+          "title": "公民觉醒的三次阵痛：铺路石、弹坑墙与嵌在枪口里的康乃馨",
+          "cover": "./img/pt_carmo.jpg",
+          "start": 766.5,
+          "blackboard": {
+            "thesis": "公民觉醒从来不是抽象的口号，而是当个体选择不再向极权与教条俯首时，在城市肌理上留下的不可抚平的物理伤痕与文明契约。",
+            "points": [
+              "巴黎索邦的撬石板：法国将街头变成哲学讲坛，把政治抗争升华为对终极人性的终极质问。",
+              "巴塞罗那的凹凸墙： Sant Felip Neri 广场墙上的弹坑与孩童欢笑共存，揭示了记忆抗衡遗忘的公民韧性。",
+              "里斯本的无顶修道院：康乃馨塞进枪口与露天哥特骨架，见证了用最温柔的方式完成最彻底的制度切割。"
+            ],
+            "field_cue": "站在巴塞罗那 Plaça de Sant Felip Neri 墙下抚摸 1938 年弹片凿出的石坑，仰望里斯本 Convento do Carmo 没有穹顶的哥特骨架。"
+          }
+        },
+        {
+          "id": "tri_14_twelve_moments_a4",
+          "short": "四·硬核人间三瞬间",
+          "title": "暗道、酒馆与下水：法西葡隐藏在市井烟火里的生存韧性",
+          "cover": "./img/fr_lyon.jpg",
+          "start": 1189.4,
+          "blackboard": {
+            "thesis": "文明最真实的力量不在宏大的宫殿与广场，而藏在对抗统治的建筑暗道与把贫瘠食材做成绝味下水的市井韧性里。",
+            "points": [
+              "里昂 Traboules 穿楼暗道：从丝绸工人逃税防雨到二战地下抵抗运动的血脉通道",
+              "巴斯克 Txikiteo 巡吧文化：用竹签与 Pintxos 构筑的自治社区平权纽带",
+              "波尔图 Tripas 炖牛肚：把精肉奉献给军队远征、自己用下水活出尊严的城市骨气"
+            ],
+            "field_cue": "站在里昂 Vieux Lyon 昏暗的 Traboule 暗道拐角听雨声，在圣塞巴斯蒂安老区吧台踩着满地纸巾嚼着 Pintxos，在波尔图 Dom Luís I 铁桥下看着杜罗河落日咽下热腾腾的白豆炖牛肚。"
+          }
+        },
+        {
+          "id": "tri_14_twelve_moments_a5",
+          "short": "五·带回家的立体眼镜",
+          "title": "带回家的立体眼镜：站在旧世界西端重审中美日",
+          "cover": "./img/pt_siza.jpg",
+          "start": 1538.7,
+          "blackboard": {
+            "thesis": "真正的跨文明体验不是去验证偏见，而是获得一副重新审视自身生活与时代病症的立体眼镜。",
+            "points": [
+              "以法西葡的百年耐心与观念烈火，解构美式算法效率与日式极端克制",
+              "在 Saudade 的忧郁与 Duende 的激情中，重获对生命无用之美的感知力",
+              "当时代陷入 AI 带来的速成焦虑，旧世界的沉淀构筑了人类最后的文明防线"
+            ],
+            "field_cue": "站在 Portugal 的 Cabo da Roca 悬崖边，盯住那座面向大西洋的十字架石碑，石碑上刻着 Camões 的诗句：陆地在此结束，海洋在此开始。"
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "s": 0.45,
+          "e": 32.11,
+          "spk": "W"
+        },
+        {
+          "s": 32.36,
+          "e": 61.49,
+          "spk": "D"
+        },
+        {
+          "s": 61.74,
+          "e": 95.58,
+          "spk": "X"
+        },
+        {
+          "s": 95.83,
+          "e": 115.91,
+          "spk": "W"
+        },
+        {
+          "s": 116.16,
+          "e": 143.46,
+          "spk": "D"
+        },
+        {
+          "s": 143.71,
+          "e": 147.24,
+          "spk": "X"
+        },
+        {
+          "s": 147.49,
+          "e": 170.56,
+          "spk": "D"
+        },
+        {
+          "s": 170.81,
+          "e": 196.86,
+          "spk": "W"
+        },
+        {
+          "s": 197.11,
+          "e": 224.76,
+          "spk": "X"
+        },
+        {
+          "s": 225.01,
+          "e": 240.05,
+          "spk": "W"
+        },
+        {
+          "s": 240.3,
+          "e": 264.44,
+          "spk": "D"
+        },
+        {
+          "s": 264.69,
+          "e": 290.87,
+          "spk": "X"
+        },
+        {
+          "s": 291.12,
+          "e": 309.51,
+          "spk": "W"
+        },
+        {
+          "s": 309.76,
+          "e": 335.28,
+          "spk": "D"
+        },
+        {
+          "s": 335.53,
+          "e": 353.83,
+          "spk": "X"
+        },
+        {
+          "s": 354.08,
+          "e": 375.57,
+          "spk": "W"
+        },
+        {
+          "s": 376.37,
+          "e": 398.34,
+          "spk": "W"
+        },
+        {
+          "s": 398.59,
+          "e": 423.25,
+          "spk": "D"
+        },
+        {
+          "s": 423.5,
+          "e": 451.15,
+          "spk": "X"
+        },
+        {
+          "s": 451.4,
+          "e": 478.51,
+          "spk": "W"
+        },
+        {
+          "s": 478.76,
+          "e": 507.8,
+          "spk": "D"
+        },
+        {
+          "s": 508.05,
+          "e": 528.27,
+          "spk": "X"
+        },
+        {
+          "s": 528.52,
+          "e": 557.9,
+          "spk": "W"
+        },
+        {
+          "s": 558.15,
+          "e": 581.9,
+          "spk": "D"
+        },
+        {
+          "s": 582.15,
+          "e": 609.87,
+          "spk": "X"
+        },
+        {
+          "s": 610.12,
+          "e": 632.82,
+          "spk": "W"
+        },
+        {
+          "s": 633.07,
+          "e": 661.4,
+          "spk": "D"
+        },
+        {
+          "s": 661.65,
+          "e": 691.34,
+          "spk": "X"
+        },
+        {
+          "s": 691.59,
+          "e": 713.09,
+          "spk": "W"
+        },
+        {
+          "s": 713.34,
+          "e": 738.41,
+          "spk": "D"
+        },
+        {
+          "s": 738.66,
+          "e": 765.68,
+          "spk": "X"
+        },
+        {
+          "s": 766.48,
+          "e": 791.41,
+          "spk": "W"
+        },
+        {
+          "s": 791.66,
+          "e": 847.13,
+          "spk": "D"
+        },
+        {
+          "s": 847.38,
+          "e": 893.65,
+          "spk": "X"
+        },
+        {
+          "s": 893.9,
+          "e": 911.03,
+          "spk": "W"
+        },
+        {
+          "s": 911.28,
+          "e": 970.09,
+          "spk": "X"
+        },
+        {
+          "s": 970.34,
+          "e": 1017.0,
+          "spk": "D"
+        },
+        {
+          "s": 1017.25,
+          "e": 1036.28,
+          "spk": "W"
+        },
+        {
+          "s": 1036.53,
+          "e": 1083.46,
+          "spk": "X"
+        },
+        {
+          "s": 1083.71,
+          "e": 1127.32,
+          "spk": "D"
+        },
+        {
+          "s": 1127.57,
+          "e": 1160.88,
+          "spk": "W"
+        },
+        {
+          "s": 1161.13,
+          "e": 1188.63,
+          "spk": "X"
+        },
+        {
+          "s": 1189.43,
+          "e": 1215.72,
+          "spk": "W"
+        },
+        {
+          "s": 1215.97,
+          "e": 1241.7,
+          "spk": "D"
+        },
+        {
+          "s": 1241.95,
+          "e": 1268.23,
+          "spk": "X"
+        },
+        {
+          "s": 1268.48,
+          "e": 1292.81,
+          "spk": "D"
+        },
+        {
+          "s": 1293.06,
+          "e": 1310.81,
+          "spk": "W"
+        },
+        {
+          "s": 1311.06,
+          "e": 1341.98,
+          "spk": "X"
+        },
+        {
+          "s": 1342.23,
+          "e": 1371.51,
+          "spk": "D"
+        },
+        {
+          "s": 1371.76,
+          "e": 1396.51,
+          "spk": "W"
+        },
+        {
+          "s": 1396.76,
+          "e": 1426.84,
+          "spk": "X"
+        },
+        {
+          "s": 1427.09,
+          "e": 1457.96,
+          "spk": "D"
+        },
+        {
+          "s": 1458.21,
+          "e": 1463.58,
+          "spk": "W"
+        },
+        {
+          "s": 1463.83,
+          "e": 1488.98,
+          "spk": "X"
+        },
+        {
+          "s": 1489.23,
+          "e": 1516.15,
+          "spk": "D"
+        },
+        {
+          "s": 1516.4,
+          "e": 1537.87,
+          "spk": "W"
+        },
+        {
+          "s": 1538.67,
+          "e": 1573.88,
+          "spk": "W"
+        },
+        {
+          "s": 1574.13,
+          "e": 1618.6,
+          "spk": "D"
+        },
+        {
+          "s": 1618.85,
+          "e": 1663.88,
+          "spk": "X"
+        },
+        {
+          "s": 1664.13,
+          "e": 1703.76,
+          "spk": "W"
+        },
+        {
+          "s": 1703.91,
+          "e": 1739.45,
+          "spk": "D"
+        },
+        {
+          "s": 1739.6,
+          "e": 1779.04,
+          "spk": "X"
+        },
+        {
+          "s": 1779.19,
+          "e": 1810.31,
+          "spk": "W"
+        },
+        {
+          "s": 1810.46,
+          "e": 1841.98,
+          "spk": "D"
+        },
+        {
+          "s": 1842.13,
+          "e": 1863.63,
+          "spk": "X"
+        }
+      ],
+      "film": null,
+      "quiz": [
+        {
+          "id": "tri_14_twelve_moments_q01",
+          "act_idx": 0,
+          "tag": "跨时空误读",
+          "prompt": "莫奈晚年创作巴黎橘园美术馆的《睡莲》时，为何意外撞见了东方禅宗的意境与现代感？",
+          "choices": [
+            "远赴日本亲自游历禅寺",
+            "复刻中国水墨传统笔法",
+            "浮世绘误读与光实验",
+            "遵循法国王室的定制要求"
+          ],
+          "choice_keywords": [
+            "亲赴日本游历禅寺",
+            "复刻中国水墨笔法",
+            "浮世绘误读与光实验",
+            "遵循王室定制要求"
+          ],
+          "choice_aliases": [
+            [
+              "亲赴日本",
+              "去过日本",
+              "游历禅寺",
+              "实地采风"
+            ],
+            [
+              "复刻中国水墨",
+              "中国水墨画",
+              "模仿水墨笔法",
+              "中国画法"
+            ],
+            [
+              "浮世绘误读与光实验",
+              "浮世绘误读",
+              "光影实验",
+              "浮世绘误读与光影实验",
+              "视力扭曲",
+              "光的视觉实验"
+            ],
+            [
+              "王室定制",
+              "宫廷要求",
+              "国王定制",
+              "官方任务"
+            ]
+          ],
+          "answer_idx": 2,
+          "voice_keywords": [
+            "浮世绘误读与光实验",
+            "浮世绘误读",
+            "光影实验",
+            "浮世绘误读与光影实验",
+            "视力扭曲"
+          ],
+          "blackboard_note": "莫奈睡莲：西方现代性本质上是一场与东方审美的跨时空误读。",
+          "field_cue": "盯着橘园展厅睡莲墙面那块看似没画完的淡紫色油彩看五分钟。",
+          "q_audio": "./audio/quiz/tri_14_twelve_moments_q01_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_14_twelve_moments_q01_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_14_twelve_moments_q01_k0.mp3",
+              "./audio/quiz/tri_14_twelve_moments_q01_k1.mp3",
+              "./audio/quiz/tri_14_twelve_moments_q01_k2.mp3",
+              "./audio/quiz/tri_14_twelve_moments_q01_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_14_twelve_moments_q01_e.mp3",
+          "b_audio": "./audio/quiz/tri_14_twelve_moments_q01_b.mp3"
+        },
+        {
+          "id": "tri_14_twelve_moments_q02",
+          "act_idx": 0,
+          "tag": "南蛮双重凝视",
+          "prompt": "葡萄牙里斯本博物馆收藏的南蛮屏风，记录了怎样荒谬而深刻的历史讽刺？",
+          "choices": [
+            "日画偷拍后买回挂墙",
+            "葡人相机记录宫廷",
+            "法传教士伪造海图",
+            "明朝画师绘远航图"
+          ],
+          "choice_keywords": [
+            "日画偷拍后买回挂墙",
+            "葡人相机记录宫廷",
+            "法传教士伪造海图",
+            "明朝画师绘远航图"
+          ],
+          "choice_aliases": [
+            [
+              "日画偷拍后买回挂墙",
+              "日画偷拍买回挂墙",
+              "偷拍买回家",
+              "买回屏风",
+              "双重凝视屏风"
+            ],
+            [
+              "用相机记录",
+              "摄影记录",
+              "葡萄牙相机",
+              "拍照留存"
+            ],
+            [
+              "伪造海图",
+              "法国伪造",
+              "地图造假",
+              "虚假海图"
+            ],
+            [
+              "明朝画师",
+              "绘制远航",
+              "明代海图",
+              "中国画师"
+            ]
+          ],
+          "answer_idx": 0,
+          "voice_keywords": [
+            "日画偷拍后买回挂墙",
+            "日画偷拍买回挂墙",
+            "偷拍买回家",
+            "买回屏风",
+            "双重凝视屏风"
+          ],
+          "blackboard_note": "南蛮屏风：全球化第一张自拍里的双重凝视与文化讽刺。",
+          "field_cue": "在里斯本博物馆仔细看屏风上葡萄牙人那夸张如气球的灯笼裤褶皱。",
+          "q_audio": "./audio/quiz/tri_14_twelve_moments_q02_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_14_twelve_moments_q02_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_14_twelve_moments_q02_k0.mp3",
+              "./audio/quiz/tri_14_twelve_moments_q02_k1.mp3",
+              "./audio/quiz/tri_14_twelve_moments_q02_k2.mp3",
+              "./audio/quiz/tri_14_twelve_moments_q02_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_14_twelve_moments_q02_e.mp3",
+          "b_audio": "./audio/quiz/tri_14_twelve_moments_q02_b.mp3"
+        },
+        {
+          "id": "tri_14_twelve_moments_q03",
+          "act_idx": 1,
+          "tag": "剧场政治陷阱",
+          "prompt": "路易十四要求凡尔赛宫贵族穿红底高跟鞋，其背后的精细政治意图是什么？",
+          "choices": [
+            "普及法兰西皮革业",
+            "审美消费驯服贵族",
+            "掩盖身材矮小缺陷",
+            "方便在镜厅跳舞蹈"
+          ],
+          "choice_keywords": [
+            "普及法兰西皮革业",
+            "审美消费驯服贵族",
+            "掩盖身材矮小缺陷",
+            "方便在镜厅跳舞蹈"
+          ],
+          "choice_aliases": [
+            [
+              "普及皮革",
+              "发展皮革业",
+              "法国皮鞋",
+              "推销皮革"
+            ],
+            [
+              "审美消费驯服贵族",
+              "消费驯服",
+              "贵族内卷",
+              "剧场政治",
+              "红底鞋陷阱"
+            ],
+            [
+              "掩盖矮小",
+              "纯粹增高",
+              "身高缺陷",
+              "增高鞋"
+            ],
+            [
+              "方便跳舞",
+              "镜厅舞蹈",
+              "巴洛克舞蹈",
+              "舞蹈需求"
+            ]
+          ],
+          "answer_idx": 1,
+          "voice_keywords": [
+            "审美消费驯服贵族",
+            "消费驯服",
+            "贵族内卷",
+            "剧场政治",
+            "红底鞋陷阱"
+          ],
+          "blackboard_note": "凡尔赛红底鞋：用精密的审美消费与剧场政治驯服贵族。",
+          "field_cue": "站在凡尔赛宫镜厅贴着镜面看向地砖上当年高跟鞋踩过的痕迹。",
+          "q_audio": "./audio/quiz/tri_14_twelve_moments_q03_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_14_twelve_moments_q03_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_14_twelve_moments_q03_k0.mp3",
+              "./audio/quiz/tri_14_twelve_moments_q03_k1.mp3",
+              "./audio/quiz/tri_14_twelve_moments_q03_k2.mp3",
+              "./audio/quiz/tri_14_twelve_moments_q03_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_14_twelve_moments_q03_e.mp3",
+          "b_audio": "./audio/quiz/tri_14_twelve_moments_q03_b.mp3"
+        },
+        {
+          "id": "tri_14_twelve_moments_q04",
+          "act_idx": 1,
+          "tag": "凝视权力的倒错",
+          "prompt": "普拉多博物馆镇馆之宝《宫娥》深处那面微光小镜子，暗含了怎样的王权危机？",
+          "choices": [
+            "证明采光技术先进",
+            "讽刺宫廷小丑冒犯",
+            "暗示取得美洲金矿",
+            "凝视者降格为被凝视"
+          ],
+          "choice_keywords": [
+            "证明采光技术先进",
+            "讽刺宫廷小丑冒犯",
+            "暗示取得美洲金矿",
+            "凝视者降格为被凝视"
+          ],
+          "choice_aliases": [
+            [
+              "采光技术",
+              "证明采光",
+              "透光先进",
+              "光学技术"
+            ],
+            [
+              "小丑冒犯",
+              "讽刺小丑",
+              "宫廷杂耍",
+              "小丑戏谑"
+            ],
+            [
+              "美洲金矿",
+              "掠夺黄金",
+              "美洲白银",
+              "帝国财政"
+            ],
+            [
+              "凝视者降格为被凝视",
+              "降格被凝视",
+              "王权视角倒错",
+              "被凝视客体",
+              "镜子危机"
+            ]
+          ],
+          "answer_idx": 3,
+          "voice_keywords": [
+            "凝视者降格为被凝视",
+            "降格被凝视",
+            "王权视角倒错",
+            "被凝视客体",
+            "镜子危机"
+          ],
+          "blackboard_note": "宫娥小镜子：专制王权从凝视的主宰降格为历史被凝视的客体。",
+          "field_cue": "站在普拉多博物馆《宫娥》三米外直视画布中央那面发着微光的镜子。",
+          "q_audio": "./audio/quiz/tri_14_twelve_moments_q04_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_14_twelve_moments_q04_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_14_twelve_moments_q04_k0.mp3",
+              "./audio/quiz/tri_14_twelve_moments_q04_k1.mp3",
+              "./audio/quiz/tri_14_twelve_moments_q04_k2.mp3",
+              "./audio/quiz/tri_14_twelve_moments_q04_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_14_twelve_moments_q04_e.mp3",
+          "b_audio": "./audio/quiz/tri_14_twelve_moments_q04_b.mp3"
+        },
+        {
+          "id": "tri_14_twelve_moments_q05",
+          "act_idx": 2,
+          "tag": "不抹平伤痕",
+          "prompt": "在巴塞罗那圣菲利普内里广场的弹坑墙下，市民展现了怎样独特的公民觉醒与韧性？",
+          "choices": [
+            "保留弹坑让孩童踢球",
+            "拆毁旧墙建纪念碑",
+            "用金箔填补做艺术",
+            "封锁广场严禁靠近"
+          ],
+          "choice_keywords": [
+            "保留弹坑让孩童踢球",
+            "拆毁旧墙建纪念碑",
+            "用金箔填补做艺术",
+            "封锁广场严禁靠近"
+          ],
+          "choice_aliases": [
+            [
+              "保留弹坑让孩童踢球",
+              "保留弹坑踢球",
+              "孩童踢球",
+              "保留伤痕",
+              "弹坑下踢球"
+            ],
+            [
+              "拆墙建碑",
+              "拆毁旧墙",
+              "重建纪念碑",
+              "立纪念碑"
+            ],
+            [
+              "金箔填补",
+              "金箔修补",
+              "艺术加工",
+              "金箔修复"
+            ],
+            [
+              "封锁广场",
+              "严禁靠近",
+              "围封遗址",
+              "禁止进入"
+            ]
+          ],
+          "answer_idx": 0,
+          "voice_keywords": [
+            "保留弹坑让孩童踢球",
+            "保留弹坑踢球",
+            "孩童踢球",
+            "保留伤痕",
+            "弹坑下踢球"
+          ],
+          "blackboard_note": "巴塞罗那凹凸墙：不抹平伤痕，亦不被仇恨吞噬的公民韧性。",
+          "field_cue": "站在圣菲利普内里广场墙下抚摸 1938 年弹片凿出的深坑。",
+          "q_audio": "./audio/quiz/tri_14_twelve_moments_q05_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_14_twelve_moments_q05_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_14_twelve_moments_q05_k0.mp3",
+              "./audio/quiz/tri_14_twelve_moments_q05_k1.mp3",
+              "./audio/quiz/tri_14_twelve_moments_q05_k2.mp3",
+              "./audio/quiz/tri_14_twelve_moments_q05_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_14_twelve_moments_q05_e.mp3",
+          "b_audio": "./audio/quiz/tri_14_twelve_moments_q05_b.mp3"
+        },
+        {
+          "id": "tri_14_twelve_moments_q06",
+          "act_idx": 2,
+          "tag": "无顶教堂隐喻",
+          "prompt": "里斯本的无顶卡尔莫修道院遗址，为何能成为葡萄牙公民精神的最高隐喻？",
+          "choices": [
+            "展现哥特建筑缺钱",
+            "纪念大地震后重建",
+            "不被教条遮蔽天空",
+            "象征海军控制大洋"
+          ],
+          "choice_keywords": [
+            "展现哥特建筑缺钱",
+            "纪念大地震后重建",
+            "不被教条遮蔽天空",
+            "象征海军控制大洋"
+          ],
+          "choice_aliases": [
+            [
+              "哥特缺钱",
+              "建筑缺钱",
+              "资金匮乏",
+              "没钱盖顶"
+            ],
+            [
+              "大地震重建",
+              "地震纪念",
+              "重建遗址",
+              "纪念地震"
+            ],
+            [
+              "不被教条遮蔽天空",
+              "直面苍穹",
+              "无顶隐喻",
+              "不遮蔽天空",
+              "破除教条"
+            ],
+            [
+              "海军控制大洋",
+              "控制海洋",
+              "海权象征",
+              "大航海纪念"
+            ]
+          ],
+          "answer_idx": 2,
+          "voice_keywords": [
+            "不被教条遮蔽天空",
+            "直面苍穹",
+            "无顶隐喻",
+            "不遮蔽天空",
+            "破除教条"
+          ],
+          "blackboard_note": "无顶修道院：苍穹之下，才是直面真实的自由公民社会。",
+          "field_cue": "仰望里斯本卡尔莫修道院没有穹顶的哥特石柱骨架与蓝天。",
+          "q_audio": "./audio/quiz/tri_14_twelve_moments_q06_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_14_twelve_moments_q06_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_14_twelve_moments_q06_k0.mp3",
+              "./audio/quiz/tri_14_twelve_moments_q06_k1.mp3",
+              "./audio/quiz/tri_14_twelve_moments_q06_k2.mp3",
+              "./audio/quiz/tri_14_twelve_moments_q06_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_14_twelve_moments_q06_e.mp3",
+          "b_audio": "./audio/quiz/tri_14_twelve_moments_q06_b.mp3"
+        },
+        {
+          "id": "tri_14_twelve_moments_q07",
+          "act_idx": 3,
+          "tag": "地下城市防线",
+          "prompt": "法国里昂老城特殊的穿楼暗道 Traboules，在历史演变中承担了怎样的硬核使命？",
+          "choices": [
+            "贵族避暑藏宝暗室",
+            "罗马遗留排水系统",
+            "主教宣教秘密通道",
+            "工人运货与抗争通道"
+          ],
+          "choice_keywords": [
+            "贵族避暑藏宝暗室",
+            "罗马遗留排水系统",
+            "主教宣教秘密通道",
+            "工人运货与抗争通道"
+          ],
+          "choice_aliases": [
+            [
+              "贵族藏宝",
+              "避暑暗室",
+              "贵族私道",
+              "藏宝通道"
+            ],
+            [
+              "罗马排水",
+              "排水系统",
+              "罗马遗迹",
+              "古罗马下水"
+            ],
+            [
+              "主教宣教",
+              "宣教秘密通道",
+              "教会暗道",
+              "秘密密道"
+            ],
+            [
+              "工人运货与抗争通道",
+              "丝绸防雨",
+              "工人巷战通道",
+              "二战抵抗通道",
+              "穿楼暗道"
+            ]
+          ],
+          "answer_idx": 3,
+          "voice_keywords": [
+            "工人运货与抗争通道",
+            "丝绸防雨",
+            "工人巷战通道",
+            "二战抵抗通道",
+            "穿楼暗道"
+          ],
+          "blackboard_note": "里昂暗道：把建筑变成反抗极权与守护生计的城市地下防线。",
+          "field_cue": "站在里昂老城昏暗的穿楼暗道拐角推开木门听檐下雨声。",
+          "q_audio": "./audio/quiz/tri_14_twelve_moments_q07_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_14_twelve_moments_q07_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_14_twelve_moments_q07_k0.mp3",
+              "./audio/quiz/tri_14_twelve_moments_q07_k1.mp3",
+              "./audio/quiz/tri_14_twelve_moments_q07_k2.mp3",
+              "./audio/quiz/tri_14_twelve_moments_q07_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_14_twelve_moments_q07_e.mp3",
+          "b_audio": "./audio/quiz/tri_14_twelve_moments_q07_b.mp3"
+        },
+        {
+          "id": "tri_14_twelve_moments_q08",
+          "act_idx": 3,
+          "tag": "下水里的骨气",
+          "prompt": "波尔图市民自称吃牛肚的人，这道著名的白豆炖牛肚背后镌刻着怎样硬核的城市尊严？",
+          "choices": [
+            "模仿凡尔赛宫廷御膳",
+            "奉献精肉用下水自强",
+            "美洲引入的烹饪秘方",
+            "清教徒节俭饮食习惯"
+          ],
+          "choice_keywords": [
+            "模仿凡尔赛宫廷御膳",
+            "奉献精肉用下水自强",
+            "美洲引入的烹饪秘方",
+            "清教徒节俭饮食习惯"
+          ],
+          "choice_aliases": [
+            [
+              "凡尔赛御膳",
+              "模仿法餐",
+              "宫廷菜式",
+              "模仿御膳"
+            ],
+            [
+              "奉献精肉用下水自强",
+              "奉献前线用下水",
+              "吃牛肚的人",
+              "献出好肉吃下水",
+              "牛肚尊严"
+            ],
+            [
+              "美洲秘方",
+              "大航海秘方",
+              "美洲引入",
+              "进口菜谱"
+            ],
+            [
+              "清教徒节俭",
+              "节俭饮食",
+              "清约习惯",
+              "宗教节俭"
+            ]
+          ],
+          "answer_idx": 1,
+          "voice_keywords": [
+            "奉献精肉用下水自强",
+            "奉献前线用下水",
+            "吃牛肚的人",
+            "献出好肉吃下水",
+            "牛肚尊严"
+          ],
+          "blackboard_note": "波尔图炖牛肚：奉献精肉给远征军队，用下水活出坚韧尊严。",
+          "field_cue": "在波尔图铁桥下看着杜罗河落日咽下热腾腾的白豆炖牛肚。",
+          "q_audio": "./audio/quiz/tri_14_twelve_moments_q08_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_14_twelve_moments_q08_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_14_twelve_moments_q08_k0.mp3",
+              "./audio/quiz/tri_14_twelve_moments_q08_k1.mp3",
+              "./audio/quiz/tri_14_twelve_moments_q08_k2.mp3",
+              "./audio/quiz/tri_14_twelve_moments_q08_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_14_twelve_moments_q08_e.mp3",
+          "b_audio": "./audio/quiz/tri_14_twelve_moments_q08_b.mp3"
+        },
+        {
+          "id": "tri_14_twelve_moments_q09",
+          "act_idx": 4,
+          "tag": "重获有限性尊严",
+          "prompt": "在算法与效率主导的现代时代，葡萄牙的 Saudade 忧郁与法朵吟唱为人类文明保留了什么？",
+          "choices": [
+            "接纳有限性的尊严",
+            "提升生产力思维模型",
+            "否定现代科技的思想",
+            "吸引投资的商业包装"
+          ],
+          "choice_keywords": [
+            "接纳有限性的尊严",
+            "提升生产力思维模型",
+            "否定现代科技的思想",
+            "吸引投资的商业包装"
+          ],
+          "choice_aliases": [
+            [
+              "接纳有限性的尊严",
+              "有限性尊严",
+              "Saudade尊严",
+              "接纳有限性",
+              "衰落的尊严"
+            ],
+            [
+              "生产力模型",
+              "思维模型",
+              "提升效率",
+              "效率工具"
+            ],
+            [
+              "否定科技",
+              "反科技思想",
+              "卢德主义",
+              "抵制现代科技"
+            ],
+            [
+              "商业包装",
+              "吸引投资",
+              "旅游宣传",
+              "商业卖点"
+            ]
+          ],
+          "answer_idx": 0,
+          "voice_keywords": [
+            "接纳有限性的尊严",
+            "有限性尊严",
+            "Saudade尊严",
+            "接纳有限性",
+            "衰落的尊严"
+          ],
+          "blackboard_note": "罗卡角与法朵：在算法焦虑时代，文明教给人类接纳有限性的尊严。",
+          "field_cue": "站在罗卡角悬崖边，盯住面向大西洋的十字架石碑与海浪撞击声。",
+          "q_audio": "./audio/quiz/tri_14_twelve_moments_q09_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_14_twelve_moments_q09_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_14_twelve_moments_q09_k0.mp3",
+              "./audio/quiz/tri_14_twelve_moments_q09_k1.mp3",
+              "./audio/quiz/tri_14_twelve_moments_q09_k2.mp3",
+              "./audio/quiz/tri_14_twelve_moments_q09_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_14_twelve_moments_q09_e.mp3",
+          "b_audio": "./audio/quiz/tri_14_twelve_moments_q09_b.mp3"
+        }
+      ]
     }
   ],
   "daily_schedule": [
-    {
-      "day_num": 14,
-      "release_date": "2026-12-12",
-      "id": "tri_14_twelve_moments",
-      "code": "第十四课",
-      "country_label": "法 · 西 · 葡融通",
-      "short": "站在旧世界西端回望中美日：最值得印证的十二瞬间",
-      "title": "站在旧世界西端回望中美日：法西葡最值得亲眼印证的十二个鸡皮疙瘩瞬间",
-      "accent": "ochre"
-    },
     {
       "day_num": 15,
       "release_date": "2026-12-13",
