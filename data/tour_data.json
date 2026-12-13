@@ -2,7 +2,7 @@
   "schema": "grand-tour/6.0",
   "title": "行途",
   "subtitle": "法 · 西 · 葡三国融通声画大学课",
-  "updated_at": "2026-12-12",
+  "updated_at": "2026-12-13",
   "course_meta": {
     "country": "法 · 西 · 葡",
     "semester_title": "法西葡通识课",
@@ -15632,19 +15632,1043 @@
           "b_audio": "./audio/quiz/tri_14_twelve_moments_q09_b.mp3"
         }
       ]
+    },
+    {
+      "id": "tri_15_wine_civilization",
+      "day_num": 15,
+      "release_date": "2026-12-13",
+      "country_id": "trination",
+      "country_label": "法 · 西 · 葡融通",
+      "code": "第十五课",
+      "stage": "WHY + WHAT",
+      "short": "三杯酒里的西欧史：波尔多、里奥哈与波特酒江湖",
+      "title": "三杯酒里的西欧权谋史：波尔多酒堡、西班牙里奥哈与葡萄牙杜罗波特酒",
+      "sub": "不是品酒装腔课，用一杯酒拆穿英法百年战争、工业革命与欧洲风土秩序",
+      "cover": "./img/pt_porto.jpg",
+      "act_covers": [
+        "./img/fr_closluce.jpg",
+        "./img/es_basque.jpg",
+        "./img/pt_porto.jpg",
+        "./img/es_seville.jpg",
+        "./img/fr_lyon.jpg"
+      ],
+      "accent": "bengara",
+      "pass_ratio": 0.75,
+      "audio": "./audio/course_tri_15_wine_civilization.mp3",
+      "duration_sec": 1856.3,
+      "acts": [
+        {
+          "id": "tri_15_wine_civilization_a1",
+          "short": "一·波尔多与英法百年仇",
+          "title": "权谋酿造的波尔多：从英国殖民地到全球奢侈品护城河",
+          "cover": "./img/fr_closluce.jpg",
+          "start": 0.5,
+          "blackboard": {
+            "thesis": "波尔多红酒并非单纯的大地馈赠，而是英法百年恩怨与拿破仑三世权力意志共同铸就的金融产品。",
+            "points": [
+              "阿基坦的埃莉诺：一段婚姻如何让波尔多成为英国长达三百年的海外酒窖",
+              "1855分级制度：拿破仑三世如何用行政命令锁死葡萄酒的阶级跨越",
+              "风土的本质：从Médoc的碎石滩到全球硬通货的叙事霸权"
+            ],
+            "field_cue": "在Médoc酒庄盯住脚下那层厚厚的、灰白圆润的碎石，那是冰川时代的遗迹，也是支撑Château Lafite溢价数万倍的物理合法性。"
+          }
+        },
+        {
+          "id": "tri_15_wine_civilization_a2",
+          "short": "二·根瘤蚜浩劫与里奥哈崛起",
+          "title": "亡国灭种的虫灾与里奥哈的法式涅槃",
+          "cover": "./img/es_basque.jpg",
+          "start": 359.0,
+          "blackboard": {
+            "thesis": "里奥哈的荣耀并非西班牙的自发觉醒，而是法兰西文明在生物灭绝绝境下的借壳上市。",
+            "points": [
+              "Phylloxera根瘤蚜虫灾是欧洲农业史上的黑死病，彻底重塑了全球烈酒与葡萄酒版图",
+              "里奥哈的崛起本质上是波尔多酿酒师带着全套工业母机越过比利牛斯山的文化避难",
+              "橡木桶从波尔多的法式优雅到里奥哈的美式粗犷，体现了地缘政治对味觉的强制改造"
+            ],
+            "field_cue": "盯住里奥哈酒瓶上的金丝网（Alambrado），那是19世纪防伪工艺与阶级优越感的残余物理遗存。"
+          }
+        },
+        {
+          "id": "tri_15_wine_civilization_a3",
+          "short": "三·英法打仗造出波特酒",
+          "title": "波特酒的权谋余味：英法世仇与杜罗河的酒精同盟",
+          "cover": "./img/pt_porto.jpg",
+          "start": 705.2,
+          "blackboard": {
+            "thesis": "波特酒不是为了美味而诞生的艺术品，而是大英帝国在封锁法兰西喉咙时，用关税壁垒与白兰地暴力勾兑出的地缘政治代用品。",
+            "points": [
+              "1703年梅休因条约确立了以纺织品换葡萄牙红酒的贸易不对等框架",
+              "为抵抗大西洋风浪而添加的烈酒意外终止了发酵并保留了残糖",
+              "庞巴尔侯爵建立的杜罗河法定产区是人类历史上首次用行政边界定义风土"
+            ],
+            "field_cue": "在波尔图加亚新城的酒窖里，观察橡木桶上巨大的Sandeman斗篷黑影，那是英国资本在南欧土地上投下的幽灵。"
+          }
+        },
+        {
+          "id": "tri_15_wine_civilization_a4",
+          "short": "四·被严重低估的干雪莉",
+          "title": "被严重低估的干雪莉：莎士比亚的生命之水与安达卢西亚的酵母神迹",
+          "cover": "./img/es_seville.jpg",
+          "start": 1049.4,
+          "blackboard": {
+            "thesis": "雪莉酒不是一种甜腻的餐后酒，而是人类利用生物酵母与时间氧化，在极干环境中博弈出的液态地缘史。",
+            "points": [
+              "Solera 体系：一种拒绝年份崇拜、追求永恒连续性的液体档案馆",
+              "Flor 酵母膜：在死亡边缘呼吸，赋予 Fino 骨感与矿物质魂魄的自然奇迹",
+              "大英帝国的胃口：从海盗掠夺到全球贸易，雪莉如何从 Jerez 走向全世界"
+            ],
+            "field_cue": "走进 Jerez 的大酒窖，抬头看那像大教堂一样的挑高拱顶，低头看橡木桶上用白粉笔划下的神秘符号，那是酿酒师与酵母达成的百年契约。"
+          }
+        },
+        {
+          "id": "tri_15_wine_civilization_a5",
+          "short": "五·里昂博若莱与餐桌礼仪",
+          "title": "从里昂小馆到权力的餐桌：博若莱的营销与法兰西的阶层礼仪",
+          "cover": "./img/fr_lyon.jpg",
+          "start": 1485.7,
+          "blackboard": {
+            "thesis": "餐桌礼仪并非单纯的优雅，它是资产阶级在废除贵族头衔后，用以区分阶层、重塑权力的隐形壁垒。",
+            "points": [
+              "博若莱新酒：一场由物流速度包装出来的全球化平民营销神话",
+              "里昂之母：法国高级料理的源头并非男主厨，而是被丝绸商人赶出家门的劳动妇女",
+              "餐桌上的政治：从路易十四的公开进膳到现代布尔乔亚的繁文缛节"
+            ],
+            "field_cue": "在里昂老城的Bouchon餐馆，盯住那只瓶底极厚的Pot Lyonnais酒瓶，那是当年丝绸工人对抗雇主克扣酒水的物理遗存。"
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "s": 0.45,
+          "e": 26.16,
+          "spk": "W"
+        },
+        {
+          "s": 26.41,
+          "e": 55.01,
+          "spk": "X"
+        },
+        {
+          "s": 55.26,
+          "e": 88.67,
+          "spk": "D"
+        },
+        {
+          "s": 88.92,
+          "e": 110.55,
+          "spk": "W"
+        },
+        {
+          "s": 110.8,
+          "e": 146.83,
+          "spk": "D"
+        },
+        {
+          "s": 147.08,
+          "e": 180.5,
+          "spk": "X"
+        },
+        {
+          "s": 180.75,
+          "e": 214.99,
+          "spk": "W"
+        },
+        {
+          "s": 215.24,
+          "e": 250.88,
+          "spk": "D"
+        },
+        {
+          "s": 251.13,
+          "e": 286.96,
+          "spk": "X"
+        },
+        {
+          "s": 287.21,
+          "e": 315.08,
+          "spk": "W"
+        },
+        {
+          "s": 315.33,
+          "e": 346.84,
+          "spk": "D"
+        },
+        {
+          "s": 347.09,
+          "e": 358.19,
+          "spk": "X"
+        },
+        {
+          "s": 358.99,
+          "e": 386.86,
+          "spk": "W"
+        },
+        {
+          "s": 387.11,
+          "e": 421.78,
+          "spk": "D"
+        },
+        {
+          "s": 422.03,
+          "e": 452.09,
+          "spk": "X"
+        },
+        {
+          "s": 452.34,
+          "e": 470.86,
+          "spk": "W"
+        },
+        {
+          "s": 471.11,
+          "e": 506.47,
+          "spk": "D"
+        },
+        {
+          "s": 506.72,
+          "e": 543.31,
+          "spk": "X"
+        },
+        {
+          "s": 543.56,
+          "e": 562.57,
+          "spk": "W"
+        },
+        {
+          "s": 562.82,
+          "e": 595.0,
+          "spk": "D"
+        },
+        {
+          "s": 595.25,
+          "e": 624.25,
+          "spk": "X"
+        },
+        {
+          "s": 624.5,
+          "e": 642.18,
+          "spk": "W"
+        },
+        {
+          "s": 642.43,
+          "e": 678.91,
+          "spk": "D"
+        },
+        {
+          "s": 679.16,
+          "e": 704.4,
+          "spk": "X"
+        },
+        {
+          "s": 705.2,
+          "e": 732.52,
+          "spk": "W"
+        },
+        {
+          "s": 732.77,
+          "e": 772.06,
+          "spk": "D"
+        },
+        {
+          "s": 772.31,
+          "e": 807.23,
+          "spk": "X"
+        },
+        {
+          "s": 807.48,
+          "e": 837.27,
+          "spk": "D"
+        },
+        {
+          "s": 837.52,
+          "e": 866.49,
+          "spk": "W"
+        },
+        {
+          "s": 866.74,
+          "e": 907.45,
+          "spk": "X"
+        },
+        {
+          "s": 907.7,
+          "e": 940.37,
+          "spk": "D"
+        },
+        {
+          "s": 940.62,
+          "e": 962.78,
+          "spk": "W"
+        },
+        {
+          "s": 963.03,
+          "e": 993.32,
+          "spk": "X"
+        },
+        {
+          "s": 993.57,
+          "e": 1028.08,
+          "spk": "D"
+        },
+        {
+          "s": 1028.33,
+          "e": 1048.61,
+          "spk": "W"
+        },
+        {
+          "s": 1049.41,
+          "e": 1073.7,
+          "spk": "W"
+        },
+        {
+          "s": 1073.95,
+          "e": 1103.11,
+          "spk": "D"
+        },
+        {
+          "s": 1103.36,
+          "e": 1131.09,
+          "spk": "X"
+        },
+        {
+          "s": 1131.34,
+          "e": 1167.89,
+          "spk": "D"
+        },
+        {
+          "s": 1168.14,
+          "e": 1190.04,
+          "spk": "W"
+        },
+        {
+          "s": 1190.29,
+          "e": 1223.57,
+          "spk": "D"
+        },
+        {
+          "s": 1223.82,
+          "e": 1256.63,
+          "spk": "X"
+        },
+        {
+          "s": 1256.88,
+          "e": 1271.6,
+          "spk": "W"
+        },
+        {
+          "s": 1271.85,
+          "e": 1308.72,
+          "spk": "D"
+        },
+        {
+          "s": 1308.97,
+          "e": 1341.78,
+          "spk": "X"
+        },
+        {
+          "s": 1342.03,
+          "e": 1357.98,
+          "spk": "W"
+        },
+        {
+          "s": 1358.23,
+          "e": 1387.63,
+          "spk": "D"
+        },
+        {
+          "s": 1387.88,
+          "e": 1415.18,
+          "spk": "X"
+        },
+        {
+          "s": 1415.43,
+          "e": 1437.37,
+          "spk": "W"
+        },
+        {
+          "s": 1437.62,
+          "e": 1468.07,
+          "spk": "D"
+        },
+        {
+          "s": 1468.32,
+          "e": 1484.85,
+          "spk": "X"
+        },
+        {
+          "s": 1485.65,
+          "e": 1511.87,
+          "spk": "W"
+        },
+        {
+          "s": 1512.12,
+          "e": 1542.91,
+          "spk": "D"
+        },
+        {
+          "s": 1543.16,
+          "e": 1575.2,
+          "spk": "X"
+        },
+        {
+          "s": 1575.45,
+          "e": 1607.36,
+          "spk": "D"
+        },
+        {
+          "s": 1607.61,
+          "e": 1628.51,
+          "spk": "W"
+        },
+        {
+          "s": 1628.76,
+          "e": 1662.54,
+          "spk": "X"
+        },
+        {
+          "s": 1662.79,
+          "e": 1697.31,
+          "spk": "D"
+        },
+        {
+          "s": 1697.56,
+          "e": 1716.98,
+          "spk": "W"
+        },
+        {
+          "s": 1717.13,
+          "e": 1750.03,
+          "spk": "X"
+        },
+        {
+          "s": 1750.18,
+          "e": 1785.47,
+          "spk": "D"
+        },
+        {
+          "s": 1785.62,
+          "e": 1806.78,
+          "spk": "W"
+        },
+        {
+          "s": 1806.93,
+          "e": 1833.6,
+          "spk": "X"
+        },
+        {
+          "s": 1833.75,
+          "e": 1854.59,
+          "spk": "D"
+        }
+      ],
+      "film": null,
+      "quiz": [
+        {
+          "id": "tri_15_wine_civilization_q01",
+          "act_idx": 0,
+          "tag": "权力逻辑",
+          "prompt": "1855年波尔多葡萄酒分级制度的底层筛选逻辑是什么？",
+          "choices": [
+            "基于庄园主血统论",
+            "基于盲品感官测试",
+            "基于历史市场售价",
+            "基于皇帝个人口味"
+          ],
+          "choice_keywords": [
+            "庄园主血统论",
+            "盲品感官测试",
+            "历史市场售价",
+            "皇帝个人口味"
+          ],
+          "choice_aliases": [
+            [
+              "贵族身份",
+              "家族背景",
+              "血统高贵",
+              "祖上名望"
+            ],
+            [
+              "蒙眼喝",
+              "舌尖评判",
+              "味道说话",
+              "感官打分"
+            ],
+            [
+              "历史市场售价",
+              "价格高低",
+              "成交记录",
+              "卖多少钱",
+              "行情走势"
+            ],
+            [
+              "拿破仑喜好",
+              "领导爱喝",
+              "上头旨意",
+              "个人偏好"
+            ]
+          ],
+          "answer_idx": 2,
+          "voice_keywords": [
+            "历史市场售价",
+            "价格高低",
+            "成交记录",
+            "卖多少钱",
+            "行情走势"
+          ],
+          "blackboard_note": "1855分级：金钱换算的权力等级制度",
+          "field_cue": "在梅多克酒庄，别光看城堡，看那些古老的账本，那是阶级划分的铁证。",
+          "q_audio": "./audio/quiz/tri_15_wine_civilization_q01_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_15_wine_civilization_q01_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_15_wine_civilization_q01_k0.mp3",
+              "./audio/quiz/tri_15_wine_civilization_q01_k1.mp3",
+              "./audio/quiz/tri_15_wine_civilization_q01_k2.mp3",
+              "./audio/quiz/tri_15_wine_civilization_q01_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_15_wine_civilization_q01_e.mp3",
+          "b_audio": "./audio/quiz/tri_15_wine_civilization_q01_b.mp3"
+        },
+        {
+          "id": "tri_15_wine_civilization_q02",
+          "act_idx": 1,
+          "tag": "文明避难",
+          "prompt": "西班牙里奥哈红酒之所以带有浓厚的法兰西血统，其最直接的历史推手是什么？",
+          "choices": [
+            "根瘤蚜虫灾难",
+            "皇室联姻推动",
+            "铁路贸易扩张",
+            "橡木桶技术交流"
+          ],
+          "choice_keywords": [
+            "根瘤蚜虫灾难",
+            "皇室联姻推动",
+            "铁路贸易扩张",
+            "橡木桶技术交流"
+          ],
+          "choice_aliases": [
+            [
+              "根瘤蚜虫灾难",
+              "虫子灾害",
+              "生物灭绝",
+              "葡萄黑死病",
+              "灭顶之灾"
+            ],
+            [
+              "公主出嫁",
+              "政治联姻",
+              "王室通婚",
+              "联姻政策"
+            ],
+            [
+              "火车站台",
+              "货运物流",
+              "交通便利",
+              "铁路网络"
+            ],
+            [
+              "技术移民",
+              "酿酒秘诀",
+              "桶陈工艺",
+              "秘方共享"
+            ]
+          ],
+          "answer_idx": 0,
+          "voice_keywords": [
+            "根瘤蚜虫灾难",
+            "虫子灾害",
+            "生物灭绝",
+            "葡萄黑死病",
+            "灭顶之灾"
+          ],
+          "blackboard_note": "里奥哈崛起：一场由生物灾难引发的工业迁移",
+          "field_cue": "盯着瓶子上的金丝网，那是当年防伪的残余，也是法式优越感的物化。",
+          "q_audio": "./audio/quiz/tri_15_wine_civilization_q02_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_15_wine_civilization_q02_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_15_wine_civilization_q02_k0.mp3",
+              "./audio/quiz/tri_15_wine_civilization_q02_k1.mp3",
+              "./audio/quiz/tri_15_wine_civilization_q02_k2.mp3",
+              "./audio/quiz/tri_15_wine_civilization_q02_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_15_wine_civilization_q02_e.mp3",
+          "b_audio": "./audio/quiz/tri_15_wine_civilization_q02_b.mp3"
+        },
+        {
+          "id": "tri_15_wine_civilization_q03",
+          "act_idx": 2,
+          "tag": "地缘代用品",
+          "prompt": "为什么波特酒在酿造过程中要强行加入烈性白兰地？",
+          "choices": [
+            "追求高糖口感",
+            "保证长途运输",
+            "降低生产成本",
+            "提高酒精浓度"
+          ],
+          "choice_keywords": [
+            "追求高糖口感",
+            "保证长途运输",
+            "降低生产成本",
+            "提高酒精浓度"
+          ],
+          "choice_aliases": [
+            [
+              "喜欢甜味",
+              "增加甜度",
+              "口感浓郁",
+              "保留糖分"
+            ],
+            [
+              "保证长途运输",
+              "海上不坏",
+              "防止变质",
+              "物流刚需",
+              "耐得住颠簸"
+            ],
+            [
+              "省钱省力",
+              "规模生产",
+              "廉价替代",
+              "降低门槛"
+            ],
+            [
+              "喝着带劲",
+              "酒精度高",
+              "后劲十足",
+              "烈酒加持"
+            ]
+          ],
+          "answer_idx": 1,
+          "voice_keywords": [
+            "保证长途运输",
+            "海上不坏",
+            "防止变质",
+            "物流刚需",
+            "耐得住颠簸"
+          ],
+          "blackboard_note": "波特酒：战争与物流催生的地缘私生子",
+          "field_cue": "观察波尔图酒窖里那些英国姓氏的招牌，那是资本留下的幽灵。",
+          "q_audio": "./audio/quiz/tri_15_wine_civilization_q03_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_15_wine_civilization_q03_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_15_wine_civilization_q03_k0.mp3",
+              "./audio/quiz/tri_15_wine_civilization_q03_k1.mp3",
+              "./audio/quiz/tri_15_wine_civilization_q03_k2.mp3",
+              "./audio/quiz/tri_15_wine_civilization_q03_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_15_wine_civilization_q03_e.mp3",
+          "b_audio": "./audio/quiz/tri_15_wine_civilization_q03_b.mp3"
+        },
+        {
+          "id": "tri_15_wine_civilization_q04",
+          "act_idx": 3,
+          "tag": "时间神迹",
+          "prompt": "雪莉酒的Solera体系与波尔多酿酒理念最大的区别在哪里？",
+          "choices": [
+            "依靠现代科技",
+            "强调年份差异",
+            "崇尚小农精神",
+            "追求永恒连续"
+          ],
+          "choice_keywords": [
+            "依靠现代科技",
+            "强调年份差异",
+            "崇尚小农精神",
+            "追求永恒连续"
+          ],
+          "choice_aliases": [
+            [
+              "精密控制",
+              "实验室数据",
+              "工业手段",
+              "科技加持"
+            ],
+            [
+              "看天吃饭",
+              "年份迷信",
+              "每年不同",
+              "垂直品鉴"
+            ],
+            [
+              "手工酿造",
+              "小规模生产",
+              "匠人精神",
+              "土地情结"
+            ],
+            [
+              "追求永恒连续",
+              "打破年份",
+              "代代相传",
+              "风格稳定",
+              "液体档案"
+            ]
+          ],
+          "answer_idx": 3,
+          "voice_keywords": [
+            "追求永恒连续",
+            "打破年份",
+            "代代相传",
+            "风格稳定",
+            "液体档案"
+          ],
+          "blackboard_note": "Solera体系：拒绝断代的时间管理术",
+          "field_cue": "在赫雷斯酒窖，看木桶上划下的粉笔符号，那是酿酒师与时间的契约。",
+          "q_audio": "./audio/quiz/tri_15_wine_civilization_q04_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_15_wine_civilization_q04_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_15_wine_civilization_q04_k0.mp3",
+              "./audio/quiz/tri_15_wine_civilization_q04_k1.mp3",
+              "./audio/quiz/tri_15_wine_civilization_q04_k2.mp3",
+              "./audio/quiz/tri_15_wine_civilization_q04_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_15_wine_civilization_q04_e.mp3",
+          "b_audio": "./audio/quiz/tri_15_wine_civilization_q04_b.mp3"
+        },
+        {
+          "id": "tri_15_wine_civilization_q05",
+          "act_idx": 3,
+          "tag": "生命博弈",
+          "prompt": "在雪莉酒窖里，那一层灰白色的酵母膜Flor起到了什么决定性作用？",
+          "choices": [
+            "隔绝氧气陈年",
+            "增加发酵速度",
+            "提升残糖含量",
+            "改变酒液颜色"
+          ],
+          "choice_keywords": [
+            "隔绝氧气陈年",
+            "增加发酵速度",
+            "提升残糖含量",
+            "改变酒液颜色"
+          ],
+          "choice_aliases": [
+            [
+              "隔绝氧气陈年",
+              "防止氧化",
+              "生物屏障",
+              "冷峻风格",
+              "呼吸控制"
+            ],
+            [
+              "快熟工艺",
+              "加速转化",
+              "发酵催化",
+              "缩短周期"
+            ],
+            [
+              "变甜变腻",
+              "糖分积累",
+              "增加甜感",
+              "糖分保护"
+            ],
+            [
+              "变深变暗",
+              "色泽调控",
+              "视觉修正",
+              "颜色变化"
+            ]
+          ],
+          "answer_idx": 0,
+          "voice_keywords": [
+            "隔绝氧气陈年",
+            "防止氧化",
+            "生物屏障",
+            "冷峻风格",
+            "呼吸控制"
+          ],
+          "blackboard_note": "Flor酵母膜：生命边缘的呼吸屏障",
+          "field_cue": "想象那层灰白的膜在黑暗中呼吸，它才是真正的酿酒大师。",
+          "q_audio": "./audio/quiz/tri_15_wine_civilization_q05_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_15_wine_civilization_q05_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_15_wine_civilization_q05_k0.mp3",
+              "./audio/quiz/tri_15_wine_civilization_q05_k1.mp3",
+              "./audio/quiz/tri_15_wine_civilization_q05_k2.mp3",
+              "./audio/quiz/tri_15_wine_civilization_q05_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_15_wine_civilization_q05_e.mp3",
+          "b_audio": "./audio/quiz/tri_15_wine_civilization_q05_b.mp3"
+        },
+        {
+          "id": "tri_15_wine_civilization_q06",
+          "act_idx": 4,
+          "tag": "阶层壁垒",
+          "prompt": "现代法式餐桌礼仪中那些繁文缛节，其本质的社会功能是什么？",
+          "choices": [
+            "纪念宗教仪式",
+            "提高进食效率",
+            "划分阶层壁垒",
+            "推广餐具出口"
+          ],
+          "choice_keywords": [
+            "纪念宗教仪式",
+            "提高进食效率",
+            "划分阶层壁垒",
+            "推广餐具出口"
+          ],
+          "choice_aliases": [
+            [
+              "神圣感",
+              "祭祀遗风",
+              "传统信仰",
+              "仪式崇拜"
+            ],
+            [
+              "吃得更快",
+              "节省时间",
+              "流程优化",
+              "标准化进食"
+            ],
+            [
+              "划分阶层壁垒",
+              "身份隔离",
+              "文化屏障",
+              "重塑权力",
+              "区分你我"
+            ],
+            [
+              "卖刀叉",
+              "商业推广",
+              "产业拉动",
+              "出口贸易"
+            ]
+          ],
+          "answer_idx": 2,
+          "voice_keywords": [
+            "划分阶层壁垒",
+            "身份隔离",
+            "文化屏障",
+            "重塑权力",
+            "区分你我"
+          ],
+          "blackboard_note": "餐桌礼仪：资产阶级的身份护城河",
+          "field_cue": "在里昂小馆，看那些厚底酒瓶，那是工人阶级对这种繁文缛节的物理反抗。",
+          "q_audio": "./audio/quiz/tri_15_wine_civilization_q06_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_15_wine_civilization_q06_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_15_wine_civilization_q06_k0.mp3",
+              "./audio/quiz/tri_15_wine_civilization_q06_k1.mp3",
+              "./audio/quiz/tri_15_wine_civilization_q06_k2.mp3",
+              "./audio/quiz/tri_15_wine_civilization_q06_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_15_wine_civilization_q06_e.mp3",
+          "b_audio": "./audio/quiz/tri_15_wine_civilization_q06_b.mp3"
+        },
+        {
+          "id": "tri_15_wine_civilization_q07",
+          "act_idx": 4,
+          "tag": "营销神话",
+          "prompt": "“博若莱新酒”能从一种廉价果汁风味酒变成全球狂欢，核心逻辑是什么？",
+          "choices": [
+            "皇室御用背书",
+            "顶级陈年潜力",
+            "复杂风水理论",
+            "全球营销神话"
+          ],
+          "choice_keywords": [
+            "皇室御用背书",
+            "顶级陈年潜力",
+            "复杂风水理论",
+            "全球营销神话"
+          ],
+          "choice_aliases": [
+            [
+              "国王爱喝",
+              "贵族认证",
+              "官方指定",
+              "特供背景"
+            ],
+            [
+              "越放越好",
+              "收藏价值",
+              "陈年老酒",
+              "品质卓越"
+            ],
+            [
+              "土地奥秘",
+              "风土叙事",
+              "地理标签",
+              "微气候研究"
+            ],
+            [
+              "全球营销神话",
+              "广告成功",
+              "仪式感包装",
+              "营销降维打击",
+              "制造噱头"
+            ]
+          ],
+          "answer_idx": 3,
+          "voice_keywords": [
+            "全球营销神话",
+            "广告成功",
+            "仪式感包装",
+            "营销降维打击",
+            "制造噱头"
+          ],
+          "blackboard_note": "博若莱：把缺陷包装成狂欢的营销巅峰",
+          "field_cue": "每年十一月，看看那些排队的人，你就知道叙事的力量有多大。",
+          "q_audio": "./audio/quiz/tri_15_wine_civilization_q07_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_15_wine_civilization_q07_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_15_wine_civilization_q07_k0.mp3",
+              "./audio/quiz/tri_15_wine_civilization_q07_k1.mp3",
+              "./audio/quiz/tri_15_wine_civilization_q07_k2.mp3",
+              "./audio/quiz/tri_15_wine_civilization_q07_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_15_wine_civilization_q07_e.mp3",
+          "b_audio": "./audio/quiz/tri_15_wine_civilization_q07_b.mp3"
+        },
+        {
+          "id": "tri_15_wine_civilization_q08",
+          "act_idx": 0,
+          "tag": "存在主义",
+          "prompt": "波尔多顶级酒庄热衷于强调那层贫瘠的碎石滩，其叙事目的是什么？",
+          "choices": [
+            "证明产量丰富",
+            "磨练灵魂叙事",
+            "展示灌溉技术",
+            "炫耀土地肥沃"
+          ],
+          "choice_keywords": [
+            "证明产量丰富",
+            "磨练灵魂叙事",
+            "展示灌溉技术",
+            "炫耀土地肥沃"
+          ],
+          "choice_aliases": [
+            [
+              "多产高产",
+              "规模优势",
+              "产出惊人",
+              "大丰收"
+            ],
+            [
+              "磨练灵魂叙事",
+              "精神升华",
+              "苦难哲学",
+              "向下扎根",
+              "意志磨砺"
+            ],
+            [
+              "科学种田",
+              "水利工程",
+              "技术领先",
+              "人工干预"
+            ],
+            [
+              "土壤肥力",
+              "养分充足",
+              "黑土地",
+              "天赐良田"
+            ]
+          ],
+          "answer_idx": 1,
+          "voice_keywords": [
+            "磨练灵魂叙事",
+            "精神升华",
+            "苦难哲学",
+            "向下扎根",
+            "意志磨砺"
+          ],
+          "blackboard_note": "贫瘠碎石：从地理缺陷到哲学溢价的飞跃",
+          "field_cue": "在酒庄里低头看那些石头，那是支撑几万块身价的物理合法性。",
+          "q_audio": "./audio/quiz/tri_15_wine_civilization_q08_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_15_wine_civilization_q08_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_15_wine_civilization_q08_k0.mp3",
+              "./audio/quiz/tri_15_wine_civilization_q08_k1.mp3",
+              "./audio/quiz/tri_15_wine_civilization_q08_k2.mp3",
+              "./audio/quiz/tri_15_wine_civilization_q08_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_15_wine_civilization_q08_e.mp3",
+          "b_audio": "./audio/quiz/tri_15_wine_civilization_q08_b.mp3"
+        },
+        {
+          "id": "tri_15_wine_civilization_q09",
+          "act_idx": 4,
+          "tag": "平民逆袭",
+          "prompt": "里昂之所以成为法国美食之都，其历史源头“里昂之母”指的是什么？",
+          "choices": [
+            "女性主厨奠基",
+            "贵族厨师下乡",
+            "工业化流水线",
+            "外来移民文化"
+          ],
+          "choice_keywords": [
+            "女性主厨奠基",
+            "贵族厨师下乡",
+            "工业化流水线",
+            "外来移民文化"
+          ],
+          "choice_aliases": [
+            [
+              "女性主厨奠基",
+              "女厨师功劳",
+              "家常味升级",
+              "劳动妇女",
+              "母性力量"
+            ],
+            [
+              "御厨出宫",
+              "贵族流落",
+              "高端下沉",
+              "精英品味"
+            ],
+            [
+              "预制菜源头",
+              "标准化生产",
+              "规模化经营",
+              "效率至上"
+            ],
+            [
+              "融合菜系",
+              "异域风情",
+              "文化杂糅",
+              "移民贡献"
+            ]
+          ],
+          "answer_idx": 0,
+          "voice_keywords": [
+            "女性主厨奠基",
+            "女厨师功劳",
+            "家常味升级",
+            "劳动妇女",
+            "母性力量"
+          ],
+          "blackboard_note": "里昂之母：从家政服务到米其林三星的传奇",
+          "field_cue": "在里昂老城的餐馆里，寻找那些以母亲命名的招牌，那是对风味的最高致敬。",
+          "q_audio": "./audio/quiz/tri_15_wine_civilization_q09_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_15_wine_civilization_q09_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_15_wine_civilization_q09_k0.mp3",
+              "./audio/quiz/tri_15_wine_civilization_q09_k1.mp3",
+              "./audio/quiz/tri_15_wine_civilization_q09_k2.mp3",
+              "./audio/quiz/tri_15_wine_civilization_q09_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_15_wine_civilization_q09_e.mp3",
+          "b_audio": "./audio/quiz/tri_15_wine_civilization_q09_b.mp3"
+        }
+      ]
     }
   ],
   "daily_schedule": [
-    {
-      "day_num": 15,
-      "release_date": "2026-12-13",
-      "id": "tri_15_wine_civilization",
-      "code": "第十五课",
-      "country_label": "法 · 西 · 葡融通",
-      "short": "三杯酒里的西欧史：波尔多、里奥哈与波特酒江湖",
-      "title": "三杯酒里的西欧权谋史：波尔多酒堡、西班牙里奥哈与葡萄牙杜罗波特酒",
-      "accent": "bengara"
-    },
     {
       "day_num": 16,
       "release_date": "2026-12-14",
