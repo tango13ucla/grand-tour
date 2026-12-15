@@ -2,7 +2,7 @@
   "schema": "grand-tour/6.0",
   "title": "行途",
   "subtitle": "法 · 西 · 葡三国融通声画大学课",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-14",
   "course_meta": {
     "country": "法 · 西 · 葡",
     "semester_title": "法西葡通识课",
@@ -16666,20 +16666,969 @@
           "b_audio": "./audio/quiz/tri_15_wine_civilization_q09_b.mp3"
         }
       ]
-    }
-  ],
-  "daily_schedule": [
+    },
     {
+      "id": "tri_16_sephardic_moorish",
       "day_num": 16,
       "release_date": "2026-12-14",
-      "id": "tri_16_sephardic_moorish",
-      "code": "第十六课",
+      "country_id": "trination",
       "country_label": "法 · 西 · 葡融通",
+      "code": "第十六课",
+      "stage": "WHY + WHAT",
       "short": "千年流亡与暗涌：犹太人、摩尔人与伊比利亚失落的黄金",
       "title": "一纸法令流散五百年：伊比利亚犹太人、摩尔人流亡史与今日街头回响",
-      "accent": "ochre"
+      "sub": "看懂托莱多老犹太巷、里斯本纪念碑与巴黎玛黑区背后跨越五百年的文明伤疤",
+      "cover": "./img/es_seville.jpg",
+      "act_covers": [
+        "./img/es_alhambra.jpg",
+        "./img/es_seville.jpg",
+        "./img/pt_alfama.jpg",
+        "./img/c02_06.jpg",
+        "./img/fr_marseille.jpg"
+      ],
+      "accent": "ochre",
+      "pass_ratio": 0.75,
+      "audio": "./audio/course_tri_16_sephardic_moorish.mp3",
+      "duration_sec": 1870.2,
+      "acts": [
+        {
+          "id": "tri_16_sephardic_moorish_a1",
+          "short": "一·三教共存的黄金与脆弱",
+          "title": "托莱多之影：翻译官、医生与脆弱的黄金时代",
+          "cover": "./img/es_alhambra.jpg",
+          "start": 0.5,
+          "blackboard": {
+            "thesis": "所谓三教共存并非现代意义的多元包容，而是一种基于实用主义权谋与知识垄断的脆弱平衡。",
+            "points": [
+              "Convivencia（共存）的本质是跨文明的知识套利与政治缓冲",
+              "托莱多翻译院是欧洲文艺复兴的真正助燃剂，让失传的希腊智慧经由阿拉伯语与希伯来语回流",
+              "Mudejar 风格揭示了征服者在审美上对被征服者的高度精神依赖"
+            ],
+            "field_cue": "在托莱多 Sinagoga del Tránsito 犹太教堂的墙基，仔细分辨那些混杂在阿拉伯式几何花纹中的希伯来文赞美诗，那是求生欲留下的美学密码。"
+          }
+        },
+        {
+          "id": "tri_16_sephardic_moorish_a2",
+          "short": "二·1492 驱逐与强迫改宗",
+          "title": "大手术1492：血统纯洁、火刑架与火腿的政治学",
+          "cover": "./img/es_seville.jpg",
+          "start": 389.1,
+          "blackboard": {
+            "thesis": "驱逐法令并非单纯的宗教狂热，而是现代主权国家利用“血统纯化”对异质文明进行的一次残酷外科手术。",
+            "points": [
+              "Alhambra Decree：从信仰多元到一元政治的暴力转型",
+              "Limpieza de sangre：人类史上早期的种族主义逻辑与社会大清洗",
+              "生活方式的伪装：从地窖里的安息日到挂在窗头的Jamón"
+            ],
+            "field_cue": "在塞维利亚或托莱多的老街，盯住那些石门框右上角一个凹进去的小槽，那是曾经安放Mezuzah（经卷盒）留下的泪痕。"
+          }
+        },
+        {
+          "id": "tri_16_sephardic_moorish_a3",
+          "short": "三·1506 里斯本惨案与纪念碑",
+          "title": "焦灼的里斯本：圣多明我教堂的火痕与斯宾诺莎的远行",
+          "cover": "./img/pt_alfama.jpg",
+          "start": 770.4,
+          "blackboard": {
+            "thesis": "驱逐异议者即是割裂文明的未来，里斯本的断壁残垣是帝国黄昏的预演。",
+            "points": [
+              "1506里斯本惨案：集体癫狂如何将邻人变为猎物",
+              "圣多明我教堂：被大火与血迹永久标记的非典型地标",
+              "大脑的流亡：从葡萄牙新基督徒到阿姆斯特丹的斯宾诺莎"
+            ],
+            "field_cue": "在 Largo de São Domingos 广场，先盯着地面上那颗极小的犹太之星纪念碑，再步入 Igreja de São Domingos 内部，不要看祭坛，要看那些故意保留的、1959年大火后焦黑开裂的石柱，那是历史最真实的痛感。"
+          }
+        },
+        {
+          "id": "tri_16_sephardic_moorish_a4",
+          "short": "四·流散到巴黎与地中海",
+          "title": "巴黎玛黑区的幽灵与马赛港的马格里布回声",
+          "cover": "./img/c02_06.jpg",
+          "start": 1098.9,
+          "blackboard": {
+            "thesis": "伊比利亚的驱逐令并未终结文明，而是通过玛黑区的老巷与马赛的码头，将地中海的褶皱深度缝合进了法兰西的城市肌理。",
+            "points": [
+              "塞法迪犹太人如何将伊比利亚的知识火种通过波尔多中转至巴黎玛黑区",
+              "1962年阿尔及利亚战争后的双重流散：犹太人与穆斯林在马赛的再度相逢",
+              "法式世俗主义Laïcité与地中海宗教记忆在今日街头的博弈"
+            ],
+            "field_cue": "在巴黎Rue des Rosiers盯住那些不贴瓷砖、裸露着中世纪石材的墙缝，那是逃避宗教裁判所的流亡者最初扎根的缝隙"
+          }
+        },
+        {
+          "id": "tri_16_sephardic_moorish_a5",
+          "short": "五·五百年后的迟来归还",
+          "title": "五百年的还乡路：伊比利亚的国籍法与文明的血缘缝补",
+          "cover": "./img/fr_marseille.jpg",
+          "start": 1448.6,
+          "blackboard": {
+            "thesis": "现代西班牙与葡萄牙向塞法迪后裔开放国籍，并非单纯的行政补救，而是伊比利亚半岛在尝试接回那条被自己亲手斩断了五百年的文明盲肠。",
+            "points": [
+              "从1492年阿尔罕布拉法令到2015年回归法案的历史跨度",
+              "拉迪诺语（Ladino）作为中世纪西班牙语活化石的文化韧性",
+              "血缘纯净论（Limpieza de Sangre）对现代欧洲民族国家基因的深远影响"
+            ],
+            "field_cue": "在托莱多（Toledo）老城犹太区的墙缝里，盯住那些曾经镶嵌过经文匣（Mezuzah）的凹槽，那是五百年驱逐史留下的物理空洞。"
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "s": 0.45,
+          "e": 30.21,
+          "spk": "W"
+        },
+        {
+          "s": 30.46,
+          "e": 72.09,
+          "spk": "D"
+        },
+        {
+          "s": 72.34,
+          "e": 111.37,
+          "spk": "X"
+        },
+        {
+          "s": 111.62,
+          "e": 147.7,
+          "spk": "D"
+        },
+        {
+          "s": 147.95,
+          "e": 178.8,
+          "spk": "W"
+        },
+        {
+          "s": 179.05,
+          "e": 213.32,
+          "spk": "X"
+        },
+        {
+          "s": 213.57,
+          "e": 253.09,
+          "spk": "D"
+        },
+        {
+          "s": 253.34,
+          "e": 282.67,
+          "spk": "W"
+        },
+        {
+          "s": 282.92,
+          "e": 316.4,
+          "spk": "X"
+        },
+        {
+          "s": 316.65,
+          "e": 355.87,
+          "spk": "D"
+        },
+        {
+          "s": 356.12,
+          "e": 388.3,
+          "spk": "W"
+        },
+        {
+          "s": 389.1,
+          "e": 422.07,
+          "spk": "W"
+        },
+        {
+          "s": 422.32,
+          "e": 456.33,
+          "spk": "D"
+        },
+        {
+          "s": 456.58,
+          "e": 490.18,
+          "spk": "X"
+        },
+        {
+          "s": 490.43,
+          "e": 505.41,
+          "spk": "W"
+        },
+        {
+          "s": 505.66,
+          "e": 543.04,
+          "spk": "D"
+        },
+        {
+          "s": 543.29,
+          "e": 582.03,
+          "spk": "X"
+        },
+        {
+          "s": 582.28,
+          "e": 607.8,
+          "spk": "W"
+        },
+        {
+          "s": 608.05,
+          "e": 639.17,
+          "spk": "D"
+        },
+        {
+          "s": 639.42,
+          "e": 667.75,
+          "spk": "X"
+        },
+        {
+          "s": 668.0,
+          "e": 691.75,
+          "spk": "W"
+        },
+        {
+          "s": 692.0,
+          "e": 723.77,
+          "spk": "D"
+        },
+        {
+          "s": 724.02,
+          "e": 748.02,
+          "spk": "X"
+        },
+        {
+          "s": 748.27,
+          "e": 769.62,
+          "spk": "W"
+        },
+        {
+          "s": 770.42,
+          "e": 805.45,
+          "spk": "W"
+        },
+        {
+          "s": 805.7,
+          "e": 850.89,
+          "spk": "D"
+        },
+        {
+          "s": 851.14,
+          "e": 889.26,
+          "spk": "X"
+        },
+        {
+          "s": 889.51,
+          "e": 916.03,
+          "spk": "W"
+        },
+        {
+          "s": 916.28,
+          "e": 952.43,
+          "spk": "X"
+        },
+        {
+          "s": 952.68,
+          "e": 988.48,
+          "spk": "D"
+        },
+        {
+          "s": 988.73,
+          "e": 1011.79,
+          "spk": "W"
+        },
+        {
+          "s": 1012.04,
+          "e": 1044.82,
+          "spk": "D"
+        },
+        {
+          "s": 1045.07,
+          "e": 1073.07,
+          "spk": "X"
+        },
+        {
+          "s": 1073.32,
+          "e": 1098.06,
+          "spk": "W"
+        },
+        {
+          "s": 1098.86,
+          "e": 1120.21,
+          "spk": "W"
+        },
+        {
+          "s": 1120.46,
+          "e": 1143.35,
+          "spk": "D"
+        },
+        {
+          "s": 1143.6,
+          "e": 1170.57,
+          "spk": "X"
+        },
+        {
+          "s": 1170.82,
+          "e": 1207.54,
+          "spk": "D"
+        },
+        {
+          "s": 1207.79,
+          "e": 1220.5,
+          "spk": "W"
+        },
+        {
+          "s": 1220.75,
+          "e": 1250.8,
+          "spk": "X"
+        },
+        {
+          "s": 1251.05,
+          "e": 1277.6,
+          "spk": "D"
+        },
+        {
+          "s": 1277.85,
+          "e": 1290.07,
+          "spk": "W"
+        },
+        {
+          "s": 1290.32,
+          "e": 1318.49,
+          "spk": "X"
+        },
+        {
+          "s": 1318.74,
+          "e": 1350.03,
+          "spk": "D"
+        },
+        {
+          "s": 1350.28,
+          "e": 1365.94,
+          "spk": "W"
+        },
+        {
+          "s": 1366.19,
+          "e": 1393.94,
+          "spk": "X"
+        },
+        {
+          "s": 1394.19,
+          "e": 1418.36,
+          "spk": "D"
+        },
+        {
+          "s": 1418.61,
+          "e": 1432.24,
+          "spk": "W"
+        },
+        {
+          "s": 1432.49,
+          "e": 1447.79,
+          "spk": "X"
+        },
+        {
+          "s": 1448.59,
+          "e": 1480.53,
+          "spk": "W"
+        },
+        {
+          "s": 1480.78,
+          "e": 1526.62,
+          "spk": "D"
+        },
+        {
+          "s": 1526.88,
+          "e": 1566.04,
+          "spk": "X"
+        },
+        {
+          "s": 1566.29,
+          "e": 1595.09,
+          "spk": "W"
+        },
+        {
+          "s": 1595.34,
+          "e": 1646.69,
+          "spk": "D"
+        },
+        {
+          "s": 1646.94,
+          "e": 1691.15,
+          "spk": "X"
+        },
+        {
+          "s": 1691.4,
+          "e": 1720.3,
+          "spk": "W"
+        },
+        {
+          "s": 1720.45,
+          "e": 1757.9,
+          "spk": "D"
+        },
+        {
+          "s": 1758.05,
+          "e": 1789.59,
+          "spk": "X"
+        },
+        {
+          "s": 1789.74,
+          "e": 1818.35,
+          "spk": "W"
+        },
+        {
+          "s": 1818.5,
+          "e": 1846.58,
+          "spk": "D"
+        },
+        {
+          "s": 1846.73,
+          "e": 1868.43,
+          "spk": "X"
+        }
+      ],
+      "film": null,
+      "quiz": [
+        {
+          "id": "tri_16_sephardic_moorish_q01",
+          "act_idx": 0,
+          "tag": "共存本质",
+          "prompt": "在托莱多所谓的黄金时代，三教共存（Convivencia）的底层逻辑究竟是什么？",
+          "choices": [
+            "纯粹宗教的热爱大同",
+            "现代意义的多元包容",
+            "基于实用的权谋平衡",
+            "武力威慑下的零和博弈"
+          ],
+          "choice_keywords": [
+            "宗教大同理想",
+            "现代多元包容",
+            "实用主义权谋",
+            "武力零和博弈"
+          ],
+          "choice_aliases": [
+            [
+              "宗教理想",
+              "世界大同",
+              "纯粹信仰",
+              "精神追求"
+            ],
+            [
+              "多元化",
+              "现代包容",
+              "平等尊重",
+              "博爱主义"
+            ],
+            [
+              "实用主义权谋",
+              "实用主义",
+              "权谋手段",
+              "利益平衡",
+              "脆弱的平衡",
+              "知识套利"
+            ],
+            [
+              "武力压迫",
+              "暴力统治",
+              "你死我活",
+              "恐怖平衡"
+            ]
+          ],
+          "answer_idx": 2,
+          "voice_keywords": [
+            "实用主义权谋",
+            "实用主义",
+            "权谋手段",
+            "利益平衡",
+            "脆弱的平衡"
+          ],
+          "blackboard_note": "Convivencia的本质：知识套利与政治缓冲",
+          "field_cue": "注意托莱多教堂墙基上混杂的阿拉伯几何花纹与希伯来赞美诗。",
+          "q_audio": "./audio/quiz/tri_16_sephardic_moorish_q01_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_16_sephardic_moorish_q01_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_16_sephardic_moorish_q01_k0.mp3",
+              "./audio/quiz/tri_16_sephardic_moorish_q01_k1.mp3",
+              "./audio/quiz/tri_16_sephardic_moorish_q01_k2.mp3",
+              "./audio/quiz/tri_16_sephardic_moorish_q01_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_16_sephardic_moorish_q01_e.mp3",
+          "b_audio": "./audio/quiz/tri_16_sephardic_moorish_q01_b.mp3"
+        },
+        {
+          "id": "tri_16_sephardic_moorish_q02",
+          "act_idx": 1,
+          "tag": "生存美学",
+          "prompt": "为什么1492年后，许多被迫改宗的家庭要在窗头挂上一条火腿（Jamón）？",
+          "choices": [
+            "展示皇室的御赐赏赐",
+            "生活方式的政治伪装",
+            "庆祝安息日的到来",
+            "参加社区的厨艺竞赛"
+          ],
+          "choice_keywords": [
+            "生活方式伪装",
+            "皇室御赐赏赐",
+            "庆祝宗教节日",
+            "社区厨艺竞赛"
+          ],
+          "choice_aliases": [
+            [
+              "生活方式伪装",
+              "伪装",
+              "求生手段",
+              "政治表演",
+              "饮食图腾",
+              "保命符"
+            ],
+            [
+              "皇室赏赐",
+              "御赐品",
+              "炫耀财富",
+              "国王奖励"
+            ],
+            [
+              "宗教庆典",
+              "节日庆祝",
+              "传统习俗",
+              "安息日活动"
+            ],
+            [
+              "厨艺比赛",
+              "美食展示",
+              "邻里竞争",
+              "农业竞赛"
+            ]
+          ],
+          "answer_idx": 0,
+          "voice_keywords": [
+            "生活方式伪装",
+            "伪装",
+            "求生手段",
+            "政治表演",
+            "饮食图腾"
+          ],
+          "blackboard_note": "火腿政治学：从禁忌到忠诚的视觉符号",
+          "field_cue": "寻找老街石门框右上角安放经卷盒留下的凹槽泪痕。",
+          "q_audio": "./audio/quiz/tri_16_sephardic_moorish_q02_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_16_sephardic_moorish_q02_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_16_sephardic_moorish_q02_k0.mp3",
+              "./audio/quiz/tri_16_sephardic_moorish_q02_k1.mp3",
+              "./audio/quiz/tri_16_sephardic_moorish_q02_k2.mp3",
+              "./audio/quiz/tri_16_sephardic_moorish_q02_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_16_sephardic_moorish_q02_e.mp3",
+          "b_audio": "./audio/quiz/tri_16_sephardic_moorish_q02_b.mp3"
+        },
+        {
+          "id": "tri_16_sephardic_moorish_q03",
+          "act_idx": 1,
+          "tag": "帝国自残",
+          "prompt": "1492年驱逐令对西班牙帝国长远发展的核心负面影响是什么？",
+          "choices": [
+            "引发了邻国的军事入侵",
+            "导致了严重的通货膨胀",
+            "造成了精英阶层的流失",
+            "破坏了农业的灌溉系统"
+          ],
+          "choice_keywords": [
+            "严重通货膨胀",
+            "精英阶层流失",
+            "邻国军事入侵",
+            "灌溉系统破坏"
+          ],
+          "choice_aliases": [
+            [
+              "经济通胀",
+              "物价飞涨",
+              "货币贬值",
+              "金融危机"
+            ],
+            [
+              "精英阶层流失",
+              "人才流失",
+              "精英空心化",
+              "智力流失",
+              "技术人才流亡",
+              "大脑流亡"
+            ],
+            [
+              "战争爆发",
+              "外敌入侵",
+              "边境冲突",
+              "领土丢失"
+            ],
+            [
+              "农业受损",
+              "水利破坏",
+              "农田荒废",
+              "粮食减产"
+            ]
+          ],
+          "answer_idx": 1,
+          "voice_keywords": [
+            "精英阶层流失",
+            "人才流失",
+            "精英空心化",
+            "智力流失",
+            "技术人才流亡"
+          ],
+          "blackboard_note": "大手术1492：追求绝对纯洁带来的绝对荒芜",
+          "field_cue": "理解为什么说驱逐异议者就是割裂文明的未来。",
+          "q_audio": "./audio/quiz/tri_16_sephardic_moorish_q03_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_16_sephardic_moorish_q03_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_16_sephardic_moorish_q03_k0.mp3",
+              "./audio/quiz/tri_16_sephardic_moorish_q03_k1.mp3",
+              "./audio/quiz/tri_16_sephardic_moorish_q03_k2.mp3",
+              "./audio/quiz/tri_16_sephardic_moorish_q03_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_16_sephardic_moorish_q03_e.mp3",
+          "b_audio": "./audio/quiz/tri_16_sephardic_moorish_q03_b.mp3"
+        },
+        {
+          "id": "tri_16_sephardic_moorish_q04",
+          "act_idx": 2,
+          "tag": "地标痛感",
+          "prompt": "里斯本圣多明我教堂内焦黑开裂的石柱，主要在提醒世人哪段历史？",
+          "choices": [
+            "大航海时代的终结",
+            "1506年的里斯本惨案",
+            "拿破仑战争的洗劫",
+            "1755年的大地震"
+          ],
+          "choice_keywords": [
+            "大航海的终结",
+            "里斯本大地震",
+            "拿破仑的洗劫",
+            "里斯本大惨案"
+          ],
+          "choice_aliases": [
+            [
+              "航海结束",
+              "帝国衰落",
+              "海上霸权丧失",
+              "探险终结"
+            ],
+            [
+              "大地震",
+              "地质灾害",
+              "里斯本灾难",
+              "城市重建"
+            ],
+            [
+              "法军入侵",
+              "战争破坏",
+              "拿破仑洗劫",
+              "文物流失"
+            ],
+            [
+              "里斯本大惨案",
+              "1506惨案",
+              "种族清洗",
+              "宗教屠杀",
+              "血腥屠杀",
+              "大血案"
+            ]
+          ],
+          "answer_idx": 3,
+          "voice_keywords": [
+            "里斯本大惨案",
+            "1506惨案",
+            "种族清洗",
+            "宗教屠杀",
+            "血腥屠杀"
+          ],
+          "blackboard_note": "圣多明我教堂：被大火与血迹标记的非典型地标",
+          "field_cue": "不要看祭坛，要看那些故意保留的焦黑石柱。",
+          "q_audio": "./audio/quiz/tri_16_sephardic_moorish_q04_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_16_sephardic_moorish_q04_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_16_sephardic_moorish_q04_k0.mp3",
+              "./audio/quiz/tri_16_sephardic_moorish_q04_k1.mp3",
+              "./audio/quiz/tri_16_sephardic_moorish_q04_k2.mp3",
+              "./audio/quiz/tri_16_sephardic_moorish_q04_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_16_sephardic_moorish_q04_e.mp3",
+          "b_audio": "./audio/quiz/tri_16_sephardic_moorish_q04_b.mp3"
+        },
+        {
+          "id": "tri_16_sephardic_moorish_q05",
+          "act_idx": 3,
+          "tag": "空间置换",
+          "prompt": "巴黎玛黑区（Marais）从昔日的沼泽弃地变成今日的时尚圣地，其历史起点是？",
+          "choices": [
+            "皇室狩猎场的开辟",
+            "塞法迪流亡者的扎根",
+            "工业革命工厂的建立",
+            "现代艺术画廊的入驻"
+          ],
+          "choice_keywords": [
+            "流亡者的扎根",
+            "皇室狩猎开辟",
+            "工业工厂建立",
+            "艺术画廊入驻"
+          ],
+          "choice_aliases": [
+            [
+              "流亡者的扎根",
+              "犹太人定居",
+              "流亡者扎根",
+              "流散者聚居",
+              "移民社区形成",
+              "塞法迪人到来"
+            ],
+            [
+              "皇室领地",
+              "国王狩猎",
+              "贵族园林",
+              "宫廷用地"
+            ],
+            [
+              "工厂区",
+              "工业遗迹",
+              "工人阶级",
+              "制造业中心"
+            ],
+            [
+              "画廊区",
+              "艺术家聚集",
+              "文化中心",
+              "时尚转型"
+            ]
+          ],
+          "answer_idx": 0,
+          "voice_keywords": [
+            "流亡者的扎根",
+            "犹太人定居",
+            "流亡者扎根",
+            "流散者聚居",
+            "移民社区形成"
+          ],
+          "blackboard_note": "玛黑区：从文明边缘到时尚心脏的流变",
+          "field_cue": "盯着那些裸露中世纪石材的墙缝，那是流亡者最初的缝隙。",
+          "q_audio": "./audio/quiz/tri_16_sephardic_moorish_q05_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_16_sephardic_moorish_q05_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_16_sephardic_moorish_q05_k0.mp3",
+              "./audio/quiz/tri_16_sephardic_moorish_q05_k1.mp3",
+              "./audio/quiz/tri_16_sephardic_moorish_q05_k2.mp3",
+              "./audio/quiz/tri_16_sephardic_moorish_q05_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_16_sephardic_moorish_q05_e.mp3",
+          "b_audio": "./audio/quiz/tri_16_sephardic_moorish_q05_b.mp3"
+        },
+        {
+          "id": "tri_16_sephardic_moorish_q06",
+          "act_idx": 4,
+          "tag": "语言化石",
+          "prompt": "拉迪诺语（Ladino）为什么被教授称为中世纪西班牙语的活化石？",
+          "choices": [
+            "它是现代希伯来语的前身",
+            "它在流散中冻结了时间",
+            "它是塞万提斯发明的语言",
+            "它是天主教会的官方用语"
+          ],
+          "choice_keywords": [
+            "希伯来语前身",
+            "塞万提斯发明",
+            "冻结时间的语言",
+            "教会官方用语"
+          ],
+          "choice_aliases": [
+            [
+              "语言演变",
+              "希伯来基础",
+              "现代语源头",
+              "古希伯来语"
+            ],
+            [
+              "文学创作",
+              "名著语言",
+              "堂吉诃德语",
+              "作家发明"
+            ],
+            [
+              "冻结时间的语言",
+              "冻结时间",
+              "历史化石",
+              "语言孤岛",
+              "15世纪遗存",
+              "文化韧性"
+            ],
+            [
+              "官方拉丁语",
+              "教会用语",
+              "神职人员语言",
+              "礼拜语言"
+            ]
+          ],
+          "answer_idx": 2,
+          "voice_keywords": [
+            "冻结时间的语言",
+            "冻结时间",
+            "历史化石",
+            "语言孤岛",
+            "15世纪遗存"
+          ],
+          "blackboard_note": "Ladino：用语言缝补五百年的时空裂痕",
+          "field_cue": "在格拉纳达的老巷，尝试聆听那些古老音节的回响。",
+          "q_audio": "./audio/quiz/tri_16_sephardic_moorish_q06_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_16_sephardic_moorish_q06_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_16_sephardic_moorish_q06_k0.mp3",
+              "./audio/quiz/tri_16_sephardic_moorish_q06_k1.mp3",
+              "./audio/quiz/tri_16_sephardic_moorish_q06_k2.mp3",
+              "./audio/quiz/tri_16_sephardic_moorish_q06_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_16_sephardic_moorish_q06_e.mp3",
+          "b_audio": "./audio/quiz/tri_16_sephardic_moorish_q06_b.mp3"
+        },
+        {
+          "id": "tri_16_sephardic_moorish_q07",
+          "act_idx": 4,
+          "tag": "文明整容",
+          "prompt": "2015年西葡两国向塞法迪后裔开放国籍，其深层动机更接近于？",
+          "choices": [
+            "应对欧盟的移民配额",
+            "解决国内劳动力短缺",
+            "文明完整性的自我缝补",
+            "吸引全球资本回流投资"
+          ],
+          "choice_keywords": [
+            "欧盟移民配额",
+            "吸引资本回流",
+            "劳动力短缺",
+            "文明自我缝补"
+          ],
+          "choice_aliases": [
+            [
+              "欧盟压力",
+              "难民分摊",
+              "政治摊派",
+              "欧盟政策"
+            ],
+            [
+              "招商引资",
+              "资本回流",
+              "经济利益",
+              "富豪移民"
+            ],
+            [
+              "劳工需求",
+              "人口红利",
+              "人口老龄化",
+              "引进外劳"
+            ],
+            [
+              "文明自我缝补",
+              "文明缝补",
+              "历史道歉",
+              "多元化回归",
+              "文化整容",
+              "寻找完整性"
+            ]
+          ],
+          "answer_idx": 3,
+          "voice_keywords": [
+            "文明自我缝补",
+            "文明缝补",
+            "历史道歉",
+            "多元化回归",
+            "文化整容"
+          ],
+          "blackboard_note": "2015回归法案：一场迟到五世纪的道歉信",
+          "field_cue": "理解为什么塞法迪在希伯来语里指的就是西班牙。",
+          "q_audio": "./audio/quiz/tri_16_sephardic_moorish_q07_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_16_sephardic_moorish_q07_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_16_sephardic_moorish_q07_k0.mp3",
+              "./audio/quiz/tri_16_sephardic_moorish_q07_k1.mp3",
+              "./audio/quiz/tri_16_sephardic_moorish_q07_k2.mp3",
+              "./audio/quiz/tri_16_sephardic_moorish_q07_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_16_sephardic_moorish_q07_e.mp3",
+          "b_audio": "./audio/quiz/tri_16_sephardic_moorish_q07_b.mp3"
+        },
+        {
+          "id": "tri_16_sephardic_moorish_q08",
+          "act_idx": 2,
+          "tag": "血统焦虑",
+          "prompt": "伊比利亚历史上的血统纯洁论（Limpieza de sangre）与传统宗教迫害最大的区别是？",
+          "choices": [
+            "它认可改宗者的忠诚",
+            "它只针对穆斯林群体",
+            "它将原罪归结于生物血缘",
+            "它是一种经济掠夺手段"
+          ],
+          "choice_keywords": [
+            "针对穆斯林",
+            "生物血缘原罪",
+            "认可改宗忠诚",
+            "经济掠夺手段"
+          ],
+          "choice_aliases": [
+            [
+              "摩尔人专用",
+              "针对伊斯兰",
+              "单一群体迫害",
+              "宗教战争"
+            ],
+            [
+              "生物血缘原罪",
+              "血缘论",
+              "种族主义雏形",
+              "无法改变的出身",
+              "血脉决定论",
+              "生物原罪"
+            ],
+            [
+              "改宗有效",
+              "洗礼救赎",
+              "信仰转变",
+              "忠诚测试"
+            ],
+            [
+              "抄家没收",
+              "财产清洗",
+              "掠夺财富",
+              "贪婪驱使"
+            ]
+          ],
+          "answer_idx": 1,
+          "voice_keywords": [
+            "生物血缘原罪",
+            "血缘论",
+            "种族主义雏形",
+            "无法改变的出身",
+            "血脉决定论"
+          ],
+          "blackboard_note": "血统纯洁论：从信仰争端到种族主义的转型",
+          "field_cue": "思考这种逻辑如何影响了后来的现代民族国家基因。",
+          "q_audio": "./audio/quiz/tri_16_sephardic_moorish_q08_stem.mp3",
+          "q_parts": {
+            "stem": "./audio/quiz/tri_16_sephardic_moorish_q08_stem.mp3",
+            "opts": [
+              "./audio/quiz/tri_16_sephardic_moorish_q08_k0.mp3",
+              "./audio/quiz/tri_16_sephardic_moorish_q08_k1.mp3",
+              "./audio/quiz/tri_16_sephardic_moorish_q08_k2.mp3",
+              "./audio/quiz/tri_16_sephardic_moorish_q08_k3.mp3"
+            ]
+          },
+          "e_audio": "./audio/quiz/tri_16_sephardic_moorish_q08_e.mp3",
+          "b_audio": "./audio/quiz/tri_16_sephardic_moorish_q08_b.mp3"
+        }
+      ]
     }
   ],
+  "daily_schedule": [],
   "places": [
     {
       "id": "france",
