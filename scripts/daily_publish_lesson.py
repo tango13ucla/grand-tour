@@ -29,8 +29,18 @@ import urllib.request
 import wave
 from zoneinfo import ZoneInfo
 
-import edge_tts
-import numpy as np
+edge_tts = None
+np = None
+
+
+def _ensure_audio_deps() -> None:
+    global edge_tts, np
+    if edge_tts is None:
+        import edge_tts as _edge_tts
+        edge_tts = _edge_tts
+    if np is None:
+        import numpy as _np
+        np = _np
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_JSON = os.path.join(REPO_ROOT, "data", "tour_data.json")
@@ -319,6 +329,7 @@ def bump_sw_shell_cache() -> None:
 
 
 async def publish_pkg(pkg: dict, data: dict) -> None:
+    _ensure_audio_deps()
     L = pkg["lesson"]
     lid = L["id"]
     os.makedirs(OUT_AUDIO_DIR, exist_ok=True)
@@ -474,14 +485,29 @@ async def publish_pkg(pkg: dict, data: dict) -> None:
     print(f"[gt-publish] SUCCESS! Published {L['code']} ({lid}) -> total {len(data['lessons'])} lessons!", flush=True)
 
 
+def _write_github_output(key: str, val: str) -> None:
+    out_path = os.environ.get("GITHUB_OUTPUT")
+    if out_path:
+        with open(out_path, "a", encoding="utf-8") as fh:
+            fh.write(f"{key}={val}\n")
+
+
 def main() -> int:
+    check_only = "--check-only" in sys.argv[1:]
     topic = (os.environ.get("GT_COURSE_NTFY_TOPIC") or DEFAULT_NTFY_TOPIC).strip()
     data = json.load(open(DATA_JSON, encoding="utf-8"))
     existing = {str(l.get("id") or "") for l in (data.get("lessons") or [])}
     pkg = pull_latest_from_relay(topic, existing)
     if not pkg:
         print("[gt-publish] No new unpublished lesson waiting on relay; already up to date.", flush=True)
+        _write_github_output("has_new", "false")
         return 0
+    lid = str((pkg.get("lesson") or {}).get("id") or "")
+    _write_github_output("has_new", "true")
+    if check_only:
+        print(f"[gt-publish] New unpublished lesson detected on relay: {lid}", flush=True)
+        return 0
+    _ensure_audio_deps()
     asyncio.run(publish_pkg(pkg, data))
     return 0
 

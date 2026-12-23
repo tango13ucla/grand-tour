@@ -36,17 +36,40 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install ffmpeg, edge-tts & numpy
+      - name: Check Relay for New Daily Lesson (Zero-Dependency Fast Path)
+        id: check_relay
         run: |
-          timeout 180 sudo apt-get update -qq -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=2
-          timeout 180 sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=2 --no-install-recommends ffmpeg
-          pip install --timeout 30 --retries 3 -q edge-tts numpy
+          python -u scripts/daily_publish_lesson.py --check-only
+
+      - name: Install ffmpeg, edge-tts & numpy (Only When New Lesson Ready)
+        if: steps.check_relay.outputs.has_new == 'true'
+        run: |
+          pip install --timeout 30 --retries 3 -q edge-tts numpy imageio-ffmpeg
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            FF_BIN=$(python -c "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())" 2>/dev/null || true)
+            if [ -n "$FF_BIN" ] && [ -x "$FF_BIN" ]; then
+              sudo ln -sf "$FF_BIN" /usr/local/bin/ffmpeg
+              echo "[deps] Linked PyPI imageio-ffmpeg: $FF_BIN"
+            fi
+          fi
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            echo "[deps] imageio-ffmpeg unavailable; falling back to resilient apt-get..."
+            APT_OPTS="-o Acquire::ForceIPv4=true -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=2"
+            timeout 90 sudo apt-get update -qq $APT_OPTS || {
+              sudo sed -i 's|http://azure\.archive\.ubuntu\.com/ubuntu|http://archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null || true
+              timeout 90 sudo apt-get update -qq $APT_OPTS
+            }
+            timeout 120 sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq $APT_OPTS --no-install-recommends ffmpeg
+          fi
+          ffmpeg -version | head -n 1
 
       - name: Pull Latest Authored Lesson & Master Pure-Voice Audio + Voice Exam
+        if: steps.check_relay.outputs.has_new == 'true'
         run: |
           python -u scripts/daily_publish_lesson.py
 
       - name: Commit & Publish if New Daily Lesson Added
+        if: steps.check_relay.outputs.has_new == 'true'
         run: |
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "Grand Tour Daily Studio"
